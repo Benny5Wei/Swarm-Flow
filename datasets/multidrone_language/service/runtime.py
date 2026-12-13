@@ -64,6 +64,9 @@ FIXED_DAYLIGHT = {
 FIXED_SUN_PITCH_DEG = -60.0
 FIXED_SUN_YAW_DEG = -35.0
 DAYLIGHT_EXPOSURE_COMPENSATION = 0.5
+UE_STARTUP_TIMEOUT_SECONDS = int(os.environ.get('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS', '600'))
+if UE_STARTUP_TIMEOUT_SECONDS <= 0:
+    raise ValueError('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS must be positive')
 CITYSAMPLE_STABILITY_SECONDS = 20.0
 CITYSAMPLE_STABILITY_POLL_SECONDS = 1.0
 PROJECTS = DATA / 'system/releases/collection-v12-20261020/projects'
@@ -461,8 +464,8 @@ class SceneManager:
                 args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                 env=picker_environment() if selection_request is not None else None,
             )
-        # A heavy City Sample map can take several minutes on a cold start.
-        deadline = time.monotonic()+600
+        # A clean City Sample install builds Nanite meshes before RPC is available.
+        deadline = time.monotonic() + UE_STARTUP_TIMEOUT_SECONDS
         while time.monotonic() < deadline:
             if cancel and cancel.is_set():
                 self.stop()
