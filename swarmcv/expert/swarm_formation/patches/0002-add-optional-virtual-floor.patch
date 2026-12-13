@@ -1,0 +1,80 @@
+--- a/src/src/planner/plan_env/src/grid_map.cpp
++++ b/src/src/planner/plan_env/src/grid_map.cpp
+@@ -41,6 +41,8 @@
+ 
+   node_.param("grid_map/visualization_truncate_height", mp_.visualization_truncate_height_, -0.1);
+   node_.param("grid_map/virtual_ceil_height", mp_.virtual_ceil_height_, -0.1);
++  node_.param("grid_map/virtual_floor_height", mp_.virtual_floor_height_, -100.0);
++  node_.param("grid_map/virtual_floor_clearance", mp_.virtual_floor_clearance_, 0.0);
+   node_.param("grid_map/virtual_ceil_yp", mp_.virtual_ceil_yp_, -0.1);
+   node_.param("grid_map/virtual_ceil_yn", mp_.virtual_ceil_yn_, -0.1);
+ 
+@@ -85,6 +87,16 @@
+   {
+     mp_.virtual_ceil_height_ = z_size + mp_.ground_height_ - mp_.resolution_;
+   }
++  if (mp_.virtual_floor_clearance_ < 0.0)
++  {
++    mp_.virtual_floor_clearance_ = 0.0;
++  }
++  if (mp_.virtual_floor_height_ <= mp_.ground_height_ ||
++      mp_.virtual_floor_height_ + mp_.virtual_floor_clearance_ >= mp_.map_max_boundary_(2))
++  {
++    mp_.virtual_floor_height_ = -100.0;
++    mp_.virtual_floor_clearance_ = 0.0;
++  }
+ 
+   // initialize data buffers
+ 
+@@ -465,6 +477,8 @@
+   max_y = max(max_y, md_.camera_pos_(1));
+   max_z = max(max_z, md_.camera_pos_(2));
+   max_z = max(max_z, mp_.ground_height_);
++  if (mp_.virtual_floor_height_ > mp_.ground_height_)
++    min_z = min(min_z, mp_.virtual_floor_height_ + mp_.virtual_floor_clearance_);
+ 
+   posToIndex(Eigen::Vector3d(max_x, max_y, max_z), md_.local_bound_max_);
+   posToIndex(Eigen::Vector3d(min_x, min_y, min_z), md_.local_bound_min_);
+@@ -891,6 +905,8 @@
+   max_z = max(max_z, md_.camera_pos_(2));
+ 
+   max_z = max(max_z, mp_.ground_height_);
++  if (mp_.virtual_floor_height_ > mp_.ground_height_)
++    min_z = min(min_z, mp_.virtual_floor_height_ + mp_.virtual_floor_clearance_);
+ 
+   posToIndex(Eigen::Vector3d(max_x, max_y, max_z), md_.local_bound_max_);
+   posToIndex(Eigen::Vector3d(min_x, min_y, min_z), md_.local_bound_min_);
+@@ -909,6 +925,22 @@
+       }
+   }
+ 
++  // Optional project-overlay safety plane. Disabled by default so upstream
++  // and Gate-B behavior are unchanged. Gate-C can lift the occupied plane by
++  // a required clearance above the physical floor; this makes the existing
++  // ESDF obstacle cost act before a polynomial trajectory approaches the
++  // externally audited floor threshold.
++  if (mp_.virtual_floor_height_ > mp_.ground_height_)
++  {
++    const double safety_plane_height = mp_.virtual_floor_height_ + mp_.virtual_floor_clearance_;
++    int floor_id = floor((safety_plane_height - mp_.map_origin_(2)) * mp_.resolution_inv_);
++    for (int x = md_.local_bound_min_(0); x <= md_.local_bound_max_(0); ++x)
++      for (int y = md_.local_bound_min_(1); y <= md_.local_bound_max_(1); ++y)
++      {
++        md_.occupancy_buffer_inflate_[toAddress(x, y, floor_id)] = 1;
++      }
++  }
++
+   md_.esdf_need_update_ = true;
+ }
+ 
+--- a/src/src/planner/plan_env/include/plan_env/grid_map.h
++++ b/src/src/planner/plan_env/include/plan_env/grid_map.h
+@@ -82,7 +82,7 @@
+   int local_map_margin_;
+ 
+   /* visualization and computation time display */
+-  double visualization_truncate_height_, virtual_ceil_height_, ground_height_, virtual_ceil_yp_, virtual_ceil_yn_;
++  double visualization_truncate_height_, virtual_ceil_height_, virtual_floor_height_, virtual_floor_clearance_, ground_height_, virtual_ceil_yp_, virtual_ceil_yn_;
+   bool show_occ_time_;
+ 
+   /* active mapping */

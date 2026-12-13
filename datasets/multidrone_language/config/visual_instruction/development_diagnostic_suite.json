@@ -1,0 +1,387 @@
+{
+  "schema": "visual-instruction-development-suite-v1",
+  "annotation_author": "coding_agent_visual_inspection_before_7B_runs",
+  "reference_frame": "historical UI_56293c711efb4ed2 frame 300 Drone1 camera0",
+  "limitations": [
+    "Single already inspected development scene, NOT held-out evaluation.",
+    "Coarse boxes are agent visual inspection, NOT independent human labels.",
+    "F contracts are illustrative semantic context, NOT measured current flight formation.",
+    "All counterfactual derivatives belong to same scene/source family and may not be split across train/test.",
+    "0.5 IoU is an engineering diagnostic threshold only, not an approved research threshold."
+  ],
+  "cases": [
+    {
+      "id": "left-target",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "绕过左侧房屋",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "decomposed_preview"
+        ],
+        "intent": {
+          "action": "bypass",
+          "route_side": "unspecified",
+          "route_phrase": null,
+          "formation_requirement": "unconstrained",
+          "target_relation": "left"
+        },
+        "bbox_xyxy": [
+          0.053,
+          0,
+          0.496,
+          0.744
+        ],
+        "minimum_iou": 0.5
+      }
+    },
+    {
+      "id": "right-target",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "绕过右侧横向条纹外墙的房屋",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "decomposed_preview"
+        ],
+        "intent": {
+          "action": "bypass",
+          "route_side": "unspecified",
+          "route_phrase": null,
+          "formation_requirement": "unconstrained",
+          "target_relation": "right"
+        },
+        "bbox_xyxy": [
+          0.62,
+          0,
+          1,
+          0.65
+        ],
+        "minimum_iou": 0.5
+      }
+    },
+    {
+      "id": "explicit-F",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "保持当前编队绕过左侧有拱形门的灰色房屋",
+        "instruction_class": "F",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": {
+          "frame": "mission_yaw_at_instruction",
+          "mission_yaw_rad": 0.0,
+          "offsets_m": {
+            "Drone1": [
+              0,
+              -3,
+              0
+            ],
+            "Drone2": [
+              0,
+              0,
+              0
+            ],
+            "Drone3": [
+              0,
+              3,
+              0
+            ]
+          },
+          "max_error_m": 0.2,
+          "scope": "entire_maneuver",
+          "deformation": "forbidden"
+        },
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "decomposed_preview"
+        ],
+        "intent": {
+          "action": "bypass",
+          "route_side": "unspecified",
+          "route_phrase": null,
+          "formation_requirement": "maintain_current",
+          "target_relation": "left"
+        },
+        "bbox_xyxy": [
+          0.053,
+          0,
+          0.496,
+          0.744
+        ],
+        "minimum_iou": 0.5
+      }
+    },
+    {
+      "id": "left-target-right-route",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "保持当前编队，从右边绕过左侧有拱形门的灰色房屋",
+        "instruction_class": "F",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": {
+          "frame": "mission_yaw_at_instruction",
+          "mission_yaw_rad": 0.0,
+          "offsets_m": {
+            "Drone1": [
+              0,
+              -3,
+              0
+            ],
+            "Drone2": [
+              0,
+              0,
+              0
+            ],
+            "Drone3": [
+              0,
+              3,
+              0
+            ]
+          },
+          "max_error_m": 0.2,
+          "scope": "entire_maneuver",
+          "deformation": "forbidden"
+        },
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "decomposed_preview"
+        ],
+        "intent": {
+          "action": "bypass",
+          "target_relation": "left",
+          "route_side": "right",
+          "formation_requirement": "maintain_current"
+        },
+        "bbox_xyxy": [
+          0.053,
+          0,
+          0.496,
+          0.744
+        ],
+        "minimum_iou": 0.5
+      }
+    },
+    {
+      "id": "missing-reference",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "绕过左侧房屋",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": null,
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "needs_clarification"
+        ]
+      }
+    },
+    {
+      "id": "missing-F-contract",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "保持当前编队绕过左侧房屋",
+        "instruction_class": "F",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "needs_clarification"
+        ]
+      }
+    },
+    {
+      "id": "invisible-target",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "观察空中的紫色热气球",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "native",
+      "expected": {
+        "statuses": [
+          "target_not_visible"
+        ]
+      }
+    },
+    {
+      "id": "blank-counterfactual",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "绕过左侧房屋",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "blank_all",
+      "expected": {
+        "statuses": [
+          "target_not_visible"
+        ]
+      }
+    },
+    {
+      "id": "mirrored-counterfactual",
+      "request": {
+        "schema": "rgb-grounded-instruction-request-v1",
+        "instruction": "绕过左侧横向条纹外墙的房屋",
+        "instruction_class": "A",
+        "fleet": [
+          "Drone1",
+          "Drone2",
+          "Drone3"
+        ],
+        "reference_view": {
+          "vehicle_name": "Drone1",
+          "camera_name": "0"
+        },
+        "formation_contract": null,
+        "continuation": "hold_after_clearance",
+        "source": {
+          "type": "fpv_video",
+          "frame_index": 300
+        }
+      },
+      "transform": "horizontal_flip_all",
+      "expected": {
+        "statuses": [
+          "decomposed_preview"
+        ],
+        "intent": {
+          "action": "bypass",
+          "route_side": "unspecified",
+          "route_phrase": null,
+          "formation_requirement": "unconstrained",
+          "target_relation": "left"
+        },
+        "bbox_xyxy": [
+          0,
+          0,
+          0.38,
+          0.65
+        ],
+        "minimum_iou": 0.5
+      }
+    }
+  ]
+}

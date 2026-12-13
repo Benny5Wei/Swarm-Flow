@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bench 生成看板 · Colab UAVs</title>
+  <link rel="icon" href="/colab-uavs-logo.png">
+  <link rel="stylesheet" href="/bench/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <header class="topbar">
+    <div class="brand"><img src="/colab-uavs-logo.png" alt=""><span>Colab UAVs</span></div>
+    <nav aria-label="主导航">
+      <a id="boardLink" href="#bench" aria-current="page">生成看板</a>
+      <a id="sitesLink" href="#sites">点位组</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="board" aria-labelledby="boardTitle">
+      <div class="page-heading">
+        <div><h1 id="boardTitle"><span lang="en">Bench</span> 生成看板</h1><p id="syncTime" role="status">正在读取执行节点…</p></div>
+        <button id="refreshBoard" type="button" class="secondary">刷新看板</button>
+      </div>
+      <div id="boardNotice" role="status" hidden></div>
+      <div class="metric-grid" aria-label="Bench 实例概况">
+        <div class="metric"><span>Bench 任务</span><strong id="taskCount">—</strong></div>
+        <div class="metric active"><span>生成中实例</span><strong id="runningCount">—</strong></div>
+        <div class="metric success"><span>已发布实例</span><strong id="publishedCount">—</strong></div>
+        <div class="metric attention"><span>需关注实例</span><strong id="attentionCount">—</strong></div>
+      </div>
+      <div class="board-layout">
+        <section class="panel" aria-labelledby="recordsTitle">
+          <div class="panel-heading"><h2 id="recordsTitle">任务进度</h2><span id="recordCount" class="muted"></span></div>
+          <nav class="tabs" aria-label="记录类型">
+            <a href="#bench" data-kind="bench">Bench 实例</a>
+            <a href="#batches" data-kind="batch">采集批次</a>
+            <a href="#evaluations" data-kind="evaluation">协作评测</a>
+          </nav>
+          <div class="toolbar">
+            <input type="search" id="searchJobs" aria-label="搜索任务、实例或点位组" placeholder="搜索任务、实例或点位组">
+            <select id="nodeFilter" aria-label="筛选执行节点"><option value="">全部节点</option></select>
+            <select id="statusFilter" aria-label="筛选状态">
+              <option value="">全部状态</option><option value="running">进行中</option><option value="queued">待开始</option>
+              <option value="completed">已结束</option><option value="attention">需关注</option>
+            </select>
+          </div>
+          <div id="jobs" class="records" aria-label="任务记录"></div>
+        </section>
+        <aside class="panel nodes" aria-labelledby="nodesTitle">
+          <div class="panel-heading"><h2 id="nodesTitle">执行节点</h2><span id="nodeCount" class="muted"></span></div>
+          <div id="nodes"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="sites" aria-labelledby="sitesTitle" hidden>
+      <div class="page-heading">
+        <div><h1 id="sitesTitle">点位组</h1><p>CitySample · 本机 UE 选点</p></div>
+      </div>
+      <div class="site-layout">
+        <section class="panel pad" aria-labelledby="libraryTitle">
+          <div class="panel-heading"><h2 id="libraryTitle">已保存点位组</h2><span class="muted" id="siteCount"></span></div>
+          <label for="siteList">选择点位组</label><select id="siteList" disabled></select>
+          <p class="muted" id="siteListStatus" role="status"></p>
+          <dl id="siteDetail" class="facts"></dl>
+          <a id="siteBatches" class="text-link" hidden>查看关联采集批次 →</a>
+        </section>
+        <section class="panel pad" aria-labelledby="pickerTitle">
+          <div class="panel-heading"><h2 id="pickerTitle">新建点位组</h2></div>
+          <p class="instructions">在 UE 窗口按 <kbd>P</kbd> 锁定出生中心和朝向，再点击静态地标。按 <kbd>F2</kbd> 可编辑名称，在输入框外按 <kbd>Enter</kbd> 保存并退出。</p>
+          <form id="pickerForm">
+            <label for="siteRegime">采集规模</label>
+            <select id="siteRegime"><option value="standard">常规 · 3–6 架</option><option value="scale_test">规模测试 · 7–10 架</option></select>
+            <label for="siteLimit">最多尝试次数 <span class="muted">（可选）</span></label>
+            <input id="siteLimit" type="number" min="1" step="1" placeholder="留空使用全部可用组合">
+            <div class="actions"><button id="enterSite" type="submit" class="primary" disabled>进入 UE 选点</button>
+              <button id="cancelSelection" type="button" class="secondary" hidden disabled>结束选点</button></div>
+          </form>
+          <p id="pickerStatus" class="picker-status" role="status">正在连接本机服务…</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/bench/dashboard.js"></script>
+</body>
+</html>

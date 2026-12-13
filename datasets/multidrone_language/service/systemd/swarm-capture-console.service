@@ -1,0 +1,22 @@
+[Unit]
+Description=Swarm Capture Console (local collection UI)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Swarm-Flow
+ExecStart=%h/Swarm-Flow/datasets/multidrone_language/tools/start_capture_console.sh
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONFAULTHANDLER=1
+Restart=always
+RestartSec=3s
+# Allow pending encoders and review/export writes to finish on an explicit stop.
+TimeoutStopSec=390s
+# Clean up owned UE children if the console exits unexpectedly.
+KillMode=control-group
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=swarm-capture-console
+
+[Install]
+WantedBy=default.target

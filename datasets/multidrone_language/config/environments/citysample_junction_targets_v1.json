@@ -1,0 +1,36 @@
+{
+  "schema": "junction-visual-targets-v1",
+  "scene_id": "citysample",
+  "spawn_world_ned_m": [
+    -76,
+    28.5,
+    4.5
+  ],
+  "initial_yaw_degrees": 90.0,
+  "target_ids": [
+    "citysample.junction_v1.mailboxes",
+    "citysample.junction_v1.advert_column",
+    "citysample.junction_v1.tree_planter"
+  ],
+  "retired_default_target_ids": [
+    "citysample.landmark_hub_v1.newsstand",
+    "citysample.landmark_hub_v1.bench",
+    "citysample.landmark_hub_v1.mailbox",
+    "citysample.landmark_hub_v1.bus_shelter",
+    "citysample.landmark_hub_v1.static_van"
+  ],
+  "legacy_target_records_preserved": true,
+  "flight_verified": false,
+  "residual_pedestrians_accepted": true,
+  "additional_population_cleanup_requested": false,
+  "supported_target_task_kinds": [
+    "roundtrip"
+  ],
+  "unsupported_target_task_kinds": [
+    "arrival_end",
+    "bypass",
+    "bypass_end",
+    "near_land"
+  ],
+  "initial_visibility_limitation": "Native FastGeo surface anchors are not standalone actor bounds. Existing terminal-task visibility checks are not bypassed."
+}

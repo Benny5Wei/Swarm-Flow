@@ -1,0 +1,224 @@
+{
+  "origin_ue_cm": [
+    -72172.265625,
+    -38796.578125,
+    599.999755859375
+  ],
+  "traces": [
+    {
+      "label": "mailboxes",
+      "pixel": [
+        868,
+        703
+      ],
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -66.41666666666667,
+        128.5,
+        18.057343666666668
+      ],
+      "hit_item": 1073741829,
+      "raw": "{'blocking_hit': True, 'initial_overlap': False, 'time': 0.2110263556241989, 'distance': 2149.99853515625, 'location': <Struct 'Vector' (0x7fd09af8bf30) {x: -79570.032034, y: -33836.314569, z: 133.876890}>, 'impact_point': <Struct 'Vector' (0x7fd09af88d30) {x: -79570.032032, y: -33836.314561, z: 133.876888}>, 'normal': <Struct 'Vector' (0x7fd09af8be90) {x: -0.883100, y: -0.469184, z: 0.000000}>, 'impact_normal': <Struct 'Vector' (0x7fd09af8bee0) {x: -0.883100, y: -0.469184, z: 0.000000}>, 'phys_mat': <Object '/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial' (0x91dd8891800) Class 'PhysicalMaterial'>, 'hit_actor': <Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0x92200df7300) Class 'FastGeoSurrogateActor'>, 'hit_component': <Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_2' (0x921ffc9c400) Class 'FastGeoSurrogateComponent'>, 'hit_bone_name': Name(\"None\"), 'bone_name': Name(\"None\"), 'hit_item': 1073741829, 'element_index': 0, 'face_index': -1, 'trace_start': <Struct 'Vector' (0x7fd09af8abd0) {x: -79772.265625, y: -35946.578125, z: 492.182056}>, 'trace_end': <Struct 'Vector' (0x7fd09af8ac70) {x: -78813.932292, y: -25946.578125, z: -1205.734611}>}",
+      "impact_world_ned_m": [
+        -73.97766406886745,
+        49.602635638116915,
+        4.661228675421996
+      ],
+      "actor": "FastGeoSurrogateActor_0",
+      "actor_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+      "actor_class": "FastGeoSurrogateActor",
+      "component": "FastGeoSurrogateComponent_2",
+      "component_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_2",
+      "component_class": "FastGeoSurrogateComponent",
+      "actor_bounds": {
+        "center": [
+          -46.27734375,
+          4.191982424881207,
+          -2.5050609608687444
+        ],
+        "extent": [
+          64.0,
+          63.773798825118796,
+          8.550903032774201
+        ]
+      },
+      "component_properties": "<Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_2' (0x921ffc9c400) Class 'FastGeoSurrogateComponent'>"
+    },
+    {
+      "label": "advert_column",
+      "pixel": [
+        575,
+        620
+      ],
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -35.89583333333333,
+        128.5,
+        9.411510333333332
+      ],
+      "hit_item": 1073742169,
+      "raw": "{'blocking_hit': True, 'initial_overlap': False, 'time': 0.24561741948127747, 'distance': 2654.235595703125, 'location': <Struct 'Vector' (0x7fd09b7f1640) {x: -78787.237432, y: -33490.403930, z: 287.500873}>, 'impact_point': <Struct 'Vector' (0x7fd09b7f0830) {x: -78787.237410, y: -33490.403874, z: 287.500869}>, 'normal': <Struct 'Vector' (0x7fd0bed17350) {x: -0.371858, y: -0.928289, z: 0.000000}>, 'impact_normal': <Struct 'Vector' (0x7fd09afd30d0) {x: -0.371858, y: -0.928289, z: 0.000000}>, 'phys_mat': <Object '/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial' (0x91dd8891800) Class 'PhysicalMaterial'>, 'hit_actor': <Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0x92200df7300) Class 'FastGeoSurrogateActor'>, 'hit_component': <Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x92200348500) Class 'FastGeoSurrogateComponent'>, 'hit_bone_name': Name(\"None\"), 'bone_name': Name(\"None\"), 'hit_item': 1073742169, 'element_index': 0, 'face_index': -1, 'trace_start': <Struct 'Vector' (0x7fd09afd3080) {x: -79772.265625, y: -35946.578125, z: 492.182056}>, 'trace_end': <Struct 'Vector' (0x7fd09afd3170) {x: -75761.848958, y: -25946.578125, z: -341.151277}>}",
+      "impact_world_ned_m": [
+        -66.14971784939044,
+        53.06174250546901,
+        3.1249888715810323
+      ],
+      "actor": "FastGeoSurrogateActor_0",
+      "actor_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+      "actor_class": "FastGeoSurrogateActor",
+      "component": "FastGeoSurrogateComponent_0",
+      "component_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+      "component_class": "FastGeoSurrogateComponent",
+      "actor_bounds": {
+        "center": [
+          -46.27734375,
+          4.191982424881207,
+          -2.5050609608687444
+        ],
+        "extent": [
+          64.0,
+          63.773798825118796,
+          8.550903032774201
+        ]
+      },
+      "component_properties": "<Object '/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x92200348500) Class 'FastGeoSurrogateComponent'>"
+    },
+    {
+      "label": "tree_planter",
+      "pixel": [
+        883,
+        620
+      ],
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -67.97916666666667,
+        128.5,
+        9.411510333333332
+      ],
+      "hit_item": 1073741902,
+      "raw": "{'blocking_hit': True, 'initial_overlap': False, 'time': 0.45738157629966736, 'distance': 4604.30810546875, 'location': <Struct 'Vector' (0x7fd09af9c970) {x: -79405.407486, y: -31372.762362, z: 111.030742}>, 'impact_point': <Struct 'Vector' (0x7fd09b7f0740) {x: -79405.407351, y: -31372.761835, z: 111.030746}>, 'normal': <Struct 'Vector' (0x7fd09afd3120) {x: 0.809016, y: -0.587786, z: 0.000000}>, 'impact_normal': <Struct 'Vector' (0x7fd09afd3260) {x: 0.809016, y: -0.587786, z: 0.000000}>, 'phys_mat': <Object '/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial' (0x91dd8891800) Class 'PhysicalMaterial'>, 'hit_actor': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0x921fe162800) Class 'FastGeoSurrogateActor'>, 'hit_component': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>, 'hit_bone_name': Name(\"None\"), 'bone_name': Name(\"None\"), 'hit_item': 1073741902, 'element_index': 0, 'face_index': -1, 'trace_start': <Struct 'Vector' (0x7fd09afd32b0) {x: -79772.265625, y: -35946.578125, z: 492.182056}>, 'trace_end': <Struct 'Vector' (0x7fd09afd31c0) {x: -78970.182292, y: -25946.578125, z: -341.151277}>}",
+      "impact_world_ned_m": [
+        -72.33141726477581,
+        74.23816289795067,
+        4.889690093991231
+      ],
+      "actor": "FastGeoSurrogateActor_0",
+      "actor_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+      "actor_class": "FastGeoSurrogateActor",
+      "component": "FastGeoSurrogateComponent_0",
+      "component_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+      "component_class": "FastGeoSurrogateComponent",
+      "actor_bounds": {
+        "center": [
+          -46.27734375,
+          131.96578125,
+          -1.1642503118008687
+        ],
+        "extent": [
+          64.0,
+          64.0,
+          7.134266490487506
+        ]
+      },
+      "component_properties": "<Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>"
+    },
+    {
+      "label": "advert_far",
+      "pixel": [
+        846,
+        586
+      ],
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -64.125,
+        128.5,
+        5.869843666666667
+      ],
+      "hit_item": 1073741900,
+      "raw": "{'blocking_hit': True, 'initial_overlap': False, 'time': 0.40517473220825195, 'distance': 4084.83154296875, 'location': <Struct 'Vector' (0x7fd09af88d30) {x: -79291.120631, y: -31894.830803, z: 298.035830}>, 'impact_point': <Struct 'Vector' (0x7fd09af8bf30) {x: -79291.120640, y: -31894.830881, z: 298.035834}>, 'normal': <Struct 'Vector' (0x7fd09afd3210) {x: -0.068550, y: -0.997648, z: 0.000000}>, 'impact_normal': <Struct 'Vector' (0x7fd09afd2d60) {x: -0.068550, y: -0.997648, z: 0.000000}>, 'phys_mat': <Object '/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial' (0x91dd8891800) Class 'PhysicalMaterial'>, 'hit_actor': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0x921fe162800) Class 'FastGeoSurrogateActor'>, 'hit_component': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>, 'hit_bone_name': Name(\"None\"), 'bone_name': Name(\"None\"), 'hit_item': 1073741900, 'element_index': 0, 'face_index': 56, 'trace_start': <Struct 'Vector' (0x7fd09afd2db0) {x: -79772.265625, y: -35946.578125, z: 492.182056}>, 'trace_end': <Struct 'Vector' (0x7fd09afd0420) {x: -78584.765625, y: -25946.578125, z: 13.015389}>}",
+      "impact_world_ned_m": [
+        -71.1885501516187,
+        69.01747243713704,
+        3.01963921671469
+      ],
+      "actor": "FastGeoSurrogateActor_0",
+      "actor_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+      "actor_class": "FastGeoSurrogateActor",
+      "component": "FastGeoSurrogateComponent_0",
+      "component_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+      "component_class": "FastGeoSurrogateComponent",
+      "actor_bounds": {
+        "center": [
+          -46.27734375,
+          131.96578125,
+          -1.1642503118008687
+        ],
+        "extent": [
+          64.0,
+          64.0,
+          7.134266490487506
+        ]
+      },
+      "component_properties": "<Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>"
+    },
+    {
+      "label": "kiosk",
+      "pixel": [
+        963,
+        589
+      ],
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -76.3125,
+        128.5,
+        6.182343666666667
+      ],
+      "hit_item": 1073741904,
+      "raw": "{'blocking_hit': True, 'initial_overlap': False, 'time': 0.5619938373565674, 'distance': 5627.28173828125, 'location': <Struct 'Vector' (0x7fd09afd3080) {x: -79789.827932, y: -30326.639751, z: 205.331035}>, 'impact_point': <Struct 'Vector' (0x7fd09afd30d0) {x: -79789.827933, y: -30326.639854, z: 205.331040}>, 'normal': <Struct 'Vector' (0x7fd09afd2e50) {x: -0.309003, y: -0.951061, z: 0.000000}>, 'impact_normal': <Struct 'Vector' (0x7fd09afd2e00) {x: -0.309003, y: -0.951061, z: 0.000000}>, 'phys_mat': <Object '/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial' (0x91dd8891800) Class 'PhysicalMaterial'>, 'hit_actor': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0x921fe162800) Class 'FastGeoSurrogateActor'>, 'hit_component': <Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>, 'hit_bone_name': Name(\"None\"), 'bone_name': Name(\"None\"), 'hit_item': 1073741904, 'element_index': 1, 'face_index': -1, 'trace_start': <Struct 'Vector' (0x7fd09afd2ef0) {x: -79772.265625, y: -35946.578125, z: 492.182056}>, 'trace_end': <Struct 'Vector' (0x7fd09afd2ea0) {x: -79803.515625, y: -25946.578125, z: -18.234611}>}",
+      "impact_world_ned_m": [
+        -76.17562307707718,
+        84.69938271122348,
+        3.9466871590846218
+      ],
+      "actor": "FastGeoSurrogateActor_0",
+      "actor_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+      "actor_class": "FastGeoSurrogateActor",
+      "component": "FastGeoSurrogateComponent_0",
+      "component_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+      "component_class": "FastGeoSurrogateComponent",
+      "actor_bounds": {
+        "center": [
+          -46.27734375,
+          131.96578125,
+          -1.1642503118008687
+        ],
+        "extent": [
+          64.0,
+          64.0,
+          7.134266490487506
+        ]
+      },
+      "component_properties": "<Object '/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0' (0x921fefaa800) Class 'FastGeoSurrogateComponent'>"
+    }
+  ]
+}

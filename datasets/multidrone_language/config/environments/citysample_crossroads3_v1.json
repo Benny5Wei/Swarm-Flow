@@ -1,0 +1,58 @@
+{
+  "schema": "registered-spawn-site-v1",
+  "id": "spawn3",
+  "name_zh": "出生点3",
+  "scene_id": "citysample",
+  "description_zh": "远处十字路口",
+  "center_world_ned_m": [
+    170,
+    205,
+    4.5
+  ],
+  "supported_drone_counts": [
+    3
+  ],
+  "spawn_profiles": [
+    {
+      "id": "spawn3_crossroads_d3_20261110",
+      "drone_count": 3,
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": 170.0,
+          "y": 202.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": 170.0,
+          "y": 205.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": 170.0,
+          "y": 208.0,
+          "z": 4.5
+        }
+      ],
+      "flight_verified": false,
+      "live_ground_preflight_required": true,
+      "ground_verified": true,
+      "ground_evidence": "system/spawn3_crossroads_20261110/ground-live-after-streaming.json"
+    }
+  ],
+  "spacing_m": 3,
+  "distance_to_spawn2_xy_m": 302.7676501874003,
+  "ground_height_spread_m": 0.021573662757873535,
+  "target_ids": [
+    "citysample.crossroads3.red_post",
+    "citysample.crossroads3.street_clock",
+    "citysample.crossroads3.stepped_planter",
+    "citysample.crossroads3.arched_window"
+  ],
+  "initial_heading_policy": "per-task first outbound navigation tangent; targets are not simultaneously in one fixed heading",
+  "startup_requirement_zh": "等待世界分区碰撞网格加载后重置并落地；必须重新执行真实地面/净空/初始可见门禁。原始加载前的下层地面落地证据不可复用。",
+  "flight_verified": false,
+  "evidence_directory": "system/spawn3_crossroads_20261110"
+}

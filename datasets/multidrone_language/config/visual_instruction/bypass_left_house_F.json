@@ -1,0 +1,43 @@
+{
+  "schema": "rgb-grounded-instruction-request-v1",
+  "instruction": "编队绕过左侧房屋",
+  "instruction_class": "F",
+  "fleet": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "reference_view": {
+    "vehicle_name": "Drone1",
+    "camera_name": "0"
+  },
+  "formation_contract": {
+    "frame": "mission_yaw_at_instruction",
+    "mission_yaw_rad": 0.0,
+    "offsets_m": {
+      "Drone1": [
+        0,
+        -3,
+        0
+      ],
+      "Drone2": [
+        0,
+        0,
+        0
+      ],
+      "Drone3": [
+        0,
+        3,
+        0
+      ]
+    },
+    "max_error_m": 0.2,
+    "scope": "entire_maneuver",
+    "deformation": "forbidden"
+  },
+  "continuation": "hold_after_clearance",
+  "source": {
+    "type": "fpv_video",
+    "frame_index": 300
+  }
+}

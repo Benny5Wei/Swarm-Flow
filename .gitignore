@@ -1,0 +1,13 @@
+/UE5
+/Cosys-AirSim
+/.venv-airsim
+/.tools
+/.scenes/
+/FLIGHT_env/
+/logs/
+/downloads/
+/test-results/*
+!/test-results/soulcity-settings.json
+/swarmcv/expert/swarm_formation/native_*/build/
+__pycache__/
+*.py[cod]

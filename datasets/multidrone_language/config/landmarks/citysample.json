@@ -1,0 +1,3653 @@
+{
+  "schema": "map-assisted-landmark-catalog-v1",
+  "scene_id": "citysample",
+  "landmarks": [
+    {
+      "landmark_id": "citysample.arch_entrance_001",
+      "name_zh": "大拱门",
+      "aliases_zh": [
+        "石质建筑的大拱门入口",
+        "左侧古典建筑的拱形入口"
+      ],
+      "identity_description_zh": "参考画面左侧灰色石质古典建筑的高大拱形门洞及石质拱框；不是整栋楼，也不是独立跨街拱门。",
+      "status": "pending_map_coordinate_registration",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "annotation": {
+        "source_image": "system/site_surveys/2026-10-31/citysample_S118_single_002115/frames/Drone1_01_005.01s.jpg",
+        "source_image_sha256": "d5523fa153c36f1d3c6733901f1f284affbc7c29de6d67818d3b484343731f4f",
+        "image_size_px": [
+          1920,
+          1080
+        ],
+        "bbox_xyxy_px": [
+          622,
+          333,
+          837,
+          651
+        ],
+        "bbox_convention": "top-left origin; xyxy; x2/y2 exclusive",
+        "bbox_xyxy_normalized": [
+          0.32395833333333335,
+          0.30833333333333335,
+          0.4359375,
+          0.6027777777777777
+        ],
+        "method": "assistant_proposed_visual_annotation",
+        "human_reviewed": false,
+        "scope": "approximate full entrance extent including partly occluded areas; not a segmentation mask",
+        "occluders_zh": [
+          "树枝遮挡门洞下部及右侧",
+          "路灯局部遮挡门框"
+        ],
+        "visible_pixel_fraction": null,
+        "instance_uniqueness_verified": false,
+        "usage": "optional_historical_reference_only_not_runtime_input_or_navigation_gate"
+      },
+      "teacher_metadata": {
+        "coordinate_frame": "AirSim scene/world-local NED meters; not UE centimeters or vehicle-local pose",
+        "actor_path": null,
+        "target_world_ned_m": null,
+        "target_world_bbox_m": null,
+        "safe_standoff_world_ned_m": null,
+        "target_geometry_verified": false,
+        "line_of_sight_geometry_verified": false,
+        "approach_path_verified": false,
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        "historical_ground_body_center_ned_z_m": 5.071905672550201,
+        "observation_candidate": {
+          "desired_position_world_ned_m": [
+            -118.0,
+            -6.0,
+            1.0719056725502014
+          ],
+          "height_above_measured_home_ground_m": 4.0,
+          "yaw_policy": "Keep/measure the actual initial yaw; do not assume world X is camera forward.",
+          "historical_initial_yaw_degrees": 13.09038712748241,
+          "closest_historical_pose": {
+            "simulation_elapsed_s": 53.14613376,
+            "position_world_ned_m": [
+              -118.00041145650903,
+              -5.973035529255867,
+              1.071474552154541
+            ]
+          },
+          "visibility_evidence": "frames/Drone1_01_005.01s.jpg, approximately 3.8 m above measured ground"
+        },
+        "reference_frame_aircraft_position_world_ned_m": [
+          -118.0,
+          -6.0,
+          1.2793009281158447
+        ],
+        "reference_frame_aircraft_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.11398688703775406,
+          0.993482232093811
+        ],
+        "reference_frame_pose_alignment": "nearest trajectory time; historical video PTS, not new simulator capture",
+        "new_live_preflight_pass": false,
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": null,
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Arch substructure has no surveyed bounds; the whole building bounds are not the arch."
+        }
+      },
+      "provenance": {
+        "source_episode_id": "UI_962deba44059430f",
+        "source_episode_human_review": "pending_review",
+        "source_collector_version": 18,
+        "survey_evidence": "system/site_surveys/2026-10-31/citysample_S118_single_002115/evidence.json",
+        "survey_evidence_sha256": "a219265fdfaa600e07152ae438e6b1b52a52d3a97d7faeccf82fee3b4959ab5a",
+        "video_elapsed_s": 5.007107,
+        "trajectory_elapsed_s": 5.007106816,
+        "evidence_type": "lossy_historical_video_jpeg_not_native_indexed_rgb",
+        "created_at_utc": "2026-10-30T16:48:39.528706+00:00"
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "map_anchor_registration",
+          "ordinary_waypoint_preview"
+        ],
+        "blocked_until_geometry_and_current_preflight": [
+          "fly_to_landmark_standoff"
+        ],
+        "flight_authorized": false,
+        "task_success": null,
+        "dataset_accepted": false,
+        "privileged_fields_excluded_from_model_inputs": [
+          "teacher_metadata",
+          "provenance",
+          "annotation"
+        ],
+        "do_not_relabel_existing_route_as_approach": true,
+        "visual_recognition_required": false,
+        "visual_model_required": false
+      },
+      "navigation_mode": "coordinate_to_ordinary_request_and_semantic_sidecar",
+      "visual_processing_enabled": false,
+      "semantic_destination_zh": "大拱门前方",
+      "map_anchor_registration": {
+        "status": "registered_candidate_building_actor_origin_only",
+        "actor_name": "BPP_Bldg_Hero_Mid_SFA_Triangle_A01_C_UAID_D45D6456B8A2649E00_1107581993",
+        "actor_path": "/Game/Map/Big_City_LVL/2H7J6UY38Q0TFG1CUEZ1GQZKB.Big_City_LVL:PersistentLevel.BPP_Bldg_Hero_Mid_SFA_Triangle_A01_C_UAID_D45D6456B8A2649E00_1107581993",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -68.77734375,
+          -30.034217834472656,
+          10.449996948242188
+        ],
+        "registration_source": "live AirSim simGetObjectPose(vehicle-independent map actor query); cross-checked against UE actor transform/map metadata",
+        "measured_at_utc": "2026-10-30T18:41:05+00:00",
+        "scope": "候选建筑 Actor 原点；不是拱门开口中心、表面点或无人机安全停靠航点。",
+        "verified": true,
+        "entrance_component_identity_verified": false,
+        "safe_standoff_registered": false,
+        "flight_target_eligible": false
+      }
+    },
+    {
+      "landmark_id": "citysample.landmark_hub_v1.newsstand",
+      "name_zh": "圆顶报刊亭",
+      "semantic_destination_zh": "圆顶报刊亭前方",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_landmark_hub_v1",
+      "status": "authored_environment_registered_not_flight_validated",
+      "teacher_metadata": {
+        "actor_path": "LMHubV1_newsstand",
+        "actor_world_ned_m": [
+          -99.0,
+          -11.0,
+          5.2
+        ],
+        "asset": "SM_NewsBooth_A_01",
+        "asset_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "asset_yaw_degrees": 193.09,
+        "target_world_ned_m": [
+          -103.5,
+          -9.0,
+          1.0719056725502014
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "Registered approach revision 2026-10-31: measured obstacle map + existing physics sweep; see system/environment_setup/landmark_hub_v1/multidrone-semantic-validation/newsstand-revised-route-precheck.json",
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_world_ned_m": [
+          -99.00000016245744,
+          -11.000000311927652,
+          3.158445918140933
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "look_at_evidence": "system/environment_setup/landmark_hub_v1/target-framing-v1/registered-anchor-evidence.json",
+        "measured_bounds": {
+          "actor": "LMHubV1_newsstand",
+          "center_world_ned_m": [
+            -99.00000016245744,
+            -11.000000311927652,
+            3.158445918140933
+          ],
+          "extent_m": [
+            1.040573350318882,
+            1.0405730936733744,
+            2.0417509718518705
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "static_geometry_only": true
+        },
+        "bypass_standoff_extra_m": 1.5,
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "2026-11-02: plain landmark names use surveyed actor XY as formation center, not a lead vehicle or landing staging point. Explicit 前方 retains registered approach. Altitude is runtime-ground relative; entire formation must pass 3D collision preflight."
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -99.00000016245744,
+            -11.000000311927652,
+            3.158445918140933
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -99.00000016245744,
+            -11.000000311927652,
+            3.158445918140933
+          ],
+          "extent_m": [
+            1.040573350318882,
+            1.0405730936733744,
+            2.0417509718518705
+          ],
+          "top_world_ned_z_m": 1.1166949462890625,
+          "bottom_world_ned_z_m": 5.200196889992803,
+          "middle_height_above_bounds_base_m": 2.0417509718518705,
+          "height_m": 4.083501943703741,
+          "method": "UE actor/static mesh world bounds; historical surveyed placement",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -103.5,
+            -9.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simSpawnObject/setObjectPose and pose readback",
+        "visual_processing_enabled": false,
+        "static_layout_preview": "system/environment_setup/landmark_hub_v1/landmarks_adjusted.png"
+      },
+      "aliases_zh": [
+        "圆顶报刊亭",
+        "报刊亭"
+      ]
+    },
+    {
+      "landmark_id": "citysample.landmark_hub_v1.bench",
+      "name_zh": "空地上的独立灰色长椅",
+      "semantic_destination_zh": "空地上的独立灰色长椅前方",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_landmark_hub_v1",
+      "status": "authored_environment_registered_not_flight_validated",
+      "teacher_metadata": {
+        "actor_path": "LMHubV1_bench",
+        "actor_world_ned_m": [
+          -102.0,
+          -6.0,
+          5.2
+        ],
+        "asset": "SM_garden_bench",
+        "asset_scale": [
+          1.4,
+          1.4,
+          1.4
+        ],
+        "asset_yaw_degrees": 103.09,
+        "target_world_ned_m": [
+          -106.0,
+          -6.0,
+          1.0719056725502014
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "Authored mesh origin and 4m scene-X approach offset in datasets/multidrone_language/config/environments/citysample_landmark_hub_v1.json",
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_world_ned_m": [
+          -101.999999895964,
+          -5.999999975809187,
+          4.49284639036917
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "look_at_evidence": "system/environment_setup/landmark_hub_v1/target-framing-v1/registered-anchor-evidence.json",
+        "measured_bounds": {
+          "actor": "LMHubV1_bench",
+          "center_world_ned_m": [
+            -101.999999895964,
+            -5.999999975809187,
+            4.49284639036917
+          ],
+          "extent_m": [
+            1.3206230869845603,
+            3.0282978726324656,
+            0.7101936257533749
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "static_geometry_only": true
+        },
+        "near_landing_staging_offsets_m": {
+          "4:line": [
+            0.0,
+            4.0
+          ],
+          "4:v": [
+            0.0,
+            4.0
+          ],
+          "4:column": [
+            0.0,
+            4.0
+          ]
+        },
+        "near_landing_staging_evidence": {
+          "4:line": {
+            "source": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/bench-d4-line-preflight-v4.json",
+            "purpose": "Move the formation landing staging centroid to nearby observed ground at surveyed spawn plane heights, without altering physics sweep or height tolerances",
+            "live_landing_verified": false
+          },
+          "4:column": {
+            "source": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/landing-route-preflight-v9.json",
+            "purpose": "Separate approaches before fresh physics and full descent-envelope site selection",
+            "live_landing_verified": false
+          }
+        },
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "2026-11-02: plain landmark names use surveyed actor XY as formation center, not a lead vehicle or landing staging point. Explicit 前方 retains registered approach. Altitude is runtime-ground relative; entire formation must pass 3D collision preflight."
+        },
+        "coordinate_route_profiles_v1": [
+          {
+            "profile_id": "routeprobe_bench_d4_line_h6_x104",
+            "drone_count": 4,
+            "formation_kind": "line",
+            "takeoff_height_m": 6.0,
+            "task_kind": "roundtrip",
+            "centroid_waypoints_world_ned_xy_m": [
+              [
+                -118.0,
+                -1.5
+              ],
+              [
+                -104.0,
+                -1.5
+              ],
+              [
+                -104.0,
+                -6.0
+              ],
+              [
+                -102.0,
+                -6.0
+              ]
+            ],
+            "registration_evidence": "system/automation/centroid_short_20261102/routeprobe_bench_d4_line_h6_x104/preflight.json"
+          },
+          {
+            "profile_id": "routeprobe_bench_d4_line_h6_x104_near_land",
+            "drone_count": 4,
+            "formation_kind": "line",
+            "takeoff_height_m": 6.0,
+            "task_kind": "near_land",
+            "centroid_waypoints_world_ned_xy_m": [
+              [
+                -118.0,
+                -1.5
+              ],
+              [
+                -104.0,
+                -1.5
+              ],
+              [
+                -104.0,
+                -6.0
+              ],
+              [
+                -102.0,
+                -6.0
+              ]
+            ],
+            "registration_evidence": "system/automation/centroid_short_20261102/routeprobe_bench_d4_line_h6_x104_near_land/preflight.json"
+          }
+        ],
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -101.999999895964,
+            -5.999999975809187,
+            4.49284639036917
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -101.999999895964,
+            -5.999999975809187,
+            4.49284639036917
+          ],
+          "extent_m": [
+            1.3206230869845603,
+            3.0282978726324656,
+            0.7101936257533749
+          ],
+          "top_world_ned_z_m": 3.7826527646157952,
+          "bottom_world_ned_z_m": 5.203040016122545,
+          "middle_height_above_bounds_base_m": 0.7101936257533749,
+          "height_m": 1.4203872515067497,
+          "method": "UE actor/static mesh world bounds; historical surveyed placement",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -106.0,
+            -6.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simSpawnObject/setObjectPose and pose readback",
+        "visual_processing_enabled": false,
+        "static_layout_preview": "system/environment_setup/landmark_hub_v1/landmarks_adjusted.png"
+      },
+      "aliases_zh": [
+        "灰色长椅",
+        "独立灰色长椅",
+        "长椅"
+      ]
+    },
+    {
+      "landmark_id": "citysample.landmark_hub_v1.mailbox",
+      "name_zh": "邮箱",
+      "semantic_destination_zh": "邮箱前方",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_landmark_hub_v1",
+      "status": "authored_environment_registered_not_flight_validated",
+      "teacher_metadata": {
+        "actor_path": "LMHubV1_mailbox",
+        "actor_world_ned_m": [
+          -99.0,
+          2.0,
+          5.2
+        ],
+        "asset": "Mailbox_LOD0_ujijbfhba",
+        "asset_scale": [
+          1.8,
+          1.8,
+          1.8
+        ],
+        "asset_yaw_degrees": 13.09,
+        "target_world_ned_m": [
+          -103.0,
+          2.0,
+          1.0719056725502014
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "Authored mesh origin and 4m scene-X approach offset in datasets/multidrone_language/config/environments/citysample_landmark_hub_v1.json",
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_world_ned_m": [
+          -99.00567052161946,
+          2.0028343769269124,
+          4.075661310178405
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "look_at_evidence": "system/environment_setup/landmark_hub_v1/target-framing-v1/registered-anchor-evidence.json",
+        "measured_bounds": {
+          "actor": "LMHubV1_mailbox",
+          "center_world_ned_m": [
+            -99.00567052161946,
+            2.0028343769269124,
+            4.075661310178405
+          ],
+          "extent_m": [
+            0.6855381840633344,
+            0.7174139009655482,
+            1.1352455856470103
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "static_geometry_only": true
+        },
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "2026-11-02: plain landmark names use surveyed actor XY as formation center, not a lead vehicle or landing staging point. Explicit 前方 retains registered approach. Altitude is runtime-ground relative; entire formation must pass 3D collision preflight."
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -99.00567052161946,
+            2.0028343769269124,
+            4.075661310178405
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -99.00567052161946,
+            2.0028343769269124,
+            4.075661310178405
+          ],
+          "extent_m": [
+            0.6855381840633344,
+            0.7174139009655482,
+            1.1352455856470103
+          ],
+          "top_world_ned_z_m": 2.9404157245313947,
+          "bottom_world_ned_z_m": 5.210906895825415,
+          "middle_height_above_bounds_base_m": 1.1352455856470103,
+          "height_m": 2.2704911712940206,
+          "method": "UE actor/static mesh world bounds; historical surveyed placement",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -103.0,
+            2.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simSpawnObject/setObjectPose and pose readback",
+        "visual_processing_enabled": false,
+        "static_layout_preview": "system/environment_setup/landmark_hub_v1/landmarks_adjusted.png"
+      },
+      "aliases_zh": [
+        "邮箱"
+      ]
+    },
+    {
+      "landmark_id": "citysample.landmark_hub_v1.bus_shelter",
+      "name_zh": "公交候车亭",
+      "semantic_destination_zh": "公交候车亭前方",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_landmark_hub_v1",
+      "status": "authored_environment_registered_not_flight_validated",
+      "teacher_metadata": {
+        "actor_path": "LMHubV1_bus_shelter",
+        "actor_world_ned_m": [
+          -102.0,
+          8.0,
+          5.2
+        ],
+        "asset": "SM_CTY_BusStop_A01_N1",
+        "asset_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "asset_yaw_degrees": 193.09,
+        "target_world_ned_m": [
+          -106.0,
+          8.0,
+          1.0719056725502014
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "Authored mesh origin and 4m scene-X approach offset in datasets/multidrone_language/config/environments/citysample_landmark_hub_v1.json",
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_world_ned_m": [
+          -101.9967022605997,
+          8.000766801271967,
+          3.917459495663643
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "look_at_evidence": "system/environment_setup/landmark_hub_v1/target-framing-v1/registered-anchor-evidence.json",
+        "measured_bounds": {
+          "actor": "LMHubV1_bus_shelter",
+          "center_world_ned_m": [
+            -101.9967022605997,
+            8.000766801271967,
+            3.917459495663643
+          ],
+          "extent_m": [
+            0.8600806860388548,
+            1.932476237750452,
+            1.2790415269136428
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "static_geometry_only": true
+        },
+        "bypass_standoff_extra_m": 3.0,
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "2026-11-02: plain landmark names use surveyed actor XY as formation center, not a lead vehicle or landing staging point. Explicit 前方 retains registered approach. Altitude is runtime-ground relative; entire formation must pass 3D collision preflight."
+        },
+        "coordinate_route_profiles_v1": [
+          {
+            "profile_id": "motionprobe_17_bus_shelter_d5_v_h6",
+            "drone_count": 5,
+            "formation_kind": "v",
+            "takeoff_height_m": 6.0,
+            "task_kind": "roundtrip",
+            "centroid_waypoints_world_ned_xy_m": [
+              [
+                -118.0,
+                0.0
+              ],
+              [
+                -104.0,
+                0.0
+              ],
+              [
+                -104.0,
+                8.0
+              ],
+              [
+                -102.0,
+                8.0
+              ]
+            ],
+            "registration_evidence": "system/automation/centroid_short_20261102/motionprobe_17_bus_shelter_d5_v_h6/geometry.json",
+            "description": "Coordinate-only route candidate. Not a clearance certificate. Fresh full preflight and runtime safety checks mandatory."
+          }
+        ],
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -101.9967022605997,
+            8.000766801271967,
+            3.917459495663643
+          ],
+          "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -101.9967022605997,
+            8.000766801271967,
+            3.917459495663643
+          ],
+          "extent_m": [
+            0.8600806860388548,
+            1.932476237750452,
+            1.2790415269136428
+          ],
+          "top_world_ned_z_m": 2.6384179687500002,
+          "bottom_world_ned_z_m": 5.196501022577285,
+          "middle_height_above_bounds_base_m": 1.2790415269136428,
+          "height_m": 2.5580830538272856,
+          "method": "UE actor/static mesh world bounds; historical surveyed placement",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -106.0,
+            8.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simSpawnObject/setObjectPose and pose readback",
+        "visual_processing_enabled": false,
+        "static_layout_preview": "system/environment_setup/landmark_hub_v1/landmarks_adjusted.png"
+      },
+      "aliases_zh": [
+        "候车亭",
+        "公交候车亭",
+        "公交站亭"
+      ]
+    },
+    {
+      "landmark_id": "citysample.native_sfd_long_001",
+      "name_zh": "SFD长建筑",
+      "semantic_destination_zh": "SFD长建筑东侧观察点",
+      "aliases_zh": [
+        "SFD长建筑",
+        "低层长建筑",
+        "长条形低层建筑"
+      ],
+      "identity_description_zh": "CitySample 原生地图中的低层长条形建筑；按原生 Actor 登记，不是自定义布置物。",
+      "status": "registered_native_map_geometry_not_flight_validated",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BPP_Bldg_Hero_Low_SFD_Long_01_C_UAID_D45D6456B8A216A100_1287015041",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          40.89398193359375,
+          -50.24269485473633,
+          5.299997329711914
+        ],
+        "registration_source": "read-only AirSim simGetObjectPose on the native CitySample map actor",
+        "measured_at_utc": "2026-11-01",
+        "scope": "native Actor origin and horizontal static envelope; not a mesh-center recognition result",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BPP_Bldg_Hero_Low_SFD_Long_01_C_UAID_D45D6456B8A216A100_1287015041",
+        "actor_world_ned_m": [
+          40.89398193359375,
+          -50.24269485473633,
+          5.299997329711914
+        ],
+        "target_world_ned_m": [
+          140.0,
+          -50.0,
+          5.299997329711914
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "native map actor pose plus a conservative east-side external observation waypoint; no vision processing",
+        "horizontal_bounds_world_ned_m": {
+          "min_xy_m": [
+            -47.5,
+            -104.49
+          ],
+          "max_xy_m": [
+            129.41,
+            4.01
+          ],
+          "source": "static native-map envelope recorded during CitySample map survey; horizontal routing metadata only"
+        },
+        "look_at_world_ned_m": [
+          40.86947485384502,
+          -50.236780846517355,
+          -5.878989067077637
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "spawn_profile": {
+          "id": "native_southwest_pilot_3_v1",
+          "drone_count": 3,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -220.0,
+              "y": -150.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -220.0,
+              "y": -147.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -220.0,
+              "y": -144.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "system/automation/landmark_southwest_clocktower_20261101/live_preflight.json",
+          "ground_preflight_pass": true,
+          "source_note": "2026-11-01 real CitySample scene-only load and read-only settling preflight passed; this does not certify the long route or landmark arrival."
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": true,
+        "direct_route_note": "The semantic round-trip compiles to an ordinary fixed-axis route. From m22_p8 the outbound center route is about 316 m and the round trip about 632 m; the first long leg intentionally approaches the registered building envelope. Onboard LiDAR/swarm navigation must replan or hold rather than use vision or teleportation.",
+        "measured_bounds": {
+          "center_world_ned_m": [
+            40.95499999999999,
+            -50.24,
+            5.3
+          ],
+          "extent_m": [
+            88.455,
+            54.25,
+            20.0
+          ],
+          "source_evidence": "native static envelope survey; horizontal route guard only",
+          "static_geometry_only": true
+        },
+        "bypass_standoff_extra_m": 4.0,
+        "previous_spawn_profiles": [
+          {
+            "id": "native_sfd_m10_p8_3_v1",
+            "drone_count": 3,
+            "reference": "spawn_centroid_xy",
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -112.0,
+                "y": -1.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -112.0,
+                "y": 2.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -112.0,
+                "y": 5.0,
+                "z": 4.5
+              }
+            ],
+            "ground_preflight_evidence": "system/automation/F200_spawn_selection_20261024/selected_m10_p8_preflight_only.json",
+            "ground_preflight_pass": true
+          },
+          {
+            "id": "native_sfd_m22_p8_3_v1",
+            "drone_count": 3,
+            "reference": "spawn_centroid_xy",
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -124.0,
+                "y": -1.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -124.0,
+                "y": 2.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -124.0,
+                "y": 5.0,
+                "z": 4.5
+              }
+            ],
+            "ground_preflight_evidence": "system/automation/launch_F200_shift_m22_p8_20261024/preflight_02/preflight.json",
+            "ground_preflight_review_evidence": "system/automation/launch_F200_shift_m22_p8_20261024/preflight_02/simulation_review.json",
+            "ground_preflight_pass": true,
+            "source_note": "Historical m22_p8 ground preflight passed; this does not certify the new long SFD route."
+          }
+        ],
+        "spawn_profile_switch": {
+          "switched_at": "2026-11-01",
+          "from_profile": "native_southwest_pilot_3_v1",
+          "to_profile": "native_southwest_pilot_3_v1",
+          "reason": "move southwest to lengthen route and align the route with a representative native landmark corridor; long-route validation still required"
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            40.86947485384502,
+            -50.236780846517355,
+            -5.878989067077637
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            40.86947485384502,
+            -50.236780846517355,
+            -5.878989067077637
+          ],
+          "extent_m": [
+            88.33607942582799,
+            54.14828185233928,
+            5.931206970214844
+          ],
+          "top_world_ned_z_m": -11.810196037292481,
+          "bottom_world_ned_z_m": 0.05221790313720742,
+          "middle_height_above_bounds_base_m": 5.931206970214844,
+          "height_m": 11.862413940429688,
+          "method": "UE get_actor_bounds(False)",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            140.0,
+            -50.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simGetObjectPose readback from the native CitySample actor",
+        "visual_processing_enabled": false,
+        "source_evidence": "native map actor pose and static survey bounds; full route remains unvalidated"
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "map_anchor_registration",
+          "ordinary_waypoint_preview",
+          "short_live_preflight"
+        ],
+        "blocked_until_current_preflight": [
+          "full_long_route_collection"
+        ],
+        "flight_authorized": false,
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true
+      }
+    },
+    {
+      "landmark_id": "citysample.native_clocktower_001",
+      "name_zh": "原生街钟（旧观察点停用）",
+      "semantic_destination_zh": "钟楼北侧观察点",
+      "aliases_zh": [
+        "钟楼",
+        "CitySample钟楼",
+        "原生钟楼",
+        "钟楼北侧观察点"
+      ],
+      "identity_description_zh": "原生 BPP_Clock_B 街钟，实测总高约6.75米，不是大型钟楼。旧观察点航路被原生建筑几何阻挡，暂不接受执行。",
+      "status": "approach_invalidated_by_native_geometry_survey",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BPP_Clock_B_C_UAID_D45D6454B40FC2BB00_1860405499",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -73.5589828491211,
+          -45.89484405517578,
+          5.299996376037598
+        ],
+        "registration_source": "read-only AirSim simGetObjectPose on the native CitySample map actor",
+        "measured_at_utc": "2026-11-01",
+        "scope": "native Actor origin and conservative horizontal geometry metadata; not a visual recognition result",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BPP_Clock_B_C_UAID_D45D6454B40FC2BB00_1860405499",
+        "actor_world_ned_m": [
+          -73.5589828491211,
+          -45.89484405517578,
+          5.299996376037598
+        ],
+        "target_world_ned_m": [
+          -73.5589828491211,
+          -36.0,
+          5.299996376037598
+        ],
+        "target_role": "invalidated_approach_requires_reregistration",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "native map actor pose plus a conservative north-side external observation waypoint; no vision processing",
+        "horizontal_bounds_world_ned_m": {
+          "min_xy_m": [
+            -77.0589828491211,
+            -49.69484405517578
+          ],
+          "max_xy_m": [
+            -70.0589828491211,
+            -42.09484405517578
+          ],
+          "source": "native actor pose with conservative 3.5m/3.8m horizontal safety envelope; route metadata only"
+        },
+        "look_at_world_ned_m": [
+          -73.60299832727804,
+          -45.85527606834526,
+          1.9260607218742372
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "spawn_profile": {
+          "id": "native_southwest_pilot_3_v1",
+          "drone_count": 3,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -220.0,
+              "y": -150.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -220.0,
+              "y": -147.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -220.0,
+              "y": -144.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "system/automation/landmark_southwest_clocktower_20261101/live_preflight.json",
+          "ground_preflight_pass": true,
+          "source_note": "2026-11-01 real CitySample scene-only load and read-only settling preflight passed; this does not certify the long route or landmark arrival."
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": true,
+        "measured_bounds": {
+          "center_world_ned_m": [
+            -73.5589828491211,
+            -45.89484405517578,
+            5.299996376037598
+          ],
+          "extent_m": [
+            3.5,
+            3.8,
+            6.5
+          ],
+          "source_evidence": "native actor pose plus conservative horizontal envelope; full route remains unvalidated",
+          "static_geometry_only": true
+        },
+        "bypass_standoff_extra_m": 4.0,
+        "previous_spawn_profiles": [],
+        "previous_target_role": "approach_waypoint_xy_not_mesh_origin",
+        "invalidation_evidence": "system/automation/native_route_check_20261101/geometry.json",
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -73.60299832727804,
+            -45.85527606834526,
+            1.9260607218742372
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -73.60299832727804,
+            -45.85527606834526,
+            1.9260607218742372
+          ],
+          "extent_m": [
+            0.7355161986435996,
+            1.0229723410757652,
+            3.373907516002655
+          ],
+          "top_world_ned_z_m": -1.4478467941284177,
+          "bottom_world_ned_z_m": 5.299968237876892,
+          "middle_height_above_bounds_base_m": 3.373907516002655,
+          "height_m": 6.74781503200531,
+          "method": "UE get_actor_bounds(False)",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -73.5589828491211,
+            -36.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simGetObjectPose readback from the native CitySample actor",
+        "visual_processing_enabled": false,
+        "source_evidence": "native map actor pose and conservative static envelope; full route remains unvalidated"
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "map_anchor_registration",
+          "ordinary_waypoint_preview",
+          "short_live_preflight"
+        ],
+        "blocked_until_current_preflight": [
+          "full_long_route_collection"
+        ],
+        "flight_authorized": false,
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true,
+        "blocked_reason": "Legacy clocktower label and approach waypoint invalidated by native geometry; re-register before flight."
+      }
+    },
+    {
+      "landmark_id": "citysample.native_tower_chc_001",
+      "name_zh": "城市高塔",
+      "semantic_destination_zh": "城市高塔西侧观察点",
+      "aliases_zh": [
+        "城市高塔",
+        "高塔",
+        "CitySample高塔",
+        "塔楼",
+        "城市塔楼",
+        "城市高塔西侧观察点"
+      ],
+      "identity_description_zh": "CitySample 原生地图中的 BPP_Bldg_Hero_Tower_CHC_A01 塔楼；按地图 Actor 坐标登记，不使用视觉识别。",
+      "status": "registered_native_map_geometry_not_flight_validated",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BPP_Bldg_Hero_Tower_CHC_A01_C_UAID_D45D6456B8A258C400_1228736290",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          271.0460510253906,
+          181.63462829589844,
+          5.499997615814209
+        ],
+        "registration_source": "read-only AirSim simGetObjectPose on the native CitySample map actor",
+        "measured_at_utc": "2026-11-01",
+        "scope": "native Actor origin and conservative external observation waypoint; not a visual recognition result",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BPP_Bldg_Hero_Tower_CHC_A01_C_UAID_D45D6456B8A258C400_1228736290",
+        "actor_world_ned_m": [
+          271.0460510253906,
+          181.63462829589844,
+          5.499997615814209
+        ],
+        "target_world_ned_m": [
+          240.0,
+          150.0,
+          5.499997615814209
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "native map actor pose plus a conservative west/south external observation waypoint; no vision processing",
+        "horizontal_bounds_world_ned_m": {
+          "min_xy_m": [
+            245.0,
+            155.0
+          ],
+          "max_xy_m": [
+            297.0,
+            208.0
+          ],
+          "source": "conservative route metadata around native tower actor; target remains external and full route is unvalidated"
+        },
+        "look_at_world_ned_m": [
+          256.0338672239047,
+          158.96612056464207,
+          -164.59480907440187
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "spawn_profile": {
+          "id": "native_west_mid_pilot_3_v1",
+          "drone_count": 3,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -124.0,
+              "y": -1.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -124.0,
+              "y": 2.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -124.0,
+              "y": 5.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "system/automation/landmark_west_mid_tower_20261101/live_preflight.json",
+          "ground_preflight_pass": true,
+          "source_note": "2026-11-01 real CitySample scene-only load and read-only settling preflight passed; this does not certify the long route, bypass route, or landmark arrival."
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": true,
+        "measured_bounds": {
+          "center_world_ned_m": [
+            271.0460510253906,
+            181.63462829589844,
+            5.499997615814209
+          ],
+          "extent_m": [
+            26.0,
+            26.0,
+            20.0
+          ],
+          "source_evidence": "conservative native-map route envelope; static metadata only",
+          "static_geometry_only": true
+        },
+        "bypass_standoff_extra_m": 12.0,
+        "previous_spawn_profiles": [
+          {
+            "id": "native_west_mid_pilot_3_v1",
+            "drone_count": 3,
+            "reference": "spawn_centroid_xy",
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -124.0,
+                "y": -1.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -124.0,
+                "y": 2.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -124.0,
+                "y": 5.0,
+                "z": 4.5
+              }
+            ],
+            "ground_preflight_evidence": "system/automation/landmark_west_mid_tower_20261101/live_preflight.json",
+            "ground_preflight_pass": true,
+            "source_note": "2026-11-01 real CitySample scene-only load and read-only settling preflight passed; this does not certify the long route, bypass route, or landmark arrival."
+          },
+          {
+            "id": "native_northwest_pilot_3_v1",
+            "drone_count": 3,
+            "reference": "spawn_centroid_xy",
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -220.0,
+                "y": 150.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -220.0,
+                "y": 153.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -220.0,
+                "y": 156.0,
+                "z": 4.5
+              }
+            ],
+            "ground_preflight_evidence": "system/automation/landmark_northwest_tower_20261101/live_preflight.json",
+            "ground_preflight_pass": false,
+            "source_note": "New candidate profile; requires real scene-only ground/collision/LiDAR preflight before collection."
+          }
+        ],
+        "spawn_profile_switch": {
+          "switched_at": "2026-11-01",
+          "from_profile": "native_west_mid_pilot_3_v1",
+          "to_profile": "native_west_mid_pilot_3_v1",
+          "reason": "replace the failed northwest tower launch candidate with a real scene-only preflight-passing west-mid launch site; long route and bypass remain unvalidated"
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            256.0338672239047,
+            158.96612056464207,
+            -164.59480907440187
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            256.0338672239047,
+            158.96612056464207,
+            -164.59480907440187
+          ],
+          "extent_m": [
+            44.97386606755376,
+            44.84856522923397,
+            165.2910919189453
+          ],
+          "top_world_ned_z_m": -329.88590099334715,
+          "bottom_world_ned_z_m": 0.6962828445434468,
+          "middle_height_above_bounds_base_m": 165.2910919189453,
+          "height_m": 330.5821838378906,
+          "method": "UE get_actor_bounds(False)",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            240.0,
+            150.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "AirSim simGetObjectPose readback from the native CitySample actor",
+        "visual_processing_enabled": false,
+        "source_evidence": "native map actor pose, conservative tower envelope, and read-only west-mid spawn preflight; full route remains unvalidated"
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "map_anchor_registration",
+          "ordinary_waypoint_preview",
+          "short_live_preflight"
+        ],
+        "blocked_until_current_preflight": [
+          "full_long_route_collection"
+        ],
+        "flight_authorized": false,
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true
+      }
+    },
+    {
+      "landmark_id": "citysample.native_sfe_tower_001",
+      "name_zh": "SFE高楼（旧西侧观察点停用）",
+      "semantic_destination_zh": "SFE高楼西侧观察点",
+      "aliases_zh": [
+        "SFE高楼",
+        "SFE高层建筑"
+      ],
+      "identity_description_zh": "CitySample 原生 SFE 高层建筑；名称是地图资产语义标签，不是通过图像识别得到。观察点在实测包围范围西侧。",
+      "status": "approach_invalidated_by_failed_live_endpoint_clearance",
+      "scene_id": "citysample",
+      "environment_id": "citysample_native_map_v2",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BPP_Bldg_Hero_Mid_SFE_C01_C_UAID_D45D6456B8A29ABF00_1532101753",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -9.27734375,
+          114.96578216552734,
+          5.799997329711914
+        ],
+        "registration_source": "AirSim actor pose readback + UE native actor bounds + Visibility-channel geometry trace",
+        "measured_at_utc": "2026-11-01T14:43:38.535+00:00",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BPP_Bldg_Hero_Mid_SFE_C01_C_UAID_D45D6456B8A29ABF00_1532101753",
+        "actor_world_ned_m": [
+          -9.27734375,
+          114.96578216552734,
+          5.799997329711914
+        ],
+        "target_world_ned_m": [
+          -75.0,
+          80.0,
+          5.3
+        ],
+        "target_role": "invalidated_approach_requires_reregistration",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "system/automation/native_route_check_20261101/tower_corridor.json; endpoint 13.87m west of measured actor AABB; XY waypoint only, flight Z uses runtime ground calibration",
+        "look_at_world_ned_m": [
+          -33.82148404675565,
+          89.20286220361723,
+          -118.51897716522217
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "measured_bounds": {
+          "center_world_ned_m": [
+            -33.82148252087674,
+            89.20286189844144,
+            -118.5189782333374
+          ],
+          "extent_m": [
+            27.309233726681924,
+            38.781972846989994,
+            120.17806640625
+          ],
+          "source_evidence": "system/automation/native_route_check_20261101/map_screen.json",
+          "method": "UE get_actor_bounds(False)",
+          "static_geometry_only": true
+        },
+        "spawn_profile": {
+          "id": "native_north_street_3_v1",
+          "drone_count": 3,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -140.0,
+              "y": 37.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -140.0,
+              "y": 40.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -140.0,
+              "y": 43.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "system/automation/native_route_check_20261101/live_preflight.json",
+          "ground_preflight_pass": true,
+          "source_note": "Full unarmed ground/collision/peer/LiDAR/landing-grid capability/body-sweep checks passed. Does not certify flight or return landing."
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": true,
+        "bypass_standoff_extra_m": 8.0,
+        "route_screening": {
+          "evidence": "system/automation/native_route_check_20261101/tower_corridor.json",
+          "nominal_outbound_distance_m": 105.0,
+          "nominal_roundtrip_distance_m": 210.0,
+          "nominal_route_centroid_xy": [
+            [
+              -140.0,
+              40.0
+            ],
+            [
+              -75.0,
+              40.0
+            ],
+            [
+              -75.0,
+              80.0
+            ]
+          ],
+          "nominal_second_leg_has_static_obstacle": true,
+          "advisory_clear_alternate_corridors_evidence": "system/automation/native_route_check_20261101/detour.json",
+          "alternate_corridors_are_not_forced_waypoints": true,
+          "runtime_lidar_and_pawn_sweeps_required": true,
+          "actual_obstacle_avoidance_demonstrated": false
+        },
+        "visibility": {
+          "method": "native geometry traces only",
+          "rgb_visibility_verified": false,
+          "model_recognition_used": false
+        },
+        "previous_target_role": "approach_waypoint_xy_not_mesh_origin",
+        "failed_validation": {
+          "episode_id": "UI_5698e575bccb45ab",
+          "reason": "no_verified_goal_connector_3d",
+          "minimum_observed_goal_clearance_m": 1.1517775087628834,
+          "required_runtime_clearance_m": 1.35,
+          "result_evidence": "system/automation/native_route_check_20261101/result.json",
+          "safe_landing_completed": false,
+          "dataset_accepted": false
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -33.82148404675565,
+            89.20286220361723,
+            -118.51897716522217
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -33.82148404675565,
+            89.20286220361723,
+            -118.51897716522217
+          ],
+          "extent_m": [
+            27.309233726681924,
+            38.781972846989994,
+            120.17806640625
+          ],
+          "top_world_ned_z_m": -238.69704357147216,
+          "bottom_world_ned_z_m": 1.6590892410278286,
+          "middle_height_above_bounds_base_m": 120.17806640625,
+          "height_m": 240.3561328125,
+          "method": "UE get_actor_bounds(False)",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -75.0,
+            80.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "native UE/AirSim ground-truth geometry",
+        "visual_processing_enabled": false,
+        "source_evidence": [
+          "system/automation/native_route_check_20261101/map_screen.json",
+          "system/automation/native_route_check_20261101/tower_corridor.json",
+          "system/automation/native_route_check_20261101/detour.json",
+          "system/automation/native_route_check_20261101/live_preflight.json"
+        ]
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "historical_failure_review"
+        ],
+        "flight_authorized": false,
+        "authorization_scope": "user-requested local UE validation; original runtime safety gates unchanged",
+        "task_success": false,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true
+      }
+    },
+    {
+      "landmark_id": "citysample.native_sfe_tower_open_002",
+      "name_zh": "SFE高楼（开阔观察点）",
+      "semantic_destination_zh": "SFE高楼开阔观察点",
+      "aliases_zh": [
+        "SFE高楼开阔点",
+        "SFE高楼外侧开阔观察点"
+      ],
+      "identity_description_zh": "同一CitySample原生SFE高层建筑的新开阔观察点。旧西侧点因实飞终点编队包络受阻而停用；没有移动地标或删除原生障碍。",
+      "status": "registered_pawn_geometry_and_spawn_preflight_passed_route_unvalidated",
+      "scene_id": "citysample",
+      "environment_id": "citysample_native_map_v2",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BPP_Bldg_Hero_Mid_SFE_C01_C_UAID_D45D6456B8A29ABF00_1532101753",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -9.27734375,
+          114.96578216552734,
+          5.799997329711914
+        ],
+        "registration_source": "AirSim actor pose readback + UE native actor bounds + Visibility-channel geometry trace",
+        "measured_at_utc": "2026-11-01T14:43:38.535+00:00",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BPP_Bldg_Hero_Mid_SFE_C01_C_UAID_D45D6456B8A29ABF00_1532101753",
+        "actor_world_ned_m": [
+          -9.27734375,
+          114.96578216552734,
+          5.799997329711914
+        ],
+        "target_world_ned_m": [
+          -75.0,
+          100.0,
+          5.3
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "system/automation/native_route_repair_20261101/candidate_geometry_after_reset.json; Pawn-profile 1.45m sphere sweeps for all three formation slots and short connectors; XY only, Z resolved after runtime ground calibration",
+        "look_at_world_ned_m": [
+          -33.82148404675565,
+          89.20286220361723,
+          -118.51897716522217
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "measured_bounds": {
+          "center_world_ned_m": [
+            -33.82148252087674,
+            89.20286189844144,
+            -118.5189782333374
+          ],
+          "extent_m": [
+            27.309233726681924,
+            38.781972846989994,
+            120.17806640625
+          ],
+          "source_evidence": "system/automation/native_route_check_20261101/map_screen.json",
+          "method": "UE get_actor_bounds(False)",
+          "static_geometry_only": true
+        },
+        "spawn_profile": {
+          "id": "native_north_street_3_v1",
+          "drone_count": 3,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -140.0,
+              "y": 37.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -140.0,
+              "y": 40.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -140.0,
+              "y": 43.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "system/automation/native_route_repair_20261101/live_preflight.json",
+          "ground_preflight_pass": true,
+          "source_note": "Full unarmed ground/collision/peer/LiDAR/landing-grid capability/body-sweep checks passed. Does not certify flight or return landing."
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": true,
+        "bypass_standoff_extra_m": 8.0,
+        "route_screening": {
+          "evidence": "system/automation/native_route_repair_20261101/height_geometry.json",
+          "nominal_outbound_distance_m": 125.0,
+          "nominal_roundtrip_distance_m": 250.0,
+          "nominal_route_centroid_xy": [
+            [
+              -140.0,
+              40.0
+            ],
+            [
+              -75.0,
+              40.0
+            ],
+            [
+              -75.0,
+              100.0
+            ]
+          ],
+          "nominal_second_leg_has_static_obstacle": false,
+          "advisory_clear_alternate_corridors_evidence": "system/automation/native_route_repair_20261101/bypass_feasibility.json",
+          "alternate_corridors_are_not_forced_waypoints": true,
+          "runtime_lidar_and_pawn_sweeps_required": true,
+          "actual_obstacle_avoidance_demonstrated": false,
+          "previous_observed_map_alone_did_not_certify_native_route": true,
+          "height_above_runtime_home_ground_m": 16.0,
+          "lower_8_to_12m_second_leg_has_static_obstacle": true
+        },
+        "visibility": {
+          "method": "native first-hit geometry rays from all arrival formation slots to registered SFE facade anchor",
+          "evidence": "system/automation/native_route_repair_20261101/candidate_geometry_after_reset.json",
+          "rgb_visibility_verified": false,
+          "model_recognition_used": false
+        },
+        "registration_revision": {
+          "replaces_approach_id": "citysample.native_sfe_tower_001",
+          "old_goal_xy_m": [
+            -75.0,
+            80.0
+          ],
+          "new_goal_xy_m": [
+            -75.0,
+            100.0
+          ],
+          "reason": "Keep endpoint outside native geometry formation envelope; preserve original obstacle field and safety limits.",
+          "at_utc": "2026-11-01T15:49:01.719332+00:00"
+        },
+        "operating_height_guidance": {
+          "recommended_takeoff_height_m": 16.0,
+          "reference": "height_above_runtime_home_ground",
+          "geometry_screened_heights_m": [
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
+          ],
+          "direct_corridor_clear_sampled_heights_m": [
+            14,
+            16,
+            18,
+            20
+          ],
+          "blocked_direct_corridor_sampled_heights_m": [
+            8,
+            10,
+            12
+          ],
+          "evidence": "system/automation/native_route_repair_20261101/height_geometry.json",
+          "flight_verified": false,
+          "scope": "Current three-drone triangle and registered XY route only; no interpolated height or other formation certification.",
+          "online_temporary_ascent_and_reroute": "Existing collector remains enabled and unchanged.",
+          "no_forced_descent_for_framing": true,
+          "height_remains_explicit_in_original_semantic_instruction": true
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -33.82148404675565,
+            89.20286220361723,
+            -118.51897716522217
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -33.82148404675565,
+            89.20286220361723,
+            -118.51897716522217
+          ],
+          "extent_m": [
+            27.309233726681924,
+            38.781972846989994,
+            120.17806640625
+          ],
+          "top_world_ned_z_m": -238.69704357147216,
+          "bottom_world_ned_z_m": 1.6590892410278286,
+          "middle_height_above_bounds_base_m": 120.17806640625,
+          "height_m": 240.3561328125,
+          "method": "UE get_actor_bounds(False)",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -75.0,
+            100.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "native UE/AirSim ground-truth geometry",
+        "visual_processing_enabled": false,
+        "source_evidence": [
+          "system/automation/native_route_check_20261101/map_screen.json",
+          "system/automation/native_route_check_20261101/tower_corridor.json",
+          "system/automation/native_route_check_20261101/detour.json",
+          "system/automation/native_route_check_20261101/live_preflight.json",
+          "system/automation/native_route_repair_20261101/candidate_map_screen.json",
+          "system/automation/native_route_repair_20261101/candidate_geometry_after_reset.json",
+          "system/automation/native_route_repair_20261101/bypass_feasibility.json",
+          "system/automation/native_route_repair_20261101/live_preflight.json",
+          "system/automation/native_route_repair_20261101/height_geometry.json"
+        ]
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "ordinary_waypoint_preview",
+          "supervised_live_validation"
+        ],
+        "flight_authorized": true,
+        "authorization_scope": "one corrected user-requested local UE validation; no runtime safety-gate changes",
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true
+      }
+    },
+    {
+      "landmark_id": "citysample.native_parked_van_001",
+      "name_zh": "路边停靠面包车",
+      "aliases_zh": [
+        "停靠面包车",
+        "路边面包车"
+      ],
+      "identity_description_zh": "CitySample 原生地图中登记的停靠面包车 Actor；语义指令只绑定该 Actor 的地图坐标，不泛化为场景中的所有车辆，也不通过图像识别确认身份。",
+      "status": "registered_native_map_dynamic_target_not_flight_validated",
+      "scene_id": "citysample",
+      "environment_id": "citysample_native_map_v2",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BP_vehVan_vehicle01_Sandbox_C_2",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -129.23382568359375,
+          14.359686851501465,
+          5.438632965087891
+        ],
+        "registration_source": "read-only AirSim simGetObjectPose on the native CitySample map actor",
+        "measured_at_utc": "2026-11-02T03:36:37Z",
+        "scope": "native vehicle Actor origin at registration time; target XY is used as the formation-centroid approach coordinate",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BP_vehVan_vehicle01_Sandbox_C_2",
+        "actor_world_ned_m": [
+          -129.23382568359375,
+          14.359686851501465,
+          5.438632965087891
+        ],
+        "target_world_ned_m": [
+          -129.23382568359375,
+          14.359686851501465,
+          5.438632965087891
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "native CitySample Actor pose readback at 2026-11-02T03:36:37Z; plain semantic destination resolves formation-centroid XY above this anchor",
+        "look_at_world_ned_m": [
+          -129.23382568359375,
+          14.359686851501465,
+          3.938632965087891
+        ],
+        "look_at_source": "registered coordinate gaze anchor above the native vehicle Actor; camera yaw target only, never a detector input",
+        "measured_bounds": {
+          "center_world_ned_m": [
+            -129.23382568359375,
+            14.359686851501465,
+            5.438632965087891
+          ],
+          "extent_m": [
+            2.6,
+            1.25,
+            1.15
+          ],
+          "source_evidence": "conservative navigation envelope for the registered vehicle class; not an RGB measurement",
+          "static_geometry_only": false
+        },
+        "spawn_profile": {
+          "id": "native_park_targets_4_v1",
+          "drone_count": 4,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -118.0,
+              "y": -6.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -118.0,
+              "y": -3.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -118.0,
+              "y": 0.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone4",
+              "x": -118.0,
+              "y": 3.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "current live CitySample collection service state 2026-11-02; runtime safety and LiDAR sweep remain authoritative",
+          "ground_preflight_pass": true,
+          "source_note": "Four-drone longitudinal launch profile used by the current service; this record does not certify the vehicle route or target arrival before live collection."
+        },
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "Plain 路边停靠面包车 resolves to the Actor XY for formation-centroid arrival; all four vehicles must satisfy the synchronized arrival contract. No visual recognition is used."
+        },
+        "dynamic_target": false,
+        "registration_time_note": "Parked vehicle pose was read from the live native map at registration time; other overlapping vehicle Actors are intentionally not aliases for this record.",
+        "spawn_profile_variants": [
+          {
+            "id": "row_4_drones_van_north_visibility_v1",
+            "drone_count": 4,
+            "reference": "spawn_centroid_xy",
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -133.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -133.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -133.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -133.0,
+                "y": 33.0,
+                "z": 4.5
+              }
+            ],
+            "source_evidence": "datasets/multidrone_language/system/arrival_semantics_v3_20261103/van-spawn-survey-result.json",
+            "ground_preflight_pass": false,
+            "registration_note": "Read-only candidate survey: all four ground normals and initial target rays/FOV feasible; not a live preflight certificate. Fresh full gates remain mandatory."
+          }
+        ],
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Actor has moved from its registration; current actor bounds include unrelated attached geometry. Re-registration required."
+        }
+      },
+      "provenance": {
+        "coordinate_source": "native UE/AirSim ground-truth Actor pose",
+        "visual_processing_enabled": false,
+        "source_evidence": "read-only AirSim simGetObjectPose(BP_vehVan_vehicle01_Sandbox_C_2), queried 2026-11-02T03:36:37Z",
+        "latest_actor_binding": {
+          "old_actor": "BP_vehVan_vehicle01_Sandbox_C_3",
+          "new_actor": "BP_vehVan_vehicle01_Sandbox_C_2",
+          "reason": "unique_same_native_class_at_exact_registered_pose_after_scene_restart",
+          "measured_at_utc": "2026-11-02T19:50:06.442937+00:00",
+          "coordinate_changed": false,
+          "flight_executed": false,
+          "source_evidence": "datasets/multidrone_language/system/arrival_semantics_v3_20261103/van-native-identity-survey-01.json",
+          "arm_time_coordinate_check_still_required": true
+        }
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "ordinary_waypoint_preview",
+          "supervised_live_validation"
+        ],
+        "flight_authorized": true,
+        "authorization_scope": "user-requested local CitySample validation; original runtime avoidance and arrival gates unchanged",
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true,
+        "dynamic_target_warning": false
+      }
+    },
+    {
+      "landmark_id": "citysample.native_pedestrian_001",
+      "name_zh": "路边行人",
+      "aliases_zh": [
+        "街边行人",
+        "当前登记行人"
+      ],
+      "identity_description_zh": "CitySample 原生地图中登记的行人 Actor；语义指令只绑定登记时刻的地图坐标，不通过图像识别确认身份，行走目标可能在飞行前或飞行中发生位移。",
+      "status": "registered_native_dynamic_target_not_flight_validated",
+      "scene_id": "citysample",
+      "environment_id": "citysample_native_map_v2",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "visual_processing_enabled": false,
+      "map_anchor_registration": {
+        "actor_name": "BP_CrowdCharacter_C_168",
+        "coordinate_frame": "airsim_world_ned_m",
+        "actor_origin_world_ned_m": [
+          -90.06504821777344,
+          12.375219345092773,
+          4.371411323547363
+        ],
+        "registration_source": "read-only AirSim simGetObjectPose on the native CitySample map actor",
+        "measured_at_utc": "2026-11-02T03:36:37Z",
+        "scope": "native crowd Actor origin at registration time; target XY is used as the formation-centroid approach coordinate",
+        "verified": true,
+        "flight_target_eligible": false
+      },
+      "teacher_metadata": {
+        "actor_path": "BP_CrowdCharacter_C_168",
+        "actor_world_ned_m": [
+          -90.06504821777344,
+          12.375219345092773,
+          4.371411323547363
+        ],
+        "target_world_ned_m": [
+          -90.06504821777344,
+          12.375219345092773,
+          4.371411323547363
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "native CitySample Actor pose readback at 2026-11-02T03:36:37Z; plain semantic destination resolves formation-centroid XY above this anchor",
+        "look_at_world_ned_m": [
+          -90.06504821777344,
+          12.375219345092773,
+          2.671411323547363
+        ],
+        "look_at_source": "registered coordinate gaze anchor above the native crowd Actor; camera yaw target only, never a detector input",
+        "measured_bounds": {
+          "center_world_ned_m": [
+            -90.06504821777344,
+            12.375219345092773,
+            4.371411323547363
+          ],
+          "extent_m": [
+            0.45,
+            0.45,
+            1.05
+          ],
+          "source_evidence": "conservative navigation envelope for the registered crowd Actor class; not an RGB measurement",
+          "static_geometry_only": false
+        },
+        "spawn_profile": {
+          "id": "native_park_targets_4_v1",
+          "drone_count": 4,
+          "reference": "spawn_centroid_xy",
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -118.0,
+              "y": -6.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": -118.0,
+              "y": -3.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": -118.0,
+              "y": 0.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone4",
+              "x": -118.0,
+              "y": 3.0,
+              "z": 4.5
+            }
+          ],
+          "ground_preflight_evidence": "current live CitySample collection service state 2026-11-02; runtime safety and LiDAR sweep remain authoritative",
+          "ground_preflight_pass": true,
+          "source_note": "Four-drone longitudinal launch profile used by the current service; this record does not certify the pedestrian route or target arrival before live collection."
+        },
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "Plain 路边行人 resolves to the registration-time Actor XY for formation-centroid arrival; all four vehicles must satisfy the synchronized arrival contract. No visual recognition is used."
+        },
+        "dynamic_target": true,
+        "dynamicity_note": "Crowd character is mobile. This record is a time-indexed navigation waypoint, not a persistent static landmark; live collection reports must distinguish reaching the registered coordinate from reaching the person after movement.",
+        "registration_time_note": "Actor pose was read from the live native map at registration time; refresh this record before a later pedestrian run if the target has moved materially.",
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Historical crowd actor is absent in the current crowd-disabled scene."
+        }
+      },
+      "provenance": {
+        "coordinate_source": "native UE/AirSim ground-truth Actor pose",
+        "visual_processing_enabled": false,
+        "source_evidence": "read-only AirSim simGetObjectPose(BP_CrowdCharacter_C_168), queried 2026-11-02T03:36:37Z"
+      },
+      "collection_policy": {
+        "allowed_now": [
+          "ordinary_waypoint_preview",
+          "supervised_live_validation"
+        ],
+        "flight_authorized": true,
+        "authorization_scope": "user-requested local CitySample validation; original runtime avoidance and arrival gates unchanged",
+        "task_success": null,
+        "dataset_accepted": false,
+        "visual_recognition_required": false,
+        "visual_model_required": false,
+        "do_not_relabel_existing_route_as_approach": true,
+        "dynamic_target_warning": true
+      }
+    },
+    {
+      "landmark_id": "citysample.landmark_hub_v1.static_van",
+      "name_zh": "空地静态面包车",
+      "aliases_zh": [
+        "静态面包车",
+        "新布置面包车"
+      ],
+      "semantic_destination_zh": "空地静态面包车前方",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_landmark_hub_v1",
+      "status": "authored_environment_registered_not_flight_validated",
+      "teacher_metadata": {
+        "actor_path": "LMHubV1_static_van",
+        "actor_world_ned_m": [
+          -99.0,
+          19.0,
+          5.36
+        ],
+        "asset": "SM_vehVan_vehicle01",
+        "asset_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "asset_yaw_degrees": 0.0,
+        "target_world_ned_m": [
+          -105.0,
+          19.0,
+          1.1
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "Explicit reversible static van layout; not a rebinding of native vehicle",
+        "spawn_candidate": {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 16.0,
+          "z": 4.5
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_world_ned_m": [
+          -99.02379585266112,
+          19.0,
+          4.427039642333984
+        ],
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "measured_bounds": {
+          "actor": "LMHubV1_static_van",
+          "center_world_ned_m": [
+            -99.02379585266112,
+            19.0,
+            4.427039642333984
+          ],
+          "extent_m": [
+            2.395363082885742,
+            1.1087220764160155,
+            0.9260853576660156
+          ],
+          "source_evidence": "system/arrival_semantics_v3_20261103/van-asset-metadata.json",
+          "static_geometry_only": true
+        },
+        "centroid_arrival_v2": {
+          "reference": "landmark_anchor_overhead_xy",
+          "minimum_takeoff_height_m": 4.0,
+          "navigation_goal_independent_of_landing": true,
+          "geometry_live_preflight_required": true,
+          "registration_note": "All-fleet centroid directly over real actor XY; no early offset."
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_actor_bounds",
+          "middle_world_ned_m": [
+            -99.02379585266112,
+            19.0,
+            4.427039642333984
+          ],
+          "source_evidence": "system/arrival_semantics_v3_20261103/van-asset-metadata.json",
+          "flight_validated": false,
+          "center_world_ned_m": [
+            -99.02379585266112,
+            19.0,
+            4.427039642333984
+          ],
+          "extent_m": [
+            2.395363082885742,
+            1.1087220764160155,
+            0.9260853576660156
+          ],
+          "top_world_ned_z_m": 3.5009542846679684,
+          "bottom_world_ned_z_m": 5.3531249999999995,
+          "middle_height_above_bounds_base_m": 0.9260853576660156,
+          "height_m": 1.8521707153320313,
+          "method": "UE actor/static mesh world bounds; historical surveyed placement",
+          "xy_reference": "actor_bounds_center",
+          "full_object_bounds_verified": true,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -105.0,
+            19.0
+          ]
+        }
+      },
+      "provenance": {
+        "coordinate_source": "Explicit authored CitySample native static-mesh placement",
+        "visual_processing_enabled": false,
+        "source_evidence": "system/arrival_semantics_v3_20261103/van-site-result.json",
+        "native_target_replaced": false
+      }
+    },
+    {
+      "landmark_id": "citysample.junction_v1.mailboxes",
+      "name_zh": "路口蓝色邮箱组",
+      "semantic_destination_zh": "路口蓝色邮箱组前方",
+      "aliases_zh": [
+        "蓝色邮箱组",
+        "路口邮箱",
+        "蓝色邮箱"
+      ],
+      "identity_description_zh": "右侧支路入口左边、斑马线旁成排的蓝色邮箱；不同于旧空地的单个邮箱。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "native_surface_registered_visual_checked_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          -73.97766406886745,
+          49.602635638116915,
+          4.661228675421996
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          -73.97766406886745,
+          49.602635638116915,
+          4.685881652832031
+        ],
+        "target_world_ned_m": [
+          -74.45464544015935,
+          44.625438759206006,
+          1.078177
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "5m radial standoff toward junction spawn from measured visible surface; advisory, live route preflight required",
+        "spawn_profile": {
+          "id": "junction_center_line_d1_20261105",
+          "drone_count": 1,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -76.0,
+              "y": 28.5,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true
+        },
+        "spawn_profile_variants": [
+          {
+            "id": "junction_center_line_d3_20261105",
+            "drone_count": 3,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d4_20261105",
+            "drone_count": 4,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d5_20261105",
+            "drone_count": 5,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 22.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 34.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_cross_d5_20261106",
+            "drone_count": 5,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -82.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -79.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -73.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -70.0,
+                "y": 28.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d6_20261105",
+            "drone_count": 6,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 21.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone6",
+                "x": -76.0,
+                "y": 36.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          }
+        ],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            -76,
+            28.5,
+            1.078177
+          ],
+          "trace_end_world_ned_m": [
+            -66.41666666666667,
+            128.5,
+            18.057343666666668
+          ],
+          "impact_world_ned_m": [
+            -73.97766406886745,
+            49.602635638116915,
+            4.661228675421996
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_2",
+          "hit_item": 1073741829,
+          "schema": "native-static-surface-v1",
+          "method": "manual pixel selection and UE static collision ray; anchor is a visible surface point, NOT merged actor origin",
+          "evidence": "system/junction_targets_20261105/target-traces-v2.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_surface_vertical_section",
+          "middle_world_ned_m": [
+            -73.97766406886745,
+            49.602635638116915,
+            4.685881652832031
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "top_world_ned_z_m": 4.121763305664063,
+          "bottom_world_ned_z_m": 5.25,
+          "middle_height_above_bounds_base_m": 0.5641183471679687,
+          "height_m": 1.1282366943359374,
+          "method": "Identity-matched collision profiles at 0.05m spacing and vertical rays; exposed local section, not full visual mesh AABB.",
+          "xy_reference": "registered_visible_surface_not_object_center",
+          "sampling_step_m": 0.05,
+          "full_object_bounds_verified": false,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -74.45464544015935,
+            44.625438759206006
+          ]
+        }
+      },
+      "provenance": {
+        "source_image": "system/junction_targets_20261105/yaw90_height4.png",
+        "source_pixel": [
+          868,
+          703
+        ],
+        "survey_world_ned_m": [
+          -76,
+          28.5,
+          1.078177
+        ],
+        "survey_yaw_degrees": 90,
+        "manual_visual_review": true,
+        "flight_verified": false
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.junction_v1.advert_column",
+      "name_zh": "路口圆柱广告牌",
+      "semantic_destination_zh": "路口圆柱广告牌前方",
+      "aliases_zh": [
+        "近处圆柱广告牌",
+        "圆柱广告牌",
+        "广告柱"
+      ],
+      "identity_description_zh": "右侧支路入口左边最近的圆柱形广告牌，位于蓝色邮箱组左侧；不是远处的另一根广告柱。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "native_surface_registered_visual_checked_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          -66.14971784939044,
+          53.06174250546901,
+          3.1249888715810323
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          -66.14971784939044,
+          53.06174250546901,
+          3.090821739983171
+        ],
+        "target_world_ned_m": [
+          -68.01083779141108,
+          48.42102784483612,
+          1.078177
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "5m radial standoff toward junction spawn from measured visible surface; advisory, live route preflight required",
+        "spawn_profile": {
+          "id": "junction_center_line_d1_20261105",
+          "drone_count": 1,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -76.0,
+              "y": 28.5,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true
+        },
+        "spawn_profile_variants": [
+          {
+            "id": "junction_center_line_d3_20261105",
+            "drone_count": 3,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d4_20261105",
+            "drone_count": 4,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d5_20261105",
+            "drone_count": 5,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 22.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 34.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d6_20261105",
+            "drone_count": 6,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 21.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone6",
+                "x": -76.0,
+                "y": 36.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          }
+        ],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            -76,
+            28.5,
+            1.078177
+          ],
+          "trace_end_world_ned_m": [
+            -35.89583333333333,
+            128.5,
+            9.411510333333332
+          ],
+          "impact_world_ned_m": [
+            -66.14971784939044,
+            53.06174250546901,
+            3.1249888715810323
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+          "hit_item": 1073742169,
+          "schema": "native-static-surface-v1",
+          "method": "manual pixel selection and UE static collision ray; anchor is a visible surface point, NOT merged actor origin",
+          "evidence": "system/junction_targets_20261105/target-traces-v2.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_surface_vertical_section",
+          "middle_world_ned_m": [
+            -66.14971784939044,
+            53.06174250546901,
+            3.090821739983171
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "top_world_ned_z_m": 0.7000000000000012,
+          "bottom_world_ned_z_m": 5.4816434799663405,
+          "middle_height_above_bounds_base_m": 2.3908217399831697,
+          "height_m": 4.781643479966339,
+          "method": "Identity-matched collision profiles at 0.05m spacing and vertical rays; exposed local section, not full visual mesh AABB.",
+          "xy_reference": "registered_visible_surface_not_object_center",
+          "sampling_step_m": 0.05,
+          "full_object_bounds_verified": false,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -68.01083779141108,
+            48.42102784483612
+          ]
+        }
+      },
+      "provenance": {
+        "source_image": "system/junction_targets_20261105/yaw90_height4.png",
+        "source_pixel": [
+          575,
+          620
+        ],
+        "survey_world_ned_m": [
+          -76,
+          28.5,
+          1.078177
+        ],
+        "survey_yaw_degrees": 90,
+        "manual_visual_review": true,
+        "flight_verified": false
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.junction_v1.tree_planter",
+      "name_zh": "广场圆形树池",
+      "semantic_destination_zh": "广场圆形树池前方",
+      "aliases_zh": [
+        "圆形树池",
+        "广场树池"
+      ],
+      "identity_description_zh": "蓝色邮箱组后方广场内、远处广告柱右侧的大型圆形石质树池；目标为前缘石质围座，不是树冠。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "native_surface_registered_visual_checked_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          -72.33141726477581,
+          74.23816289795067,
+          4.889690093991231
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          -72.33141726477581,
+          74.23816289795067,
+          4.706860894103343
+        ],
+        "target_world_ned_m": [
+          -72.73117519616295,
+          69.2541691583586,
+          1.078177
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "5m radial standoff toward junction spawn from measured visible surface; advisory, live route preflight required",
+        "spawn_profile": {
+          "id": "junction_center_line_d1_20261105",
+          "drone_count": 1,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": -76.0,
+              "y": 28.5,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true
+        },
+        "spawn_profile_variants": [
+          {
+            "id": "junction_center_line_d3_20261105",
+            "drone_count": 3,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d4_20261105",
+            "drone_count": 4,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d5_20261105",
+            "drone_count": 5,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 22.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 25.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 28.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 31.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 34.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_center_line_d6_20261105",
+            "drone_count": 6,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -76.0,
+                "y": 21.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.0,
+                "y": 24.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -76.0,
+                "y": 27.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone4",
+                "x": -76.0,
+                "y": 30.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone5",
+                "x": -76.0,
+                "y": 33.0,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone6",
+                "x": -76.0,
+                "y": 36.0,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true
+          },
+          {
+            "id": "junction_same_center_tree_d3_grid_20261106",
+            "drone_count": 3,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -80.0,
+                "y": 26.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -78.0,
+                "y": 30.5,
+                "z": 4.5
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -70.0,
+                "y": 28.5,
+                "z": 4.5
+              }
+            ],
+            "flight_verified": false,
+            "live_ground_preflight_required": true,
+            "reference": "spawn_centroid_xy",
+            "spawn_centroid_xy": [
+              -76.0,
+              28.5
+            ],
+            "source": "Read-only actual UE ground-support and native-surface line-trace survey. Current pawns ignored for discovery only; complete normal ground, mutual-visibility and flight gates remain mandatory.",
+            "evidence": "system/all_landmarks_regression_20261106/tree-grid-geometry-survey.json"
+          },
+          {
+            "id": "junction_tree_low_air_triangle_20261111",
+            "drone_count": 3,
+            "spawn_positions_ned_m": [
+              {
+                "vehicle_name": "Drone1",
+                "x": -75.1150579887887,
+                "y": 27.297089523542706,
+                "z": 3.0
+              },
+              {
+                "vehicle_name": "Drone2",
+                "x": -76.79164842331868,
+                "y": 30.489117799551956,
+                "z": 3.0
+              },
+              {
+                "vehicle_name": "Drone3",
+                "x": -79.0932935878926,
+                "y": 27.71379267690534,
+                "z": 3.0
+              }
+            ],
+            "initial_state": {
+              "mode": "airborne_formation",
+              "formation": "triangle",
+              "center_world_ned_m": [
+                -77.0,
+                28.5,
+                3.0
+              ],
+              "heading_degrees": 84.0203177112709,
+              "slot_assignment": {
+                "Drone1": 0,
+                "Drone2": 1,
+                "Drone3": 2
+              },
+              "policy_version": "airborne-start-v1"
+            },
+            "flight_verified": false,
+            "live_ground_preflight_required": true,
+            "reference": "spawn_centroid_xy",
+            "spawn_centroid_xy": [
+              -77,
+              28.5
+            ],
+            "source": "Low-altitude hypothetical camera ray survey at original junction, center shifted 1m in -X; full live airborne clearance and visibility gates still mandatory.",
+            "evidence": "system/airborne_low_spawn_20261111/low-center--1-0.response.json"
+          }
+        ],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            -76,
+            28.5,
+            1.078177
+          ],
+          "trace_end_world_ned_m": [
+            -67.97916666666667,
+            128.5,
+            9.411510333333332
+          ],
+          "impact_world_ned_m": [
+            -72.33141726477581,
+            74.23816289795067,
+            4.889690093991231
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/CZ5NN6V73ZO58ZLQV55Z8OKL6.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+          "hit_item": 1073741902,
+          "schema": "native-static-surface-v1",
+          "method": "manual pixel selection and UE static collision ray; anchor is a visible surface point, NOT merged actor origin",
+          "evidence": "system/junction_targets_20261105/target-traces-v2.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "look_at_source": "Registered 3D middle; see geometry_3d method and evidence. Never an arrival XY waypoint.",
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "registered_surface_vertical_section",
+          "middle_world_ned_m": [
+            -72.33141726477581,
+            74.23816289795067,
+            4.706860894103343
+          ],
+          "source_evidence": "system/landmark_3d_20261110/live-geometry-v3.json",
+          "flight_validated": false,
+          "top_world_ned_z_m": 4.093729209896992,
+          "bottom_world_ned_z_m": 5.319992578309695,
+          "middle_height_above_bounds_base_m": 0.6131316842063517,
+          "height_m": 1.2262633684127033,
+          "method": "Identity-matched collision profiles at 0.05m spacing and vertical rays; exposed local section, not full visual mesh AABB.",
+          "xy_reference": "registered_visible_surface_not_object_center",
+          "sampling_step_m": 0.05,
+          "full_object_bounds_verified": false,
+          "middle_height_reference": "above_geometry_bottom_not_ground_agl",
+          "approach_world_ned_xy_m": [
+            -72.73117519616295,
+            69.2541691583586
+          ]
+        }
+      },
+      "provenance": {
+        "source_image": "system/junction_targets_20261105/yaw90_height4.png",
+        "source_pixel": [
+          883,
+          620
+        ],
+        "survey_world_ned_m": [
+          -76,
+          28.5,
+          1.078177
+        ],
+        "survey_yaw_degrees": 90,
+        "manual_visual_review": true,
+        "flight_verified": false
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.crossroads3.red_post",
+      "name_zh": "新十字路口红色立柱",
+      "semantic_destination_zh": "新十字路口红色立柱前方",
+      "aliases_zh": [],
+      "identity_description_zh": "北侧广场前缘的独立红色箱形立柱。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "registered_three_drone_initial_surface_visibility_passed_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/EXCTI4LF9VKKPMQQC77UT0X5S.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          189.6004180749064,
+          204.69374346790252,
+          4.0833159133137995
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          189.6004180749064,
+          204.69374346790252,
+          4.0833159133137995
+        ],
+        "target_world_ned_m": [
+          181.60139445862677,
+          204.8187282117751,
+          1.8
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "8m radial approach toward spawn3 center; route not flight validated",
+        "spawn_profile": {
+          "id": "spawn3_crossroads_d3_20261110",
+          "drone_count": 3,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": 170.0,
+              "y": 202.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": 170.0,
+              "y": 205.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": 170.0,
+              "y": 208.0,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true,
+          "ground_verified": true,
+          "ground_evidence": "system/spawn3_crossroads_20261110/ground-live-after-streaming.json"
+        },
+        "spawn_profile_variants": [],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            170,
+            205,
+            4.9
+          ],
+          "trace_end_world_ned_m": [
+            320.0,
+            202.65625,
+            -1.3499999999999996
+          ],
+          "impact_world_ned_m": [
+            189.6004180749064,
+            204.69374346790252,
+            4.0833159133137995
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/EXCTI4LF9VKKPMQQC77UT0X5S.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_2",
+          "hit_item": 1073741824,
+          "schema": "native-static-surface-v1",
+          "method": "manual image pixel selection followed by simple and complex UE visibility traces",
+          "evidence": "system/spawn3_crossroads_20261110/target-traces.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "initial_visibility_preflight": {
+          "pass": true,
+          "drone_count": 3,
+          "formation": "line",
+          "all_vehicles_required": true,
+          "visible_ray_count_by_vehicle": {
+            "Drone1": 9,
+            "Drone2": 9,
+            "Drone3": 9
+          },
+          "evidence": "system/spawn3_crossroads_20261110/visibility_v2_red_post/initial-visibility/initial-visibility-report.json",
+          "requires_fresh_runtime_check": true
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Registered visible surface anchor has no identity-preserving vertical geometry survey in this run."
+        }
+      },
+      "provenance": {
+        "source_image": "system/spawn3_crossroads_20261110/loaded_north.png",
+        "source_pixel": [
+          945,
+          500
+        ],
+        "survey_world_ned_m": [
+          170,
+          205,
+          4.9
+        ],
+        "survey_yaw_degrees": 0,
+        "manual_visual_review": true,
+        "flight_verified": false,
+        "initial_visibility_evidence": "system/spawn3_crossroads_20261110/visibility_v2_red_post/initial-visibility/initial-visibility-report.json",
+        "initial_visibility_scope": "Three unarmed settled drones; task-specific first outbound heading; all cameras level. Surface-anchor geometric proxy, not full-object RGB detection or whole-route validation."
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.crossroads3.street_clock",
+      "name_zh": "新十字路口广场街钟",
+      "semantic_destination_zh": "新十字路口广场街钟前方",
+      "aliases_zh": [],
+      "identity_description_zh": "南侧广场内、台阶树池左侧的圆面立式街钟；不是画面更左侧另一座街钟。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "registered_three_drone_initial_surface_visibility_passed_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/17XW6QN1KQPPO6Q464NRRWY3T.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          105.76654033299572,
+          192.42094748625416,
+          -0.3858784529684954
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          105.76654033299572,
+          192.42094748625416,
+          -0.3858784529684954
+        ],
+        "target_world_ned_m": [
+          113.6174134436091,
+          193.9584101365478,
+          1.8
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "8m radial approach toward spawn3 center; route not flight validated",
+        "spawn_profile": {
+          "id": "spawn3_crossroads_d3_20261110",
+          "drone_count": 3,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": 170.0,
+              "y": 202.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": 170.0,
+              "y": 205.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": 170.0,
+              "y": 208.0,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true,
+          "ground_verified": true,
+          "ground_evidence": "system/spawn3_crossroads_20261110/ground-live-after-streaming.json"
+        },
+        "spawn_profile_variants": [],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            170,
+            205,
+            4.9
+          ],
+          "trace_end_world_ned_m": [
+            20.0,
+            175.62500000000003,
+            -7.44375
+          ],
+          "impact_world_ned_m": [
+            105.76654033299572,
+            192.42094748625416,
+            -0.3858784529684954
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/17XW6QN1KQPPO6Q464NRRWY3T.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+          "hit_item": 1073742240,
+          "schema": "native-static-surface-v1",
+          "method": "manual image pixel selection followed by simple and complex UE visibility traces",
+          "evidence": "system/spawn3_crossroads_20261110/target-traces.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "initial_visibility_preflight": {
+          "pass": true,
+          "drone_count": 3,
+          "formation": "line",
+          "all_vehicles_required": true,
+          "visible_ray_count_by_vehicle": {
+            "Drone1": 9,
+            "Drone2": 9,
+            "Drone3": 9
+          },
+          "evidence": "system/spawn3_crossroads_20261110/visibility_v2_street_clock/initial-visibility/initial-visibility-report.json",
+          "requires_fresh_runtime_check": true
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Registered visible surface anchor has no identity-preserving vertical geometry survey in this run."
+        }
+      },
+      "provenance": {
+        "source_image": "system/spawn3_crossroads_20261110/loaded_south.png",
+        "source_pixel": [
+          1148,
+          461
+        ],
+        "survey_world_ned_m": [
+          170,
+          205,
+          4.9
+        ],
+        "survey_yaw_degrees": 180,
+        "manual_visual_review": true,
+        "flight_verified": false,
+        "initial_visibility_evidence": "system/spawn3_crossroads_20261110/visibility_v2_street_clock/initial-visibility/initial-visibility-report.json",
+        "initial_visibility_scope": "Three unarmed settled drones; task-specific first outbound heading; all cameras level. Surface-anchor geometric proxy, not full-object RGB detection or whole-route validation."
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.crossroads3.stepped_planter",
+      "name_zh": "新十字路口台阶树池",
+      "semantic_destination_zh": "新十字路口台阶树池前方",
+      "aliases_zh": [],
+      "identity_description_zh": "南侧广场靠建筑一侧的宽大阶梯形石质树池围座。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "registered_three_drone_initial_surface_visibility_passed_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/17XW6QN1KQPPO6Q464NRRWY3T.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          114.75336219817575,
+          177.66442397746607,
+          2.598056757721394
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          114.75336219817575,
+          177.66442397746607,
+          2.598056757721394
+        ],
+        "target_world_ned_m": [
+          121.92365546396474,
+          181.21222533641802,
+          1.8
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "8m radial approach toward spawn3 center; route not flight validated",
+        "spawn_profile": {
+          "id": "spawn3_crossroads_d3_20261110",
+          "drone_count": 3,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": 170.0,
+              "y": 202.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": 170.0,
+              "y": 205.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": 170.0,
+              "y": 208.0,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true,
+          "ground_verified": true,
+          "ground_evidence": "system/spawn3_crossroads_20261110/ground-live-after-streaming.json"
+        },
+        "spawn_profile_variants": [],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            170,
+            205,
+            4.9
+          ],
+          "trace_end_world_ned_m": [
+            20.0,
+            130.78125,
+            -1.3499999999999996
+          ],
+          "impact_world_ned_m": [
+            114.75336219817575,
+            177.66442397746607,
+            2.598056757721394
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/17XW6QN1KQPPO6Q464NRRWY3T.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+          "hit_item": 1073741824,
+          "schema": "native-static-surface-v1",
+          "method": "manual image pixel selection followed by simple and complex UE visibility traces",
+          "evidence": "system/spawn3_crossroads_20261110/target-traces.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "initial_visibility_preflight": {
+          "pass": true,
+          "drone_count": 3,
+          "formation": "line",
+          "all_vehicles_required": true,
+          "visible_ray_count_by_vehicle": {
+            "Drone1": 9,
+            "Drone2": 9,
+            "Drone3": 9
+          },
+          "evidence": "system/spawn3_crossroads_20261110/visibility_v2_stepped_planter/initial-visibility/initial-visibility-report.json",
+          "requires_fresh_runtime_check": true
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Registered visible surface anchor has no identity-preserving vertical geometry survey in this run."
+        }
+      },
+      "provenance": {
+        "source_image": "system/spawn3_crossroads_20261110/loaded_south.png",
+        "source_pixel": [
+          1435,
+          500
+        ],
+        "survey_world_ned_m": [
+          170,
+          205,
+          4.9
+        ],
+        "survey_yaw_degrees": 180,
+        "manual_visual_review": true,
+        "flight_verified": false,
+        "initial_visibility_evidence": "system/spawn3_crossroads_20261110/visibility_v2_stepped_planter/initial-visibility/initial-visibility-report.json",
+        "initial_visibility_scope": "Three unarmed settled drones; task-specific first outbound heading; all cameras level. Surface-anchor geometric proxy, not full-object RGB detection or whole-route validation."
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    },
+    {
+      "landmark_id": "citysample.crossroads3.arched_window",
+      "name_zh": "新十字路口暖光拱窗",
+      "semantic_destination_zh": "新十字路口暖光拱窗前方",
+      "aliases_zh": [],
+      "identity_description_zh": "西侧建筑底层靠近路口的一组高大拱形落地窗，目标为第二扇暖光拱窗的玻璃表面。",
+      "scene_id": "citysample",
+      "map_asset": "/Game/Map/Big_City_LVL",
+      "environment_id": "citysample_native_map_v2",
+      "navigation_mode": "native_map_coordinate_to_ordinary_request",
+      "status": "registered_three_drone_initial_surface_visibility_passed_route_unvalidated",
+      "visual_processing_enabled": false,
+      "teacher_metadata": {
+        "actor_path": "/Game/Map/Big_City_LVL/5OIGPSNQUAJKM1K2GKXTXPY1S.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0",
+        "actor_world_ned_m": [
+          156.86444568674182,
+          169.97185519264747,
+          0.2295806895124713
+        ],
+        "anchor_role": "surveyed_visible_surface_not_actor_origin",
+        "look_at_world_ned_m": [
+          156.86444568674182,
+          169.97185519264747,
+          0.2295806895124713
+        ],
+        "target_world_ned_m": [
+          159.6734332214177,
+          177.46248861246156,
+          1.8
+        ],
+        "target_role": "approach_waypoint_xy_not_mesh_origin",
+        "goal_coordinate_frame": "airsim_world_ned_m",
+        "goal_registration_source": "8m radial approach toward spawn3 center; route not flight validated",
+        "spawn_profile": {
+          "id": "spawn3_crossroads_d3_20261110",
+          "drone_count": 3,
+          "spawn_positions_ned_m": [
+            {
+              "vehicle_name": "Drone1",
+              "x": 170.0,
+              "y": 202.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone2",
+              "x": 170.0,
+              "y": 205.0,
+              "z": 4.5
+            },
+            {
+              "vehicle_name": "Drone3",
+              "x": 170.0,
+              "y": 208.0,
+              "z": 4.5
+            }
+          ],
+          "flight_verified": false,
+          "live_ground_preflight_required": true,
+          "ground_verified": true,
+          "ground_evidence": "system/spawn3_crossroads_20261110/ground-live-after-streaming.json"
+        },
+        "spawn_profile_variants": [],
+        "native_surface_registration": {
+          "trace_start_world_ned_m": [
+            170,
+            205,
+            4.9
+          ],
+          "trace_end_world_ned_m": [
+            113.75,
+            55.0,
+            -15.1
+          ],
+          "impact_world_ned_m": [
+            156.86444568674182,
+            169.97185519264747,
+            0.2295806895124713
+          ],
+          "component_path": "/Game/Map/Big_City_LVL/5OIGPSNQUAJKM1K2GKXTXPY1S.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+          "hit_item": 1073741975,
+          "schema": "native-static-surface-v1",
+          "method": "manual image pixel selection followed by simple and complex UE visibility traces",
+          "evidence": "system/spawn3_crossroads_20261110/target-traces.json"
+        },
+        "approach_path_verified": false,
+        "new_live_preflight_pass": false,
+        "initial_visibility_preflight": {
+          "pass": true,
+          "drone_count": 3,
+          "formation": "line",
+          "all_vehicles_required": true,
+          "visible_ray_count_by_vehicle": {
+            "Drone1": 9,
+            "Drone2": 9,
+            "Drone3": 9
+          },
+          "evidence": "system/spawn3_crossroads_20261110/visibility_v2_arched_window/initial-visibility/initial-visibility-report.json",
+          "requires_fresh_runtime_check": true
+        },
+        "geometry_3d": {
+          "schema": "landmark-geometry-3d-v1",
+          "coordinate_frame": "airsim_world_ned_m",
+          "status": "pending_measurement",
+          "middle_world_ned_m": null,
+          "source_evidence": null,
+          "flight_validated": false,
+          "reason": "Registered visible surface anchor has no identity-preserving vertical geometry survey in this run."
+        }
+      },
+      "provenance": {
+        "source_image": "system/spawn3_crossroads_20261110/loaded_west.png",
+        "source_pixel": [
+          600,
+          412
+        ],
+        "survey_world_ned_m": [
+          170,
+          205,
+          4.9
+        ],
+        "survey_yaw_degrees": -90,
+        "manual_visual_review": true,
+        "flight_verified": false,
+        "initial_visibility_evidence": "system/spawn3_crossroads_20261110/visibility_v2_arched_window/initial-visibility/initial-visibility-report.json",
+        "initial_visibility_scope": "Three unarmed settled drones; task-specific first outbound heading; all cameras level. Surface-anchor geometric proxy, not full-object RGB detection or whole-route validation."
+      },
+      "collection_policy": {
+        "runtime_geometry_preflight_required": true,
+        "runtime_visibility_guaranteed": false,
+        "bypass_not_registered": true
+      }
+    }
+  ],
+  "geometry_3d_registration": {
+    "schema": "landmark-geometry-3d-v1",
+    "date": "2026-11-10",
+    "ned_z_convention": "Z increases downward; negative Z is above the world origin. Heights above geometry base are not terrain AGL.",
+    "report": "system/landmark_3d_20261110/README.md"
+  }
+}

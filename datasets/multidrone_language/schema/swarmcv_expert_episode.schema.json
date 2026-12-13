@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "swarmcv_expert_episode.schema.json",
+  "title": "SwarmCV closed-loop expert telemetry episode manifest",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "status", "collection_class", "source_type",
+    "expert_trace_ready", "eligible_for_standard_video_approve", "metrics", "artifacts"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"pattern": "^EXPERT_SWARM_D3_[0-9]{8}T[0-9]{6}Z$"},
+    "status": {"const": "completed"},
+    "collection_class": {"const": "expert_telemetry"},
+    "source_type": {"const": "real_isolated_airsim_closed_loop"},
+    "expert_trace_ready": {"const": true},
+    "eligible_for_standard_video_approve": {"const": false},
+    "metrics": {"type": "object"},
+    "artifacts": {"type": "object"}
+  }
+}

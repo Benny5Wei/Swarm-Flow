@@ -1,0 +1,35 @@
+--- a/src/src/planner/traj_opt/include/optimizer/poly_traj_optimizer.h
++++ b/src/src/planner/traj_opt/include/optimizer/poly_traj_optimizer.h
+@@ -65,7 +65,8 @@
+     enum FORMATION_TYPE
+     {
+       NONE_FORMATION        = 0,
+-      REGULAR_HEXAGON       = 1
++      REGULAR_HEXAGON       = 1,
++      EQUILATERAL_TRIANGLE  = 2
+     };
+ 
+     /* optimization parameters */
+@@ -223,6 +224,22 @@
+           swarm_graph_->setDesiredForm(swarm_des);
+           break;
+         }
++
++        case FORMATION_TYPE::EQUILATERAL_TRIANGLE :
++        {
++          // Three slots centred at the origin; each edge is 2.5 m.
++          Eigen::Vector3d v0(-1.25, -0.7216878365, 0);
++          Eigen::Vector3d v1( 1.25, -0.7216878365, 0);
++          Eigen::Vector3d v2( 0.0,   1.4433756730, 0);
++
++          swarm_des.push_back(v0);
++          swarm_des.push_back(v1);
++          swarm_des.push_back(v2);
++
++          formation_size_ = swarm_des.size();
++          swarm_graph_->setDesiredForm(swarm_des);
++          break;
++        }
+ 
+         default:
+           break;

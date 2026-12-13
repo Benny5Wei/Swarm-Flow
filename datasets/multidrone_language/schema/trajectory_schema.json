@@ -1,0 +1,9 @@
+{
+  "format": "CSV",
+  "sample_rate_hz": 20,
+  "columns": [
+    "timestamp_ns", "drone_id", "x_ned_m", "y_ned_m", "z_ned_m",
+    "vx_mps", "vy_mps", "vz_mps", "roll_rad", "pitch_rad", "yaw_rad",
+    "wx_radps", "wy_radps", "wz_radps", "landed_state", "collision"
+  ]
+}

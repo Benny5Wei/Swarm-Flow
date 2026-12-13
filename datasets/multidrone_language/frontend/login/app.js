@@ -1,0 +1,5 @@
+import {$,notice,safeReturnPath,help} from '/shared/core.js';
+const next=new URLSearchParams(location.search).get('next')||'/workspace/';
+const target=safeReturnPath(next+(next.includes('#')?'':location.hash),location.origin);
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value}),signal:AbortSignal.timeout(20000)});const data=await r.json();if(!r.ok)throw new Error(data.error);location.assign(target);}catch(error){notice(error.message,true);}finally{$('loginButton').disabled=false;}});
+fetch('/api/auth/status').then(r=>r.json()).then(auth=>{if(auth.identity&&auth.enabled)location.replace(target);if(!auth.enabled)help($('setup'),'可在账户设置中创建首个管理员并启用登录保护。').textContent='本机模式';if(auth.bootstrap_required){help($('setup'),'请在服务器本机使用 --bootstrap-admin 用户名 创建管理员。').textContent='待初始化管理员';$('loginButton').disabled=true;}}).catch(e=>notice(e.message,true));

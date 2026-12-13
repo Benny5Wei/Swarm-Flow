@@ -1,0 +1,47 @@
+{
+  "scene_id": "citysample",
+  "instruction_class": "F",
+  "instruction": "5架无人机V形编队起飞6米，飞到路口蓝色邮箱组前方，悬停3秒，结束任务。",
+  "drone_count": 5,
+  "spawn_positions_ned_m": [
+    {
+      "vehicle_name": "Drone1",
+      "x": -82.0,
+      "y": 28.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone2",
+      "x": -79.0,
+      "y": 28.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone3",
+      "x": -76.0,
+      "y": 28.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone4",
+      "x": -73.0,
+      "y": 28.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone5",
+      "x": -70.0,
+      "y": 28.5,
+      "z": 4.5
+    }
+  ],
+  "safety_confirmed": true,
+  "capture": {
+    "third_person_native_resolution": "1920×1080",
+    "fpv_native_resolution": "1920×1080",
+    "min_fps": 30,
+    "retain_raw_frames": false,
+    "review_required": true,
+    "obstacle_avoidance_enabled": true
+  }
+}

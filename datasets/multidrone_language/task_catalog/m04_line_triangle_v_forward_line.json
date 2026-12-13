@@ -1,0 +1,25 @@
+{
+  "task_id": "M04",
+  "title": "一字起飞、三角与V字连续前飞、回一字落地",
+  "language": "zh-CN",
+  "instruction": "三架无人机横向一字起飞，收拢为三角编队向前飞行3米，再转换为V字编队向前飞行3米，恢复横向一字并落地。",
+  "normalized_instruction": "三架无人机以3米横向间距一字起飞，收拢为紧凑三角编队整体向前平移3米，扩展为以Drone2为前导的V字编队再向前平移3米，恢复横向一字队形后在前方位置落地。",
+  "semantic_plan": {
+    "vehicle_count": 3,
+    "initial_formation": "lateral_line",
+    "intermediate_formations": ["triangle", "v_formation"],
+    "final_formation": "lateral_line",
+    "line_spacing_m": 3.0,
+    "triangle_half_width_m": 1.5,
+    "apex_lead_m": 3.0,
+    "actions": [
+      {"type": "takeoff", "height_policy": "site_safe_flight_height"},
+      {"type": "change_formation", "from": "lateral_line", "to": "triangle"},
+      {"type": "translate", "formation": "triangle", "direction": "forward", "distance_m": 3.0},
+      {"type": "change_formation", "from": "triangle", "to": "v_formation", "apex_vehicle": "Drone2"},
+      {"type": "translate", "formation": "v_formation", "direction": "forward", "distance_m": 3.0},
+      {"type": "change_formation", "from": "v_formation", "to": "lateral_line"},
+      {"type": "land", "formation": "lateral_line", "location": "current_forward_position"}
+    ]
+  }
+}

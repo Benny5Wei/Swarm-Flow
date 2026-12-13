@@ -1,0 +1,25 @@
+{
+  "project": "Swarm-Formation",
+  "revision": "967a4bdfae949e994691f8ffc87dbb0147cbebb7",
+  "license": "GPL-3.0",
+  "original_files": {
+    "src/planner/path_searching/include/path_searching/dyn_a_star.h": "e214c7ab540610b7b44891017b0752d96a3f7caad7043ecce961e25e335ca224",
+    "src/planner/path_searching/src/dyn_a_star.cpp": "1730367196724b09b27c297c4872e12819be278055ece4356c2d5e9a650c075b"
+  },
+  "adaptation": [
+    "native injected occupancy map, monotonic clock and stderr logging instead of ROS",
+    "free complete grid allocations",
+    "reject occupied endpoints instead of relocating mission goals",
+    "clear failed search result; requeue decreased scores; skip closed duplicates",
+    "prevent diagonal corner cutting",
+    "do not expose unchecked upstream path simplifier",
+    "consistent floor(x+0.5) voxel rounding for negative coordinates",
+    "initialize goal before heuristic; immutable queued priorities and stale-entry rejection",
+    "zero-initialized partial allocations for exception-safe teardown",
+    "explicit stable grid origin independent of start/goal midpoint; ABI 2",
+    "ABI 3 adds bounded 3D injected occupancy (800000 cells maximum)",
+    "contiguous node allocation; verify axis and face cells on three-axis diagonals",
+    "retain ABI2 planar search signature; separate finite 3D search entry point"
+  ],
+  "scope": "Upstream AStar search core, not the ROS polynomial trajectory optimizer or seven/three-slot formation preset"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "多无人机仿真 Benchmark"
+  short_description: "从一句飞行任务生成多无人机判定、特权示范轨迹和同步实例视频"
+  default_prompt: "$multidrone-benchmark 两架无人机从都能看见红色轿车的位置出发，分别飞到车头与车尾，朝向汽车悬停。"

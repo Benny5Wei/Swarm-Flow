@@ -1,0 +1,20 @@
+{
+  "schema": "rgb-grounded-instruction-request-v1",
+  "instruction": "绕过左侧房屋",
+  "instruction_class": "A",
+  "fleet": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "reference_view": {
+    "vehicle_name": "Drone1",
+    "camera_name": "0"
+  },
+  "formation_contract": null,
+  "continuation": "hold_after_clearance",
+  "source": {
+    "type": "fpv_video",
+    "frame_index": 300
+  }
+}

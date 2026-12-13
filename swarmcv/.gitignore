@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+runs/*
+!runs/.gitkeep
+data/*
+!data/.gitkeep
+*.mp4
+*.png
+*.npz
+.DS_Store
+
+# Isolated Swarm-Formation reproduction build contexts.
+.work/

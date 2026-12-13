@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/shared/preferences.js"></script><title>冻结 F/A 测评 · 人工审核</title><link rel="stylesheet" href="/evaluation/styles.css"><link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="/shared/preferences.css"></head>
+<body>
+<header class="top"><div><h1 data-help="三策略使用相同冻结条件独立闭环执行。目标真值、地图及录像仅用于审核。">冻结 F/A 评测</h1></div></header>
+<main>
+
+<section class="setup panel" aria-label="冻结测评配置">
+<div class="toolbar"><label>冻结批次<select id="batch"><option value="">尚无冻结批次</option></select></label><button id="refresh">刷新</button><button id="start" data-permission="operate" class="primary" disabled>运行三策略完整批次</button><button id="stop" data-permission="operate" disabled>停止评测</button></div>
+<p id="capabilities" role="status">读取评测配置…</p><p id="fingerprint" class="muted"></p>
+<details><summary data-help="用例、协议与阈值冻结后不可覆盖。F 与 A 需分别确认任务定义。">导入 F/A 用例</summary><label class="file-label">选择用例文件 <input id="caseFile" type="file" accept=".json,application/json"></label><label>用例 JSON<textarea id="definition" rows="7" spellcheck="false" placeholder="name / protocol / cases"></textarea></label><button id="freeze" data-permission="operate">校验并冻结</button></details>
+</section>
+<section class="panel"><div class="section-title"><h2 data-help="保留全部尝试，包括失败、超时、取消及中断。">全量结果</h2></div><div id="summary" class="summary"></div><div class="toolbar"><label>用例<select id="caseFilter"><option value="">全部 F / A 用例</option></select></label><label>执行轮次<select id="suiteFilter"><option value="">全部轮次（所有尝试）</option></select></label></div><div class="table-scroll"><table><thead><tr><th>用例</th><th>策略</th><th>状态</th><th>目标认对</th><th>任务完成</th><th>F 队形</th><th>A 无模板约束</th><th>安全</th><th>审核</th></tr></thead><tbody id="results"></tbody></table></div><p id="empty" class="muted">暂无评测结果</p></section>
+<section id="audit" class="audit" hidden>
+<div class="panel visual"><div class="section-title"><h2 id="auditTitle" data-help="实线为实际执行，虚线为预测；root 为质心轨迹，shape 为各机相对偏移。">轨迹审核</h2></div><p id="instruction" translate="no"></p>
+<div class="toolbar"><button id="play">播放轨迹</button><label class="timeline">仿真时间 <input id="time" type="range" min="0" max="0" step="0.01" value="0"></label><output id="timeLabel">0.00 s</output></div>
+<svg id="projection" viewBox="0 0 900 540" role="img" aria-label="水平投影：实线为实际轨迹、虚线为计划轨迹、质心连线为 root、相对偏移为 shape"></svg>
+<div class="legend"><span class="actual">━ 实际执行</span><span class="raw">┄ 原始生成</span><span class="energy">┄ 能量修正</span><span class="safe">┄ 安全层处理</span><span>━ 质心连线 root</span><span>─ 质心→各机 shape</span><span id="slotsLegend">◇ F 指令槽位</span></div>
+<div class="toolbar toggles"><label><input type="checkbox" id="showRoot" checked>root</label><label><input type="checkbox" id="showShape" checked>shape</label><label><input type="checkbox" id="showTruth">目标真值／全局地图</label></div>
+
+<div class="section-title"><h3>第三视角与全部 FPV</h3><span class="muted">录像仅回放；按仿真时间同步</span></div><div id="videos" class="videos"></div>
+</div>
+<aside class="panel scores"><h2 data-help="评分依据为冻结真值、目标选择和执行证据；当前任务判据为质心到达目标区域。">独立评分器</h2><div id="scoreCards"></div><h3 data-help="按同一步、同一无人机配对，单位 m；缺失证据显示未知。">四阶段轨迹差异</h3><div id="differences"></div><div id="evidence"></div><details><summary>冻结审核真值（仅审核层）</summary><pre id="truth"></pre></details></aside>
+</section>
+<div id="message" role="status" aria-live="polite"></div>
+</main><script type="module" src="/evaluation/app.js"></script>
+</body></html>

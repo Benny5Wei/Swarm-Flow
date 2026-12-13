@@ -1,0 +1,112 @@
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "LocalHostIp": "127.0.0.1",
+  "ApiServerPort": 41471,
+  "EnableRpc": true,
+  "ClockSpeed": 1.0,
+  "ClockType": "SteppableClock",
+  "ViewMode": "NoDisplay",
+  "RecordUIVisible": false,
+  "LogMessagesVisible": false,
+  "OriginGeopoint": {
+    "Latitude": 47.641468,
+    "Longitude": -122.140165,
+    "Altitude": 122.0
+  },
+  "Vehicles": {
+    "ShadowDrone1": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 0.0,
+      "Y": -3.0,
+      "Z": 0.0,
+      "Sensors": {
+        "ShadowLidar": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "Range": 30.0,
+          "MeasurementsPerCycle": 360,
+          "RotationsPerSecond": 10,
+          "UpdateFrequency": 10,
+          "HorizontalFOVStart": 0,
+          "HorizontalFOVEnd": 360,
+          "VerticalFOVUpper": 15,
+          "VerticalFOVLower": -25,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -0.3,
+          "Roll": 0.0,
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "External": false,
+          "DrawDebugPoints": false,
+          "DrawSensor": false
+        }
+      }
+    },
+    "ShadowDrone2": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0,
+      "Sensors": {
+        "ShadowLidar": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "Range": 30.0,
+          "MeasurementsPerCycle": 360,
+          "RotationsPerSecond": 10,
+          "UpdateFrequency": 10,
+          "HorizontalFOVStart": 0,
+          "HorizontalFOVEnd": 360,
+          "VerticalFOVUpper": 15,
+          "VerticalFOVLower": -25,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -0.3,
+          "Roll": 0.0,
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "External": false,
+          "DrawDebugPoints": false,
+          "DrawSensor": false
+        }
+      }
+    },
+    "ShadowDrone3": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 0.0,
+      "Y": 3.0,
+      "Z": 0.0,
+      "Sensors": {
+        "ShadowLidar": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "Range": 30.0,
+          "MeasurementsPerCycle": 360,
+          "RotationsPerSecond": 10,
+          "UpdateFrequency": 10,
+          "HorizontalFOVStart": 0,
+          "HorizontalFOVEnd": 360,
+          "VerticalFOVUpper": 15,
+          "VerticalFOVLower": -25,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -0.3,
+          "Roll": 0.0,
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "External": false,
+          "DrawDebugPoints": false,
+          "DrawSensor": false
+        }
+      }
+    }
+  }
+}

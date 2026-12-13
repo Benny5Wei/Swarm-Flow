@@ -1,0 +1,36 @@
+{
+  "scene_id": "citysample",
+  "instruction_class": "F",
+  "instruction": "三角编队起飞，飞到广场圆形树池前方，停止。",
+  "drone_count": 3,
+  "spawn_positions_ned_m": [
+    {
+      "vehicle_name": "Drone1",
+      "x": -80.0,
+      "y": 26.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone2",
+      "x": -78.0,
+      "y": 30.5,
+      "z": 4.5
+    },
+    {
+      "vehicle_name": "Drone3",
+      "x": -70.0,
+      "y": 28.5,
+      "z": 4.5
+    }
+  ],
+  "safety_confirmed": false,
+  "capture": {
+    "third_person_native_resolution": "3840×2160",
+    "fpv_native_resolution": "1920×1080",
+    "min_fps": 30,
+    "retain_raw_frames": false,
+    "review_required": true,
+    "obstacle_avoidance_enabled": true
+  },
+  "spawn_preset_id": "junction_same_center_tree_d3_grid_20261106"
+}

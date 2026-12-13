@@ -1,0 +1,22 @@
+# Host-side shadow validator defaults. This is documentation/configuration only;
+# no ROS node can forward a command to AirSim in Gate B/C.
+max_output_age_s: 0.25
+max_planner_latency_s: 0.25
+max_speed_mps: 3.0
+max_acceleration_mps2: 6.0
+min_inter_uav_separation_m: 1.5
+ned_min_m: [-100.0, -100.0, -30.0]
+ned_max_m: [100.0, 100.0, 5.0]
+
+# Offline full-trajectory audit limits. These apply only to recorded shadow
+# PositionCommand logs and do not authorize command forwarding.
+max_receive_latency_s: 0.25
+max_command_gap_s: 0.05
+max_position_step_m: 0.10
+max_velocity_step_mps: 0.20
+separation_sample_period_s: 0.01
+expected_formation_side_m: 2.5
+terminal_center_tolerance_m: 0.25
+terminal_side_tolerance_m: 0.25
+terminal_speed_max_mps: 0.10
+

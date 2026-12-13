@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "environment": "CitySample 5.8 / Big_City_LVL",
+  "site_id": "CITY_ROAD_INTERSECTION_XM100_Y0",
+  "validated": true,
+  "validation_date": "2026-10-08",
+  "validation_evidence": "system/site_surveys/2026-10-08/ and runs/2026-10-08/M01_citysample_dryrun_0006/",
+  "home_ned_m": [-100.0, 0.0, 0.0],
+  "ground_z_ned_m": 0.0,
+  "safe_flight_height_m": 20.0,
+  "minimum_clear_radius_m": 20.0,
+  "notes": "Validated for M01 after overhead survey and a complete three-vehicle dry run. AirSim reports road-surface contacts at positive local NED z during static placement and landing; those contacts remain in the trajectory but are excluded from airborne-collision QA. The validated flight corridor is z=-20 m, with x from -100 to -89 m and y from -3 to +3 m."
+}

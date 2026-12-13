@@ -1,0 +1,40 @@
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "ApiServerPort": 41451,
+  "LocalHostIp": "127.0.0.1",
+  "Vehicles": {
+    "Drone1": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": -8.0,
+      "Y": -8.0,
+      "Z": -1.0,
+      "Yaw": 0.0
+    },
+    "Drone2": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": -8.0,
+      "Y": 8.0,
+      "Z": -1.0,
+      "Yaw": 0.0
+    },
+    "Drone3": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 8.0,
+      "Y": -8.0,
+      "Z": -1.0,
+      "Yaw": 0.0
+    },
+    "Drone4": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 8.0,
+      "Y": 8.0,
+      "Z": -1.0,
+      "Yaw": 0.0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "project": "Swarm-Formation",
+  "revision": "967a4bdfae949e994691f8ffc87dbb0147cbebb7",
+  "license": "GPL-3.0",
+  "original_files": {
+    "traj_opt/include/optimizer/poly_traj_utils.hpp": "916826a9424f6d45242fad70f4365712957fc525ae48dc7a343a5ceffea9b47e",
+    "traj_opt/include/optimizer/root_finder.hpp": "4794908ec18e8af75a0dd9f1b393561cb5c4a73eb57f78b6566556c460211326",
+    "traj_opt/include/optimizer/lbfgs.hpp": "24f06fd04d816fa126a41725f4fe6ffa454ec5f93a44f3ffdbe1a3a88d00e7ed",
+    "traj_opt/include/optimizer/poly_traj_optimizer.h": "a17b617178158201e1f38c335454da13dd87c34cd76f0abe238f091acf725a66",
+    "swarm_graph/include/swarm_graph/swarm_graph.hpp": "1deb8868b3798a1ca4dcd4b742c3d1c8184fcdfa29a816f0083cf6045d0af952",
+    "swarm_graph/src/swarm_graph.cpp": "ac4a65eb5731aa57cdd68ef280af6998125b2103c7c8037e238b30e4d2325fd9",
+    "traj_opt/src/poly_traj_optimizer.cpp": "7aa86d20d05e1be6f8faa34e060bbbe161fbf183d7ec2155ae47e0b3a13afe5f",
+    "traj_utils/include/traj_utils/plan_container.hpp": "679c3bf28eef2fcdaf1b0e9bfaf724a6452ebe540acf6dd0d13637d86181b445"
+  },
+  "adaptations": [
+    "ROS replaced with explicit native parameters and deterministic peer epoch",
+    "External AStar seed instead of internal ROS AStar frontend",
+    "arbitrary labelled formation slots",
+    "full-horizon obstacle, peer, formation and collision checks",
+    "bounded solver; regenerate accepted iterate; expose LBFGS status",
+    "synchronous bounded peer optimization sweeps; no ROS FSM or traj_server",
+    "actual graph-similarity gradient rather than normalized direction (finite-difference tested)",
+    "smooth speed-weighted labelled tangent/scale coupling with analytic position, velocity and time gradients",
+    "100 LBFGS iterations per vehicle/sweep, five bounded sequential peer sweeps",
+    "preserve nonconverged accepted iterates for independent validation, never report them converged",
+    "test-only objective gradient diagnostic (sweeps=0 returns status 1, not a trajectory)"
+  ]
+}

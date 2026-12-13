@@ -1,0 +1,83 @@
+[
+  {
+    "id": "clock",
+    "label": "OpenSurvey_PlazaClock",
+    "name": "freestanding street clock",
+    "title": "街角立钟",
+    "asset": "/Game/Prop/BLDG/Kit_Prop_Clock/Mesh/SM_BLDG_Prop_Clock_Standing_A01_N1",
+    "xy": [
+      -70000,
+      -20150
+    ],
+    "ground": 73,
+    "view": [
+      -71237,
+      -18913,
+      434
+    ],
+    "aim": [
+      -70000,
+      -20150,
+      866
+    ],
+    "scale": 1.35,
+    "placement_facing_xy": [
+      -71750,
+      -20150
+    ]
+  },
+  {
+    "id": "parasol",
+    "label": "OpenSurvey_Parasol",
+    "name": "plaza parasol",
+    "title": "广场遮阳伞",
+    "asset": "/Game/Prop/Kit_Umbella_StoneTable_A/Mesh/SM_Umbella_A",
+    "xy": [
+      -61250,
+      -19150
+    ],
+    "ground": 70,
+    "view": [
+      -59800,
+      -19185,
+      440
+    ],
+    "aim": [
+      -61250,
+      -19150,
+      389
+    ],
+    "scale": 1.4,
+    "placement_facing_xy": [
+      -62300,
+      -20150
+    ]
+  },
+  {
+    "id": "board",
+    "label": "OpenSurvey_ArrowBoard",
+    "name": "construction arrow board",
+    "title": "施工箭头牌",
+    "asset": "/Game/Prop/FWY/Kit_FWYSign_Construction/Mesh/SM_FWYSignConst_DisplayBoard_A01_N1",
+    "xy": [
+      -78150,
+      -34150
+    ],
+    "ground": 73,
+    "view": [
+      -77249,
+      -35671,
+      437
+    ],
+    "aim": [
+      -78150,
+      -34150,
+      521
+    ],
+    "scale": 1.5,
+    "placement_facing_xy": [
+      -77900,
+      -35900
+    ]
+  }
+]

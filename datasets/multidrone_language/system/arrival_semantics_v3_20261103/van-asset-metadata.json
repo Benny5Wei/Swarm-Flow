@@ -1,0 +1,20 @@
+{
+  "assets": [
+    {
+      "name": "SM_vehVan_vehicle01",
+      "path": "/Game/Vehicle/vehVan_vehicle01/Mesh/SM_vehVan_vehicle01.SM_vehVan_vehicle01",
+      "bounds": "<Struct 'Box' (0x536cdfbab80) {min: {x: -241.915894, y: -110.872208, z: 0.687500}, max: {x: 237.156723, y: 110.872208, z: 185.904572}, is_valid: True}>",
+      "min": [
+        -241.9158935546875,
+        -110.87220764160156,
+        0.6875
+      ],
+      "max": [
+        237.15672302246094,
+        110.87220764160156,
+        185.90457153320312
+      ]
+    }
+  ],
+  "scene_modified": false
+}

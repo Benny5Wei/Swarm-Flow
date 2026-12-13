@@ -1,0 +1,203 @@
+{
+  "origin_ue_cm": [
+    -72172.265625,
+    -38796.578125,
+    599.999755859375
+  ],
+  "spawns": [
+    {
+      "spawn_ned_m": [
+        -118,
+        -6,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.269997596740723,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/2H7J6UY38Q0TFG1CUEZ1GQZKB.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7c002bc300) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.269997596740723,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/2H7J6UY38Q0TFG1CUEZ1GQZKB.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7c002bc300) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    },
+    {
+      "spawn_ned_m": [
+        -118,
+        -3,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    },
+    {
+      "spawn_ned_m": [
+        -118,
+        0,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    },
+    {
+      "spawn_ned_m": [
+        -118,
+        3,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    },
+    {
+      "spawn_ned_m": [
+        -118,
+        6,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.41999755859375,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/BNQM4GFI2H4S918ROP52IOPWV.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7b3c579600) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    },
+    {
+      "spawn_ned_m": [
+        -118,
+        9,
+        4.5
+      ],
+      "hits": [
+        {
+          "complex": false,
+          "hit": true,
+          "ground_z_ned_m": 5.269997596740723,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/EOPEN5IIMVZRJ0F9I4LKANBQD.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7bffd31e00) Class 'FastGeoSurrogateActor'>"
+        },
+        {
+          "complex": true,
+          "hit": true,
+          "ground_z_ned_m": 5.269997596740723,
+          "normal_up": 1.0,
+          "actor": "<Object '/Game/Map/Big_City_LVL/EOPEN5IIMVZRJ0F9I4LKANBQD.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0' (0xb7bffd31e00) Class 'FastGeoSurrogateActor'>"
+        }
+      ]
+    }
+  ],
+  "bounds": [
+    {
+      "actor": "LMHubV1_newsstand",
+      "center_world_ned_m": [
+        -99.00000016245744,
+        -11.000000311927652,
+        3.158445918140933
+      ],
+      "extent_m": [
+        1.040573350318882,
+        1.0405730936733744,
+        2.0417509718518705
+      ]
+    },
+    {
+      "actor": "LMHubV1_bench",
+      "center_world_ned_m": [
+        -101.999999895964,
+        -5.999999975809187,
+        4.49284639036917
+      ],
+      "extent_m": [
+        1.3206230869845603,
+        3.0282978726324656,
+        0.7101936257533749
+      ]
+    },
+    {
+      "actor": "LMHubV1_mailbox",
+      "center_world_ned_m": [
+        -99.00567052161946,
+        2.0028343769269124,
+        4.075661310178405
+      ],
+      "extent_m": [
+        0.6855381840633344,
+        0.7174139009655482,
+        1.1352455856470103
+      ]
+    },
+    {
+      "actor": "LMHubV1_bus_shelter",
+      "center_world_ned_m": [
+        -101.9967022605997,
+        8.000766801271967,
+        3.917459495663643
+      ],
+      "extent_m": [
+        0.8600806860388548,
+        1.932476237750452,
+        1.2790415269136428
+      ]
+    }
+  ],
+  "method": "static visibility traces and UE Actor bounds; advisory only, runtime pawn-channel sweep required",
+  "flight_executed": false
+}

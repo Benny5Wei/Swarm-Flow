@@ -1,0 +1,29 @@
+# Project-owned triangle slot assignment for front-to-back staged startup.
+# Units: ROS world ENU metres, radians, seconds.
+#
+# The upstream FSM releases planner IDs 0 -> 1 -> 2.  In the dedicated
+# +world-ENU-x shadow mission, planner 0 is mapped to the front physical
+# vehicle, planner 1 to the middle vehicle, and planner 2 to the rear vehicle.
+# Assigning slots in the same spatial order avoids crossing an unstarted real
+# vehicle's initial position.  This changes neither the triangle center nor its
+# 2.5 m side length.
+global_goal:
+  swarm_scale: 1.0
+  relative_pos_0: {x:  1.25, y: -0.7216878365, z: 0.0}
+  relative_pos_1: {x:  0.0,  y:  1.4433756730, z: 0.0}
+  relative_pos_2: {x: -1.25, y: -0.7216878365, z: 0.0}
+  relative_pos_3: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_4: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_5: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_6: {x: 0.0, y: 0.0, z: 0.0}
+
+optimization:
+  formation_type: 2
+  weight_obstacle: 50000.0
+  weight_swarm: 50000.0
+  weight_feasibility: 10000.0
+  weight_sqrvariance: 10000.0
+  weight_time: 10000.0
+  weight_formation: 20000.0
+  obstacle_clearance: 0.5
+  swarm_clearance: 1.5

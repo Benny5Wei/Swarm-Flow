@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Swarm Scene Selection",
+  "Description": "Paused scene observation, measured spawn and landmark selection.",
+  "Category": "Simulation",
+  "EnabledByDefault": false,
+  "CanContainContent": false,
+  "Modules": [{"Name": "ManualSceneSelection", "Type": "Runtime", "LoadingPhase": "PostEngineInit"}],
+  "Plugins": [{"Name": "AirSim", "Enabled": true}]
+}

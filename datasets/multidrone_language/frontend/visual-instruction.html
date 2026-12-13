@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGB 视觉指令拆解 · 只读预览</title><link rel="stylesheet" href="/shared/base.css">
+<style>body{max-width:1080px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif}textarea{width:100%;box-sizing:border-box;min-height:32rem;font:14px/1.5 monospace}input,button{font:inherit;padding:.5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;color:#111;padding:1rem}label{display:block;margin-top:1rem}.warning{border-left:4px solid #aa6700;padding:1rem;background:#fff6e5;color:#382900}button:disabled{opacity:.5}#message{white-space:pre-wrap}li{margin:.4rem 0}</style></head>
+<body><a href="/">返回采集控制台 · 同一指令框已支持 RGB 视觉拆解</a><h1>RGB 视觉指令拆解 · 高级 JSON 调试</h1><p>常规操作请在采集主页选择“RGB 视觉指令”；本页仅保留兼容调试入口。</p>
+<p class="warning">只读预览，不启动场景、不飞行、不创建采集样本。模型候选 ≠ 正确识别；子任务图 ≠ 可执行航点。输入仅为既有机载RGB/FPV或当前服务自有暂停场景的机载RGB，不使用深度或第三视角。</p>
+<p id="modelStatus" role="status">检查本地模型文件状态…</p>
+<form id="decomposeForm"><label for="sourceMode">输入来源</label><select id="sourceMode"><option value="replay">既有采集样本回放</option><option value="live">当前自有暂停场景 · 只读RGB快照</option></select><p>实时模式要求场景已由本服务启动且处于暂停状态；本页不会启动场景或飞行。实时取帧需要 operator/admin 权限；历史回放仅需读取权限。</p><label for="episodeId">已有样本 ID（从采集队列或数据集页复制）</label><input id="episodeId" name="episodeId" pattern="UI_[0-9a-f]{16}" required placeholder="UI_0123456789abcdef" size="28">
+<label for="requestJson">指令与公开上下文 JSON</label><p>示例故意不默认参照相机或当前编队；缺失时应要求澄清。F 的实际具名槽位/尺度/参考系/容差/生效窗/变形权限须明确填写，不能拿示例当真实当前状态。</p>
+<textarea id="requestJson" spellcheck="false" aria-label="视觉指令请求 JSON"></textarea>
+<label for="requestFile">导入请求 JSON（不会执行）</label><input type="file" id="requestFile" accept="application/json,.json">
+<p><button type="submit" id="previewButton">仅生成拆解预览</button> <button type="button" id="saveResult" disabled>下载诊断 JSON</button></p></form>
+<div id="message" role="status" aria-live="polite"></div><section id="resultPanel" hidden><h2 id="resultTitle"></h2><ul id="issues"></ul><h3>模型语义提议</h3><pre id="intent"></pre><h3>有条件子任务</h3><ol id="nodes"></ol><details><summary>完整诊断与证据指纹</summary><pre id="rawResult"></pre></details></section>
+<script type="module" src="/visual-instruction.js"></script></body></html>

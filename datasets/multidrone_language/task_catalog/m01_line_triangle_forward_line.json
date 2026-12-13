@@ -1,0 +1,19 @@
+{
+  "task_id": "M01",
+  "title": "一字起飞、三角前飞、回一字落地",
+  "language": "zh-CN",
+  "instruction": "三架无人机一字起飞，变为三角编队，向前飞行8米，再变回一字并落地。",
+  "normalized_instruction": "三架无人机横向一字起飞，转换为三角编队，向前飞行8米，恢复横向一字并落地。",
+  "semantic_plan": {
+    "vehicle_count": 3,
+    "initial_formation": "lateral_line",
+    "line_spacing_m": 3.0,
+    "actions": [
+      {"type": "takeoff", "height_m": 8.0},
+      {"type": "change_formation", "target": "triangle"},
+      {"type": "translate", "direction": "forward", "distance_m": 8.0},
+      {"type": "change_formation", "target": "lateral_line"},
+      {"type": "land", "formation": "lateral_line"}
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "P0 RGB 静态观察 A（工程 pilot，未实采）",
+  "request": {
+    "scene_id": "soulcity",
+    "instruction_class": "A",
+    "instruction": "起飞至3米，在已有视角共同观察 ArUco 标记 ID 0，连续2秒，每机目标框面积至少占图像0.001，目标中心距图像中心的归一化偏差不超过0.4，最后安全降落。",
+    "drone_count": 3,
+    "spawn_positions_ned_m": [
+      {
+        "vehicle_name": "Drone1",
+        "x": 0,
+        "y": 0,
+        "z": -0.3
+      },
+      {
+        "vehicle_name": "Drone2",
+        "x": 0,
+        "y": 3,
+        "z": -0.3
+      },
+      {
+        "vehicle_name": "Drone3",
+        "x": 0,
+        "y": 6,
+        "z": -0.3
+      }
+    ],
+    "safety_confirmed": false,
+    "capture": {
+      "profile": "swarmflow_rgb_visual_v1",
+      "visual": {
+        "mode": "shadow_only",
+        "detector": "aruco-native",
+        "target_id": 0,
+        "instruction": "observe public marker ID 0",
+        "sample_every_n_packets": 1,
+        "min_confidence": 0.5
+      },
+      "obstacle_avoidance_enabled": true
+    },
+    "visual_task": {
+      "schema": "rgb-static-observe-pilot-v1",
+      "target_id": 0,
+      "takeoff_height_m": 3.0,
+      "hold_s": 2.0,
+      "max_sample_gap_s": 0.1,
+      "min_box_area_fraction": 0.001,
+      "max_center_error_fraction": 0.4,
+      "max_image_state_delta_ns": 50000000,
+      "max_fleet_timestamp_spread_ns": 50000000,
+      "min_pair_separation_m": 2.0
+    }
+  }
+}

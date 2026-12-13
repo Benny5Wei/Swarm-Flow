@@ -1,0 +1,5 @@
+[
+  {"case_id":"demo_hold","scene_id":"citysample","drone_count":3,"formation":"column","center_world_ned_m":[0,0,-12],"heading_degrees":0,"template_id":"SFAT-M01-default","parameters":{"duration_s":2}},
+  {"case_id":"demo_expand","scene_id":"citysample","drone_count":3,"formation":"column","center_world_ned_m":[0,0,-12],"heading_degrees":0,"template_id":"SFAT-F01-expand","parameters":{"spacing_m":4}},
+  {"case_id":"demo_switch","scene_id":"citysample","drone_count":3,"formation":"column","center_world_ned_m":[0,0,-12],"heading_degrees":0,"template_id":"SFAT-F02-column-lateral_line","parameters":{"spacing_m":3}}
+]

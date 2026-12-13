@@ -1,0 +1,528 @@
+diff --git a/AirLib/include/api/WorldSimApiBase.hpp b/AirLib/include/api/WorldSimApiBase.hpp
+index ce3c6e1..91adde6 100644
+--- a/AirLib/include/api/WorldSimApiBase.hpp
++++ b/AirLib/include/api/WorldSimApiBase.hpp
+@@ -112,6 +112,11 @@ namespace airlib
+ 
+         virtual std::string getSettingsString() const = 0;
+ 
++        // Versioned, local swept-body sensor. Never queries remote/global routes.
++        virtual std::vector<std::vector<float>> sweepVehicleMotion(const std::vector<Vector3r>& offsets, const std::string& vehicle_name) const
++        { throw std::runtime_error("sweepVehicleMotion v1 is unavailable"); }
++
++
+         virtual bool testLineOfSightBetweenPoints(const msr::airlib::GeoPoint& point1, const msr::airlib::GeoPoint& point2) const = 0;
+         virtual vector<msr::airlib::GeoPoint> getWorldExtents() const = 0;
+ 
+diff --git a/AirLib/include/sensors/lidar/LidarSimpleParams.hpp b/AirLib/include/sensors/lidar/LidarSimpleParams.hpp
+index 4524870..9bdd88d 100755
+--- a/AirLib/include/sensors/lidar/LidarSimpleParams.hpp
++++ b/AirLib/include/sensors/lidar/LidarSimpleParams.hpp
+@@ -23,6 +23,8 @@ namespace airlib
+ 
+         uint number_of_channels = 16;
+         real_T range = 10000.0f / 100; // meters
++        // Opt-in, versioned physics landing probe; ordinary rotating LiDAR is unchanged.
++        bool landing_clearance_grid = false;
+         bool generate_noise = false;			  // Toggle range based noise
+         real_T min_noise_standard_deviation = 0;  // Minimum noise standard deviation
+         real_T noise_distance_scale = 1;		  // Factor to scale noise based on distance
+@@ -63,6 +65,7 @@ namespace airlib
+             const auto& settings_json = settings.settings;
+             number_of_channels = settings_json.getInt("NumberOfChannels", number_of_channels);
+             range = settings_json.getFloat("Range", range);
++            landing_clearance_grid = settings_json.getBool("LandingClearanceGrid", false);
+             measurement_per_cycle = settings_json.getInt("MeasurementsPerCycle", measurement_per_cycle);
+             horizontal_rotation_frequency = settings_json.getInt("RotationsPerSecond", horizontal_rotation_frequency);
+             external_controller = settings_json.getBool("ExternalController", external_controller);
+diff --git a/AirLib/src/api/RpcLibServerBase.cpp b/AirLib/src/api/RpcLibServerBase.cpp
+index e8e81b3..62f3d5e 100755
+--- a/AirLib/src/api/RpcLibServerBase.cpp
++++ b/AirLib/src/api/RpcLibServerBase.cpp
+@@ -240,6 +240,12 @@ namespace airlib
+             return getVehicleSimApi(vehicle_name)->testLineOfSightToPoint(point.to());
+         });
+ 
++        pimpl_->server.bind("simSweepVehicleMotionV1", [&](const std::vector<RpcLibAdaptorsBase::Vector3r>& offsets, const std::string& vehicle_name) {
++            std::vector<Vector3r> converted;
++            for (const auto& offset : offsets) converted.push_back(offset.to());
++            return getWorldSimApi()->sweepVehicleMotion(converted, vehicle_name);
++        });
++
+         pimpl_->server.bind("simTestLineOfSightBetweenPoints", [&](const RpcLibAdaptorsBase::GeoPoint& point1, const RpcLibAdaptorsBase::GeoPoint& point2) -> bool {
+             return getWorldSimApi()->testLineOfSightBetweenPoints(point1.to(), point2.to());
+         });
+diff --git a/Unreal/Plugins/AirSim/Source/AirBlueprintLib.cpp b/Unreal/Plugins/AirSim/Source/AirBlueprintLib.cpp
+index 89346e6..2eb895b 100644
+--- a/Unreal/Plugins/AirSim/Source/AirBlueprintLib.cpp
++++ b/Unreal/Plugins/AirSim/Source/AirBlueprintLib.cpp
+@@ -660,65 +660,69 @@ std::vector<std::pair<std::string, std::string>> UAirBlueprintLib::ListMatchingA
+ std::vector<std::string> UAirBlueprintLib::ListMatchingActors(const UObject *context, const std::string& name_regex)
+ {
+     std::vector<std::string> results;
+-    auto world = context->GetWorld();
++    if (!IsValid(context))
++        return results;
++
++    UWorld* world = context->GetWorld();
++    if (!IsValid(world))
++        return results;
++
+     std::regex compiledRegex(name_regex, std::regex::optimize);
+     for (TActorIterator<AActor> actorIterator(world); actorIterator; ++actorIterator)
+     {
+-        AActor *actor = *actorIterator;
+-		TArray<UMeshComponent*> paintable_components;
+-		actor->GetComponents<UMeshComponent>(paintable_components);
+-		int index = 0;
+-		for (auto component : paintable_components)
+-		{
+-			FString mesh_name;
+-			if (paintable_components.Num() == 1) {
+-				if (UStaticMeshComponent* staticmesh_component = Cast<UStaticMeshComponent>(component)) {
+-					if (actor->GetParentActor()) {
+-						mesh_name = staticmesh_component->GetStaticMesh()->GetName();
+-						mesh_name.Append("_");
+-						mesh_name.Append(FString::FromInt(0));
+-						mesh_name.Append("_");
+-						if (actor->GetRootComponent()->GetAttachParent()) {
+-							mesh_name.Append(actor->GetRootComponent()->GetAttachParent()->GetName());
+-							mesh_name.Append("_");
+-						}
+-						mesh_name.Append(actor->GetParentActor()->GetName());
+-					}
+-					else {
+-						mesh_name = actor->GetName();
+-					}
+-				}
+-				if (USkinnedMeshComponent*  skinnedmesh_component = Cast<USkinnedMeshComponent>(component)) {
+-					mesh_name = actor->GetName();
+-				}
+-			}
+-			else {
+-				if (UStaticMeshComponent* staticmesh_component = Cast<UStaticMeshComponent>(component)) {
+-					mesh_name = staticmesh_component->GetStaticMesh()->GetName();
+-					mesh_name.Append("_");
+-					mesh_name.Append(FString::FromInt(index));
+-					mesh_name.Append("_");
+-					if (actor->GetParentActor()) {
+-						if (actor->GetRootComponent()->GetAttachParent()) {
+-							mesh_name.Append(actor->GetRootComponent()->GetAttachParent()->GetName());
+-							mesh_name.Append("_");
+-						}
+-						mesh_name.Append(actor->GetParentActor()->GetName());
+-					}
+-					else {
+-						mesh_name.Append(actor->GetName());
+-					}
+-				}
+-				if (USkinnedMeshComponent*  skinnedmesh_component = Cast<USkinnedMeshComponent>(component)) {
+-					mesh_name = actor->GetName();
+-				}
+-				index++;
+-			}
+-			auto name = std::string(TCHAR_TO_UTF8(*mesh_name));
+-			bool match = std::regex_match(name, compiledRegex);
+-			if (match)
+-				results.push_back(name);
+-		}
++        AActor* actor = *actorIterator;
++        if (!IsValid(actor))
++            continue;
++
++        TArray<UMeshComponent*> paintable_components;
++        actor->GetComponents<UMeshComponent>(paintable_components);
++        int index = 0;
++        for (UMeshComponent* component : paintable_components)
++        {
++            const int component_index = index++;
++            if (!IsValid(component))
++                continue;
++
++            FString mesh_name;
++            if (UStaticMeshComponent* staticmesh_component = Cast<UStaticMeshComponent>(component))
++            {
++                UStaticMesh* static_mesh = staticmesh_component->GetStaticMesh();
++                if (!IsValid(static_mesh))
++                    continue;
++
++                AActor* parent_actor = actor->GetParentActor();
++                USceneComponent* root_component = actor->GetRootComponent();
++                USceneComponent* attach_parent = IsValid(root_component) ? root_component->GetAttachParent() : nullptr;
++
++                if (paintable_components.Num() == 1 && !IsValid(parent_actor))
++                {
++                    mesh_name = actor->GetName();
++                }
++                else
++                {
++                    mesh_name = static_mesh->GetName();
++                    mesh_name.Append("_");
++                    mesh_name.Append(FString::FromInt(component_index));
++                    mesh_name.Append("_");
++                    if (IsValid(attach_parent))
++                    {
++                        mesh_name.Append(attach_parent->GetName());
++                        mesh_name.Append("_");
++                    }
++                    mesh_name.Append(IsValid(parent_actor) ? parent_actor->GetName() : actor->GetName());
++                }
++            }
++            else if (Cast<USkinnedMeshComponent>(component))
++            {
++                mesh_name = actor->GetName();
++            }
++
++            if (mesh_name.IsEmpty())
++                continue;
++            auto name = std::string(TCHAR_TO_UTF8(*mesh_name));
++            if (std::regex_match(name, compiledRegex))
++                results.push_back(name);
++        }
+     }
+     return results;
+ }
+diff --git a/Unreal/Plugins/AirSim/Source/SimMode/SimModeBase.cpp b/Unreal/Plugins/AirSim/Source/SimMode/SimModeBase.cpp
+index 2dea003..e1be10e 100755
+--- a/Unreal/Plugins/AirSim/Source/SimMode/SimModeBase.cpp
++++ b/Unreal/Plugins/AirSim/Source/SimMode/SimModeBase.cpp
+@@ -7,6 +7,7 @@
+ #include "Kismet/GameplayStatics.h"
+ #include "Misc/OutputDeviceNull.h"
+ #include "Engine/World.h"
++#include "Components/DirectionalLightComponent.h"
+ #include "Kismet/BlueprintFunctionLibrary.h"
+ #include "Misc/FileHelper.h"
+ #include <memory>
+@@ -1415,9 +1416,27 @@ void ASimModeBase::initializeTimeOfDay()
+ 
+         UObject* sun_obj = sun_prop->GetObjectPropertyValue_InContainer(sky_sphere_);
+         sun_ = Cast<ADirectionalLight>(sun_obj);
+-        if (sun_)
+-            default_sun_rotation_ = sun_->GetActorRotation();
+     }
++
++    // UE5 scenes such as City Sample use SkyAtmosphere without BP_Sky_Sphere.
++    // In that case, drive the primary atmosphere directional light directly.
++    if (!sun_) {
++        TArray<AActor*> directional_lights;
++        UGameplayStatics::GetAllActorsOfClass(this->GetWorld(), ADirectionalLight::StaticClass(), directional_lights);
++        for (AActor* actor : directional_lights) {
++            auto* candidate = Cast<ADirectionalLight>(actor);
++            auto* component = candidate ? Cast<UDirectionalLightComponent>(candidate->GetLightComponent()) : nullptr;
++            if (component && component->bAtmosphereSunLight && component->AtmosphereSunLightIndex == 0) {
++                sun_ = candidate;
++                break;
++            }
++        }
++        if (!sun_ && directional_lights.Num() > 0)
++            sun_ = Cast<ADirectionalLight>(directional_lights[0]);
++    }
++
++    if (sun_)
++        default_sun_rotation_ = sun_->GetActorRotation();
+ }
+ 
+ void ASimModeBase::setTimeOfDay(bool is_enabled, const std::string& start_datetime, bool is_start_datetime_dst,
+@@ -1428,7 +1447,7 @@ void ASimModeBase::setTimeOfDay(bool is_enabled, const std::string& start_dateti
+     if (is_enabled) {
+ 
+         if (!sun_) {
+-            UAirBlueprintLib::LogMessage(TEXT("BP_Sky_Sphere was not found. "),
++            UAirBlueprintLib::LogMessage(TEXT("No controllable directional sunlight was found. "),
+                                          TEXT("TimeOfDay settings would be ignored."),
+                                          LogDebugLevel::Failure);
+         }
+@@ -1561,7 +1580,7 @@ void ASimModeBase::advanceTimeOfDay()
+ {
+     const auto& settings = getSettings();
+ 
+-    if (tod_enabled_ && sky_sphere_ && sun_ && tod_move_sun_) {
++    if (tod_enabled_ && sun_ && tod_move_sun_) {
+         auto secs = ClockFactory::get()->elapsedSince(tod_last_update_);
+         if (secs > tod_update_interval_secs_) {
+             tod_last_update_ = ClockFactory::get()->nowNanos();
+@@ -1580,12 +1599,14 @@ void ASimModeBase::advanceTimeOfDay()
+ 
+ void ASimModeBase::setSunRotation(FRotator rotation)
+ {
+-    if (sun_ && sky_sphere_) {
++    if (sun_) {
+         UAirBlueprintLib::RunCommandOnGameThread([this, rotation]() {
+             sun_->SetActorRotation(rotation);
+ 
+-            FOutputDeviceNull ar;
+-            sky_sphere_->CallFunctionByNameWithArguments(TEXT("UpdateSunDirection"), ar, NULL, true);
++            if (sky_sphere_) {
++                FOutputDeviceNull ar;
++                sky_sphere_->CallFunctionByNameWithArguments(TEXT("UpdateSunDirection"), ar, NULL, true);
++            }
+         },
+                                                  true /*wait*/);
+     }
+diff --git a/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.cpp b/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.cpp
+index f86fe85..ae62327 100644
+--- a/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.cpp
++++ b/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.cpp
+@@ -2,6 +2,8 @@
+ #include "physics/FastPhysicsEngine.hpp"
+ #include "physics/ExternalPhysicsEngine.hpp"
+ #include <exception>
++#include <cmath>
++#include <stdexcept>
+ #include "AirBlueprintLib.h"
+ 
+ void ASimModeWorldBase::BeginPlay()
+@@ -100,21 +102,33 @@ void ASimModeWorldBase::pause(bool is_paused)
+ 
+ void ASimModeWorldBase::continueForTime(double seconds)
+ {
+-    int64 start_frame_number = UKismetSystemLibrary::GetFrameCount();
+-    if (physics_world_->isPaused()) {
+-        physics_world_->pause(false);
++    if (!std::isfinite(seconds) || seconds <= 0)
++        throw std::invalid_argument("continueForTime requires a finite positive duration");
++    UAirBlueprintLib::RunCommandOnGameThread([this]() {
+         UGameplayStatics::SetGamePaused(this->GetWorld(), false);
+-    }
+-
++    }, true);
+     physics_world_->continueForTime(seconds);
+-    while (!physics_world_->isPaused()) {
+-        continue;
+-    }
+-    // wait if no new frame is renderd
+-    while (start_frame_number == UKismetSystemLibrary::GetFrameCount()) {
+-        continue;
+-    }
+-    UGameplayStatics::SetGamePaused(this->GetWorld(), true);
++    const double deadline = FPlatformTime::Seconds() + FMath::Max(30.0, seconds * 20.0 + 30.0);
++    auto wait = [&]() {
++        if (FPlatformTime::Seconds() > deadline) {
++            physics_world_->pause(true);
++            UAirBlueprintLib::RunCommandOnGameThread([this]() {
++                UGameplayStatics::SetGamePaused(this->GetWorld(), true);
++            }, true);
++            throw std::runtime_error("timed out waiting for completed physics/render synchronization");
++        }
++        FPlatformProcess::Sleep(0.001f);
++    };
++    while (!physics_world_->isPaused()) wait();
++    // Two completed ticks while physics is paused: the first applies the final
++    // physical pose to the actor; the second feeds any new swept collision back
++    // to the physics body. Merely observing GFrameNumber can pause BEFORE Tick,
++    // leaving the actor stuck at the floor while estimated physics keeps falling.
++    const uint64_t completed = completed_render_ticks_.load(std::memory_order_acquire);
++    while (completed_render_ticks_.load(std::memory_order_acquire) - completed < 2) wait();
++    UAirBlueprintLib::RunCommandOnGameThread([this]() {
++        UGameplayStatics::SetGamePaused(this->GetWorld(), true);
++    }, true);
+ }
+ 
+ void ASimModeWorldBase::continueForFrames(uint32_t frames)
+@@ -167,6 +181,7 @@ void ASimModeWorldBase::Tick(float DeltaSeconds)
+         api->updateRendering(DeltaSeconds);
+ 
+     Super::Tick(DeltaSeconds);
++    completed_render_ticks_.fetch_add(1, std::memory_order_release);
+ }
+ 
+ void ASimModeWorldBase::reset()
+diff --git a/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.h b/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.h
+index c9e21ad..9f53546 100644
+--- a/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.h
++++ b/Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.h
+@@ -2,6 +2,7 @@
+ 
+ #include "CoreMinimal.h"
+ #include <memory>
++#include <atomic>
+ #include <vector>
+ #include "Kismet/KismetSystemLibrary.h"
+ #include "api/VehicleSimApiBase.hpp"
+@@ -62,6 +63,9 @@ private:
+ private:
+     std::unique_ptr<msr::airlib::PhysicsWorld> physics_world_;
+     PhysicsEngineBase* physics_engine_;
++    // Frame count advances before actor Tick. A paused-step RPC must instead
++    // fence completed actor/physics synchronization, including collision feedback.
++    std::atomic<uint64_t> completed_render_ticks_{0};
+ 
+     /*
+     300Hz seems to be minimum for non-aggressive flights
+diff --git a/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp b/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
+index 063606b..7908a62 100755
+--- a/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
++++ b/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
+@@ -8,6 +8,7 @@
+ #include "NedTransform.h"
+ #include "DrawDebugHelpers.h"
+ #include "Engine/Engine.h"
++#include "Components/PrimitiveComponent.h"
+ #include <random>
+ 
+ // ctor
+@@ -106,6 +107,59 @@ bool UnrealLidarSensor::getPointCloud(const msr::airlib::Pose& lidar_pose, const
+ 
+ 	bool refresh = false;
+ 	msr::airlib::LidarSimpleParams params = getParams();
++	// This is a clearance sensor, NOT a visual/rotating LiDAR scan. The wire
++	// format is deliberately versioned: 9x9 candidate CENTERS in local NED,
++	// and the first support height found by a swept 0.8 m body envelope.
++	// Unknown/old plugins must be rejected by the collector, never treated clear.
++	if (params.landing_clearance_grid) {
++		constexpr int side = 9;
++		constexpr float radius_cm = 80.0f;
++		point_cloud_final.assign(side * side * 3, 0);
++		groundtruth_final.assign(side * side, "landing_grid_v1:miss");
++		const Vector3r center = vehicle_pose.position;
++		const FVector start = ned_transform_->fromLocalNed(center);
++		const UPrimitiveComponent* body = Cast<UPrimitiveComponent>(actor_->GetRootComponent());
++		const ECollisionChannel channel = body ? body->GetCollisionObjectType() : ECC_Pawn;
++		auto sweep = [&](const FVector& from, const FVector& to, FHitResult& nearest) {
++			bool found = false;
++			for (bool complex : {false, true}) {
++				FCollisionQueryParams query;
++				query.AddIgnoredActor(actor_); // Other drones remain obstacles.
++				query.bTraceComplex = complex;
++				query.bFindInitialOverlaps = true;
++				FHitResult hit(ForceInit);
++				if (actor_->GetWorld()->SweepSingleByChannel(hit, from, to, FQuat::Identity,
++					channel, FCollisionShape::MakeSphere(radius_cm), query)) {
++					if (!found || hit.Time < nearest.Time) nearest = hit;
++					found = true;
++				}
++			}
++			return found;
++		};
++		for (int ix = 0; ix < side; ++ix) {
++			for (int iy = 0; iy < side; ++iy) {
++				const int index = ix * side + iy;
++				Vector3r site(center.x() + ix - 4, center.y() + iy - 4, center.z());
++				const FVector above = ned_transform_->fromLocalNed(site);
++				Vector3r below = site + Vector3r(0, 0, params.range);
++				FHitResult transit(ForceInit), support(ForceInit);
++				std::string label = "landing_grid_v1:miss";
++				if (sweep(start, above, transit)) {
++					label = "landing_grid_v1:path_blocked";
++				}
++				else if (sweep(above, ned_transform_->fromLocalNed(below), support)) {
++					below.z() = ned_transform_->toLocalNed(support.ImpactPoint).z();
++					label = (!support.bStartPenetrating && support.ImpactNormal.Z >= 0.98f)
++						? "landing_grid_v1:flat" : "landing_grid_v1:blocked";
++				}
++				point_cloud_final[index * 3] = site.x();
++				point_cloud_final[index * 3 + 1] = site.y();
++				point_cloud_final[index * 3 + 2] = below.z();
++				groundtruth_final[index] = label;
++			}
++		}
++		return true;
++	}
+ 	const auto number_of_lasers = params.number_of_channels;
+ 	uint32 total_points = number_of_lasers * params.measurement_per_cycle;
+ 
+diff --git a/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp b/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
+index fed6484..5218095 100644
+--- a/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
++++ b/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
+@@ -106,7 +106,10 @@ std::string WorldSimApi::spawnObject(const std::string& object_name, const std::
+ 
+     UAirBlueprintLib::RunCommandOnGameThread([this, load_asset, &final_object_name, &spawned_object, &actor_transform, &scale, &physics_enabled, &is_blueprint]() {
+         // Ensure new non-matching name for the object
+-        std::vector<std::string> matching_names = UAirBlueprintLib::ListMatchingActors(simmode_, ".*" + final_object_name + ".*");
++        // Spawn uniqueness is based on actor names.  The mesh-aware enumerator
++        // walks every streamed mesh component and can observe components before
++        // their UStaticMesh is assigned during World Partition loading.
++        std::vector<std::string> matching_names = UAirBlueprintLib::ListMatchingActorsOriginal(simmode_, ".*" + final_object_name + ".*");
+         if (matching_names.size() > 0) {
+             int greatest_num{ 0 };
+             for (const auto& match : matching_names) {
+@@ -1157,3 +1160,75 @@ std::vector<msr::airlib::DetectionInfo> WorldSimApi::getDetections(ImageCaptureB
+ 
+     return result;
+ }
++
++// Each row: version, hit(0=clear,1=geometry,2=configured peer), impact local NED xyz,
++// normal NED xyz, fraction, initial overlap, actual actor local NED xyz. Only the real pawn's current
++// location may be the start; range/count/radius cannot be bypassed by callers.
++std::vector<std::vector<float>> WorldSimApi::sweepVehicleMotion(
++    const std::vector<Vector3r>& offsets, const std::string& vehicle_name) const
++{
++    if (offsets.empty() || offsets.size() > 32)
++        throw std::invalid_argument("motion sweep requires 1..32 local offsets");
++    for (const auto& offset : offsets)
++        if (!offset.allFinite() || offset.norm() > 12.0f)
++            throw std::invalid_argument("motion sweep range is limited to 12 metres");
++    std::vector<std::vector<float>> result;
++    UAirBlueprintLib::RunCommandOnGameThread([&]() {
++        auto* vehicle = simmode_->getVehicleSimApi(vehicle_name);
++        if (!vehicle || !vehicle->getPawn()) return;
++        APawn* actor = vehicle->getPawn();
++        const auto& transform = vehicle->getNedTransform();
++        const FVector start = actor->GetActorLocation();
++        const Vector3r local = transform.toLocalNed(start);
++        const float units = UAirBlueprintLib::GetWorldToMetersScale(actor);
++        const UPrimitiveComponent* body = Cast<UPrimitiveComponent>(actor->GetRootComponent());
++        const ECollisionChannel channel = body ? body->GetCollisionObjectType() : ECC_Pawn;
++        // Only configured drones are coordinated by the collection controller.
++        // Traffic/other pawns MUST remain ordinary collision geometry.
++        TArray<AActor*> peers;
++        for (const auto& name : simmode_->getApiProvider()->getVehicleSimApis().keys()) {
++            auto* peer = simmode_->getVehicleSimApi(name);
++            if (peer && peer->getPawn() && peer->getPawn() != actor)
++                peers.AddUnique(peer->getPawn());
++        }
++        for (const auto& offset : offsets) {
++            const FVector end = transform.fromLocalNed(local + offset);
++            auto sweep = [&](bool geometry_only, FHitResult& nearest) {
++                bool found = false;
++                for (bool complex : {false, true}) {
++                    FCollisionQueryParams query;
++                    query.AddIgnoredActor(actor);
++                    if (geometry_only) query.AddIgnoredActors(peers);
++                    query.bTraceComplex = complex;
++                    query.bFindInitialOverlaps = true;
++                    FHitResult hit(ForceInit);
++                    if (actor->GetWorld()->SweepSingleByChannel(hit, start, end, FQuat::Identity,
++                            channel, FCollisionShape::MakeSphere(1.0f * units), query)) {
++                        if (!found || hit.Time < nearest.Time) nearest = hit;
++                        found = true;
++                    }
++                }
++                return found;
++            };
++            FHitResult nearest(ForceInit);
++            bool found = sweep(false, nearest);
++            if (found && peers.Contains(nearest.GetActor())) {
++                // A co-moving peer can occlude a wall in a single-hit sweep.
++                // Always inspect geometry behind peers before returning kind=2.
++                FHitResult geometry(ForceInit);
++                if (sweep(true, geometry)) nearest = geometry;
++            }
++            const Vector3r point = found ? transform.toLocalNed(nearest.ImpactPoint) : local + offset;
++            FVector normal = found ? nearest.ImpactNormal : FVector::ZeroVector;
++            // Same unrotated NED axes used by fromLocalNed/toLocalNed.
++            Vector3r normal_ned = transform.toLocalNed(start + normal * units) - local;
++            const float kind = found ? (peers.Contains(nearest.GetActor()) ? 2.0f : 1.0f) : 0.0f;
++            result.push_back({1.0f, kind, point.x(), point.y(), point.z(),
++                normal_ned.x(), normal_ned.y(), normal_ned.z(),
++                found ? nearest.Time : 1.0f, found && nearest.bStartPenetrating ? 1.0f : 0.0f,
++                local.x(), local.y(), local.z()});
++        }
++    }, true);
++    if (result.size() != offsets.size()) throw std::invalid_argument("unknown motion-sweep vehicle");
++    return result;
++}
+diff --git a/Unreal/Plugins/AirSim/Source/WorldSimApi.h b/Unreal/Plugins/AirSim/Source/WorldSimApi.h
+index 44193b8..03774eb 100644
+--- a/Unreal/Plugins/AirSim/Source/WorldSimApi.h
++++ b/Unreal/Plugins/AirSim/Source/WorldSimApi.h
+@@ -107,6 +107,7 @@ public:
+     virtual std::vector<std::string> listVehicles() const override;
+ 
+     virtual std::string getSettingsString() const override;
++    virtual std::vector<std::vector<float>> sweepVehicleMotion(const std::vector<Vector3r>& offsets, const std::string& vehicle_name) const override;
+ 
+     virtual bool testLineOfSightBetweenPoints(const msr::airlib::GeoPoint& point1, const msr::airlib::GeoPoint& point2) const override;
+     virtual std::vector<msr::airlib::GeoPoint> getWorldExtents() const override;

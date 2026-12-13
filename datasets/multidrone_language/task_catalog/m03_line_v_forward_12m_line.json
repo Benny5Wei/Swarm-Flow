@@ -1,0 +1,21 @@
+{
+  "task_id": "M03",
+  "title": "一字起飞、变V字前飞、恢复一字落地",
+  "language": "zh-CN",
+  "instruction": "三架无人机横向一字起飞，变为V字编队向前飞行12米，再恢复横向一字并落地。",
+  "normalized_instruction": "三架无人机以3米横向间距一字起飞，Drone2向前3米形成V字编队，整体向前飞行12米，恢复横向一字队形后落地。",
+  "semantic_plan": {
+    "vehicle_count": 3,
+    "initial_formation": "lateral_line",
+    "transition_formation": "v_formation",
+    "line_spacing_m": 3.0,
+    "apex_lead_m": 3.0,
+    "actions": [
+      {"type": "takeoff", "height_policy": "site_safe_flight_height"},
+      {"type": "change_formation", "from": "lateral_line", "to": "v_formation", "apex_vehicle": "Drone2"},
+      {"type": "translate", "formation": "v_formation", "direction": "forward", "distance_m": 12.0},
+      {"type": "change_formation", "from": "v_formation", "to": "lateral_line"},
+      {"type": "land", "formation": "lateral_line", "location": "current_forward_position"}
+    ]
+  }
+}

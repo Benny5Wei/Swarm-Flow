@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Junction_WhiteTruck",
+    "body": "SM_JunctionTractor",
+    "paint": [
+      0.8799999952316284,
+      0.8799999952316284,
+      0.8799999952316284
+    ],
+    "position_ue_cm": [
+      -76644.1147522268,
+      -21642.003343153643,
+      69.83547973632812
+    ],
+    "actor_package": "/Game/__ExternalActors__/Map/Big_City_LVL/8S/TK/UK8NBOINDFEK8FBO30U20",
+    "trailer": "SM_JunctionBoxTrailer",
+    "road_center_xy_cm": [
+      -77015.0000008089,
+      -21830.999998412615
+    ],
+    "overall_length_m": 15.156219329833984
+  },
+  {
+    "label": "Junction_RedSedan",
+    "body": "SM_JunctionSedanBody",
+    "paint": [
+      0.7799999713897705,
+      0.00800000037997961,
+      0.012000000104308128
+    ],
+    "position_ue_cm": [
+      -69397.0,
+      -17949.0,
+      69.69244384765625
+    ],
+    "actor_package": "/Game/__ExternalActors__/Map/Big_City_LVL/9M/EY/B0IYSU35ULVQL3WLKBJG1"
+  }
+]

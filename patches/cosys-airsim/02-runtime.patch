@@ -1,0 +1,172 @@
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp b/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp
+index 86cf031..3c4180c 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp
+@@ -15,6 +15,37 @@
+ #include <memory>
+ #include "vehicles/multirotor/api/MultirotorRpcLibServer.hpp"
+ #include "common/SteppableClock.hpp"
++#include "WorldSimApi.h"
++#ifndef AIRLIB_NO_RPC
++// UE's check macro conflicts with msgpack templates; restore the real UE macro.
++#pragma push_macro("check")
++#undef check
++#include "rpc/server.h"
++#include "api/RpcLibAdaptorsBase.hpp"
++#pragma pop_macro("check")
++
++namespace {
++class CollectionRpcLibServer final : public msr::airlib::MultirotorRpcLibServer
++{
++public:
++    CollectionRpcLibServer(msr::airlib::ApiProvider* provider, std::string address, uint16_t port,
++                           WorldSimApi* world)
++        : msr::airlib::MultirotorRpcLibServer(provider, address, port)
++    {
++        using Adaptors = msr::airlib_rpclib::RpcLibAdaptorsBase;
++        auto* server = static_cast<rpc::server*>(getServer());
++        server->bind("simGetCollectionCaptureCapabilities", []() {
++            return std::map<std::string, int>{{"protocol", 1}, {"maximum_cameras", 11}, {"paused_only", 1}};
++        });
++        server->bind("simGetCollectionImages", [world](const std::vector<Adaptors::ImageRequest>& requests,
++                                                     const std::vector<std::string>& vehicles) {
++            return Adaptors::ImageResponse::from(world->getCollectionImages(Adaptors::ImageRequest::to(requests), vehicles));
++        });
++    }
++};
++}
++#endif
++
+ 
+ void ASimModeWorldMultiRotor::BeginPlay()
+ {
+@@ -82,8 +113,9 @@ std::unique_ptr<msr::airlib::ApiServerBase> ASimModeWorldMultiRotor::createApiSe
+ #ifdef AIRLIB_NO_RPC
+     return ASimModeBase::createApiServer();
+ #else
+-    return std::unique_ptr<msr::airlib::ApiServerBase>(new msr::airlib::MultirotorRpcLibServer(
+-        getApiProvider(), getSettings().api_server_address, getSettings().api_port));
++    return std::unique_ptr<msr::airlib::ApiServerBase>(new CollectionRpcLibServer(
++        getApiProvider(), getSettings().api_server_address, getSettings().api_port,
++        static_cast<WorldSimApi*>(getApiProvider()->getWorldSimApi())));
+ #endif
+ }
+ 
+diff --git a/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp b/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
+index 5218095..c3c049f 100644
+--- a/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
++++ b/Unreal/Plugins/AirSim/Source/WorldSimApi.cpp
+@@ -986,6 +986,7 @@ std::vector<float> WorldSimApi::getDistortionParams(const CameraDetails& camera_
+ std::vector<WorldSimApi::ImageCaptureBase::ImageResponse> WorldSimApi::getImages(
+     const std::vector<ImageCaptureBase::ImageRequest>& requests, const std::string& vehicle_name) const
+ {
++    std::lock_guard<std::mutex> guard(image_capture_mutex_);
+     std::vector<ImageCaptureBase::ImageResponse> responses;
+ 
+     const UnrealImageCapture* camera = simmode_->getImageCapture(vehicle_name);
+@@ -994,6 +995,71 @@ std::vector<WorldSimApi::ImageCaptureBase::ImageResponse> WorldSimApi::getImages
+     return responses;
+ }
+ 
++std::vector<WorldSimApi::ImageCaptureBase::ImageResponse> WorldSimApi::getCollectionImages(
++    const std::vector<ImageCaptureBase::ImageRequest>& requests,
++    const std::vector<std::string>& vehicles) const
++{
++    // Serialize with legacy image RPCs too: RenderRequest touches shared viewport
++    // callbacks. Caller-side concurrent simGetImages is explicitly NOT required.
++    std::lock_guard<std::mutex> guard(image_capture_mutex_);
++    if (requests.empty() || requests.size() > 11 || requests.size() != vehicles.size())
++        throw std::invalid_argument("collection batch requires 1..11 camera/vehicle pairs");
++    if (!isPaused())
++        throw std::invalid_argument("collection batch requires paused simulation");
++
++    std::set<std::pair<std::string, std::string>> unique;
++    for (size_t i = 0; i < requests.size(); ++i) {
++        if (vehicles[i].empty() || requests[i].camera_name.empty() ||
++            requests[i].image_type != ImageCaptureBase::ImageType::Scene ||
++            requests[i].pixels_as_float || requests[i].compress ||
++            !unique.emplace(vehicles[i], requests[i].camera_name).second)
++            throw std::invalid_argument("collection batch accepts unique native RGB Scene cameras only");
++    }
++
++    common_utils::UniqueValueMap<std::string, APIPCamera*> cameras;
++    auto aliased = requests;
++    std::string error;
++    UAirBlueprintLib::RunCommandOnGameThread([this, &requests, &vehicles, &cameras, &aliased, &error]() {
++        // All UObject lookup/visibility mutation stays on the game thread.
++        // Resolve ALL cameras before enabling any; invalid input has no capture.
++        try {
++            std::vector<APIPCamera*> resolved;
++            for (size_t i = 0; i < requests.size(); ++i) {
++                // Legacy getCamera dereferences the vehicle API; reject absent vehicles first.
++                if (!simmode_->getVehicleSimApi(vehicles[i]))
++                    throw std::invalid_argument("collection vehicle is absent");
++                auto* camera = const_cast<APIPCamera*>(simmode_->getCamera(CameraDetails(requests[i].camera_name, vehicles[i])));
++                if (!IsValid(camera))
++                    throw std::invalid_argument("collection camera is absent");
++                resolved.push_back(camera);
++            }
++            for (size_t i = 0; i < requests.size(); ++i) {
++                auto* camera = resolved[i];
++                if (!camera->getCameraTypeEnabled(requests[i].image_type, requests[i].annotation_name))
++                    camera->setCameraTypeEnabled(requests[i].image_type, true, requests[i].annotation_name);
++                aliased[i].camera_name = "collection_" + std::to_string(i);
++                cameras.insert_or_assign(aliased[i].camera_name, camera);
++            }
++        }
++        catch (const std::exception& e) {
++            error = e.what();
++        }
++    }, true);
++    if (!error.empty())
++        throw std::invalid_argument(error);
++
++    // Borrow original camera objects, not proxy cameras or rewritten vehicle poses.
++    // Existing native render/readback path executes one combined request.
++    UnrealImageCapture capture(&cameras);
++    std::vector<ImageCaptureBase::ImageResponse> responses;
++    capture.getImages(aliased, responses);
++    if (responses.size() != requests.size())
++        throw std::runtime_error("collection batch response count mismatch");
++    for (size_t i = 0; i < responses.size(); ++i)
++        responses[i].camera_name = requests[i].camera_name;
++    return responses;
++}
++
+ std::vector<uint8_t> WorldSimApi::getImage(ImageCaptureBase::ImageType image_type, const CameraDetails& camera_details, const std::string& annotation_name) const
+ {
+     std::vector<ImageCaptureBase::ImageRequest> request{
+diff --git a/Unreal/Plugins/AirSim/Source/WorldSimApi.h b/Unreal/Plugins/AirSim/Source/WorldSimApi.h
+index 03774eb..7e8450f 100644
+--- a/Unreal/Plugins/AirSim/Source/WorldSimApi.h
++++ b/Unreal/Plugins/AirSim/Source/WorldSimApi.h
+@@ -10,6 +10,7 @@
+ #include "Runtime/Engine/Classes/Engine/StaticMesh.h"
+ #include <string>
+ #include <utility>
++#include <mutex>
+ 
+ class WorldSimApi : public msr::airlib::WorldSimApiBase
+ {
+@@ -26,6 +27,13 @@ public:
+     WorldSimApi(ASimModeBase* simmode);
+     virtual ~WorldSimApi() = default;
+ 
++    // Collection extension, deliberately NOT a new AirLib virtual/ABI entry.
++    // Original vehicle cameras, one render request, bounded and paused-only.
++    std::vector<ImageCaptureBase::ImageResponse> getCollectionImages(
++        const std::vector<ImageCaptureBase::ImageRequest>& requests,
++        const std::vector<std::string>& vehicles) const;
++
++
+     virtual bool loadLevel(const std::string& level_name) override;
+ 
+     virtual std::string spawnObject(const std::string& object_name, const std::string& load_name, const WorldSimApi::Pose& pose, const WorldSimApi::Vector3r& scale, bool physics_enabled, bool is_blueprint) override;
+@@ -152,6 +160,7 @@ private:
+     void spawnPlayer();
+ 
+ private:
++    mutable std::mutex image_capture_mutex_;
+     ASimModeBase* simmode_;
+     std::vector<bool> voxel_grid_;
+ };

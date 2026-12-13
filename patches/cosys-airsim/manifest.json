@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/Cosys-Lab/Cosys-AirSim.git",
+  "commit": "4a6a8a21f6e16cac5723038f0b36dae5e7e3736b",
+  "patches": [
+    "01-collection.patch",
+    "02-runtime.patch"
+  ],
+  "sha256": {
+    "AirLib/include/api/WorldSimApiBase.hpp": "a5adc09e73f026261444c638c851eb6cf2fb3babd30b04754612e196a7d45983",
+    "AirLib/include/sensors/lidar/LidarSimpleParams.hpp": "49f324eb6f433a86af0b5cf9e123220b8e3c07165e73e69c9be57ba8487ed172",
+    "AirLib/src/api/RpcLibServerBase.cpp": "c59862e3bf3868fc5768c2710145ba54c15e384d581b4e4ba0338ddb5374ba1b",
+    "Unreal/Plugins/AirSim/Source/AirBlueprintLib.cpp": "22e3d980d8567bb5eb554474cd5893844cdc703e0cd9b66ecdf895d13c7fbf59",
+    "Unreal/Plugins/AirSim/Source/SimMode/SimModeBase.cpp": "fda96dbe086c9af538de8479b1b929289fae3e2a29aeee60116f1f2a24ee1ec4",
+    "Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.cpp": "2fd6f7d41e13ca249c63a2a2eb6551cd8d724614d9d202a600ffddd6a07ddb7d",
+    "Unreal/Plugins/AirSim/Source/SimMode/SimModeWorldBase.h": "8ea332dcaa2e18d1011c506ef3a41efdaafa32e1d663a31c5c568be554673ccb",
+    "Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp": "4a5fb7e38f6b857b0843cdc914a3431bdf3657f92e5523a662eac8a7fd39a01e",
+    "Unreal/Plugins/AirSim/Source/WorldSimApi.cpp": "907c22f065e39fde47ee363c3760a18805d0fbe92f4fef9d6dc1c689701be8b4",
+    "Unreal/Plugins/AirSim/Source/WorldSimApi.h": "d988dd068e299c25705084ef0c9190dc396ff2197cc85ae5e3076a4570e17a7d",
+    "Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp": "2472d0cdab6804142270ba46de32636d5c079a6546ab452825ceb4ed4d9cbf95"
+  }
+}

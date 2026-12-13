@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>swarmcv_swarm_formation_adapter</name>
+  <version>0.1.0</version>
+  <description>Project-owned, shadow-only ROS launch and audit adapter for Swarm-Formation.</description>
+  <maintainer email="noreply@example.invalid">SwarmCV</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>quadrotor_msgs</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>traj_utils</depend>
+  <export/>
+</package>

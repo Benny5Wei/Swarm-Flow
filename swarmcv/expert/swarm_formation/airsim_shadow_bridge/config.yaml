@@ -1,0 +1,24 @@
+# Gate-C isolated AirSim shadow mapping. This must never be pointed at the
+# collection AirSim on port 41461.
+airsim_ip: 127.0.0.1
+airsim_port: 41471
+socket_path: /tmp/swarmcv-shadow/airsim-shadow.sock
+vehicle_map:
+  ShadowDrone1: 0
+  ShadowDrone2: 1
+  ShadowDrone3: 2
+vehicle_origin_common_world_ned_m:
+  ShadowDrone1: [0.0, -3.0, 0.0]
+  ShadowDrone2: [0.0, 0.0, 0.0]
+  ShadowDrone3: [0.0, 3.0, 0.0]
+lidar_name: ShadowLidar
+lidar_point_frame: sensor_local_ned
+lidar_pose_frame: vehicle_local_ned
+planning_common_world_origin: Blocks PlayerStart / ShadowDrone2 configured spawn
+airsim_global_origin_geopoint:
+  latitude: 47.641468
+  longitude: -122.140165
+  altitude_m: 122.0
+rate_hz: 10.0
+max_points_per_vehicle: 20000
+forwarded_to_airsim: false

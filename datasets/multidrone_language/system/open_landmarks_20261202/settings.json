@@ -1,0 +1,61 @@
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "ApiServerPort": 41581,
+  "LocalHostIp": "127.0.0.1",
+  "ClockSpeed": 1.0,
+  "ClockType": "SteppableClock",
+  "TimeOfDay": {
+    "Enabled": false,
+    "StartDateTime": "2026-06-21 12:00:00",
+    "StartDateTimeDst": false,
+    "CelestialClockSpeed": 0.0,
+    "UpdateIntervalSecs": 0.1,
+    "MoveSun": false
+  },
+  "Vehicles": {
+    "Drone1": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": -48.5,
+      "Y": 169.6,
+      "Z": -8,
+      "Yaw": 0,
+      "Cameras": {
+        "overview": {
+          "External": true,
+          "ExternalLocal": true,
+          "X": -5,
+          "Y": 0,
+          "Z": -45,
+          "Pitch": -85,
+          "Roll": 0.0,
+          "Yaw": 0.0,
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "ForceUpdate": false,
+              "Width": 1280,
+              "Height": 720,
+              "FOV_Degrees": 55,
+              "AutoExposureCompensation": 0.5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "CameraDefaults": {
+    "CaptureSettings": [
+      {
+        "ImageType": 0,
+        "ForceUpdate": false,
+        "Width": 1920,
+        "Height": 1080,
+        "FOV_Degrees": 90,
+        "MotionBlurAmount": 0,
+        "AutoExposureCompensation": 0.5
+      }
+    ]
+  }
+}

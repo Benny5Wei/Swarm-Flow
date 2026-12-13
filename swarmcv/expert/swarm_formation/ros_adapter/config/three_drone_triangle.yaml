@@ -1,0 +1,27 @@
+# Project-owned triangle configuration for the patched integration image.
+# Units: ROS world ENU metres, radians, seconds.
+# This file is deliberately NOT loaded by the upstream reproduction image.
+# The three slots form an equilateral triangle with a 2.5 m side length.
+global_goal:
+  swarm_scale: 1.0
+  relative_pos_0: {x: -1.25, y: -0.7216878365, z: 0.0}
+  relative_pos_1: {x:  1.25, y: -0.7216878365, z: 0.0}
+  relative_pos_2: {x:  0.0,  y:  1.4433756730, z: 0.0}
+  # The current upstream FSM allocates seven slots during initialisation.
+  # Keep unused slots explicit while only IDs 0, 1 and 2 are launched.
+  relative_pos_3: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_4: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_5: {x: 0.0, y: 0.0, z: 0.0}
+  relative_pos_6: {x: 0.0, y: 0.0, z: 0.0}
+
+optimization:
+  # Added by patches/0001-add-triangle-formation.patch.  0=None, 1=hexagon, 2=triangle.
+  formation_type: 2
+  weight_obstacle: 50000.0
+  weight_swarm: 50000.0
+  weight_feasibility: 10000.0
+  weight_sqrvariance: 10000.0
+  weight_time: 10000.0
+  weight_formation: 20000.0
+  obstacle_clearance: 0.5
+  swarm_clearance: 1.5

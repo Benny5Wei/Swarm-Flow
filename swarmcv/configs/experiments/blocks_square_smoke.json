@@ -1,0 +1,48 @@
+{
+  "experiment_name": "blocks_square_reference_smoke",
+  "seed": 20261007,
+  "settings_file": "configs/vehicles/four_drone_square.json",
+  "airsim": {
+    "ip": "127.0.0.1",
+    "port": 41451,
+    "camera_name": "0",
+    "capture_images": false,
+    "sync_snapshots": true
+  },
+  "vehicles": {
+    "names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+    "body_radius_m": 0.35
+  },
+  "scenario": {
+    "map_id": "blocks_empty_candidate_v1",
+    "coordinate_frame": "NED",
+    "formation": {
+      "name": "square",
+      "slots_ned_m": {
+        "Drone1": [-2.0, -2.0, -4.0],
+        "Drone2": [-2.0, 2.0, -4.0],
+        "Drone3": [2.0, -2.0, -4.0],
+        "Drone4": [2.0, 2.0, -4.0]
+      }
+    },
+    "obstacles": []
+  },
+  "safety": {
+    "inter_uav_safe_distance_m": 1.50,
+    "obstacle_clearance_m": 0.50,
+    "goal_tolerance_m": 0.75,
+    "formation_rmse_tolerance_m": 0.75,
+    "max_speed_mps": 4.0,
+    "max_accel_mps2": 6.0,
+    "max_jerk_mps3": 15.0
+  },
+  "execution": {
+    "controller": "reference_waypoint_smoke",
+    "arm_and_takeoff": true,
+    "takeoff_timeout_s": 20.0,
+    "speed_mps": 1.5,
+    "max_duration_s": 35.0,
+    "telemetry_hz": 20.0,
+    "land_on_exit": true
+  }
+}

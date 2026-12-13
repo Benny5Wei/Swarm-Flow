@@ -1,0 +1,1331 @@
+{
+  "schema": "coordinate-landmark-environment-v1",
+  "enabled": true,
+  "environment_id": "citysample_landmark_hub_v1",
+  "scene_id": "citysample",
+  "map_asset": "/Game/Map/Big_City_LVL",
+  "coordinate_frame": "airsim_world_ned_m",
+  "spawn": {
+    "vehicle_name": "Drone1",
+    "world_ned_m": [
+      -118.0,
+      -6.0,
+      4.5
+    ],
+    "takeoff_height_m": 4.0,
+    "historical_ground_body_center_z_m": 5.071905672550201,
+    "historical_yaw_degrees": 13.09038712748241,
+    "yaw_policy": "Keep the normal scene orientation; no heading override."
+  },
+  "reference_camera": {
+    "name": "0",
+    "horizontal_fov_degrees": 89.90362548828125,
+    "static_preview_camera_offset_ned_m": [
+      0,
+      0,
+      -3.42809432745
+    ]
+  },
+  "visibility": {
+    "method": "one-time manual static-scene screenshot review, no computer vision pipeline",
+    "evidence": "system/environment_setup/landmark_hub_v1/landmarks_adjusted.png",
+    "all_four_in_reference_fpv": true,
+    "runtime_visibility_guaranteed": false,
+    "actor_ground_z_note": "Authored origin z=5.2m; appearance checked in preview, not terrain raycast measurement."
+  },
+  "landmarks": [
+    {
+      "id": "newsstand",
+      "name_zh": "圆顶报刊亭",
+      "asset": "SM_NewsBooth_A_01",
+      "position": [
+        -99.0,
+        -11.0,
+        5.2
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw_degrees": 193.09,
+      "actor_name": "LMHubV1_newsstand",
+      "approach_world_ned_m": [
+        -103.5,
+        -9.0,
+        1.0719056725502014
+      ],
+      "approach_note": "2026-10-31: formation-safe candidate XY selected from measured obstacle map and existing physics sweep after UI_1719d7526c5e4cb2 failed at original goal. Actor unchanged; existing 4m runtime-ground altitude. Pending new live trajectory validation; not a safety certification."
+    },
+    {
+      "id": "bench",
+      "name_zh": "空地上的独立灰色长椅",
+      "asset": "SM_garden_bench",
+      "position": [
+        -102.0,
+        -6.0,
+        5.2
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "yaw_degrees": 103.09,
+      "actor_name": "LMHubV1_bench",
+      "approach_world_ned_m": [
+        -106.0,
+        -6.0,
+        1.0719056725502014
+      ],
+      "approach_note": "Candidate XY point 4m toward spawn along scene -X; normal 4m takeoff height is measured at runtime. Not a flight safety certification."
+    },
+    {
+      "id": "mailbox",
+      "name_zh": "邮箱",
+      "asset": "Mailbox_LOD0_ujijbfhba",
+      "position": [
+        -99.0,
+        2.0,
+        5.2
+      ],
+      "scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "yaw_degrees": 13.09,
+      "actor_name": "LMHubV1_mailbox",
+      "approach_world_ned_m": [
+        -103.0,
+        2.0,
+        1.0719056725502014
+      ],
+      "approach_note": "Candidate XY point 4m toward spawn along scene -X; normal 4m takeoff height is measured at runtime. Not a flight safety certification."
+    },
+    {
+      "id": "bus_shelter",
+      "name_zh": "公交候车亭",
+      "asset": "SM_CTY_BusStop_A01_N1",
+      "position": [
+        -102.0,
+        8.0,
+        5.2
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw_degrees": 193.09,
+      "actor_name": "LMHubV1_bus_shelter",
+      "approach_world_ned_m": [
+        -106.0,
+        8.0,
+        1.0719056725502014
+      ],
+      "approach_note": "Candidate XY point 4m toward spawn along scene -X; normal 4m takeoff height is measured at runtime. Not a flight safety certification."
+    },
+    {
+      "id": "static_van",
+      "name_zh": "空地静态面包车",
+      "asset": "SM_vehVan_vehicle01",
+      "position": [
+        -99.0,
+        19.0,
+        5.36
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw_degrees": 0.0,
+      "actor_name": "LMHubV1_static_van",
+      "approach_world_ned_m": [
+        -105.0,
+        19.0,
+        1.1
+      ],
+      "approach_note": "Explicit nearby only; unqualified arrival uses actor XY. Separately authored static vehicle, not the native parked van."
+    }
+  ],
+  "physics_enabled": false,
+  "original_map_assets_modified": false,
+  "flight_verified": false,
+  "created_at": "2026-10-31",
+  "spawn_profiles": [
+    {
+      "id": "row_2_drones_3m_v1",
+      "drone_count": 2,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        }
+      ],
+      "source_episode_id": "UI_d9e8e8d197b94b51",
+      "source_note": "Previously ground-calibrated three-drone positions; two-drone profile uses first two. Every collection recalibrates.",
+      "flight_verified": false
+    },
+    {
+      "id": "row_3_drones_3m_v1",
+      "drone_count": 3,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 0.0,
+          "z": 4.5
+        }
+      ],
+      "source_episode_id": "UI_d9e8e8d197b94b51",
+      "source_note": "Previously ground-calibrated three-drone positions; two-drone profile uses first two. Every collection recalibrates.",
+      "flight_verified": false
+    },
+    {
+      "id": "row_4_drones_3m_v1",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 0.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 3.0,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Static UE visibility ground traces; runtime unarmed settling, pawn-channel sweep and obstacle checks mandatory. Not flight certified.",
+      "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+      "flight_verified": false
+    },
+    {
+      "id": "row_5_drones_3m_v1",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 0.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 6.0,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Static UE visibility ground traces; runtime unarmed settling, pawn-channel sweep and obstacle checks mandatory. Not flight certified.",
+      "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+      "flight_verified": false
+    },
+    {
+      "id": "row_6_drones_3m_shifted_minus_y_v2",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -9.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -6.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 0.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -118.0,
+          "y": 6.0,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Old Drone6 at Y=9 rejected by live spawn LiDAR clearance (0.7947m < 1.45m). Shift complete six-drone row by -3m: Y=-9,-6,-3,0,3,6. New Y=-9 has flat Pawn simple+complex 0.8m support sweep and clear 1.45m takeoff column; NOT flight certified, full fresh live preflight required.",
+      "source_evidence": "system/automation/centroid_short_20261102/landing_preflight_v1/spawn-survey.json",
+      "flight_verified": false
+    },
+    {
+      "id": "row_4_drones_3m_mailbox_initial_visibility_v1",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 0.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 3.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 6.0,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Candidate: shift previous 4-UAV row +3m Y after Drone1 mailbox initial LOS was fully blocked; real preflight required. Original config archived in system/initial_visibility_v1_20261103/backups/environment-before-four-drone-shift.json.",
+      "source_evidence": "system/environment_setup/landmark_hub_v1/maneuver-validation-v1/scene-survey.json",
+      "flight_verified": false,
+      "previous_profile_id": "row_4_drones_3m_v1"
+    },
+    {
+      "id": "row_4_drones_van_north_visibility_v1",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -133.0,
+          "y": 24.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -133.0,
+          "y": 27.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -133.0,
+          "y": 30.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -133.0,
+          "y": 33.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": "datasets/multidrone_language/system/arrival_semantics_v3_20261103/van-spawn-survey-result.json",
+      "ground_preflight_pass": false,
+      "registration_note": "Read-only candidate survey: all four ground normals and initial target rays/FOV feasible; not a live preflight certificate. Fresh full gates remain mandatory."
+    },
+    {
+      "id": "row_4_drones_static_van_east_v1",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 16.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_note": "Candidate only; live ground, initial-visibility and full-route gates mandatory."
+    },
+    {
+      "id": "row_4_drones_newsstand_visibility_survey_v1",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -11.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": -2.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 6
+    },
+    {
+      "id": "row_5_drones_newsstand_visibility_survey_v1",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -122.0,
+          "y": -11.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -122.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -122.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -122.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -122.0,
+          "y": 1.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 6
+    },
+    {
+      "id": "row_6_drones_newsstand_visibility_survey_v1",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -122.0,
+          "y": -11.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -122.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -122.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -122.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -122.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -122.0,
+          "y": 4.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 6
+    },
+    {
+      "id": "row_5_drones_mailbox_visibility_survey_v1",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 4.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 7.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 6
+    },
+    {
+      "id": "row_6_drones_mailbox_visibility_survey_v1",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -126.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -126.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -126.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -126.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -126.0,
+          "y": 4.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -126.0,
+          "y": 7.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 7
+    },
+    {
+      "id": "row_6_drones_bus_shelter_visibility_survey_v1",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 4.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -118.0,
+          "y": 7.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 6
+    },
+    {
+      "id": "row_6_drones_static_van_visibility_survey_v1",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 13.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 16.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -118.0,
+          "y": 28.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Read-only candidate screen only. Fresh actual-fleet ground/visibility/full-route preflight remains mandatory.",
+      "survey_min_visible_rays": 9
+    },
+    {
+      "id": "row_5_drones_newsstand_visibility_survey_v2",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -122.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -122.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -122.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -122.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -122.0,
+          "y": 4.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Exclude (-122,-11): actual unarmed settle fell through support, despite candidate line trace; never treat geometry survey as grounded certificate."
+    },
+    {
+      "id": "row_6_drones_newsstand_visibility_survey_v2",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -122.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -122.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -122.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -122.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -122.0,
+          "y": 4.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -122.0,
+          "y": 7.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/target-spawn-survey-01.json",
+      "source_note": "Exclude (-122,-11): actual unarmed settle fell through support, despite candidate line trace; never treat geometry survey as grounded certificate."
+    },
+    {
+      "id": "row_5_drones_static_van_visibility_survey_v2",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 16.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 28.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/13_static_van_d6_circle_h6/preflight.json",
+      "source_note": "Remove obstructed (-118,13); slots16..28 physically checked,31 candidate only; fresh complete preflight mandatory."
+    },
+    {
+      "id": "row_6_drones_static_van_visibility_survey_v2",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 16.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 28.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -118.0,
+          "y": 31.0,
+          "z": 4.5
+        }
+      ],
+      "ground_preflight_pass": false,
+      "source_evidence": "system/arrival_semantics_v3_20261103/13_static_van_d6_circle_h6/preflight.json",
+      "source_note": "Remove obstructed (-118,13); slots16..28 physically checked,31 candidate only; fresh complete preflight mandatory."
+    },
+    {
+      "id": "measured_candidate_d6_30544c3e11db",
+      "drone_count": 6,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -126.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -126.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -126.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -126.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -126.0,
+          "y": 4.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone6",
+          "x": -122.0,
+          "y": 4.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": [
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone1"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone2"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone3"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone4"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone5"
+        },
+        {
+          "group": "05b_newsstand_d5_v_h6_shifted",
+          "slot": "Drone5"
+        }
+      ],
+      "source_note": "Individual slots measured previously; combined fleet NOT certified. Fresh ground, initial visibility and full-route preflight required.",
+      "ground_preflight_pass": false,
+      "flight_verified": false
+    },
+    {
+      "id": "measured_candidate_d5_fa4eda3af520",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 4.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": [
+        {
+          "group": "14_shelter_d6_line_h8",
+          "slot": "Drone1"
+        },
+        {
+          "group": "14_shelter_d6_line_h8",
+          "slot": "Drone2"
+        },
+        {
+          "group": "14_shelter_d6_line_h8",
+          "slot": "Drone3"
+        },
+        {
+          "group": "14_shelter_d6_line_h8",
+          "slot": "Drone4"
+        },
+        {
+          "group": "14_shelter_d6_line_h8",
+          "slot": "Drone5"
+        }
+      ],
+      "source_note": "Individual slots measured previously; combined fleet NOT certified. Fresh ground, initial visibility and full-route preflight required.",
+      "ground_preflight_pass": false,
+      "flight_verified": false
+    },
+    {
+      "id": "measured_candidate_d4_6c1b3ea71b36",
+      "drone_count": 4,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 28.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": [
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone2"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone3"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone4"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone5"
+        }
+      ],
+      "source_note": "Individual slots measured previously; combined fleet NOT certified. Fresh ground, initial visibility and full-route preflight required.",
+      "ground_preflight_pass": false,
+      "flight_verified": false
+    },
+    {
+      "id": "measured_candidate_d5_adc0abf5238a",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -126.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -126.0,
+          "y": -5.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -126.0,
+          "y": -2.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -126.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -126.0,
+          "y": 4.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": [
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone1"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone2"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone3"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone4"
+        },
+        {
+          "group": "24_mailbox_d6_line_h8",
+          "slot": "Drone5"
+        }
+      ],
+      "source_note": "Individual slots measured previously; combined fleet NOT certified. Fresh ground, initial visibility and full-route preflight required.",
+      "ground_preflight_pass": false,
+      "flight_verified": false
+    },
+    {
+      "id": "measured_candidate_d5_0faf0db55a46",
+      "drone_count": 5,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -118.0,
+          "y": 19.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -118.0,
+          "y": 22.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -118.0,
+          "y": 25.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone4",
+          "x": -118.0,
+          "y": 28.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone5",
+          "x": -118.0,
+          "y": 31.0,
+          "z": 4.5
+        }
+      ],
+      "source_evidence": [
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone2"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone3"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone4"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone5"
+        },
+        {
+          "group": "20_static_van_d6_line_h6",
+          "slot": "Drone6"
+        }
+      ],
+      "source_note": "Individual slots measured previously; combined fleet NOT certified. Fresh ground, initial visibility and full-route preflight required.",
+      "ground_preflight_pass": false,
+      "flight_verified": false
+    },
+    {
+      "id": "bench_hub_visible_framed_d3_20261106",
+      "drone_count": 3,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -104.0,
+          "y": -14.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -104.0,
+          "y": -17.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -104.0,
+          "y": -20.0,
+          "z": 4.5
+        }
+      ],
+      "flight_verified": false,
+      "live_ground_preflight_required": true,
+      "source_note": "Disclosed alternate ground slots in existing hub region. Original centroid [-118,-3] remains blocked. New centroid [-104,-17], shift 19.799m, chosen for original navigation-camera full-bounds framing and 6/9 unoccluded rays. Original props/target/approach unchanged; full live preflight required.",
+      "evidence": "system/all_landmarks_regression_20261106/bench-framing-candidate.json"
+    },
+    {
+      "id": "bench_hub_visible_swept_d3_20261106",
+      "drone_count": 3,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -87.5,
+          "y": -8.5,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -84.5,
+          "y": -8.5,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -81.5,
+          "y": -8.5,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Alternate ground slots in same hub area. Original centroid [-118,-3] fails visibility; previous [-104,-17] collided during low-altitude reformation. New centroid [-84.5,-8.5], 33.9485m from original, passed read-only visibility/FOV plus 1.45m reformation sweeps. Full normal runtime gates still required. Target/approach unchanged.",
+      "evidence": "system/all_landmarks_regression_20261106/bench-ground-dense-row-survey.json",
+      "flight_verified": false
+    },
+    {
+      "id": "bench_hub_visible_combined_d3_20261106",
+      "drone_count": 3,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -90.5,
+          "y": 1.5,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -87.0,
+          "y": -6.5,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -83.0,
+          "y": -3.5,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Alternate ground slots in same hub area. Original centroid [-118,-3] fails visibility; previous [-104,-17] collided during low-altitude reformation. New centroid [-86.833333,-2.833333], 31.1671m from original, passed read-only visibility/FOV, predicted peer occlusion >=6/9 rays, plus 1.45m reformation sweeps. Previous row profile failed peer visibility preflight. Full normal runtime gates still required. Target/approach unchanged.",
+      "evidence": "system/all_landmarks_regression_20261106/bench-all-combined-safety-survey.json",
+      "flight_verified": false
+    },
+    {
+      "id": "bench_hub_forward_camera_d3_20261106",
+      "drone_count": 3,
+      "reference": "spawn_centroid_xy",
+      "spawn_positions_ned_m": [
+        {
+          "vehicle_name": "Drone1",
+          "x": -91.0,
+          "y": 1.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone2",
+          "x": -87.0,
+          "y": -8.0,
+          "z": 4.5
+        },
+        {
+          "vehicle_name": "Drone3",
+          "x": -82.0,
+          "y": 0.5,
+          "z": 4.5
+        }
+      ],
+      "source_note": "Alternate ground slots in same hub area. Original centroid [-118,-3] fails visibility; previous [-104,-17] collided during low-altitude reformation. New centroid [-86.666667,-2.166667], 31.3444m from original, passed read-only visibility/FOV, forward camera plus predicted peer occlusion >=6/9 rays, plus 1.45m reformation sweeps. Previous row profile failed peer visibility preflight. Full normal runtime gates still required. Target/approach unchanged.",
+      "evidence": "system/all_landmarks_regression_20261106/bench-forward-camera-survey.json",
+      "flight_verified": false
+    }
+  ]
+}

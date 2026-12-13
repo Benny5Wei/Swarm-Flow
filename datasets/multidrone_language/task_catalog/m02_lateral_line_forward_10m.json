@@ -1,0 +1,17 @@
+{
+  "task_id": "M02",
+  "title": "一字起飞、保持编队前飞、原地一字落地",
+  "language": "zh-CN",
+  "instruction": "三架无人机横向一字起飞，保持一字编队向前飞行10米，然后原地一字落地。",
+  "normalized_instruction": "三架无人机以3米横向间距一字起飞，保持横向一字队形向前平移10米，在前方位置保持一字队形落地。",
+  "semantic_plan": {
+    "vehicle_count": 3,
+    "initial_formation": "lateral_line",
+    "line_spacing_m": 3.0,
+    "actions": [
+      {"type": "takeoff", "height_policy": "site_safe_flight_height"},
+      {"type": "translate", "formation": "lateral_line", "direction": "forward", "distance_m": 10.0},
+      {"type": "land", "formation": "lateral_line", "location": "current_forward_position"}
+    ]
+  }
+}

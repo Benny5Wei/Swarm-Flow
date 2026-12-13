@@ -1,0 +1,29 @@
+--- a/src/src/planner/plan_env/src/grid_map.cpp
++++ b/src/src/planner/plan_env/src/grid_map.cpp
+@@ -15,6 +15,7 @@
+   node_.param("grid_map/local_update_range_y", mp_.local_update_range_(1), -1.0);
+   node_.param("grid_map/local_update_range_z", mp_.local_update_range_(2), -1.0);
+   node_.param("grid_map/obstacles_inflation", mp_.obstacles_inflation_, -1.0);
++  node_.param("grid_map/obstacles_inflation_z", mp_.obstacles_inflation_z_, 0.1);
+ 
+   node_.param("grid_map/fx", mp_.fx_, -1.0);
+   node_.param("grid_map/fy", mp_.fy_, -1.0);
+@@ -827,7 +828,7 @@
+   Eigen::Vector3d p3d, p3d_inf;
+ 
+   int inf_step = ceil(mp_.obstacles_inflation_ / mp_.resolution_);
+-  int inf_step_z = 1;
++  int inf_step_z = max(1, (int)ceil(mp_.obstacles_inflation_z_ / mp_.resolution_));
+ 
+   double max_x, max_y, max_z, min_x, min_y, min_z;
+ 
+--- a/src/src/planner/plan_env/include/plan_env/grid_map.h
++++ b/src/src/planner/plan_env/include/plan_env/grid_map.h
+@@ -55,7 +55,7 @@
+   Eigen::Vector3i map_voxel_num_;                       // map range in index
+   Eigen::Vector3d local_update_range_;
+   double resolution_, resolution_inv_;
+-  double obstacles_inflation_;
++  double obstacles_inflation_, obstacles_inflation_z_;
+   string frame_id_;
+   int pose_type_;

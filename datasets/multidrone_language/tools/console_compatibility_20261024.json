@@ -1,0 +1,52 @@
+{
+  "version": "console-workspace-20261024-v1",
+  "scope": "console_only_no_site_approval",
+  "source_snapshot_sha256": "4a97ee3411429bd9ab0a3f803728182e30d38da66a3f3db12e731f1cdc9b0b08",
+  "changes": {
+    "datasets/multidrone_language/service/server.py": {
+      "before_sha256": "626a82c64d443138e7e870c58f7741245cbf47a2679e5d2ef0bcb96bed3c7191",
+      "after_sha256": "610ba2e0f435d844154a53cf0392ac235e0b38439496e34cbc6d223e3a0cc404",
+      "reason": "Keep authenticated workspace routes and expose local presentation preference assets, including login; preserve compile/collector/QA gates."
+    },
+    "datasets/multidrone_language/frontend/app.js": {
+      "before_sha256": "078ac80a2bc8170f9c8f16a511236d171a2997df451b6791c570dc9483940892",
+      "after_sha256": "be86bd56327c4b7a9302a75822d56bb91feef40954955478b3ef45629f7f0f7f",
+      "reason": "Promote collection and review to top-level hash links; shorten UI copy and move explanations to localized hover help; preserve capture and safety behavior."
+    },
+    "datasets/multidrone_language/frontend/README.md": {
+      "before_sha256": "4ad6a5c1b2e8f38564426f1a32221cb481d2555c41ff89646efb6456d12c499b",
+      "after_sha256": "54cbd4b5496072a3f730f9624557918d2596ce35fbc2cb0f5dc9297e7d796479",
+      "reason": "Document workspace plus local theme/language preferences while retaining the original capture specification."
+    }
+  },
+  "dependencies": {
+    "datasets/multidrone_language/tools/auto_collect.py": "2a168defd9d0e6f9ec04d5d7786219e2560643d4e7ebce410372e2f74ba49ee6",
+    "datasets/multidrone_language/service/console_portal.py": "5f6a06127b730aed58390047feadad4f9514fab824f80dd2c8a152d61a8e3843",
+    "datasets/multidrone_language/service/console_auth.py": "9b5774dc698e3c015779a5038a3486745409983ac2240238899565b7a37a938f",
+    "datasets/multidrone_language/service/console_exports.py": "ba774541ff38b1a55f323bf3d182ad78c7f0e3eda0c334886e8fac820f7ad9ff",
+    "datasets/multidrone_language/service/evaluation.py": "66a6fa6f1e3e21b365e3a2b4d8d4d4b94e367fc802f30836f9a488e52cb166f8",
+    "datasets/multidrone_language/frontend/index.html": "44f9f4af13fb2a0db5f556b50ecf421296ab25ba7f99b803d97df3ea15716a93",
+    "datasets/multidrone_language/frontend/styles.css": "1a94d5ba27050cfc4f07ebe4268b532b6a6c5df0eb1d6f4e21184e7fb8065471",
+    "datasets/multidrone_language/frontend/collection-tools.js": "3f0945121c2860eb6cb185b98220b5c62ad8e65b64f2516890a888a6a5c76a1c",
+    "datasets/multidrone_language/frontend/shared/core.js": "8282a7db24a1db42936533a510403ea05aa85fd65fcf6792ba455c638353da98",
+    "datasets/multidrone_language/frontend/shared/session.js": "1f9df6cefad0e3b2748dd6bccd882da45113b5f12f169f7c26455a7b7300853b",
+    "datasets/multidrone_language/frontend/shared/base.css": "6963308ebfa354609b28549714a191f359902f839476415d0ef2b8c327c0a2ca",
+    "datasets/multidrone_language/frontend/shared/preferences.js": "123587f53dba190e00cad6d3d3aacc3e9bc9275447b2055e54217299312a2538",
+    "datasets/multidrone_language/frontend/shared/preferences.css": "566ca7ee004545ef2cbd47d17aa467c29528b696e71a11ad63f902ccd0ae4475",
+    "datasets/multidrone_language/frontend/shared/spatial.js": "602c09bcd55f6707e028cb35d42b044a499274a7a4182bff54c226c011144438",
+    "datasets/multidrone_language/frontend/shared/replay.js": "c266ba7fcb718f7f469264fadd32be3c3b2a8cbe6a001ee2f0ea56912821e9d7",
+    "datasets/multidrone_language/frontend/shared/quality.js": "736ba8dd50cab9b71e3d035e803b564cc8970af32b4ff7d40cf3ec5c405ac9e8",
+    "datasets/multidrone_language/frontend/workspace/index.html": "d38e5a87fe84fef79e59d0a673b772e8b5168df3fb624de176877715b700915c",
+    "datasets/multidrone_language/frontend/workspace/app.js": "48434372c5a8f4ad7288f7f481807a95ffb0d54bd6e78a5e912b55ad95ef4e85",
+    "datasets/multidrone_language/frontend/workspace/styles.css": "f483ac2ce5821c2739c5be4b5c9b37b870b13afb64bee8b65988e58277399f4f",
+    "datasets/multidrone_language/frontend/workspace/data-tools.js": "ae4b9ef4157a2788bd3a00f1bddfd1a7616db18871cbe18812a0e87ebbbd2101",
+    "datasets/multidrone_language/frontend/login/index.html": "2ca69815ae1aee79dc4170733b19169046c71382d5fdfc2bb673e4b7e6cb5fd5",
+    "datasets/multidrone_language/frontend/login/app.js": "0734dd1cc95cbd9151a0da56ccec0a41746b93ec3d4abb267492f6c17f08a122",
+    "datasets/multidrone_language/frontend/evaluation/index.html": "cccb561aabd512cefcf4f1ddbf7cfaf6bb5638c3a72e6a0fe21931a2df7c3608",
+    "datasets/multidrone_language/frontend/evaluation/app.js": "acc227686fe47829d6bbe0ea9382c42cccee911c00719cd06572e20b585e5401",
+    "datasets/multidrone_language/frontend/evaluation/styles.css": "bff2d04e2d2024677ca461fa1de79c127c18059d53ad72b9f3e4f16fde2fca2d",
+    "datasets/multidrone_language/frontend/evaluation/tools.js": "f4bd2dbd82b2b9c346e6ad67b6e40b91e4cef7e6af4e78e459ee51f503f138a6",
+    "datasets/multidrone_language/frontend/evaluation/distributions.js": "7d4696801a9ed3ec5846cc8ae7e5ed7d5730b3e987a46f7cd36144712d2b4e7f"
+  },
+  "verification_note": "Exact release hashes; test evidence is recorded separately under system/validation/console-navigation-20261024-182842; earlier theme evidence remains under system/validation/console-preferences-20261024; earlier workspace evidence remains under system/validation/console-workspace-20261024. Not a flight/site approval.; QA-continue validated release evidence: datasets/multidrone_language/system/validation/qa-continue-20261025-123620. Batch-only changes; protected runtime/planner/safety/history unchanged; not a flight/site approval."
+}
