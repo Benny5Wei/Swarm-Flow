@@ -1,13 +1,22 @@
 # Swarm-Flow 协作者交接
 
-| 你拿到的链接 | 用途 |
-| --- | --- |
-| [GitHub · Benny5Wei/Swarm-Flow](https://github.com/Benny5Wei/Swarm-Flow) | 克隆代码、安装工具、编译、启动看板和采集服务。 |
-| [Hugging Face · bennywei/Swarm-Flow](https://huggingface.co/datasets/bennywei/Swarm-Flow) | 提供两个 UE 工程的完整快照和 FLIGHT 配置。当前数据集属于个人私有仓库，打开链接显示 404 时，请向维护者索取第 2 节所述的授权离线副本。 |
+从 GitHub 克隆代码，在自己的 Linux x86_64 电脑上执行下文的 Bash 命令。恢复脚本会根据代码里的版本锁，从 Hugging Face（HF）读取配套场景。每个新终端都从 `Swarm-Flow` 根目录开始，运行 `source .venv-airsim/bin/activate` 激活已创建的环境。
 
-只开发看板或离线评测，完成第 1 节后可直接到第 4 节。复现 CitySample、SoulCity 和五个定制实例，按第 1 至 4 节顺序操作。独立运行 FLIGHT 请看第 5 节。下文使用 Linux x86_64 和 Bash，每个新终端都要先进入 `Swarm-Flow` 根目录。
+[GitHub 代码](https://github.com/Benny5Wei/Swarm-Flow) · [HF 场景首页](https://huggingface.co/datasets/bennywei/Swarm-Flow) · [场景版本锁](scenes.lock.json)
 
-## 1. 克隆并做离线检查
+| 目标 | 操作顺序 | 场景数据 |
+| --- | --- | --- |
+| 完整复现 CitySample 和 SoulCity | [准备环境](#1-克隆代码并准备环境) → [获取配置](#2-获取场景配置和索引) → [还原工程](#3-还原两个-ue-工程) → [启动验收](#4-启动和验收) | 31 个分包约 79.88 GB，展开约 88.07 GB |
+| 开发看板或离线评测 | 第 1 节 → [第 4 节的服务与评测步骤](#4-启动和验收) | 只需代码和依赖 |
+| 查看配置或核对版本 | [创建 Python 环境](#创建-python-环境) → [第 2 节](#2-获取场景配置和索引) | 约 9.69 MB |
+| 独立运行 FLIGHT | [创建 Python 环境](#创建-python-环境) → 第 2 节 → [第 5 节](#5-独立运行-flight可选) | 配置及另行下载的 UnrealZoo 运行包 |
+| 用自有素材组装工程 | 第 1、2 节 → [编译 AirSim](#准备-ue-并编译-airsim) → [第 6 节](#6-用自有素材组装可选) | 配置、索引和本地授权素材 |
+
+HF 为私有数据集。打开链接显示 404 或下载时遇到 401、403，请按第 2 节获取授权离线副本。已有上个版本的工程或分包时，可直接查看[旧版复用步骤](#从旧目录升级)。
+
+## 1. 克隆代码并准备环境
+
+### 创建 Python 环境
 
 参考环境为 Ubuntu、Python 3.12、CMake 3.28.6。以下命令使用本机有权限安装软件包的账户。已经具备依赖时跳过 `apt` 命令。
 
@@ -19,7 +28,11 @@ cd Swarm-Flow
 export SWARM_FLOW_ROOT="$PWD"
 python3.12 -m venv .venv-airsim
 source .venv-airsim/bin/activate
+```
 
+### 安装采集和评测依赖
+
+```bash
 git init -q Cosys-AirSim
 git -C Cosys-AirSim fetch --depth 1 https://github.com/Cosys-Lab/Cosys-AirSim.git 4a6a8a21f6e16cac5723038f0b36dae5e7e3736b
 git -C Cosys-AirSim checkout --detach FETCH_HEAD
@@ -35,47 +48,80 @@ PYTHONPATH=swarmcv python -m unittest discover -s swarmcv/tests -p test_config.p
 
 补丁脚本按顺序应用采集端和部署端差异，成功时打印 `Verified 11 patched files`。上面三组检查分别覆盖红轿车评分、看板、编队配置，预期依次通过 5、4、2 项。后续命令假定已执行 `source .venv-airsim/bin/activate`。
 
-## 2. 准备 UE 和私有数据集
+## 2. 获取场景配置和索引
 
-在本机安装带 Linux 编译工具链的 UE 5.8.3，准备能运行 Vulkan 的显卡和驱动。把下方路径改为 UE 安装根目录，里面应直接包含 `Engine/`。项目成员按相应的 Epic/Fab、UE 和第三方授权使用场景。完整场景分包约 79.88 GB，解压后约 88.07 GB，两者共需约 168 GB，另需预留引擎、编译和着色器缓存空间。
+在线下载和离线交付使用相同的目录结构。`--metadata-dir` 指向下表中三个目录的上一级。场景资源按相应的 Epic/Fab、UE 和第三方授权使用。
+
+| HF 目录 | 内容 |
+| --- | --- |
+| [configs/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/configs) | `CitySample/` 的地标、车辆和采集参数，`Blocks/` 的 SoulCity 设置，`FLIGHT_env/` 的七套配置和启动入口 |
+| [metadata/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/metadata) | 版本和地图 `scenes.json`、发布清单 `manifest.json`、逐文件索引 `files.jsonl.gz`、自有素材改动清单 `project_changes.json` |
+| [snapshot/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/snapshot) | `CitySample/base/` 的 28 包，以及 `CitySample/custom/`、`Blocks/`、`shared/` 各 1 包，仅完整还原时需要 |
+
+### 方式 A · 从 HF 下载
+
+能在自己的账号下打开 HF 文件列表时，使用本机的只读凭据登录。
 
 ```bash
-ln -s /path/to/UnrealEngine-5.8.3 UE5
-test -x UE5/Engine/Binaries/Linux/UnrealEditor
-```
-
-### 直接读取 HF
-
-能在个人账号下打开数据集文件列表时，在本机使用自己的只读凭据登录。
-
-```bash
+unset SCENE_COPY
 python -m pip install 'huggingface_hub==2.4.0'
 hf auth login
 hf auth whoami
 python scripts/restore_scenes.py --download
 ```
 
-脚本根据 [scenes.lock.json](scenes.lock.json) 下载固定提交的配置和索引到 `.scenes/<提交号>/`，先校验 `manifest.json`，再逐一校验 32 个元数据文件。
+`--download` 仅下载锁定版本的配置、索引和说明，保存在 `.scenes/<HF 提交号>/`。脚本先用 `scenes.lock.json` 中的 SHA-256 校验 `metadata/manifest.json`，再逐一校验清单中的 32 个文件。成功时显示 `Verified 33 HF files`。第 3 节的 `--download --full` 才会拉取工程分包。
 
-### 使用授权离线副本
+### 方式 B · 使用授权离线副本
 
-[HF 个人私有仓库默认仅所有者可读](https://huggingface.co/docs/hub/repositories-settings)。出现 401、403 或 404 时，把 `scenes.lock.json` 的 `revision` 发给维护者，索取该版本的场景目录。维护者从 `.scenes/<提交号>/` 交付 33 个配置和索引文件及 `snapshot/` 下的 31 个分包，排除 `.cache/`。
+把 `scenes.lock.json` 的 `revision` 发给维护者，索取对应版本的 `README.md`、`configs/` 和 `metadata/`。完整还原还需 `snapshot/` 下的 31 个分包。维护者可从 `.scenes/<HF 提交号>/` 复制这些文件，跳过 `.cache/`。收到后将下面的路径换成含 `README.md` 的场景副本根目录。
 
 ```bash
 export SCENE_COPY=/absolute/path/to/scene-copy
 python scripts/restore_scenes.py --metadata-dir "$SCENE_COPY"
 ```
 
-将 `/absolute/path/to/scene-copy` 改成包含 `manifest.json` 和 `snapshot/` 的绝对路径。离线方式跳过 HF 登录。第 3 节会自动读取 `SCENE_COPY`。使用新终端时需重新设置这个变量。
+看到 `Verified 33 HF files` 后即可继续。第 3、5 节的命令会读取 `SCENE_COPY`，换终端时重新导出这个变量。离线副本替代 HF 下载，AirSim 依赖和 FLIGHT 运行包仍需单独准备。
+
+### 从旧目录升级
+
+本次整理复用了 HF 提交 `9b03a78` 的全部 31 个分包。先更新 GitHub 代码，再用方式 A 或 B 获取新版的 33 个小文件。
+
+**已经装好两个工程**时，直接执行下面的校验。通过后可进入第 4 节。
+
+```bash
+python scripts/restore_scenes.py --verify-projects --exact ${SCENE_COPY:+--metadata-dir "$SCENE_COPY"}
+```
+
+**已下载旧版分包，准备首次解压**时，把下方 `old_snapshot` 改成旧版 `snapshot/` 的绝对路径。在新版副本根目录下建立链接，然后在同一终端按第 3 节操作。请保留链接指向的旧目录。
+
+```bash
+old_snapshot="$PWD/.scenes/9b03a78cca42466bb81002e1ba3585dafe630061/snapshot"
+revision=$(python -c 'import json; print(json.load(open("scenes.lock.json"))["revision"])')
+export SCENE_COPY="${SCENE_COPY:-$PWD/.scenes/$revision}"
+if [[ -d "$old_snapshot" && ! -e "$SCENE_COPY/snapshot" ]]; then
+    ln -sT "$old_snapshot" "$SCENE_COPY/snapshot"
+fi
+```
 
 ## 3. 还原两个 UE 工程
 
-先构建 AirSim。上游 `setup.sh` 需要网络，下载 rpclib、Eigen 和车辆资源。场景离线副本仅替代 HF 下载。`build-airsim.sh` 使用 UE 自带的 Clang 编译 AirLib 和上游 Blocks。
+### 准备 UE 并编译 AirSim
+
+在本机安装带 Linux 编译工具链的 UE 5.8.3，准备能运行 Vulkan 的显卡和驱动。分包和解压后的工程共需约 168 GB，另需预留引擎、编译和着色器缓存空间。将下方路径改成直接包含 `Engine/` 的 UE 安装根目录。
 
 ```bash
+ln -s /path/to/UnrealEngine-5.8.3 UE5
+test -x UE5/Engine/Binaries/Linux/UnrealEditor
 bash Cosys-AirSim/setup.sh
 bash build-airsim.sh
+```
 
+上游 `setup.sh` 联网下载 rpclib、Eigen 和车辆资源。`build-airsim.sh` 使用 UE 自带的 Clang 编译 AirLib 和上游 Blocks。使用自有素材的协作者可从这里转到第 6 节。
+
+### 恢复、校验并构建工程
+
+```bash
 if [[ -n "${SCENE_COPY:-}" ]]; then
     python scripts/restore_scenes.py --metadata-dir "$SCENE_COPY" --full
     python scripts/restore_scenes.py --metadata-dir "$SCENE_COPY" --verify-projects --exact
@@ -86,7 +132,7 @@ fi
 bash scripts/build_projects.sh
 ```
 
-`--download` 从 HF 获取锁定版本。`--full` 读取 `manifest.json` 中的 `archives` 列表，逐包核验 31 个分包的 SHA-256 并按索引解压。成功时打印 `Verified 151538 project files`。中断后可重新执行同一命令。已有文件会先校验，遇到内容冲突时先备份本地改动，再移走提示中有差异的文件重试。缺少 `archives` 时请取得包含完整场景版本锁的 GitHub 提交，或使用第 6 节的授权底包方案。
+`--full` 读取 `metadata/manifest.json` 的 `archives` 列表，逐包核验 SHA-256 并按 `metadata/files.jsonl.gz` 解压。成功时打印 `Verified 151538 project files`。中断后可重新执行同一命令。已有文件会先校验，遇到内容冲突时先备份本地改动，再移走提示中有差异的文件重试。
 
 工程安装在 `datasets/multidrone_language/system/releases/collection-v12-20261020/projects/`。`Blocks/Plugins/AirSim` 提供两套工程共享的插件，`ManualSceneSelection` 指向仓库中的自研源码。构建脚本依次编译两个 Editor 目标和选点插件，日志在 `logs/`。移动目录或更换 UE 安装后需要重新构建。
 
@@ -123,12 +169,13 @@ curl -fsS http://127.0.0.1:8765/api/bench/overview
 
 ## 5. 独立运行 FLIGHT（可选）
 
-需要 Python 3.12、`curl`、第 2 节获取的配置和 UnrealZoo 对应运行包。场景仓库包含七套入口、配置、上游地址和校验值。两套运行包解压约 122.48 GB，下载和解压时还需临时空间。下面命令复用仓内工具校验三个上游文件，依次解开 UE4 ZIP、UE5 分卷和内嵌 ZIP。首次安装在仓库根目录执行。
+使用第 1 节的 Python 3.12 环境、`curl` 和第 2 节的配置即可单独准备 FLIGHT。HF 的 `configs/FLIGHT_env/` 提供 7 个入口和运行包清单。UE4、UE5 的 UnrealZoo Linux 运行包解压共约 122.48 GB，下载和解压时还需临时空间。
+
+### 首次获取运行包
+
+已有运行包时，把 `UE4/` 和 `UE5/` 放在代码仓库的 `FLIGHT_env/` 下，跳到下一步。首次安装时，下面的命令按清单校验三个上游文件，解开 UE4 ZIP、UE5 分卷和内嵌 ZIP，并创建 `FLIGHT_env/`。如果该目录已存在，解压工具会停止，请先核对目录内容。
 
 ```bash
-if [[ -z "${SCENE_COPY:-}" ]]; then
-    python scripts/restore_scenes.py --download
-fi
 python - <<'PY'
 import json
 import os
@@ -137,7 +184,7 @@ from atom_skill.tools.flight_packaging import package_flight as pkg
 
 rev = json.loads(Path('scenes.lock.json').read_text())['revision']
 scene_dir = Path(os.environ.get('SCENE_COPY') or Path('.scenes') / rev)
-manifest = json.loads((scene_dir / 'FLIGHT_env/bundle-manifest.json').read_text())
+manifest = json.loads((scene_dir / 'configs/FLIGHT_env/bundle-manifest.json').read_text())
 cache = Path('downloads/UnrealZoo')
 if pkg.SOURCES != manifest['sources']:
     raise SystemExit('上游地址与版本清单不一致')
@@ -148,19 +195,24 @@ for item in manifest['sources']:
 pkg.extract_engines(cache, Path('FLIGHT_env'))
 print(pkg.inspect_engines(Path('FLIGHT_env')))
 PY
+```
+
+### 安装配置并启动 Tokyo
+
+```bash
 python scripts/restore_scenes.py --flight ${SCENE_COPY:+--metadata-dir "$SCENE_COPY"}
 bash FLIGHT_env/env_Tokyo/start.sh
 ```
 
-已有运行包时，把 `UE4/` 和 `UE5/` 放到 `FLIGHT_env/`，直接执行最后两行。确认两个运行包显示 `ready`、14 个相对链接已建立。其他场景用相应 `env_*/start.sh` 入口。
+`--flight` 将配置安装到本机 `FLIGHT_env/`。确认 `UE4 ready`、`UE5 ready` 和 `Prepared 14 FLIGHT links`。其他场景可在 `FLIGHT_env/scenes.json` 查看，使用对应的 `FLIGHT_env/env_*/start.sh` 启动。
 
 ## 6. 用自有素材组装（可选）
 
-已使用 `--full` 的协作者可以跳过本节。若本地已有匹配版本的 City Sample 5.8 和 Soul City，先完成第 2 节及 AirSim 构建。第一个参数指向包含 `CitySample.uproject` 的目录，第二个参数指向包含 `Maps/LV_Soul_Slum.umap` 的目录。使用离线配置时，两条 `restore_scenes.py` 命令均加上 `--metadata-dir "$SCENE_COPY"`。
+已使用 `--full` 的协作者可以跳过本节。若本地已有匹配版本的 City Sample 5.8 和 Soul City，先完成第 2 节及 AirSim 构建。脚本按 `metadata/project_changes.json` 应用工程改动。第一个参数指向包含 `CitySample.uproject` 的目录，第二个参数指向包含 `Maps/LV_Soul_Slum.umap` 的目录。
 
 ```bash
-python scripts/restore_scenes.py --citysample /path/to/CitySample --soulcity /path/to/Content/SoulCity
-python scripts/restore_scenes.py --verify-projects
+python scripts/restore_scenes.py --citysample /path/to/CitySample --soulcity /path/to/Content/SoulCity ${SCENE_COPY:+--metadata-dir "$SCENE_COPY"}
+python scripts/restore_scenes.py --verify-projects ${SCENE_COPY:+--metadata-dir "$SCENE_COPY"}
 bash scripts/build_projects.sh
 ./launch-citysample-editor.sh
 ```
@@ -177,4 +229,8 @@ bash scripts/build_projects.sh
 
 ## 7. 协作更新
 
-用 `git rev-parse HEAD` 和 `scenes.lock.json` 的 `revision` 记录一对可复现版本。代码改动走 GitHub 分支。更新场景时，在私有 HF 数据集发布变更的分包、逐文件索引和清单，再将 HF 提交号及清单 SHA-256 一起更新到 GitHub。运行记录、账号、个人点位库、UE 安装和编译输出留在本机。回滚时在新目录检出目标 GitHub 提交，按该版本锁重新恢复。
+用 `git rev-parse HEAD` 和 `scenes.lock.json` 的 `revision` 记录一对可复现版本。代码改动走 GitHub 分支。运行记录、账号、个人点位库、UE 安装和编译输出留在本机。
+
+场景维护者在 HF 的 `configs/` 更新配置，在 `snapshot/` 更新有变动的分包。工程内容有改动时，同步更新 `metadata/files.jsonl.gz` 和 `metadata/scenes.json`。清单内路径均相对 HF 仓库根目录。
+
+HF 首页 `README.md` 也参与校验。每次发布前更新 `metadata/manifest.json` 中对应文件的大小和 SHA-256，连同变更一起提交到 HF。然后将 `revision`、`manifest_path` 和 `manifest_sha256` 写入 GitHub 的 `scenes.lock.json`，按第 2、3 节验证。回滚时在新目录检出目标 GitHub 提交，按对应版本锁重新恢复。

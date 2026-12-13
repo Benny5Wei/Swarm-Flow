@@ -1,8 +1,9 @@
 {
   "repo_id": "bennywei/Swarm-Flow",
   "repo_type": "dataset",
-  "revision": "9b03a78cca42466bb81002e1ba3585dafe630061",
-  "manifest_sha256": "5105eb13f5d9683fb3d18f5f57dee5269217a197d6050152992959bd4f58c88d",
+  "revision": "8681505d150f874f17804b3a1406c3128484814b",
+  "manifest_path": "metadata/manifest.json",
+  "manifest_sha256": "b2d23c07f91622bf47c325c871a56b72244550425b236308fdad00b9d45b62f8",
   "ue_version": "5.8.3",
   "maps": {
     "CitySample": "/Game/Map/Big_City_LVL",

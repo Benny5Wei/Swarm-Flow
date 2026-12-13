@@ -40,16 +40,16 @@ def metadata(directory, download, full):
         if not full:
             command.extend(['--exclude', '*.tar.zst'])
         subprocess.run(command, check=True)
-    manifest = directory / 'manifest.json'
+    manifest = directory / LOCK.get('manifest_path', 'manifest.json')
     if not manifest.is_file():
-        raise SystemExit('Run with --download or point --metadata-dir at the HF download.')
+        raise SystemExit(f'Missing {manifest}. Run with --download or point --metadata-dir at the HF repository root.')
     if digest(manifest) != LOCK['manifest_sha256']:
         raise SystemExit(f'Manifest does not match scenes.lock.json: {manifest}')
     release = json.loads(manifest.read_text())
     files = release['files']
     for name, record in files.items():
         verify(directory / name, record)
-    scenes = json.loads((directory / 'scenes.json').read_text())
+    scenes = json.loads(manifest.with_name('scenes.json').read_text())
     for key in ('ue_version', 'maps', 'airsim_commit'):
         if scenes[key] != LOCK[key]:
             raise SystemExit(f'Scene lock mismatch: {key}')
@@ -107,11 +107,13 @@ def link(path, target):
     path.symlink_to(target)
 
 
-def restore_flight(directory, files):
+def restore_flight(directory, files, flight_index):
+    source = Path(flight_index).parent
     for name, record in files.items():
-        if name.startswith('FLIGHT_env/'):
-            install(directory / name, ROOT / name, record)
-    links = json.loads((directory / 'FLIGHT_env/links.json').read_text())
+        path = Path(name)
+        if path.is_relative_to(source):
+            install(directory / path, FLIGHT / path.relative_to(source), record)
+    links = json.loads((FLIGHT / 'links.json').read_text())
     for name, target in links.items():
         link(FLIGHT / name, target)
     bundles = json.loads((FLIGHT / 'bundle-manifest.json').read_text())
@@ -229,7 +231,8 @@ def projects(args, scenes, release):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--metadata-dir', type=Path, default=ROOT / '.scenes' / LOCK['revision'])
+    parser.add_argument('--metadata-dir', type=Path, default=ROOT / '.scenes' / LOCK['revision'],
+                        help='Root of the HF download or offline copy')
     parser.add_argument('--download', action='store_true', help='Fetch the pinned metadata using the hf CLI')
     parser.add_argument('--flight', action='store_true', help='Install FLIGHT settings, scripts and links')
     mode = parser.add_mutually_exclusive_group()
@@ -246,7 +249,7 @@ def main():
         parser.error('--exact requires --verify-projects')
     release, scenes = metadata(args.metadata_dir, args.download, args.full)
     if args.flight:
-        restore_flight(args.metadata_dir, release['files'])
+        restore_flight(args.metadata_dir, release['files'], scenes['flight_index'])
     if args.full or args.citysample or args.snapshot or args.verify_projects:
         projects(args, scenes, release)
 
