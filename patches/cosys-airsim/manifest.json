@@ -18,8 +18,11 @@
     "Unreal/Plugins/AirSim/Source/WorldSimApi.cpp": "907c22f065e39fde47ee363c3760a18805d0fbe92f4fef9d6dc1c689701be8b4",
     "Unreal/Plugins/AirSim/Source/WorldSimApi.h": "d988dd068e299c25705084ef0c9190dc396ff2197cc85ae5e3076a4570e17a7d",
     "Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp": "2472d0cdab6804142270ba46de32636d5c079a6546ab452825ceb4ed4d9cbf95",
-    "Unreal/Plugins/AirSim/Source/PIPCamera.h": "3f43a36bf4ffb36be7d68444ebdfeaeed1bbb06a18aa497b4c2392348c4cd8b7",
-    "Unreal/Plugins/AirSim/Source/PIPCamera.cpp": "e2cdca958320271a706b03cdc0f479d1417867987f82eb465429ea487798ee4d",
-    "Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp": "1406e9cea746e8d944a84e457d7b5e0c39cfc5ccb3370bee49f77a95857772b8"
+    "Unreal/Plugins/AirSim/Source/PIPCamera.h": "339fbbc31a7e59e0e0345508ad6a97030b99c1c2d18311227850991801364881",
+    "Unreal/Plugins/AirSim/Source/PIPCamera.cpp": "9eb61022fb279e5fca0184011acff7347760af4bf97520ee9d5bf74fb66bfeaf",
+    "Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp": "1406e9cea746e8d944a84e457d7b5e0c39cfc5ccb3370bee49f77a95857772b8",
+    "Unreal/Plugins/AirSim/Source/RenderRequest.h": "dd02f0a07c04b81d09ac263978291e71b68f226f807f9f5d601eb18761a32ef3",
+    "Unreal/Plugins/AirSim/Source/RenderRequest.cpp": "dc634ca6742663b1329b46bacb68a6915c74d23f6089acf7f82f08a5b33d4e7d",
+    "Unreal/Plugins/AirSim/Source/UnrealImageCapture.cpp": "0dd33ab354c1d17280e252e802e3d9f0882db88a57bb0ddb5b40cef394885619"
   }
 }

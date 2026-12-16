@@ -71,7 +71,8 @@ CAPTURE_ANTIALIASING_DPCVARS = (
     'r.TSR.ShadingRejection.Flickering=1,'
     'r.TSR.ShadingRejection.Flickering.AdjustToFrameRate=0,'
     'r.TSR.History.R11G11B10=0,'
-    'r.MaxAnisotropy=16'
+    'r.MaxAnisotropy=16,'
+    'r.AirSim.SceneCaptureSupersample=2'
 )
 UE_STARTUP_TIMEOUT_SECONDS = int(os.environ.get('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS', '600'))
 if UE_STARTUP_TIMEOUT_SECONDS <= 0:

@@ -79,6 +79,7 @@ class RenderPolicyTests(unittest.TestCase):
                 self.assertEqual(dpcvars['r.TSR.History.ScreenPercentage'], '200')
                 self.assertEqual(dpcvars['r.TSR.ShadingRejection.Flickering'], '1')
                 self.assertEqual(dpcvars['r.MaxAnisotropy'], '16')
+                self.assertEqual(dpcvars['r.AirSim.SceneCaptureSupersample'], '2')
 
 
 if __name__=='__main__':unittest.main()

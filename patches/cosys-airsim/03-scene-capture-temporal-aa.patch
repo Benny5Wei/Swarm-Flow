@@ -1,20 +1,27 @@
 diff --git a/Unreal/Plugins/AirSim/Source/PIPCamera.cpp b/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
-index 47d101f..d2a7c08 100644
+index 47d101f..28946c8 100644
 --- a/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
 +++ b/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
-@@ -4,6 +4,7 @@
+@@ -4,6 +4,8 @@
  #include "Camera/CameraComponent.h"
  #include "Engine/TextureRenderTarget2D.h"
  #include "Engine/World.h"
++#include "HAL/IConsoleManager.h"
 +#include "SceneView.h"
  #include "ImageUtils.h"
  #include "Annotation/AnnotationComponent.h"
  #include "Annotation/ObjectAnnotator.h"
-@@ -11,6 +12,21 @@
+@@ -11,6 +13,27 @@
  #include <exception>
  #include "AirBlueprintLib.h"
  
 +namespace {
++static TAutoConsoleVariable<int32> CVarAirSimSceneCaptureSupersample(
++    TEXT("r.AirSim.SceneCaptureSupersample"),
++    2,
++    TEXT("Spatial supersampling factor (1 or 2) for RGB SceneCaptureComponent2D targets up to 1920x1080."),
++    ECVF_Default);
++
 +class FPausedCaptureTemporalViewExtension final : public ISceneViewExtension
 +{
 +public:
@@ -32,7 +39,7 @@ index 47d101f..d2a7c08 100644
  //CinemAirSim
  APIPCamera::APIPCamera(const FObjectInitializer& ObjectInitializer)
      : Super(ObjectInitializer
-@@ -187,6 +203,15 @@ void APIPCamera::BeginPlay()
+@@ -187,6 +210,15 @@ void APIPCamera::BeginPlay()
      //This improves performance because the capture components are no longer updating every frame and only update while requesting an image
      onViewModeChanged(true);
  
@@ -48,7 +55,7 @@ index 47d101f..d2a7c08 100644
      gimbal_stabilization_ = 0;
      gimbald_rotator_ = this->GetActorRotation();
      this->SetActorTickEnabled(false);
-@@ -385,6 +410,7 @@ void APIPCamera::EndPlay(const EEndPlayReason::Type EndPlayReason)
+@@ -385,6 +417,7 @@ void APIPCamera::EndPlay(const EEndPlayReason::Type EndPlayReason)
          render_targets_[current_camera] = nullptr;
          detections_[current_camera] = nullptr;
      }
@@ -56,8 +63,28 @@ index 47d101f..d2a7c08 100644
      captures_.Empty();
  	render_targets_.Empty();
  	detections_.Empty();
+@@ -674,7 +707,18 @@ void APIPCamera::setupCameraFromSettings(const APIPCamera::CameraSetting& camera
+             pixel_format = (pixel_format == EPixelFormat::PF_Unknown ? image_type_to_pixel_format_map_[image_type] : pixel_format);
+ 
+             switch (Utils::toEnum<ImageType>(image_type)) {
+-            case ImageType::Scene:
++            case ImageType::Scene: {
++                const int32 requested_ss = FMath::Clamp(CVarAirSimSceneCaptureSupersample.GetValueOnAnyThread(), 1, 2);
++                scene_capture_supersample_ = (requested_ss > 1 && capture_setting.width > 0 && capture_setting.height > 0 &&
++                                              capture_setting.width <= 1920 && capture_setting.height <= 1080)
++                                                 ? requested_ss
++                                                 : 1;
++                CaptureSetting scaled_setting = capture_setting;
++                scaled_setting.width = capture_setting.width * scene_capture_supersample_;
++                scaled_setting.height = capture_setting.height * scene_capture_supersample_;
++                updateCaptureComponentSetting(captures_[image_type], render_targets_[image_type], false, pixel_format, scaled_setting, ned_transform, false);
++                break;
++            }
+             case ImageType::Infrared:
+                 updateCaptureComponentSetting(captures_[image_type], render_targets_[image_type], false, pixel_format, capture_setting, ned_transform, false);
+                 break;
 diff --git a/Unreal/Plugins/AirSim/Source/PIPCamera.h b/Unreal/Plugins/AirSim/Source/PIPCamera.h
-index 6d038e5..4eef93d 100644
+index 6d038e5..559b919 100644
 --- a/Unreal/Plugins/AirSim/Source/PIPCamera.h
 +++ b/Unreal/Plugins/AirSim/Source/PIPCamera.h
 @@ -2,6 +2,7 @@
@@ -68,14 +95,129 @@ index 6d038e5..4eef93d 100644
  #include "Camera/CameraActor.h"
  #include "Materials/Material.h"
  #include "Runtime/Core/Public/PixelFormat.h"
-@@ -146,6 +147,7 @@ private: //members
+@@ -89,6 +90,7 @@ public:
+     UDetectionComponent* getDetectionComponent(const ImageType type, bool if_active, std::string annotation_name = "") const;
+ 
+     msr::airlib::Pose getPose() const;
++    int getSceneCaptureSupersample() const { return scene_capture_supersample_; }
+ 
+ private: //members
+     UPROPERTY()
+@@ -146,6 +148,8 @@ private: //members
      msr::airlib::AirSimSettings::CameraSetting sensor_params_;
  
      TArray<AActor*> ignore_actors_;
 +    TSharedPtr<ISceneViewExtension, ESPMode::ThreadSafe> temporal_view_extension_;
++    int scene_capture_supersample_ = 1;
  private: //methods
      typedef common_utils::Utils Utils;
      typedef AirSimSettings::CaptureSetting CaptureSetting;
+diff --git a/Unreal/Plugins/AirSim/Source/RenderRequest.cpp b/Unreal/Plugins/AirSim/Source/RenderRequest.cpp
+index d325ab0..8b1f294 100644
+--- a/Unreal/Plugins/AirSim/Source/RenderRequest.cpp
++++ b/Unreal/Plugins/AirSim/Source/RenderRequest.cpp
+@@ -7,6 +7,66 @@
+ #include "AirBlueprintLib.h"
+ #include "Async/Async.h"
+ 
++namespace {
++struct FSrgbLinearLut
++{
++    float to_linear[256];
++    uint8 to_srgb[4097];
++
++    FSrgbLinearLut()
++    {
++        for (int i = 0; i < 256; ++i) {
++            const float c = static_cast<float>(i) / 255.0f;
++            to_linear[i] = (c <= 0.04045f) ? (c / 12.92f) : FMath::Pow((c + 0.055f) / 1.055f, 2.4f);
++        }
++        for (int i = 0; i <= 4096; ++i) {
++            const float l = static_cast<float>(i) / 4096.0f;
++            const float s = (l <= 0.0031308f) ? (l * 12.92f) : (1.055f * FMath::Pow(l, 1.0f / 2.4f) - 0.055f);
++            to_srgb[i] = static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(s * 255.0f), 0, 255));
++        }
++    }
++
++    FORCEINLINE uint8 linearToSrgb(float l) const
++    {
++        const int idx = FMath::Clamp(FMath::RoundToInt(l * 4096.0f), 0, 4096);
++        return to_srgb[idx];
++    }
++};
++
++const FSrgbLinearLut& getSrgbLinearLut()
++{
++    static const FSrgbLinearLut lut;
++    return lut;
++}
++
++void downsampleBmp2xLinear(const TArray<FColor>& src, int src_w, int src_h, TArray<FColor>& dst, int& out_w, int& out_h)
++{
++    out_w = src_w / 2;
++    out_h = src_h / 2;
++    dst.SetNumUninitialized(out_w * out_h, EAllowShrinking::No);
++    const FSrgbLinearLut& lut = getSrgbLinearLut();
++    const FColor* src_ptr = src.GetData();
++    FColor* dst_ptr = dst.GetData();
++    for (int y = 0; y < out_h; ++y) {
++        const FColor* row0 = src_ptr + (2 * y) * src_w;
++        const FColor* row1 = row0 + src_w;
++        FColor* out_row = dst_ptr + y * out_w;
++        for (int x = 0; x < out_w; ++x) {
++            const int sx = 2 * x;
++            const FColor& c00 = row0[sx];
++            const FColor& c10 = row0[sx + 1];
++            const FColor& c01 = row1[sx];
++            const FColor& c11 = row1[sx + 1];
++            const float r = 0.25f * (lut.to_linear[c00.R] + lut.to_linear[c10.R] + lut.to_linear[c01.R] + lut.to_linear[c11.R]);
++            const float g = 0.25f * (lut.to_linear[c00.G] + lut.to_linear[c10.G] + lut.to_linear[c01.G] + lut.to_linear[c11.G]);
++            const float b = 0.25f * (lut.to_linear[c00.B] + lut.to_linear[c10.B] + lut.to_linear[c01.B] + lut.to_linear[c11.B]);
++            const uint8 a = static_cast<uint8>((int(c00.A) + int(c10.A) + int(c01.A) + int(c11.A) + 2) >> 2);
++            out_row[x] = FColor(lut.linearToSrgb(r), lut.linearToSrgb(g), lut.linearToSrgb(b), a);
++        }
++    }
++}
++} // namespace
++
+ RenderRequest::RenderRequest(UGameViewportClient* game_viewport, std::function<void()>&& query_camera_pose_cb)
+     : params_(nullptr), results_(nullptr), req_size_(0), wait_signal_(new msr::airlib::WorkerThreadSignal), game_viewport_(game_viewport), query_camera_pose_cb_(std::move(query_camera_pose_cb))
+ {
+@@ -109,6 +169,17 @@ void RenderRequest::getScreenshot(std::shared_ptr<RenderParams> params[], std::v
+         if (params[i]->render_target != nullptr && params[i]->render_component != nullptr) {
+             if (!params[i]->pixels_as_float) {
+                 if (results[i]->width != 0 && results[i]->height != 0) {
++                    if (params[i]->supersample == 2 && results[i]->width >= 2 && results[i]->height >= 2 &&
++                        (results[i]->width % 2) == 0 && (results[i]->height % 2) == 0 &&
++                        results[i]->bmp.Num() == results[i]->width * results[i]->height) {
++                        TArray<FColor> downsampled;
++                        int out_w = 0;
++                        int out_h = 0;
++                        downsampleBmp2xLinear(results[i]->bmp, results[i]->width, results[i]->height, downsampled, out_w, out_h);
++                        results[i]->bmp = MoveTemp(downsampled);
++                        results[i]->width = out_w;
++                        results[i]->height = out_h;
++                    }
+                     results[i]->image_data_uint8.SetNumUninitialized(results[i]->width * results[i]->height * 3, EAllowShrinking::No);
+                     if (params[i]->compress)
+                         UAirBlueprintLib::CompressImageArray(results[i]->width, results[i]->height, results[i]->bmp, results[i]->image_data_uint8);
+diff --git a/Unreal/Plugins/AirSim/Source/RenderRequest.h b/Unreal/Plugins/AirSim/Source/RenderRequest.h
+index 51cd845..79dabd9 100644
+--- a/Unreal/Plugins/AirSim/Source/RenderRequest.h
++++ b/Unreal/Plugins/AirSim/Source/RenderRequest.h
+@@ -18,9 +18,10 @@ public:
+         bool pixels_as_float;
+         bool compress;
+         bool disable_gamma;
++        int supersample;
+ 
+-        RenderParams(USceneCaptureComponent2D * render_component_val, UTextureRenderTarget2D* render_target_val, bool pixels_as_float_val, bool compress_val, bool disable_gamma_val)
+-            : render_component(render_component_val), render_target(render_target_val), pixels_as_float(pixels_as_float_val), compress(compress_val), disable_gamma(disable_gamma_val)
++        RenderParams(USceneCaptureComponent2D * render_component_val, UTextureRenderTarget2D* render_target_val, bool pixels_as_float_val, bool compress_val, bool disable_gamma_val, int supersample_val = 1)
++            : render_component(render_component_val), render_target(render_target_val), pixels_as_float(pixels_as_float_val), compress(compress_val), disable_gamma(disable_gamma_val), supersample(supersample_val)
+         {
+         }
+     };
 diff --git a/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp b/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp
 index c808f73..5027409 100644
 --- a/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp
@@ -102,3 +244,19 @@ index c808f73..5027409 100644
              }
  
              widget_->setSubwindowVisibility(window_index,
+diff --git a/Unreal/Plugins/AirSim/Source/UnrealImageCapture.cpp b/Unreal/Plugins/AirSim/Source/UnrealImageCapture.cpp
+index 0b7585a..1477d55 100644
+--- a/Unreal/Plugins/AirSim/Source/UnrealImageCapture.cpp
++++ b/Unreal/Plugins/AirSim/Source/UnrealImageCapture.cpp
+@@ -100,7 +100,10 @@ void UnrealImageCapture::getSceneCaptureImage(const std::vector<msr::airlib::Ima
+         
+         bool disable_gamma = false;
+         if (requests[i].image_type == ImageCaptureBase::ImageType::Segmentation || requests[i].image_type == ImageCaptureBase::ImageType::Annotation)disable_gamma = true;
+-        render_params.push_back(std::make_shared<RenderRequest::RenderParams>(capture, textureTarget, requests[i].pixels_as_float, requests[i].compress, disable_gamma));
++        const int supersample = (requests[i].image_type == ImageCaptureBase::ImageType::Scene && !requests[i].pixels_as_float)
++                                    ? camera->getSceneCaptureSupersample()
++                                    : 1;
++        render_params.push_back(std::make_shared<RenderRequest::RenderParams>(capture, textureTarget, requests[i].pixels_as_float, requests[i].compress, disable_gamma, supersample));
+     }
+ 
+     if (nullptr == gameViewport) {
