@@ -1,4 +1,4 @@
-"""Decode the four videos, match every PTS to telemetry and rescore the episode."""
+"""Decode the recorded videos, match every PTS to telemetry and rescore the episode."""
 import argparse
 import csv
 import json
@@ -7,6 +7,14 @@ from pathlib import Path
 import av
 from PIL import Image, ImageDraw
 from task import NAMES, projection, score_run
+
+STREAM_SIZES = {
+    "Drone1": (1280, 720),
+    "Drone2": (1280, 720),
+    "overview": (1280, 720),
+    "dual_fpv": (1920, 586),
+    "demo": (1920, 1080),
+}
 
 
 def trajectory_overlay(first_image, frames, camera, output):
@@ -31,25 +39,28 @@ def trajectory_overlay(first_image, frames, camera, output):
     image.save(output, quality=93)
 
 
-def verify_recording(directory, preview=None):
+def verify_recording(directory, preview=None, *, require_demo=False):
     frames = [json.loads(line) for line in (directory / "trajectory.jsonl").read_text().splitlines()]
     stamps = [f["simulation_timestamp_ns"] for f in frames]
     score = score_run(directory)
     if score != json.loads((directory / "success.json").read_text()) or not score["success"]:
         raise ValueError("Recorded success disagrees with offline scoring or did not pass")
+    streams = [*NAMES, "overview", "dual_fpv"]
+    if require_demo or (directory / "video" / "demo").is_dir():
+        streams.append("demo")
     views = {}
-    for name in (*NAMES, "overview", "dual_fpv"):
+    for name in streams:
         stream_dir = directory / "video" / name
         with (stream_dir / "timestamps.csv").open() as f:
             sensor_times = [int(row["simulation_timestamp_ns"]) for row in csv.DictReader(f)]
         if sensor_times != stamps:
             raise ValueError(f"{name} timestamps disagree with the trajectory")
         count = 0
+        expected_size = STREAM_SIZES[name]
         with av.open(str(stream_dir / "video.mp4")) as video:
             for i, frame in enumerate(video.decode(video=0)):
                 if i >= len(stamps) or abs(float(frame.pts * frame.time_base) - (stamps[i]-stamps[0])/1e9) > 1e-6:
                     raise ValueError(f"{name} frame {i} has an unexpected display time")
-                expected_size = (1920, 586) if name == "dual_fpv" else (1280, 720)
                 if (frame.width, frame.height) != expected_size:
                     raise ValueError(f"{name} has an unexpected resolution")
                 if name in NAMES and i in (0, len(stamps)-1):
@@ -71,12 +82,17 @@ def verify_recording(directory, preview=None):
                 text = f"{name} / {role}     {'START' if row == 0 else 'FINISH'}     {time_s:.2f} s"
                 draw.text((x + 12, y + 5), text, fill="#ffffff", font_size=17)
         sheet.save(preview, quality=92)
-    return {"success": True, "decoded_streams": 4, "frames_per_stream": len(frames)}
+    return {"success": True, "decoded_streams": len(streams), "streams": streams, "frames_per_stream": len(frames)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--previews", action="store_true", help="Write trajectory and endpoint images")
+    parser.add_argument("--require-demo", action="store_true", help="Fail if video/demo is absent")
     args = parser.parse_args()
-    print(json.dumps(verify_recording(args.directory, args.directory / "start_finish.jpg" if args.previews else None)))
+    print(json.dumps(verify_recording(
+        args.directory,
+        args.directory / "start_finish.jpg" if args.previews else None,
+        require_demo=args.require_demo,
+    )))

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swarm-Flow · 无人机构题看板</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <!-- BOOTSTRAP_DATA -->
+</head>
+<body>
+  <nav class="dashboard-nav" aria-label="Dashboard">
+    <a class="dashboard-brand" href="/progress/" data-nav="progress">SWARM-FLOW</a>
+    <div class="nav-links">
+      <a href="/progress/" data-nav="progress" aria-current="page">构题进度</a>
+      <a href="/tasks/" data-nav="tasks">任务列表</a>
+      <a href="/scenes/" data-nav="scenes">场景资产</a>
+      <a href="/runs/" data-nav="runs">实机录制</a>
+    </div>
+  </nav>
+
+  <main class="dash-page">
+    <header class="dash-header">
+      <div class="brand">
+        <h1 class="brand-mark" id="page-title">SWARM-FLOW<span class="dim">·</span>无人机构题看板</h1>
+        <span class="brand-sub" id="page-sub">DRONE BENCHMARK &amp; TASK CONSTRUCTION · UE 5.8.3 / AIRSIM</span>
+      </div>
+      <div class="connection">
+        <span id="conn-dot" class="signal"></span>
+        <span id="conn-text">正在扫描仓库…</span>
+        <button id="btn-refresh" class="mini-btn" type="button">刷新</button>
+      </div>
+    </header>
+
+    <div id="env-notice" class="notice warning" hidden></div>
+    <div id="error-box" class="notice error" role="alert" hidden></div>
+
+    <div id="app-root">
+      <p class="empty">正在加载看板数据…</p>
+    </div>
+
+    <footer class="dash-foot">
+      <span>Swarm-Flow Drone Task-Construction Dashboard · Modeled after EVA Dashboard</span>
+      <span id="foot-meta">自动扫描 benchmarks / task_catalog / config / runs</span>
+    </footer>
+  </main>
+
+  <script src="/static/canvas.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

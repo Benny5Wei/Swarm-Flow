@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import socket
@@ -20,7 +21,8 @@ from capture_streaming import wait_ready
 
 
 @contextmanager
-def owned_scene(task, work):
+def owned_scene(task, work, *, graphics_adapter=None, startup_timeout=600,
+                streaming_timeout=120.0, settle_seconds=20.0, rpc_timeout=300):
     scene = SCENES["citysample"]
     poses = {n: task["agents"][n]["start"] for n in NAMES}
     req = {"scene_id": "citysample", "capture": {},
@@ -45,12 +47,14 @@ def owned_scene(task, work):
     args = launch_args_for(scene, settings_path, work / "ue.log", capture=req["capture"],
                            streaming_request=streaming)
     args.extend(["-Multiprocess", "-unattended"])
-    print(f"Loading CitySample on loopback port {port}; log {work / 'ue.log'}", flush=True)
+    if graphics_adapter is not None:
+        args.append(f"-graphicsadapter={graphics_adapter}")
+    print(f"Loading CitySample on loopback port {port} (gpu={graphics_adapter}); log {work / 'ue.log'}", flush=True)
     with (work / "launcher.log").open("wb") as log:
         game = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
     client = None
     try:
-        deadline = time.monotonic() + 420
+        deadline = time.monotonic() + startup_timeout
         while time.monotonic() < deadline:
             if game.poll() is not None:
                 raise RuntimeError(f"CitySample exited with {game.returncode}. See {work / 'ue.log'}")
@@ -60,19 +64,19 @@ def owned_scene(task, work):
             except OSError:
                 time.sleep(0.5)
         else:
-            raise TimeoutError("CitySample RPC startup")
-        client = air.MultirotorClient(ip="127.0.0.1", port=port, timeout_value=90)
+            raise TimeoutError(f"CitySample RPC startup timed out after {startup_timeout}s")
+        client = air.MultirotorClient(ip="127.0.0.1", port=port, timeout_value=rpc_timeout)
         if json.loads(client.getSettingsString()).get("BenchmarkInstance") != token:
             raise RuntimeError("Unexpected game instance")
         if set(client.listVehicles()) != set(NAMES):
             raise RuntimeError("The game did not spawn the benchmark pair")
         client.simPause(True)
-        loaded = wait_ready(streaming, game)
+        loaded = wait_ready(streaming, game, timeout=streaming_timeout)
         actual = loaded["coordinate_frame"]
         if (math.dist(actual["origin_ue_cm"], task["frame"]["ue_origin_cm"]) > 2 or
                 actual["world_to_meters"] != 100 or any(actual["world_origin_location_ue"])):
             raise RuntimeError(f"CitySample coordinate system changed: {actual}")
-        time.sleep(20)  # Let CitySample stream the junction and finish material loading.
+        time.sleep(settle_seconds)  # Let CitySample stream the junction and finish material loading.
         yield client
     finally:
         if client is not None:
@@ -87,9 +91,28 @@ def owned_scene(task, work):
 
 
 def main():
+    default_timeout = int(os.environ.get("SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS", "600"))
+    env_adapter = os.environ.get("SWARM_FLOW_UE_GRAPHICS_ADAPTER")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="New run directory (default: dated dataset runs)")
+    parser.add_argument("--graphics-adapter", type=int,
+                        default=int(env_adapter) if env_adapter is not None and env_adapter != "" else None,
+                        help="Vulkan GPU adapter index passed as -graphicsadapter=N")
+    parser.add_argument("--startup-timeout", type=int, default=default_timeout,
+                        help="Seconds to wait for UE AirSim RPC startup (default: env or 600)")
+    parser.add_argument("--streaming-timeout", type=float, default=120.0,
+                        help="Seconds to wait for World Partition region streaming")
+    parser.add_argument("--settle-seconds", type=float, default=20.0,
+                        help="Seconds to let CitySample finish material/LOD streaming")
+    parser.add_argument("--rpc-timeout", type=int, default=300,
+                        help="AirSim RPC socket timeout in seconds")
+    parser.add_argument("--keep-work", action="store_true",
+                        help="Keep temporary UE log/work directory after publishing")
     args = parser.parse_args()
+    if args.graphics_adapter is not None and args.graphics_adapter < 0:
+        parser.error("--graphics-adapter must be non-negative")
+    if args.startup_timeout <= 0 or args.streaming_timeout <= 0 or args.settle_seconds < 0 or args.rpc_timeout <= 0:
+        parser.error("Timeout arguments must be positive and settle-seconds non-negative")
     now = datetime.now()
     output = args.output or DATA / "runs" / now.date().isoformat() / now.strftime("red_sedan_front_rear_%H%M%S_%f")
     output = output.resolve()
@@ -101,18 +124,25 @@ def main():
         task = make_task()
         from flight import capture
         job.stage("加载 CitySample 场景")
-        with owned_scene(task, work) as client:
+        with owned_scene(task, work, graphics_adapter=args.graphics_adapter,
+                         startup_timeout=args.startup_timeout,
+                         streaming_timeout=args.streaming_timeout,
+                         settle_seconds=args.settle_seconds,
+                         rpc_timeout=args.rpc_timeout) as client:
             job.stage("采集轨迹与图像")
             capture(client, task, work)
         from verify import verify_recording
         job.stage("复核轨迹与视频")
-        verify_recording(work / "episode", work / "episode" / "start_finish.jpg")
+        verify_recording(work / "episode", work / "episode" / "start_finish.jpg", require_demo=True)
         job.stage("发布实例")
         with tempfile.TemporaryDirectory(prefix=".red-sedan-", dir=output.parent) as staging:
             ready = Path(staging) / "episode"
             shutil.copytree(work / "episode", ready)
             job.publish(ready)
-        shutil.rmtree(work)
+        if args.keep_work:
+            print(f"Kept work directory {work}", flush=True)
+        else:
+            shutil.rmtree(work)
     print(f"Published {output}", flush=True)
 
 

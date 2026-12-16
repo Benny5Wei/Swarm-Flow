@@ -1,0 +1,95 @@
+{
+  "schema": "swarmflow-dashboard-manifest-v1",
+  "title": "Swarm-Flow · 无人机构题看板",
+  "subtitle": "SWARM-FLOW · DRONE BENCHMARK & TASK CONSTRUCTION",
+  "owners": ["yiyang11", "builder", "infra", "verifier"],
+  "pipeline_stages": [
+    {
+      "key": "designed",
+      "short": "01 设计",
+      "label": "任务设计",
+      "description": "场景选点、目标语义、机群数量、起终点与评测指标规范定义。"
+    },
+    {
+      "key": "implemented",
+      "short": "02 实现",
+      "label": "代码实现",
+      "description": "任务生成器、评分器、特权信息控制器、录像合成及离线单测实现。"
+    },
+    {
+      "key": "recorded",
+      "short": "03 录制",
+      "label": "实机录制",
+      "description": "在 CFS GPU 节点启动 UE 5.8.3 运行特权轨迹并录制多视角演示视频。"
+    },
+    {
+      "key": "verified",
+      "short": "04 验收",
+      "label": "指标验收",
+      "description": "离线评分、特权位姿/朝向点积数值复核及关键帧视觉质量检查。"
+    },
+    {
+      "key": "synced",
+      "short": "05 同步",
+      "label": "ZW 同步",
+      "description": "将实机运行目录与演示视频归档同步至 ZW 目录并校验完整性。"
+    }
+  ],
+  "sync_config": {
+    "zw_root": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/EVA/hadoop-eva/yiyang11/workspace/Swarm-Flow",
+    "cfs_root": "/cfs/mlp/training/docker/user/hadoop-aipnlp/yiyang11/workspace/Swarm-Flow",
+    "runs_relpath": "datasets/multidrone_language/runs",
+    "cfs_gpu_node": "33.229.217.214:8000 (tx_b14d, RTX 5090 D v2, GPU 0)",
+    "ue_requirement": "Unreal Engine 5.8.3 (Linux)",
+    "cfs_ue_ready": true,
+    "cfs_prestage_status": "verified",
+    "cfs_prestage_note": "CFS 33.229.217.214 已部署 Linux UE 5.8.3 + AirSim + CitySample（预热 13 GB DDC）并完成实机 2 机红车基准录制；产物已通过 tar+sftp 同步至 ZW datasets/multidrone_language/runs/ 且 100% SHA-256 一致。"
+  },
+  "task_overrides": {
+    "citysample_red_sedan_front_rear_v1": {
+      "number": 1,
+      "title": "双机观测红色轿车车头与车尾",
+      "category": "benchmark",
+      "owner": "builder",
+      "tags": ["2-drone", "privileged-oracle", "red-sedan", "head-tail", "citysample", "multi-view-video"],
+      "offline_verified": true,
+      "cfs_prestaged": true,
+      "launch_cmd": ".venv-airsim/bin/python -u datasets/multidrone_language/benchmarks/red_sedan/fly.py --graphics-adapter 0 --startup-timeout 1800 --streaming-timeout 600 --rpc-timeout 300",
+      "test_cmd": ".venv-airsim/bin/python -m unittest discover -s datasets/multidrone_language/benchmarks/red_sedan -p test_task.py -v",
+      "expected_streams": ["demo", "dual_fpv", "overview", "Drone1", "Drone2"],
+      "stage_notes": {
+        "designed": "目标为 CitySample 十字路口初始点红色轿车 Junction_RedSedan (yaw 27.003°)；Drone1 飞至车头 (+6.2, 0, 2.5) m、Drone2 飞至车尾 (-6.2, 0, 2.5) m，面向车身中心 (0, 0, 0.85) m 并联合悬停 >= 1.0 s。",
+        "implemented": "已完成 task.py (含 ned_to_car / car_local_pos_m / distance_to_car_m / facing_dot)、flight.py (特权极坐标弧线闭环控制)、verify.py (5路视频同步复核含1920x1080三联 demo)、fly.py (CFS GPU 参数) 与 8/8 离线单测，Phase 1 独立审计已通过。",
+        "recorded": "已在 CFS 33.229.217.214 (GPU 0) 启动 UE 5.8.3 CitySample 完成实机特权飞行录制，输出 5 路同步视频流 (164 帧, 13.56s) 与轨迹/首末帧预览。",
+        "verified": "实机评分 5/5 检查项全部 PASS（pos_err 0.026 m, heading_err 0.031°, facing_dot +0.99999985, 联合悬停 2.079 s, 最小间距 6.000 m, 0 碰撞），verify.py 与 verify_media.py 均通过。",
+        "synced": "已通过 tar+sftp 同步至 ZW datasets/multidrone_language/runs/ 并完成 CFS<->ZW 100% SHA-256 校验。"
+      }
+    },
+    "M01": {
+      "number": 2,
+      "owner": "builder",
+      "category": "formation",
+      "tags": ["3-drone", "formation", "lateral-line", "triangle", "citysample", "multi-view-video"],
+      "offline_verified": true,
+      "cfs_prestaged": true,
+      "launch_cmd": ".venv-airsim/bin/python -u datasets/multidrone_language/benchmarks/m01/fly.py --graphics-adapter 0 --startup-timeout 1800 --streaming-timeout 600 --rpc-timeout 300",
+      "test_cmd": ".venv-airsim/bin/python -m unittest discover -s datasets/multidrone_language/benchmarks/m01 -p test_task.py -v",
+      "expected_streams": ["demo", "overview", "Drone1", "Drone2", "Drone3"],
+      "stage_notes": {
+        "designed": "三机在 CitySample 开放广场 CITYSAMPLE_PLAZA_XM118_Y1P5 ([-118.0, +1.5]) 横向 3 m 一字起飞至 8 m，变换为 Drone2 前突 +3 m 三角编队，整体前飞 +8 m，恢复横向一字并落地悬停 >= 1.0 s。",
+        "implemented": "已实现 benchmarks/m01/{task.py,flight.py,fly.py,verify.py,test_task.py,README.md}（6 项有序阶段/防作弊评分、平滑 minimum-jerk 控制器、1920x1080 四联 HUD+XY 小地图合成与 8/8 离线单测）。",
+        "recorded": "已在 CFS 33.229.217.214 (GPU 0) 启动 UE 5.8.3 CitySample 完成实机录制，输出 5 路同步视频流 (343 帧, 28.53 s) 与航迹/首末帧预览。",
+        "verified": "实机评分 6/6 检查全通过（5/5 阶段有序达成，终端落地悬停 1.656 s，最小间距 2.274 m，空中 0 碰撞），verify.py / verify_media.py 与独立视觉 QA 均通过。",
+        "synced": "已通过 tar+sftp 同步至 ZW datasets/multidrone_language/runs/ 并完成 CFS<->ZW 19/19 文件 100% SHA-256 校验。"
+      }
+    },
+    "M02": {"number": 3, "owner": "yiyang11", "category": "formation", "tags": ["3-drone", "formation", "lateral-line", "translation"]},
+    "M03": {"number": 4, "owner": "yiyang11", "category": "formation", "tags": ["3-drone", "formation", "v-formation", "lateral-line"]},
+    "M04": {"number": 5, "owner": "yiyang11", "category": "formation", "tags": ["3-drone", "formation", "triangle", "v-formation", "multi-stage"]},
+    "P0_static_marker_observe_A": {"number": 6, "owner": "yiyang11", "category": "visual_pilot", "tags": ["3-drone", "soulcity", "aruco", "class-A", "rgb-visual"]},
+    "P0_static_marker_observe_F": {"number": 7, "owner": "yiyang11", "category": "visual_pilot", "tags": ["3-drone", "soulcity", "aruco", "class-F", "rigid-formation"]},
+    "bypass_left_house_A": {"number": 8, "owner": "yiyang11", "category": "visual_instruction", "tags": ["3-drone", "class-A", "visual-grounding", "bypass"]},
+    "bypass_left_house_F": {"number": 9, "owner": "yiyang11", "category": "visual_instruction", "tags": ["3-drone", "class-F", "visual-grounding", "rigid-formation"]},
+    "visual_instruction_dev_suite": {"number": 10, "owner": "yiyang11", "category": "diagnostic", "tags": ["3-drone", "diagnostic", "counterfactual", "grounding"]}
+  }
+}

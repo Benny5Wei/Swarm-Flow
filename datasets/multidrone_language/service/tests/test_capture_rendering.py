@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capture_rendering_ue import apply_policy, FLAGS
 from capture_rendering import configure_capture_rendering
+from runtime import CAPTURE_ANTIALIASING_DPCVARS, SCENES, launch_args_for
 
 
 class Component:
@@ -66,6 +67,18 @@ class RenderPolicyTests(unittest.TestCase):
             self.assertTrue(Path(result['evidence']).is_file())
             client.simIsPause.return_value=False
             with self.assertRaises(RuntimeError):configure_capture_rendering(client,tmp,'/Game/Map',4)
+
+    def test_launch_args_enable_tsr_anti_flickering_and_anisotropy(self):
+        for scene_id in ('citysample', 'soulcity'):
+            with self.subTest(scene_id=scene_id):
+                args = launch_args_for(SCENES[scene_id], Path('/tmp/settings.json'), Path('/tmp/ue.log'))
+                self.assertIn(f'-dpcvars={CAPTURE_ANTIALIASING_DPCVARS}', args)
+                dpcvars = dict(item.split('=', 1) for item in CAPTURE_ANTIALIASING_DPCVARS.split(','))
+                self.assertEqual(dpcvars['r.AntiAliasingMethod'], '4')
+                self.assertEqual(dpcvars['r.PostProcessAAQuality'], '6')
+                self.assertEqual(dpcvars['r.TSR.History.ScreenPercentage'], '200')
+                self.assertEqual(dpcvars['r.TSR.ShadingRejection.Flickering'], '1')
+                self.assertEqual(dpcvars['r.MaxAnisotropy'], '16')
 
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,104 @@
+diff --git a/Unreal/Plugins/AirSim/Source/PIPCamera.cpp b/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
+index 47d101f..d2a7c08 100644
+--- a/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
++++ b/Unreal/Plugins/AirSim/Source/PIPCamera.cpp
+@@ -4,6 +4,7 @@
+ #include "Camera/CameraComponent.h"
+ #include "Engine/TextureRenderTarget2D.h"
+ #include "Engine/World.h"
++#include "SceneView.h"
+ #include "ImageUtils.h"
+ #include "Annotation/AnnotationComponent.h"
+ #include "Annotation/ObjectAnnotator.h"
+@@ -11,6 +12,21 @@
+ #include <exception>
+ #include "AirBlueprintLib.h"
+ 
++namespace {
++class FPausedCaptureTemporalViewExtension final : public ISceneViewExtension
++{
++public:
++    virtual void SetupViewFamily(FSceneViewFamily& InViewFamily) override
++    {
++        // Pause-step capture runs while the game world is paused. Clearing bWorldIsPaused
++        // on this RGB SceneCapture ViewFamily alone prevents UE5 from marking
++        // View.bStatePrevViewInfoIsReadOnly=true, which otherwise freezes Halton sub-pixel
++        // jitter and discards TSR/TAA/Lumen temporal history into a dummy UAV.
++        InViewFamily.bWorldIsPaused = false;
++    }
++};
++} // namespace
++
+ //CinemAirSim
+ APIPCamera::APIPCamera(const FObjectInitializer& ObjectInitializer)
+     : Super(ObjectInitializer
+@@ -187,6 +203,15 @@ void APIPCamera::BeginPlay()
+     //This improves performance because the capture components are no longer updating every frame and only update while requesting an image
+     onViewModeChanged(true);
+ 
++    if (USceneCaptureComponent2D* scene_capture = captures_[Utils::toNumeric(ImageType::Scene)]) {
++        setCaptureUpdate(scene_capture, true);
++        scene_capture->ShowFlags.SetAntiAliasing(true);
++        scene_capture->ShowFlags.SetTemporalAA(true);
++        scene_capture->ShowFlags.SetMotionBlur(false);
++        temporal_view_extension_ = MakeShared<FPausedCaptureTemporalViewExtension, ESPMode::ThreadSafe>();
++        scene_capture->SceneViewExtensions.AddUnique(temporal_view_extension_);
++    }
++
+     gimbal_stabilization_ = 0;
+     gimbald_rotator_ = this->GetActorRotation();
+     this->SetActorTickEnabled(false);
+@@ -385,6 +410,7 @@ void APIPCamera::EndPlay(const EEndPlayReason::Type EndPlayReason)
+         render_targets_[current_camera] = nullptr;
+         detections_[current_camera] = nullptr;
+     }
++    temporal_view_extension_.Reset();
+     captures_.Empty();
+ 	render_targets_.Empty();
+ 	detections_.Empty();
+diff --git a/Unreal/Plugins/AirSim/Source/PIPCamera.h b/Unreal/Plugins/AirSim/Source/PIPCamera.h
+index 6d038e5..4eef93d 100644
+--- a/Unreal/Plugins/AirSim/Source/PIPCamera.h
++++ b/Unreal/Plugins/AirSim/Source/PIPCamera.h
+@@ -2,6 +2,7 @@
+ 
+ #include "CoreMinimal.h"
+ #include "Components/SceneCaptureComponent2D.h"
++#include "SceneViewExtension.h"
+ #include "Camera/CameraActor.h"
+ #include "Materials/Material.h"
+ #include "Runtime/Core/Public/PixelFormat.h"
+@@ -146,6 +147,7 @@ private: //members
+     msr::airlib::AirSimSettings::CameraSetting sensor_params_;
+ 
+     TArray<AActor*> ignore_actors_;
++    TSharedPtr<ISceneViewExtension, ESPMode::ThreadSafe> temporal_view_extension_;
+ private: //methods
+     typedef common_utils::Utils Utils;
+     typedef AirSimSettings::CaptureSetting CaptureSetting;
+diff --git a/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp b/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp
+index c808f73..5027409 100644
+--- a/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp
++++ b/Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp
+@@ -108,8 +108,8 @@ void ASimHUD::updateWidgetSubwindowVisibility()
+ 
+                 if (camera != nullptr) {
+                     camera->setCameraTypeEnabled(camera_type, is_visible, annotation_name);
+-                    //sub-window captures don't count as a request, set bCaptureEveryFrame and bCaptureOnMovement to display so we can show correctly the subwindow
+-                    camera->setCameraTypeUpdate(camera_type, false, annotation_name);
++                    //sub-window captures don't count as a request, set bCaptureEveryFrame and bCaptureOnMovement only when visible
++                    camera->setCameraTypeUpdate(camera_type, !is_visible, annotation_name);
+                 }
+ 
+                 widget_->setSubwindowVisibility(window_index,
+@@ -122,8 +122,8 @@ void ASimHUD::updateWidgetSubwindowVisibility()
+ 
+             if (camera != nullptr) {
+                 camera->setCameraTypeEnabled(camera_type, is_visible, annotation_name);
+-                //sub-window captures don't count as a request, set bCaptureEveryFrame and bCaptureOnMovement to display so we can show correctly the subwindow
+-                camera->setCameraTypeUpdate(camera_type, false, annotation_name);
++                //sub-window captures don't count as a request, set bCaptureEveryFrame and bCaptureOnMovement only when visible
++                camera->setCameraTypeUpdate(camera_type, !is_visible, annotation_name);
+             }
+ 
+             widget_->setSubwindowVisibility(window_index,

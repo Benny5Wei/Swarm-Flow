@@ -21,6 +21,13 @@ STEP = 1 / HZ
 MOTION_START = 0.65
 MOTION_DURATION = 9.6
 HFOV = 72.0
+STREAM_SIZES = {
+    "Drone1": (1280, 720),
+    "Drone2": (1280, 720),
+    "overview": (1280, 720),
+    "dual_fpv": (1920, 586),
+    "demo": (1920, 1080),
+}
 
 
 def reference(task, name, t):
@@ -194,6 +201,111 @@ def split_view(images, elapsed):
     return canvas
 
 
+def demo_view(images, task, agents, elapsed, goal_metrics=None, hold_s=0.0):
+    """3-panel 1920x1080 RGB composite: native 720p overview + Drone1/Drone2 FPVs + privileged HUD."""
+    if goal_metrics is None:
+        goal_metrics = {n: pose_metrics(task, n, agents[n], "goal") for n in NAMES}
+    canvas = np.full((1080, 1920, 3), [18, 22, 28], np.uint8)
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    aligned = all(m["pass"] for m in goal_metrics.values())
+    hold_target = task["criteria"]["joint_hold_s"]
+    status_text = (f"JOINT HOLD  {hold_s:04.2f}s / {hold_target:.1f}s"
+                   if aligned else "IN TRANSIT -> HEAD & TAIL")
+    status_color = (52, 211, 153) if aligned else (255, 209, 102)
+
+    # Top header bar (0..44)
+    cv2.rectangle(canvas, (0, 0), (1920, 44), (26, 32, 42), -1)
+    cv2.putText(canvas, "SWARM-FLOW  |  RED SEDAN 2-DRONE BENCHMARK (PRIVILEGED DEMO)",
+                (20, 30), font, 0.72, (242, 245, 248), 2, cv2.LINE_AA)
+    cv2.putText(canvas, status_text, (1180, 30), font, 0.68, status_color, 2, cv2.LINE_AA)
+    cv2.putText(canvas, f"t = {elapsed:05.2f} s", (1745, 30), font, 0.68, (226, 232, 240), 2, cv2.LINE_AA)
+
+    # Left main panel: native 1280x720 overview (x=0..1280, y=44..764)
+    overview_img = images["overview"]
+    if overview_img.shape[:2] != (720, 1280):
+        overview_img = cv2.resize(overview_img, (1280, 720), interpolation=cv2.INTER_AREA)
+    canvas[44:764, 0:1280] = overview_img
+    cv2.rectangle(canvas, (14, 56), (370, 88), (18, 22, 28), -1)
+    cv2.putText(canvas, "OVERVIEW  /  AERIAL TRACKING", (24, 79), font, 0.58, (235, 240, 245), 1, cv2.LINE_AA)
+
+    # Right column: stacked 640x360 FPV panels (Drone1 FRONT top, Drone2 REAR bottom)
+    panels = (
+        ("Drone1", "FRONT (HEAD) FPV", 44, (87, 222, 255)),
+        ("Drone2", "REAR (TAIL) FPV", 436, (255, 209, 102)),
+    )
+    for name, label, y0, accent in panels:
+        cv2.rectangle(canvas, (1280, y0), (1920, y0 + 32), (26, 32, 42), -1)
+        cv2.rectangle(canvas, (1280, y0), (1286, y0 + 32), accent, -1)
+        m = goal_metrics[name]
+        badge = "PASS" if m["pass"] else "FLY"
+        badge_color = (52, 211, 153) if m["pass"] else (180, 190, 204)
+        cv2.putText(canvas, f"{name}  /  {label}", (1298, y0 + 23), font, 0.58, accent, 1, cv2.LINE_AA)
+        cv2.putText(canvas, f"[{badge}]", (1825, y0 + 23), font, 0.56, badge_color, 2, cv2.LINE_AA)
+        fpv = cv2.resize(images[name], (640, 360), interpolation=cv2.INTER_AREA)
+        canvas[y0 + 32:y0 + 392, 1280:1920] = fpv
+
+    # Bottom-left telemetry cards (x=0..1280, y=764..1080)
+    cv2.line(canvas, (0, 764), (1280, 764), (48, 58, 72), 2)
+    cv2.line(canvas, (1280, 44), (1280, 1080), (48, 58, 72), 2)
+    for idx, (name, role_title, accent) in enumerate((
+        ("Drone1", "DRONE 1  ->  CAR HEAD (+FRONT)", (87, 222, 255)),
+        ("Drone2", "DRONE 2  ->  CAR TAIL (-REAR)", (255, 209, 102)),
+    )):
+        x0 = 18 + idx * 632
+        y0 = 782
+        cv2.rectangle(canvas, (x0, y0), (x0 + 612, 1064), (26, 32, 42), -1)
+        cv2.rectangle(canvas, (x0, y0), (x0 + 612, y0 + 4), accent, -1)
+        m = goal_metrics[name]
+        fx, fy, fz = m["car_local_pos_m"]
+        gx, gy, gz = task["agents"][name]["goal"]["car_m"]
+        state_color = (52, 211, 153) if m["pass"] else (226, 232, 240)
+        lines = [
+            (role_title, accent, 0.62, 2),
+            (f"Car-local (F,R,U): ({fx:+5.2f}, {fy:+5.2f}, {fz:+5.2f}) m   Goal: ({gx:+.1f}, {gy:+.1f}, {gz:+.1f})",
+             (226, 232, 240), 0.48, 1),
+            (f"Goal err: {m['position_error_m']:5.2f} m (<= {task['criteria']['goal_error_m']:.2f})   "
+             f"Speed: {m['speed_mps']:4.2f} m/s (<= {task['criteria']['max_hold_speed_mps']:.2f})",
+             state_color, 0.52, 1),
+            (f"Yaw err: {m['heading_error_deg']:5.2f} deg (<= {task['criteria']['heading_error_deg']:.0f})   "
+             f"Facing dot: {m['facing_dot']:+.4f}",
+             state_color, 0.52, 1),
+            (f"Visible anchors: {m['visible_anchors']}/5   Red ROI: {100.0 * m['red_fraction']:5.2f}%   "
+             f"Dist to car: {m['distance_to_car_m']:4.2f} m",
+             (203, 213, 225), 0.50, 1),
+            (f"Yaw: {m['yaw_deg']:+6.1f} deg   Target bearing: {m['target_bearing_deg']:+6.1f} deg   "
+             f"Collision: {agents[name]['collision']}",
+             (176, 188, 204), 0.48, 1),
+        ]
+        for row_i, (text, color, scale, thick) in enumerate(lines):
+            cv2.putText(canvas, text, (x0 + 16, y0 + 34 + row_i * 42), font, scale, color, thick, cv2.LINE_AA)
+
+    # Bottom-right summary card (x=1280..1920, y=828..1080)
+    cv2.line(canvas, (1280, 828), (1920, 828), (48, 58, 72), 2)
+    cv2.rectangle(canvas, (1296, 842), (1904, 1064), (26, 32, 42), -1)
+    cv2.rectangle(canvas, (1296, 842), (1904, 846), (239, 68, 68), -1)
+    car = task["car"]
+    p1 = agents["Drone1"]["position_world_ned_m"]
+    p2 = agents["Drone2"]["position_world_ned_m"]
+    sep = math.dist(p1, p2)
+    any_col = any(agents[n]["collision"] for n in NAMES)
+    summary_lines = [
+        (f"TARGET: {car['label']}  ({car['paint_material']})", (248, 113, 113), 0.58, 2),
+        (f"Car pivot NED: ({car['pivot_world_ned_m'][0]:.2f}, {car['pivot_world_ned_m'][1]:.2f}, "
+         f"{car['pivot_world_ned_m'][2]:.2f}) m", (226, 232, 240), 0.48, 1),
+        (f"Car yaw: {car['yaw_deg']:.2f} deg   Fwd NED: ({car['forward_unit_ned'][0]:+.3f}, "
+         f"{car['forward_unit_ned'][1]:+.3f}, 0)", (203, 213, 225), 0.48, 1),
+        (f"Inter-drone separation: {sep:.2f} m (min {task['criteria']['min_separation_m']:.1f} m)   "
+         f"Collisions: {'YES' if any_col else '0'}",
+         (52, 211, 153) if (sep >= task["criteria"]["min_separation_m"] and not any_col) else (248, 113, 113),
+         0.48, 1),
+        (f"Task: {task['id']}   |   Joint hold: {hold_s:.2f}s / {hold_target:.1f}s",
+         status_color, 0.48, 1),
+    ]
+    for row_i, (text, color, scale, thick) in enumerate(summary_lines):
+        cv2.putText(canvas, text, (1312, 876 + row_i * 40), font, scale, color, thick, cv2.LINE_AA)
+    return canvas
+
+
 def capture(client, task, work):
     episode = work / "episode"
     episode.mkdir()
@@ -223,8 +335,7 @@ def capture(client, task, work):
     with ExitStack() as stack:
         trajectory = stack.enter_context((episode / "trajectory.jsonl").open("w", buffering=1))
         sinks = {}
-        for name in (*NAMES, "overview", "dual_fpv"):
-            size = (1920, 586) if name == "dual_fpv" else (1280, 720)
+        for name, size in STREAM_SIZES.items():
             sinks[name] = VideoSink(episode / "video" / name, *size, nominal_hz=HZ)
             stack.callback(sinks[name].close)
         for index in range(320):
@@ -247,18 +358,21 @@ def capture(client, task, work):
                     raise RuntimeError(f"Initial observation rejected: {initial}")
             if any(a["collision"] for a in agents.values()):
                 raise RuntimeError(f"Collision at {t:.3f}s: {agents}")
+            goal_metrics = {n: pose_metrics(task, n, agents[n], "goal") for n in NAMES}
+            aligned = all(m["pass"] for m in goal_metrics.values())
+            hold_since = (hold_since if hold_since is not None else t) if aligned else None
+            hold_s = (t - hold_since) if hold_since is not None else 0.0
             images["dual_fpv"] = split_view(images, t)
+            images["demo"] = demo_view(images, task, agents, t, goal_metrics, hold_s)
             for name, image in images.items():
                 sinks[name].add(image.tobytes(), stamp, zero, raw_rgb=True)
             command(client, task, agents, t)
             frame = {"frame": index, "simulation_timestamp_ns": stamp, "t_s": t, "agents": agents}
             trajectory.write(json.dumps(frame, allow_nan=False, separators=(",", ":")) + "\n")
             frames.append(frame)
-            aligned = all(pose_metrics(task, n, agents[n], "goal")["pass"] for n in NAMES)
-            hold_since = (hold_since if hold_since is not None else t) if aligned else None
             if index % 30 == 0:
                 print(f"Frame {index:3}  sim {t:5.2f} s  terminal {aligned}", flush=True)
-            if t > MOTION_START + MOTION_DURATION and hold_since is not None and t - hold_since >= 2.0:
+            if t > MOTION_START + MOTION_DURATION and hold_since is not None and hold_s >= 2.0:
                 break
             client.simContinueForTime(STEP)
     result = evaluate(task, frames)

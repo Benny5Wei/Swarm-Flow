@@ -64,6 +64,15 @@ FIXED_DAYLIGHT = {
 FIXED_SUN_PITCH_DEG = -60.0
 FIXED_SUN_YAW_DEG = -35.0
 DAYLIGHT_EXPOSURE_COMPENSATION = 0.5
+CAPTURE_ANTIALIASING_DPCVARS = (
+    'r.AntiAliasingMethod=4,'
+    'r.PostProcessAAQuality=6,'
+    'r.TSR.History.ScreenPercentage=200,'
+    'r.TSR.ShadingRejection.Flickering=1,'
+    'r.TSR.ShadingRejection.Flickering.AdjustToFrameRate=0,'
+    'r.TSR.History.R11G11B10=0,'
+    'r.MaxAnisotropy=16'
+)
 UE_STARTUP_TIMEOUT_SECONDS = int(os.environ.get('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS', '600'))
 if UE_STARTUP_TIMEOUT_SECONDS <= 0:
     raise ValueError('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS must be positive')
@@ -292,7 +301,8 @@ def launch_args_for(scene, settings_path, log_path, *, selection_request=None, c
     args = [str(ENGINE), scene['project'],
             scene['map']+'?game=/Script/AirSim.AirSimGameMode',
             '-game', '-windowed' if selection_request is not None else '-RenderOffscreen',
-            f'-ResX={width}', f'-ResY={height}', '-nosound']
+            f'-ResX={width}', f'-ResY={height}', '-nosound',
+            f'-dpcvars={CAPTURE_ANTIALIASING_DPCVARS}']
     if selection_request is not None:
         args.append(f'-ManualSelectionRequest={Path(selection_request).resolve()}')
     if streaming_request is not None:

@@ -30,15 +30,28 @@ def car_to_ned(car, local):
             y + front * math.sin(angle) + right * math.cos(angle), z - up]
 
 
+def ned_to_car(car, world):
+    """Common AirSim world NED metres to actor-local (forward, right, up)."""
+    wx, wy, wz = world
+    angle = math.radians(car["yaw_deg"])
+    x, y, z = car["pivot_world_ned_m"]
+    dx, dy, dz = wx - x, wy - y, wz - z
+    return [dx * math.cos(angle) + dy * math.sin(angle),
+            -dx * math.sin(angle) + dy * math.cos(angle), -dz]
+
+
 def make_task():
     survey = DATA / "system/two_junction_cars/verified.json"
     actor = next(row for row in json.loads(survey.read_text()) if row["label"] == "Junction_RedSedan")
     origin = [-72172.265625, -38796.578125, 599.999755859375]
     pivot = [(v - o) * s / 100 for v, o, s in zip(actor["position_ue_cm"], origin, (1, 1, -1))]
+    yaw_deg = math.degrees(math.atan2(3882, 7618))
+    yaw_rad = math.radians(yaw_deg)
     car = {
         "label": actor["label"], "body_mesh": actor["body"], "paint_material": "M_JunctionRed",
         "pivot_ue_cm": actor["position_ue_cm"], "pivot_world_ned_m": pivot,
-        "yaw_deg": math.degrees(math.atan2(3882, 7618)),
+        "yaw_deg": yaw_deg,
+        "forward_unit_ned": [math.cos(yaw_rad), math.sin(yaw_rad), 0.0],
         "car_axes": ["front", "right", "up"],
         "anchor_samples_car_m": [[0, 0, 0.85], [1.45, 0, 0.60], [-1.45, 0, 0.60],
                                  [0, -0.60, 0.88], [0, 0.60, 0.88]],
@@ -81,12 +94,19 @@ def pose_metrics(task, name, row, station):
                            camera["hfov_deg"], size[0] / size[1])
         visible += int(pixel["in_frame"] and hit == task["car"]["label"])
     red = camera["red_pixels_in_car_roi"] / (size[0] * size[1])
-    yaw_error = abs(wrap(yaw_degrees(row["quaternion_xyzw"]) - bearing(position, target)))
+    yaw = yaw_degrees(row["quaternion_xyzw"])
+    target_bearing = bearing(position, target)
+    yaw_error = abs(wrap(yaw - target_bearing))
+    facing_dot = math.cos(math.radians(yaw_error))
+    car_local = ned_to_car(task["car"], position)
+    distance_to_car = math.dist(position, target)
     error = math.dist(position, agent[station]["world_ned_m"])
     speed = math.hypot(*row["velocity_world_ned_mps"])
     seen = visible >= c["min_visible_anchors"] and red >= c["min_red_fraction"]
-    return {"position_error_m": error, "heading_error_deg": yaw_error, "speed_mps": speed,
-            "visible_anchors": visible, "red_fraction": red, "visible": seen,
+    return {"position_error_m": error, "heading_error_deg": yaw_error, "facing_dot": facing_dot,
+            "yaw_deg": yaw, "target_bearing_deg": target_bearing,
+            "car_local_pos_m": car_local, "distance_to_car_m": distance_to_car,
+            "speed_mps": speed, "visible_anchors": visible, "red_fraction": red, "visible": seen,
             "pass": seen and error <= c[station + "_error_m"] and
                     yaw_error <= c["heading_error_deg"] and speed <= c["max_hold_speed_mps"]}
 

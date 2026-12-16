@@ -3,7 +3,8 @@
   "commit": "4a6a8a21f6e16cac5723038f0b36dae5e7e3736b",
   "patches": [
     "01-collection.patch",
-    "02-runtime.patch"
+    "02-runtime.patch",
+    "03-scene-capture-temporal-aa.patch"
   ],
   "sha256": {
     "AirLib/include/api/WorldSimApiBase.hpp": "a5adc09e73f026261444c638c851eb6cf2fb3babd30b04754612e196a7d45983",
@@ -16,6 +17,9 @@
     "Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp": "4a5fb7e38f6b857b0843cdc914a3431bdf3657f92e5523a662eac8a7fd39a01e",
     "Unreal/Plugins/AirSim/Source/WorldSimApi.cpp": "907c22f065e39fde47ee363c3760a18805d0fbe92f4fef9d6dc1c689701be8b4",
     "Unreal/Plugins/AirSim/Source/WorldSimApi.h": "d988dd068e299c25705084ef0c9190dc396ff2197cc85ae5e3076a4570e17a7d",
-    "Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp": "2472d0cdab6804142270ba46de32636d5c079a6546ab452825ceb4ed4d9cbf95"
+    "Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldMultiRotor.cpp": "2472d0cdab6804142270ba46de32636d5c079a6546ab452825ceb4ed4d9cbf95",
+    "Unreal/Plugins/AirSim/Source/PIPCamera.h": "3f43a36bf4ffb36be7d68444ebdfeaeed1bbb06a18aa497b4c2392348c4cd8b7",
+    "Unreal/Plugins/AirSim/Source/PIPCamera.cpp": "e2cdca958320271a706b03cdc0f479d1417867987f82eb465429ea487798ee4d",
+    "Unreal/Plugins/AirSim/Source/SimHUD/SimHUD.cpp": "1406e9cea746e8d944a84e457d7b5e0c39cfc5ccb3370bee49f77a95857772b8"
   }
 }
