@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, unquote, parse_qs, quote
 
 from planner import compile_plan, InputError
-from runtime import DATA, SCENES, SceneManager, Collector, COLLECTOR_VERSION, dump, utc
+from runtime import DATA, SCENES, SceneManager, Collector, COLLECTOR_VERSION, dump, utc, preview_jpeg
 from swarm_expert import SwarmExpertManager, SwarmInputError, SwarmConflict
 from evaluation import EvaluationStore, EvaluationRunner, EvaluationConflict, load_adapter, validate_batch
 from console_auth import Accounts, LoginRequired
@@ -36,6 +36,9 @@ from selection_preview import SelectionPreview
 from selection_queue import SelectionQueue
 from site_campaigns import SiteCampaigns
 from bench_dashboard import BenchDashboard
+from modelscope_sync import RemoteSync
+from field_preview import capture_preview
+from scene_catalog import FIELD_SCENES, available, preview_request
 from site_collection import TYPE2_RECOVERY, SITE_GATE, SiteStore, site_ref, TYPE2_SUPPLEMENT, MOTION_SUPPLEMENT, REMAINING, E03_HEIGHT
 from selection_plugin import backend_source_hashes
 from english_landmark_instruction import LANGUAGE_SCHEMA, SELECTED_SURFACE, normalize_landmark_name
@@ -248,6 +251,7 @@ class App:
         self.latest={}
         self.active_id=None
         self.scene_error=None
+        self.field_preview=None
         self.accounts=Accounts(root, required=require_auth)
         self.portal=Portal(self, adapter_registry)
         self.task_provenance=None
@@ -259,6 +263,7 @@ class App:
         self.selection_queue=SelectionQueue(self)
         self.site_campaigns=SiteCampaigns(self)
         self.bench_dashboard=BenchDashboard(self.root)
+        self.remote=RemoteSync(self.root)
 
     def busy(self):
         return (self.selection_active is not None or self.selection_previews.running()
@@ -656,12 +661,14 @@ class App:
             batch_busy=self.portal.batches.busy() and batch_owner is not self.portal.batches.token
             owner='batch' if self.portal.batches.busy() else 'evaluation' if self.evaluation.busy() else 'expert' if swarm_status['busy'] else 'selection' if (self.selection_active or self.selection_previews.running()) else ('collection' if self.active_id else 'scene') if collection_busy else None
             return {'ok':True,'mode':'real','collector_version':COLLECTOR_VERSION,'release_format':release.FORMAT,'data_root':str(self.root.resolve()),'scene':self.scenes.status(),
+                    'field_preview_id':self.field_preview[0] if self.field_preview and self.field_preview[1] is self.scenes.process else None,
                     'busy':collection_busy,'collection_busy':collection_busy,'any_busy':collection_busy or swarm_status['busy'] or self.evaluation.busy() or batch_busy,
                     'busy_owner':owner,'batch_busy':batch_busy,'batch_id':self.portal.batches.active if self.portal.batches.busy() else None,'task_provenance':self.task_provenance,'console_version':'workspace-v1',
                     'active_id':self.active_id,'selection_id':self.selection_active,'error':self.scene_error,'free_disk_gb':round(shutil.disk_usage(self.root).free/1e9,1),
                     'selection_language_schema':LANGUAGE_SCHEMA,'site_auto_schema':'swarmflow-site-v1',
                     'selection_queue':self.selection_queue.view(),
                     'selection_backend_restart_required':not self.site_backend_current(),
+                    'remote':self.remote.view(),
                     'raw_frames_saved':False,'swarm_expert':swarm_status}
 
     def start_swarm(self, raw):
@@ -671,7 +678,7 @@ class App:
             if self.evaluation.busy():
                 raise Conflict('冻结测评正在运行，不能同时启动采集')
             if self.busy():
-                raise Conflict('普通 CitySample/SoulCity 场景或采集作业正在运行，不能同时启动隔离编队避障')
+                raise Conflict('场景或采集作业正在运行，不能同时启动隔离编队避障')
             try:
                 return self.swarm.start(raw)
             except SwarmInputError as exc:
@@ -686,7 +693,13 @@ class App:
             raise Conflict(str(exc)) from exc
 
     def submit(self, raw, scene_only=False, batch_owner=None, provenance=None):
-        plan=self.compile(raw)
+        preview = scene_only and isinstance(raw,dict) and set(raw)=={'preview_scene'}
+        if preview:
+            raw=preview_request(raw['preview_scene'])
+            if not available(SCENES[raw['scene_id']]):
+                raise Conflict('请先构建该地图')
+        # A paused preview has no instruction, flight consent or executable phases.
+        plan={'request':raw} if preview else self.compile(raw)
         ref = plan['request'].get('atomic_spec',{}).get('site_ref')
         if ref and (scene_only or batch_owner is not self.portal.batches.token or
                     (provenance or {}).get('live_route_gate')!=SITE_GATE or provenance.get('site_ref')!=ref):
@@ -718,6 +731,9 @@ class App:
                 raise Conflict('隔离编队避障采集正在运行，请等待或安全停止后再启动普通采集')
             if shutil.disk_usage(self.root).free < 10*1024**3:
                 raise Conflict('剩余空间不足 10 GiB，拒绝启动')
+            if preview and self.scenes.process is not None and self.scenes.process.poll() is None:
+                raise Conflict('已有场景正在运行，请先关闭该场景')
+            self.field_preview=None
             self.cancel=threading.Event()
             self.latest={}
             self.scene_error=None
@@ -730,10 +746,20 @@ class App:
                 try:
                     if scene_only:
                         self.scenes.ensure(plan['request'],self.cancel)
+                        if preview:
+                            folder=Path(self.scenes.status()['settings']).parent
+                            images,_=capture_preview(self.scenes,plan['request'],folder,self.cancel)
+                            frames={k:preview_jpeg(v) for k,v in images.items()}
+                            with self.lock:
+                                if self.cancel.is_set():
+                                    raise RuntimeError('已取消场景预览')
+                                self.field_preview=(uuid.uuid4().hex,self.scenes.process,frames)
                     else:
                         self.latest={}
                         Collector(self.scenes,directory,plan,self.publish,lambda **kw:self.store.update(ident,**kw),self.cancel).run()
                 except Exception as exc:
+                    if preview:
+                        self.scenes.stop()
                     self.scene_error=f'{type(exc).__name__}: {exc}'
                     traceback.print_exc()
                     if ident:
@@ -763,8 +789,15 @@ class App:
             etag = '"'+str(metrics.get('frames',0))+'-'+hashlib.sha256(data).hexdigest()+'"'
             self.latest[name]=(data,metrics,etag)
 
-    def stop_scene_load(self):
+    def stop_scene_load(self, preview_id=None):
         with self.lock:
+            if preview_id is not None:
+                if (not self.field_preview or preview_id!=self.field_preview[0]
+                        or self.scenes.process is not self.field_preview[1] or self.health()['any_busy']):
+                    raise Conflict('场景已切换或正在执行任务，无法结束此预览')
+                self.scenes.stop()
+                self.field_preview=None
+                return {'status':'stopped','message':'场景已关闭'}
             if self.selection_active is not None:
                 raise Conflict('请使用选点会话的取消按钮')
             if not self.busy() or self.active_id is not None:
@@ -976,6 +1009,9 @@ class Handler(BaseHTTPRequestHandler):
                 '/visual-capture.js':'visual-capture.js','/instruction-workflow.js':'instruction-workflow.js',
                 '/site-collection.js':'site-collection.js','/selection.js':'selection.js','/capture-quality.js':'capture-quality.js',
                 '/evaluation/tools.js':'evaluation/tools.js','/evaluation/distributions.js':'evaluation/distributions.js'}
+            static['/bench/scenes.js']='bench/scenes.js'
+            for key in FIELD_SCENES:
+                static[f'/bench/{key}.jpg']=f'bench/{key}.jpg'
             if method=='GET' and path in static:
                 return self.file(DATA/'frontend'/static[path])
             if method=='GET' and path=='/api/evaluation/capabilities':
@@ -1006,9 +1042,33 @@ class Handler(BaseHTTPRequestHandler):
             if method=='GET' and path=='/api/sites':
                 return self.json({'items':self.app.site_campaigns.list()})
             if len(parts)==3 and parts[:2]==['api','sites'] and method=='GET':
-                return self.json(self.app.site_campaigns.view(parts[2]))
+                result=self.app.site_campaigns.view(parts[2])
+                result['remote_jobs']=self.app.remote.list_for_site(parts[2])
+                return self.json(result)
             if len(parts)==4 and parts[:2]==['api','sites'] and parts[3]=='start' and method=='POST':
                 return self.json(self.app.site_campaigns.start(parts[2],self.body(),actor),202)
+            if len(parts)==4 and parts[:2]==['api','sites'] and parts[3]=='remote' and method=='POST':
+                body=self.body()
+                if set(body)-{'site_ref'}:
+                    raise ValueError('服务器渲染请求只接受 site_ref')
+                ref=body.get('site_ref')
+                site=self.app.site_campaigns.sites.load(ref)
+                if site['id']!=parts[2]:
+                    raise ValueError('点位组版本不匹配')
+                view=self.app.site_campaigns.view(parts[2])
+                plan=view['plan']
+                lock_path=Path(__file__).resolve().parents[3]/'scenes.lock.json'
+                scene_lock={}
+                if lock_path.is_file():
+                    scene_lock=json.loads(lock_path.read_text(encoding='utf-8'))
+                result=self.app.remote.enqueue(site,plan,actor['username'],scene_lock=scene_lock)
+                self.app.portal.audit(actor,'remote.enqueue',result['job_id'],{'site_ref':ref,'case_count':len(plan['specs'])})
+                return self.json(result,202)
+            if method=='GET' and path=='/api/remote/jobs':
+                self.app.remote.tick()
+                return self.json(self.app.remote.view())
+            if len(parts)==4 and parts[:3]==['api','remote','jobs'] and method=='GET':
+                return self.json(self.app.remote.view_one(parts[3]))
             if method=='POST' and path=='/api/selection-sessions':
                 result=self.app.start_selection(self.body(), actor['username'])
                 self.app.portal.audit(actor,'selection.start',result['id'])
@@ -1047,8 +1107,15 @@ class Handler(BaseHTTPRequestHandler):
                                'sha256':query.get('sha256',[''])[0]}
                     self.app.selections.load_snapshot(reference)
                 return self.json(result)
+            if method=='GET' and len(parts)==4 and parts[:2]==['api','field-preview']:
+                with self.app.lock:
+                    preview=self.app.field_preview
+                    if not preview or preview[0]!=parts[2] or preview[1] is not self.app.scenes.process:
+                        raise KeyError('预览已结束')
+                    frame=preview[2][parts[3]]
+                return self.send_bytes(frame,'image/jpeg')
             if method=='GET' and path=='/api/scenes':
-                return self.json([{**s,'available':Path(s['project']).is_file()} for s in SCENES.values()])
+                return self.json([{**s,'available':available(s)} for s in SCENES.values()])
             if method=='GET' and path=='/api/collections':
                 return self.json(self.app.store.list())
             if method=='GET' and path=='/api/swarm-expert':
@@ -1065,8 +1132,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.app.portal.audit(actor,'expert.stop')
                 return self.json(result,202)
             if method=='POST' and path=='/api/scene/stop':
-                self.body()
-                result=self.app.stop_scene_load()
+                body=self.body()
+                result=self.app.stop_scene_load(body.get('preview_id'))
                 self.app.portal.audit(actor,'scene.stop')
                 return self.json(result,202)
             if method=='POST' and path=='/api/plan':
@@ -1196,6 +1263,9 @@ class Server(ThreadingHTTPServer):
         # serve_forever invokes this every poll interval; worker launch stays
         # serialized with HTTP actions under the existing application lock.
         app = self.app
+        # Uploads and status reads run in daemon threads and are independent of
+        # whether a browser currently has an active selection session.
+        app.remote.tick()
         with app.lock:
             try:
                 app.selection_queue.tick()
@@ -1212,7 +1282,7 @@ class Server(ThreadingHTTPServer):
                 if result.get('mode')!='site_auto' and result['state'] == 'ready':
                     app.selection_previews.status(ident,result['revision'],consume_trigger=True)
             except (OSError,ValueError,KeyError):
-                return
+                pass
 
 
 def main():

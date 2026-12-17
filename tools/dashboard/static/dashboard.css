@@ -176,3 +176,8 @@ select { padding: 8px 11px; border: 1px solid var(--g-200); border-radius: 7px; 
   .dash-page { padding: 20px 14px 48px; }
   .dashboard-nav { padding: 8px 14px; flex-wrap: wrap; }
 }
+.remote-panel { margin-bottom: 18px; }
+.remote-panel .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.remote-job-row { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line, #d9e2e8); }
+.remote-job-row > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.remote-job-row .pill { margin-left: auto; }

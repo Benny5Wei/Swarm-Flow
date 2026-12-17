@@ -3,6 +3,7 @@ from capture_schedule import normalize_sampling
 from capture_quality import normalize_resolutions
 import math
 import re
+from scene_catalog import SCENES
 
 class InputError(ValueError):
     pass
@@ -25,8 +26,8 @@ def normalize_request(raw):
     if not isinstance(raw, dict):
         raise InputError("请求必须为 JSON 对象")
     scene = raw.get("scene_id")
-    if scene not in ("citysample", "soulcity"):
-        raise InputError("请选择 City Sample 或 Soul City")
+    if not isinstance(scene, str) or scene not in SCENES:
+        raise InputError("请选择已登记的仿真场景")
     category = raw.get("instruction_class")
     if category not in ("F", "A"):
         raise InputError("指令类别必须为 F 或 A")
@@ -266,7 +267,7 @@ def compile_plan(raw, *, _allow_arrival_end=False, _formation_offsets_xy=None, _
         angle = math.radians(req["initial_state"]["heading_degrees"])
         pending_heading = [math.cos(angle), math.sin(angle)]
     formation_seen = False
-    default_height = 20 if req["scene_id"] == "citysample" else 3
+    default_height = SCENES[req["scene_id"]]["default_height_m"]
     def add(name, targets, kind="move", hold=0):
         nonlocal points
         path_clear(points, targets)

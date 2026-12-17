@@ -68,6 +68,9 @@ def bind(raw, load_snapshot=None, *, legacy_site_preflight=False):
             'center_world_ned_m','heading_degrees'}
     if not isinstance(s, dict) or set(s)-{'spawn_ref','site_ref','size_regime'} != keys or not isinstance(s['case_id'], str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', s['case_id']):
         raise InputError('atomic_spec 字段或 case_id 无效')
+    # Registering a UE level for free flight does not extend this versioned protocol.
+    if s['scene_id'] not in ('citysample', 'soulcity'):
+        raise InputError('当前原子任务协议仅支持原有城市场景，野外场景请使用通用飞行指令')
     regime = s.get('size_regime','standard')
     sizes = {'standard':range(3,7), 'scale_test':range(7,11)}
     if not isinstance(regime,str) or regime not in sizes or type(s['drone_count']) is not int or s['drone_count'] not in sizes[regime]:

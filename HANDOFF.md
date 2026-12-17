@@ -143,6 +143,17 @@ bash scripts/build_projects.sh
 
 完整快照已包含车辆和地标实例。可用 `./launch-citysample-editor.sh` 和 `./launch-soulcity.sh --editor` 分别查看地图，关闭前一个窗口再切换。`./launch-blocks.sh` 打开上游 Blocks 示例。首次启动会编译着色器。
 
+### 补充野外关卡（可选）
+
+完成 Blocks 工程构建后，可在本地生成红岩峡谷、海岸风场和林间瞭望塔。这三张图由仓库内的生成脚本提供，现有 HF 快照只需照常还原一次。首次构建按场景获取并校验 Poly Haven 纹理，森林需 UE 5.8 ArchVis 模板。只构建单图时把 `all` 换成 `canyon`、`coast` 或 `forest`。
+
+```bash
+datasets/multidrone_language/tools/field_scenes/build.sh all
+.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/check.py all --geometry-only
+```
+
+服务启动后打开 [仿真场景页](http://127.0.0.1:8765/#scenes)。离线缓存、窗口模式、三机试飞和适用范围见[野外场景说明](datasets/multidrone_language/FIELD_SCENES.md)。
+
 ## 4. 启动和验收
 
 新装 CitySample 首次加载要构建 Nanite 网格和着色器，可能超过默认的 600 秒。首次启动用下方命令将等待上限调到 1 小时。缓存生成后可直接执行启动脚本。
@@ -234,3 +245,59 @@ bash scripts/build_projects.sh
 场景维护者在 HF 的 `configs/` 更新配置，在 `snapshot/` 更新有变动的分包。工程内容有改动时，同步更新 `metadata/files.jsonl.gz` 和 `metadata/scenes.json`。清单内路径均相对 HF 仓库根目录。
 
 HF 首页 `README.md` 也参与校验。每次发布前更新 `metadata/manifest.json` 中对应文件的大小和 SHA-256，连同变更一起提交到 HF。然后将 `revision`、`manifest_path` 和 `manifest_sha256` 写入 GitHub 的 `scenes.lock.json`，按第 2、3 节验证。回滚时在新目录检出目标 GitHub 提交，按对应版本锁重新恢复。
+
+## 主看板与内网 GPU 副看板
+
+主看板仍运行在 `http://127.0.0.1:8765/`，入口 `#sites` 用 UE 选点，保存点位组后在点位详情中点击“提交服务器渲染”。主看板只会提交当前选中的点位组，已有历史点位不会后台自动外传。
+
+提交记录会先写入 `datasets/multidrone_language/system/console/remote/jobs/JOB_<id>.json`，再由本机后台同步到 ModelScope 数据集 `bennywei/swarm-flow_temp`。请求路径是 `requests/JOB_<id>.json`，状态路径是 `status/JOB_<id>.json`，结果路径是 `results/JOB_<id>/`。请求包含完整点位快照、冻结任务清单和 `scenes.lock.json`，每份请求都有 SHA-256 摘要。ModelScope 登录使用官方 SDK 的本机凭据，不把 token 写入仓库。
+
+主看板所在机器首次启用同步时执行以下命令。登录写入当前用户的 ModelScope 凭据，服务会继续上传已有待发任务。
+
+```bash
+cd /path/to/Swarm-Flow
+source .venv-airsim/bin/activate
+modelscope login
+systemctl --user restart swarm-capture-console.service
+```
+
+### 内网 GPU 服务器
+
+在与 GitHub 代码版本一致的 Linux x86_64 工作区执行以下命令。工作区需要 UE、Cosys-AirSim、`.venv-airsim`、目标场景资产和 ModelScope 写入权限。
+
+```bash
+cd /path/to/Swarm-Flow
+git pull --ff-only origin main
+source .venv-airsim/bin/activate
+python -m pip install -r datasets/multidrone_language/service/requirements.txt
+modelscope login
+python tools/remote_worker.py --root datasets/multidrone_language
+```
+
+首次登录时，`modelscope login` 会隐藏提示输入凭据，并保存在当前用户的本机配置中。更新已安装的 worker 服务后，执行 `systemctl --user daemon-reload && systemctl --user restart swarmflow-remote-worker.service`。
+
+长期运行可以安装仓库附带的用户级 systemd 模板。
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp tools/swarmflow-remote-worker.service.example ~/.config/systemd/user/swarmflow-remote-worker.service
+systemctl --user daemon-reload
+systemctl --user enable --now swarmflow-remote-worker.service
+systemctl --user status swarmflow-remote-worker.service
+```
+
+也可以只领取一次任务进行检查。
+
+```bash
+python tools/remote_worker.py --root datasets/multidrone_language --once
+```
+
+worker 会自动校验点位快照，复用现有 `SiteCampaigns` 和批次采集器，使用 `-RenderOffscreen -nosound` 启动 UE，并把批次摘要、逐条 episode 目录、视频、轨迹、配置和 SHA-256 清单上传到同一 ModelScope 数据集。它以 `system/console/service.lock` 保证单实例运行。副看板可用以下命令启动，显示本地 worker 镜像及任务阶段。
+
+```bash
+bash tools/dashboard/dashboard.sh --root "$PWD" --host 0.0.0.0 --port 8416
+```
+
+不要把企业内网地址、服务器路径或 ModelScope token 写入 `config/bench-nodes.json`、任务请求或仓库。副看板展示的状态包括排队、领取、GPU 渲染、完成和失败。完成后主看板会在自动刷新时显示结果清单。
+
+主看板和副看板当前的 ModelScope 目标固定为公开数据集 `bennywei/swarm-flow_temp`。如果改用私有仓库，在两端设置 `SWARMFLOW_MODELSCOPE_REPO`，并分别用官方 SDK 登录。

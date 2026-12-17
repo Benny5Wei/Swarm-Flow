@@ -34,6 +34,7 @@ from landing import LANDING_SENSOR, LANDING_SETTINGS, SafeLanding
 from image_capture import ImageCapture
 from capture_schedule import CaptureSchedule, RGB_HZ, normalize_sampling
 from capture_quality import capture_dimensions
+from scene_catalog import FIELD_SCENES, SCENES, available
 from capture_rendering import configure_capture_rendering
 from landmark_framing import LandmarkCameraRig
 from landmark_arrival import LandmarkArrival
@@ -79,11 +80,7 @@ if UE_STARTUP_TIMEOUT_SECONDS <= 0:
     raise ValueError('SWARM_FLOW_UE_STARTUP_TIMEOUT_SECONDS must be positive')
 CITYSAMPLE_STABILITY_SECONDS = 20.0
 CITYSAMPLE_STABILITY_POLL_SECONDS = 1.0
-PROJECTS = DATA / 'system/releases/collection-v12-20261020/projects'
-SCENES = {
-    'citysample': {'id': 'citysample', 'name': 'City Sample', 'project': str(PROJECTS / 'CitySample/CitySample.uproject'), 'map': '/Game/Map/Big_City_LVL', 'default_spawn': [-76.0,28.5,4.5], 'spawn_revision': 'citysample-junction-targets-20261105', 'default_yaw_degrees': 90.0, 'visible_targets': ['路口蓝色邮箱组','路口圆柱广告牌','广场圆形树池'], 'ambient_traffic_enabled': False, 'ambient_crowd_enabled': False, 'parked_vehicles_enabled': True, 'default_height_m': 20},
-    'soulcity': {'id': 'soulcity', 'name': 'Soul City', 'project': str(PROJECTS / 'Blocks/Blocks.uproject'), 'map': '/Game/SoulCity/Maps/LV_Soul_Slum', 'default_spawn': [0,0,-.3], 'default_height_m': 3},
-}
+
 
 def utc():
     return datetime.now(timezone.utc).isoformat()
@@ -171,6 +168,7 @@ def collision_state_evidence(c, states, positions):
 
 
 def settings_for(req, initial_headings=None):
+    exposure = SCENES[req['scene_id']].get('exposure', DAYLIGHT_EXPOSURE_COMPENSATION)
     width, height = capture_dimensions(req, 'overview')
     fpv_width, fpv_height = capture_dimensions(req, 'Drone1')
     vehicles = {}
@@ -197,9 +195,9 @@ def settings_for(req, initial_headings=None):
         for vehicle in vehicles.values():
             vehicle['Sensors'] = {LIDAR_NAME: copy.deepcopy(LIDAR_SETTINGS),
                                   LANDING_SENSOR: copy.deepcopy(LANDING_SETTINGS)}
-    vehicles['Drone1']['Cameras'] = {'overview': {'External': True, 'ExternalLocal': True, 'X': -5, 'Y': 0, 'Z': -45, 'Pitch': -85, 'Roll': 0.0, 'Yaw': 0.0, 'CaptureSettings': [{'ImageType':0, 'ForceUpdate':False, 'Width':width, 'Height':height, 'FOV_Degrees':55, 'AutoExposureCompensation':DAYLIGHT_EXPOSURE_COMPENSATION}]}}
+    vehicles['Drone1']['Cameras'] = {'overview': {'External': True, 'ExternalLocal': True, 'X': -5, 'Y': 0, 'Z': -45, 'Pitch': -85, 'Roll': 0.0, 'Yaw': 0.0, 'CaptureSettings': [{'ImageType':0, 'ForceUpdate':False, 'Width':width, 'Height':height, 'FOV_Degrees':55, 'AutoExposureCompensation':exposure}]}}
     from site_landmark_audit import site_e_task
-    fpv=[{'ImageType':0,'ForceUpdate':False,'Width':fpv_width,'Height':fpv_height,'FOV_Degrees':90,'MotionBlurAmount':0,'AutoExposureCompensation':DAYLIGHT_EXPOSURE_COMPENSATION}]
+    fpv=[{'ImageType':0,'ForceUpdate':False,'Width':fpv_width,'Height':fpv_height,'FOV_Degrees':90,'MotionBlurAmount':0,'AutoExposureCompensation':exposure}]
     if site_e_task(req):
         # Same optical intrinsics as camera 0's RGB; requested only for a disputed view.
         fpv.append({'ImageType':1,'ForceUpdate':False,'Width':fpv_width,'Height':fpv_height,'FOV_Degrees':90,'MotionBlurAmount':0})
@@ -239,13 +237,13 @@ def apply_fixed_daylight(c):
 
 
 def apply_collection_lighting(c, req):
-    """CitySample uses the authored lighting seen by the native picker.
+    """Keep authored daylight for CitySample and the outdoor levels.
 
     The old collection-only dayTime event and sun rotation changed the world
     after selection. Do not compensate by changing the preview to that world.
     Camera viewpoints/FOV and sensor rendering remain separate from lighting.
     """
-    if req['scene_id'] != 'citysample':
+    if req['scene_id'] == 'soulcity':
         apply_fixed_daylight(c)
         return {'schema':'collection-scene-lighting-v1', 'policy':'legacy_fixed_daylight',
                 'scene_id':req['scene_id'], 'sun_overridden':True}
@@ -265,7 +263,7 @@ def apply_collection_lighting(c, req):
         if not all(math.isfinite(v) for v in values):
             raise RuntimeError(f'选点场景光照核查失败：{name} 姿态无效')
         observed[name] = {'position_api_ned_false':values[:3], 'orientation_xyzw':values[3:]}
-    return {'schema':'collection-scene-lighting-v1', 'policy':'preserve_authored_picker_lighting',
+    return {'schema':'collection-scene-lighting-v1', 'policy':('preserve_authored_field_lighting' if req['scene_id'] in FIELD_SCENES else 'preserve_authored_picker_lighting'),
             'scene_id':req['scene_id'], 'map':SCENES[req['scene_id']]['map'],
             'sun_overridden':False, 'daytime_event_sent':False,
             'time_progression_enabled':False,
@@ -310,6 +308,8 @@ def launch_args_for(scene, settings_path, log_path, *, selection_request=None, c
         if selection_request is not None:
             raise ValueError('选点与采集区域加载必须分别启动')
         args.append(f'-CaptureStreamingRequest={Path(streaming_request).resolve()}')
+    if scene['id'] in FIELD_SCENES:
+        args.extend(['-noraytracing', '-FixedSeed'])
     if scene['id'] == 'citysample':
         # Keep World Partition's normal async loader: forcing synchronous
         # loading crashes UE 5.8 inside FlushLoading while GenerateStreaming.
@@ -434,6 +434,8 @@ class SceneManager:
 
     def ensure(self, req, cancel=None, initial_headings=None, *, selection_request=None):
         scene = SCENES[req['scene_id']]
+        if not available(scene):
+            raise RuntimeError(f"未安装工程或地图 {scene['name']} · {scene['map']}")
         settings = settings_for(req, initial_headings=initial_headings)
         settings['ApiServerPort'] = self.port
         from capture_streaming import atomic_region, prepare, wait_ready
@@ -454,8 +456,8 @@ class SceneManager:
         with socket.socket() as sock:
             if sock.connect_ex(('127.0.0.1',self.port)) == 0:
                 raise RuntimeError(f'端口 {self.port} 被外部进程占用；拒绝接管')
-        if not ENGINE.is_file() or not Path(scene['project']).is_file():
-            raise RuntimeError(f"UE 或场景项目不存在：{scene['project']}")
+        if not ENGINE.is_file():
+            raise RuntimeError(f'找不到 UnrealEditor {ENGINE}')
         stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')
         session = self.root/'system/console/runtime'/stamp
         session.mkdir(parents=True)

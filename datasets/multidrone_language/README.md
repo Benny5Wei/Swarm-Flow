@@ -1,5 +1,7 @@
 # 三机语言指令数据集
 
+**UE5 场景**覆盖 City Sample、Soul City、红岩峡谷、海岸风场和林间瞭望塔。通过 [仿真场景页](http://127.0.0.1:8765/#scenes) 加载野外三机预览，详见[关卡生成、调研与试飞记录](FIELD_SCENES.md)。
+
 **Bench 生成看板**是当前控制台首页。可监看本机与已配置 SSH 节点的生成进度，并进入 UE 选择点位组。[使用说明与 SSH 节点配置](frontend/bench/README.md)
 
 **双机 benchmark** 在 CitySample 中分别飞到同一辆红色轿车的车头和车尾并朝车悬停。[任务定义、成功判定和实例复核](benchmarks/red_sedan/README.md)
@@ -68,3 +70,7 @@
    ```
 
 采集程序拒绝覆盖已有样本目录。`--allow-unvalidated-site` 仅供明确的受控干跑测试使用，不能作为正式数据。
+
+### 主看板与服务器渲染
+
+本地主看板的 `#sites` 页面保存点位组后可点击“提交服务器渲染”。提交只包含当前点位组、冻结任务清单和场景版本锁，记录先写入本地待发队列，再同步到 `bennywei/swarm-flow_temp` 的 `requests/` 和 `status/`。内网 GPU 服务器运行 `python tools/remote_worker.py --root datasets/multidrone_language` 自动领取任务，使用无头 UE 渲染并回传 `results/<job_id>/`。完整部署步骤见仓库根目录 [HANDOFF.md](../../HANDOFF.md)。

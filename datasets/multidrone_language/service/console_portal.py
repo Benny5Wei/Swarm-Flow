@@ -19,6 +19,7 @@ from collection_workflow import manifest_view
 from console_exports import ArchiveExports
 from evaluation import EvaluationConflict, EvaluationRunner, load_adapter, validate_batch
 from runtime import SCENES, dump, utc
+from scene_catalog import available
 
 TOOLS = Path(__file__).resolve().parents[1]/'tools'
 if str(TOOLS) not in sys.path:
@@ -285,7 +286,7 @@ class BatchManager:
                 result.append({'id': ident, 'name': ident, 'managed': False, 'summary': {'status': 'unreadable', 'stop_reason': str(exc)}})
         return sorted(result, key=lambda x: x.get('created_at') or '', reverse=True)
 
-    def create(self, raw, actor, *, site_plan=None):
+    def create(self, raw, actor, *, site_plan=None, ident=None):
         if not isinstance(raw, dict):
             raise ValueError('批次请求必须是对象')
         name = string(raw.get('name', '未命名批次'), '批次名称', 120, True)
@@ -300,7 +301,32 @@ class BatchManager:
             raise ValueError('缺少原子任务清单')
         if any('site_ref' in x['request']['atomic_spec'] for x in manifest['items']) and not site_plan:
             raise ValueError('点位组任务必须通过独立点位入口冻结和执行')
-        ident = 'BATCH_'+uuid.uuid4().hex[:16]
+        if ident is None:
+            ident = 'BATCH_'+uuid.uuid4().hex[:16]
+        elif not re.fullmatch(r'BATCH_[0-9a-f]{16}', ident):
+            raise ValueError('批次 ID 无效')
+        target = self.root/(ident+'.json')
+        if target.exists() or target.is_symlink():
+            if target.is_symlink():
+                raise EvaluationConflict('批次 ID 已被符号链接占用')
+            existing = read_json(target)
+            if not isinstance(existing, dict):
+                raise EvaluationConflict('批次 ID 已存在，但记录格式无效')
+            existing_manifest = copy.deepcopy(existing.get('manifest'))
+            candidate_manifest = copy.deepcopy(manifest)
+            if isinstance(existing_manifest, dict):
+                existing_manifest.pop('site_consent', None)
+                if existing_manifest.get('schema_version') == automation.pilot.VERSION:
+                    existing_manifest.pop('batch_id', None)
+                    existing_manifest.pop('created_at', None)
+            if isinstance(candidate_manifest, dict) and candidate_manifest.get('schema_version') == automation.pilot.VERSION:
+                candidate_manifest.pop('batch_id', None)
+                candidate_manifest.pop('created_at', None)
+            if (not isinstance(existing, dict) or existing.get('id') != ident
+                    or existing.get('site_plan') != site_plan
+                    or automation.digest(existing_manifest) != automation.digest(candidate_manifest)):
+                raise EvaluationConflict('批次 ID 已存在，清单或点位计划不匹配')
+            return self.detail(ident)
         data = {'id': ident, 'name': name, 'managed': True, 'created_at': utc(),
                 'created_by': actor['username'], 'manifest': manifest}
         if site_plan is not None:
@@ -309,7 +335,7 @@ class BatchManager:
                 raise ValueError('批次条目与已确认的点位计划不匹配')
             manifest['site_consent'] = automation.site_consent_fields(site_plan)
             data['site_plan'] = site_plan
-        atomic(self.root/(ident+'.json'), data)
+        atomic(target, data)
         self.app.portal.audit(actor, 'batch.prepare', ident, {'case_count': len(manifest['items'])})
         return self.detail(ident)
 
@@ -403,7 +429,7 @@ class BatchManager:
                     if path == '/api/collections':
                         return manager.app.store.list()
                     if path == '/api/scenes':
-                        return [{**s, 'available': Path(s['project']).is_file()} for s in SCENES.values()]
+                        return [{**s, 'available': available(s)} for s in SCENES.values()]
                     raise ValueError('批次内部接口不允许此路径')
 
                 def post(self, path, body):

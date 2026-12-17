@@ -167,6 +167,20 @@ class SiteTests(ConsoleFixture):
             with self.assertRaises(ac.BatchError):ac.validate_site_grant(dict(grant,**edit),m)
         with self.assertRaises(ac.BatchError):ac.BatchRunner(m,ac.LocalAPI(),self.root/'unused',execute=True,safety_review=grant,load_snapshot=self.store.load_atomic_source)
 
+    def test_remote_batch_preparation_reuses_stable_id_without_overwriting(self):
+        batches=self.portal.batches; ident='BATCH_'+'f'*16; plan=self.plan(limit=2)
+        raw={'name':'server recovery fixture','pilot_specs':plan['specs']}
+        first=batches.create(raw,ACTOR,site_plan=plan,ident=ident)
+        frozen=batches.record(ident)[0]['manifest']
+        second=batches.create(raw,ACTOR,site_plan=plan,ident=ident)
+        self.assertEqual((first['id'],second['id']),(ident,ident))
+        self.assertEqual(batches.record(ident)[0]['manifest'],frozen)
+        self.assertEqual(len(list(batches.root.glob('BATCH_*.json'))),1)
+        changed_plan=self.plan(limit=3)
+        with self.assertRaises(EvaluationConflict):
+            batches.create({'name':'server recovery fixture','pilot_specs':changed_plan['specs']},
+                           ACTOR,site_plan=changed_plan,ident=ident)
+
     def test_identity_original_and_population_scope_checked_and_retained(self):
         self.assertEqual(self.site['identity_checks'],self.e['preflight']['identity_checks'])
         for branch in ('landmark','spawn','region'):

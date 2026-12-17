@@ -229,7 +229,6 @@ def site_plan(site, *, size_regime='standard', limit=None, seen=(), coverage=Non
 
 def freeze_native(e, session):
     """Accept evidence from the owned native picker only; no fake approach or fleet."""
-    from ambient_population import validate_inventory
     pre = e.get('preflight') or {}
     if (session.get('mode')!='site_auto' or e.get('mode')!='site_auto' or e.get('state')!='ready' or
             e.get('session_id')!=session['id'] or e.get('scene_id')!=session['scene_id'] or
@@ -237,6 +236,25 @@ def freeze_native(e, session):
             pre.get('streaming_complete') is not True or pre.get('flight_verified') is not False or
             e.get('approach') is not None or {'formation','drone_count'} & (e.get('spawn') or {}).keys()):
         raise ValueError('需要本次 UE 点位模式的两个已复核锚点，不接受编队或到达点')
+    return _freeze_evidence(e, session['id'], session['site_options'])
+
+
+def verify_imported_site(site):
+    """Recheck the stored anchors, calibration, inventory and derived identity on the render node."""
+    validate_site(site)
+    evidence = {
+        'revision': site['revision'], 'scene_id': site['scene_id'], 'coordinate_frame': site['coordinate_frame'],
+        'spawn': {k: site[k] for k in ('center_world_ned_m', 'heading_degrees', 'support_hit')},
+        'landmark': site['target'],
+        'preflight': {k: site[k] for k in ('identity_checks', 'scene_population')},
+    }
+    if _freeze_evidence(evidence, site['source_session_id'], site['options']) != site:
+        raise ValueError('导入点位组与原始选点证据不一致')
+
+
+def _freeze_evidence(e, source, opts):
+    from ambient_population import validate_inventory
+    pre = e['preflight']
     for k in ('spawn','landmark'):
         check = pre.get('identity_checks',{}).get(k,{})
         raw = e[k]['support_hit' if k=='spawn' else 'hit_record']
@@ -255,14 +273,14 @@ def freeze_native(e, session):
             if any(n[2]>-.9 for n in normals) or math.dist(*normals)>.01:
                 raise ValueError('出生支撑面法向已改变或不水平')
     validate_inventory(pre.get('scene_population'))
-    site = make_site(e,session['id'],e['revision'])
+    site = make_site(e,source,e['revision'])
     frame = site['coordinate_frame']; scale = frame['world_to_meters']; population = site['scene_population']
     center_ue = [o+s*scale*c for o,s,c in zip(frame['origin_ue_cm'],(1,1,-1),site['center_world_ned_m'])]
     if abs(population['radius_ue_cm']-100*scale)>.05 or math.dist(center_ue,population['center_ue_cm'])>1:
         raise ValueError('人车核查区域不对应所选出生质心与 100 米半径')
     value = {k:v for k,v in site.items() if k!='sha256'}
     value['identity_checks'] = copy.deepcopy(pre['identity_checks'])
-    value['options'] = options(session['site_options']['size_regime'],session['site_options']['limit'])
+    value['options'] = options(opts['size_regime'],opts['limit'])
     return {**value,'sha256':digest(value)}
 
 

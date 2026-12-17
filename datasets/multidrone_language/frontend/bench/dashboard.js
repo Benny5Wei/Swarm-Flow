@@ -1,5 +1,6 @@
-import {$, api, el} from '/shared/core.js';
+import {$, api, el, link} from '/shared/core.js';
 import {sessionReady} from '/shared/session.js';
+import {initScenes} from '/bench/scenes.js';
 import {initPicker} from '/bench/picker.js';
 
 const kinds = {bench: 'bench', batches: 'batch', evaluations: 'evaluation'};
@@ -12,7 +13,7 @@ const dateFormat = new Intl.DateTimeFormat('zh-CN', {
   month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
 });
 const opened = new Map();
-let nodes = [], warnings = [], kind = 'bench', onBoard = true, loading = false, error = '', timer;
+let nodes = [], warnings = [], remote = {jobs: [], repo_id: ''}, kind = 'bench', onBoard = true, loading = false, error = '', timer;
 let recordsKey = null, nodeOptionsKey = null, showPicker;
 
 function timeText(value) {
@@ -79,6 +80,31 @@ function renderMetrics(rows) {
     ['publishedCount', state => state === 'completed'],
     ['attentionCount', state => attention.has(state)],
   ]) $(id).textContent = hasData ? benches.filter(row => predicate(row.state)).length : '—';
+}
+
+function remoteStateLabel(state) {
+  return {queued: '排队中', claimed: '已领取', running: 'GPU 渲染中', completed: '已完成', failed: '失败', cancelled: '已取消'}[state] || state || '待同步';
+}
+
+function renderRemote() {
+  const jobs = remote.jobs || [];
+  $('remoteRepo').href = 'https://modelscope.cn/datasets/' + (remote.repo_id || 'bennywei/swarm-flow_temp');
+  if (!jobs.length) {
+    $('remoteJobs').replaceChildren(el('p', remote.authenticated === false ? '暂无服务器任务 · 本机尚未登录 ModelScope，任务会保留在本地队列' : '暂无服务器任务', 'empty'));
+    return;
+  }
+  const cards = jobs.slice().reverse().map(job => {
+    const card = el('article', '', 'remote-job');
+    const head = el('div', '', 'remote-job-head');
+    head.append(el('code', job.job_id), badge(remoteStateLabel(job.state), job.state === 'failed' ? 'attention' : job.state));
+    const status = job.status || {};
+    const total = Number(status.total || 0), done = Number(status.done || status.completed_items || 0);
+    card.append(head, el('p', [job.site_ref?.id, done || total ? `已完成 ${done} / ${total}` : '', status.message].filter(Boolean).join(' · '), 'meta'));
+    if (status.result_manifest) card.append(link('查看回传清单 →', 'https://modelscope.cn/datasets/' + (remote.repo_id || 'bennywei/swarm-flow_temp') + '/blob/master/' + status.result_manifest));
+    if (job.sync_error) card.append(el('p', job.sync_error, 'note'));
+    return card;
+  });
+  $('remoteJobs').replaceChildren(...cards);
 }
 
 function instanceView({job, node, state}, showPreview) {
@@ -190,6 +216,7 @@ function renderRecords(rows) {
 
 function render() {
   renderNodes();
+  renderRemote();
   const rows = nodes.flatMap(node => node.jobs.map(job => ({job, node, state: statusOf(job, node)})));
   renderMetrics(rows);
   renderRecords(rows);
@@ -207,8 +234,11 @@ async function refresh() {
   loading = true;
   $('refreshBoard').disabled = true;
   try {
-    const data = await api('/api/bench/overview');
-    nodes = data.nodes; warnings = data.warnings; error = '';
+    const [board, cloud] = await Promise.allSettled([api('/api/bench/overview'), api('/api/remote/jobs')]);
+    if (board.status === 'rejected') throw board.reason;
+    nodes = board.value.nodes; warnings = board.value.warnings;
+    if (cloud.status === 'fulfilled') remote = cloud.value;
+    error = '';
   } catch (failure) { error = '看板刷新失败 · ' + failure.message; }
   finally {
     loading = false;
@@ -220,11 +250,14 @@ async function refresh() {
 
 function navigate() {
   const [page, params] = location.hash.slice(1).split('?');
-  onBoard = !['sites', 'siteAuto'].includes(page);
+  const onSites = ['sites', 'siteAuto'].includes(page);
+  const onScenes = page === 'scenes';
+  onBoard = !onSites && !onScenes;
   kind = kinds[page] || (location.pathname.startsWith('/evaluation') ? 'evaluation' : 'bench');
   $('board').hidden = !onBoard;
-  $('sites').hidden = onBoard;
-  for (const [id, current] of [['boardLink', onBoard], ['sitesLink', !onBoard]]) {
+  $('sites').hidden = !onSites;
+  $('scenes').hidden = !onScenes;
+  for (const [id, current] of [['boardLink', onBoard], ['sitesLink', onSites], ['scenesLink', onScenes]]) {
     if (current) $(id).setAttribute('aria-current', 'page');
     else $(id).removeAttribute('aria-current');
   }
@@ -235,13 +268,16 @@ function navigate() {
   $('searchJobs').value = new URLSearchParams(params).get('site') || '';
   $('statusFilter').value = '';
   $('nodeFilter').value = '';
-  document.title = (onBoard ? 'Bench 生成看板' : '点位组') + ' · Colab UAVs';
+  document.title = (onBoard ? 'Bench 生成看板' : onScenes ? '仿真场景' : '点位组') + ' · Colab UAVs';
   clearTimeout(timer);
-  showPicker(!onBoard);
+  showPicker(onSites);
+  showScenes(onScenes);
   if (onBoard) { render(); void refresh(); }
 }
 
-showPicker = initPicker(await sessionReady);
+const auth = await sessionReady;
+const showScenes = initScenes(auth);
+showPicker = initPicker(auth);
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
   $('main').focus();
@@ -252,6 +288,7 @@ $('refreshBoard').addEventListener('click', refresh);
 window.addEventListener('hashchange', navigate);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && onBoard) void refresh();
-  showPicker(!document.hidden && !onBoard);
+  showPicker(!document.hidden && !$('sites').hidden);
+  showScenes(!document.hidden && !$('scenes').hidden);
 });
 navigate();

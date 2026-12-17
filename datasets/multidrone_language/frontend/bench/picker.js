@@ -4,7 +4,7 @@ const activeStates = new Set(['loading', 'selecting', 'ready', 'validating', 'co
 const sessionKey = 'bench-site-picker';
 
 export function initPicker(auth) {
-  let health = null, session = null, sites = [], libraryKey = null;
+  let health = null, session = null, sites = [], libraryKey = null, remoteJobs = [];
   let visible = false, polling = false, writing = false, revision = 0, timer;
   let feedback = '', connectionError = '', remembered = null, justSaved = null;
   const canOperate = auth && (!auth.enabled || ['admin', 'operator'].includes(auth.identity?.role));
@@ -25,6 +25,9 @@ export function initPicker(auth) {
     const detail = $('siteDetail');
     detail.replaceChildren();
     $('siteBatches').hidden = !site;
+    $('remoteSubmit').disabled = !site || !canOperate || writing || remoteJobs.some(job => ['queued','claimed','running'].includes(job.state));
+    $('remoteSubmit').textContent = remoteJobs.some(job => ['queued','claimed','running'].includes(job.state)) ? '服务器任务进行中' : '提交服务器渲染';
+    $('remoteStatus').textContent = remoteJobs.map(job => `${job.job_id} · ${remoteStateLabel(job.state)}`).join(' ｜ ');
     if (!site) return;
     const facts = [
       ['地标', site.landmark_name || site.target],
@@ -36,6 +39,10 @@ export function initPicker(auth) {
     ];
     for (const [name, value] of facts) detail.append(el('dt', name), el('dd', value));
     $('siteBatches').href = '#batches?site=' + encodeURIComponent(site.site_ref.id);
+  }
+
+  function remoteStateLabel(state) {
+    return {queued: '排队中', claimed: '已领取', running: 'GPU 渲染中', completed: '已完成', failed: '失败'}[state] || state || '待同步';
   }
 
   function updateLibrary(items) {
@@ -83,12 +90,16 @@ export function initPicker(auth) {
     polling = true;
     const token = revision;
     try {
-      const [state, library] = await Promise.allSettled([api('/api/health'), api('/api/sites')]);
+      const selected = $('siteList').value;
+      const requests = [api('/api/health'), api('/api/sites')];
+      if (selected) requests.push(api('/api/sites/' + encodeURIComponent(selected)));
+      const [state, library, detail] = await Promise.allSettled(requests);
       if (token !== revision) return;
       if (library.status === 'fulfilled') updateLibrary(library.value.items);
       else $('siteListStatus').textContent = '点位组刷新失败 · ' + library.reason.message;
       if (state.status === 'rejected') throw state.reason;
       health = state.value;
+      if (detail?.status === 'fulfilled') remoteJobs = detail.value.remote_jobs || [];
       connectionError = '';
       const ident = health.selection_id || remembered;
       if (ident) {
@@ -115,18 +126,27 @@ export function initPicker(auth) {
     }
   }
 
-  async function write(action) {
+  async function write(action, preserveSession = false) {
     if (writing) return;
     writing = true;
     revision++;
     feedback = '';
     renderControls();
-    try { accept(await action()); }
+    try {
+      const result = await action();
+      if (preserveSession) feedback = result?.job_id ? `已提交服务器任务 ${result.job_id}` : '服务器任务已提交';
+      else accept(result);
+    }
     catch (error) { feedback = error.message; }
     finally { writing = false; renderControls(); void poll(); }
   }
 
   $('siteList').addEventListener('change', renderDetail);
+  $('remoteSubmit').addEventListener('click', () => {
+    const site = sites.find(row => row.site_ref.id === $('siteList').value);
+    if (!site || $('remoteSubmit').disabled) return;
+    void write(() => api('/api/sites/' + encodeURIComponent(site.site_ref.id) + '/remote', {site_ref: site.site_ref}), true);
+  });
   $('pickerForm').addEventListener('submit', event => {
     event.preventDefault();
     if ($('enterSite').disabled) return;

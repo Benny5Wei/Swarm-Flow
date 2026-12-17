@@ -6,6 +6,7 @@
 | --- | --- |
 | UE 工程、场景清单和 FLIGHT 配置 | [Hugging Face 私有数据集](https://huggingface.co/datasets/bennywei/Swarm-Flow) · [版本锁](scenes.lock.json) |
 | Bench 看板、采集服务和 UE 插件 | [datasets/multidrone_language](datasets/multidrone_language) · [看板操作](datasets/multidrone_language/frontend/bench/README.md) |
+| 本地生成的 UE5 野外场景 | [红岩峡谷、海岸风场、林间瞭望塔](datasets/multidrone_language/FIELD_SCENES.md) · [三机预览](http://127.0.0.1:8765/#scenes) |
 | 红色轿车双机基准 | [任务、生成和评分](datasets/multidrone_language/benchmarks/red_sedan/README.md) |
 | 编队规划、原生库和适配器 | [swarmcv](swarmcv) |
 | 上游版本及部署补丁 | [Cosys-AirSim](patches/cosys-airsim/manifest.json) |

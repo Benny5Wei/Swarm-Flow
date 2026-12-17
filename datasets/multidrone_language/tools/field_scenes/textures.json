@@ -1,0 +1,86 @@
+{
+  "aerial_beach_01": {
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "files": {
+      "aerial_beach_01_diff_1k.jpg": "5b849983d08fda1c6d28b95b55851c2227697598721b25ff2b85e57cf8b04fc4",
+      "aerial_beach_01_nor_dx_1k.jpg": "95974daee18d2e5e82fae4c10fe2818c40342772bb64476399db55b29337f8d9"
+    }
+  },
+  "aerial_grass_rock": {
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "files": {
+      "aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+      "aerial_grass_rock_nor_dx_1k.jpg": "28b7b81bf47baf0a8783f9015c5586166bf719df5ffada1d86ddcfad037cabcb"
+    }
+  },
+  "cliff_side": {
+    "authors": [
+      "James Ray Cock",
+      "Jenelle van Heerden",
+      "Dario Barresi"
+    ],
+    "files": {
+      "cliff_side_diff_1k.jpg": "5c6858541108fc34e5726ecf4d8d942d6301155c489e7341619260f2909570c5",
+      "cliff_side_nor_dx_1k.jpg": "14a4e0295dab099700d7031f4bb444b6328e2a4380b7d54b57e61c4e073dc40b"
+    }
+  },
+  "forest_floor": {
+    "authors": [
+      "eye-candy.xyz"
+    ],
+    "files": {
+      "forest_floor_diff_1k.jpg": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+      "forest_floor_nor_dx_1k.jpg": "d06df3ff9f49436cfd7313db1191a69333e6fe0146fe822e02c487f47570b087"
+    }
+  },
+  "grass_ground": {
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "files": {
+      "grass_ground_diff_1k.jpg": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+      "grass_ground_nor_dx_1k.jpg": "70dccebfcaf144b08a92d352cf4367a68a4c23cdb13c9d59aa4cc8d201227f28"
+    }
+  },
+  "red_sand": {
+    "authors": [
+      "Rohit Seervi"
+    ],
+    "files": {
+      "red_sand_diff_1k.jpg": "bac024c281b5a03f95bd22c89207d188fa62a41ed22e8615535f0e1ce5885fbc",
+      "red_sand_nor_dx_1k.jpg": "4689a2733b0f8c7cc54acc859e41cade761b442300f373d4cad4f9326ef3cfd9"
+    }
+  },
+  "rock_face": {
+    "authors": [
+      "Greg Zaal",
+      "Dario Barresi"
+    ],
+    "files": {
+      "rock_face_diff_1k.jpg": "cce4b50517161264bdef196f5e247e328ca3739083cd6044ad3cc54d88cb82e2",
+      "rock_face_nor_dx_1k.jpg": "bb584355255d4680b63eb6627bb8dbb3fc8e213f875bc1c677de5468a9a0b5fe"
+    }
+  },
+  "seaside_rock": {
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "files": {
+      "seaside_rock_diff_1k.jpg": "7e1f1ce252c30d36fe442fcc529183b87cad112d26f6f656705172128efd936e",
+      "seaside_rock_nor_dx_1k.jpg": "9eff296c09f94d45d1d1e8a6527d772d9813f3b08be3f249392427d87b82fd8a"
+    }
+  },
+  "wood_planks": {
+    "authors": [
+      "Amal Kumar"
+    ],
+    "files": {
+      "wood_planks_diff_1k.jpg": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec",
+      "wood_planks_nor_dx_1k.jpg": "d54a8ad99a94b9a7a7185cebce2411eb74ae9031d34c5d208dd53dc42cd53917"
+    }
+  }
+}

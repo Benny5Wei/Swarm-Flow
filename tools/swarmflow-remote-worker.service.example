@@ -1,0 +1,18 @@
+[Unit]
+Description=Swarm-Flow ModelScope GPU worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Swarm-Flow
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONFAULTHANDLER=1
+ExecStart=%h/Swarm-Flow/.venv-airsim/bin/python %h/Swarm-Flow/tools/remote_worker.py --root %h/Swarm-Flow/datasets/multidrone_language
+Restart=always
+RestartSec=15s
+TimeoutStopSec=390s
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

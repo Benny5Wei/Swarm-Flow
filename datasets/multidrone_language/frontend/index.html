@@ -14,13 +14,14 @@
     <div class="brand"><img src="/colab-uavs-logo.png" alt=""><span>Colab UAVs</span></div>
     <nav aria-label="主导航">
       <a id="boardLink" href="#bench" aria-current="page">生成看板</a>
+      <a id="scenesLink" href="#scenes">仿真场景</a>
       <a id="sitesLink" href="#sites">点位组</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
     <section id="board" aria-labelledby="boardTitle">
       <div class="page-heading">
-        <div><h1 id="boardTitle"><span lang="en">Bench</span> 生成看板</h1><p id="syncTime" role="status">正在读取执行节点…</p></div>
+        <div><h1 id="boardTitle">Swarm-Flow 主看板</h1><p id="syncTime" role="status">正在读取本地和服务器节点…</p></div>
         <button id="refreshBoard" type="button" class="secondary">刷新看板</button>
       </div>
       <div id="boardNotice" role="status" hidden></div>
@@ -53,6 +54,28 @@
           <div id="nodes"></div>
         </aside>
       </div>
+      <section class="panel remote-panel" aria-labelledby="remoteTitle">
+        <div class="panel-heading"><div><h2 id="remoteTitle">服务器渲染队列</h2><p class="muted">提交到 ModelScope 后，由内网 GPU 节点领取并回传结果</p></div><a id="remoteRepo" class="text-link" target="_blank" rel="noreferrer">打开数据仓库 →</a></div>
+        <div id="remoteJobs" class="remote-jobs"><p class="empty">暂无服务器任务</p></div>
+      </section>
+    </section>
+    <section id="scenes" aria-labelledby="fieldTitle" hidden>
+      <div class="page-heading">
+        <div><h1 id="fieldTitle">仿真场景</h1><p>本机 UE5 · Cosys-AirSim · 三机横队，间距 3 米</p></div>
+      </div>
+      <div id="fieldCards"></div>
+      <p id="fieldBuild" class="field-note" hidden>缺少地图时，在采集工程目录执行 <code>tools/field_scenes/build.sh</code>，构建完成后刷新页面。</p>
+      <section class="panel field-session" aria-labelledby="fieldSessionTitle">
+        <div class="panel-heading">
+          <h2 id="fieldSessionTitle">本机预览</h2>
+          <button id="fieldClose" type="button" class="secondary" hidden>关闭预览</button>
+        </div>
+        <p id="fieldStatus" role="status">正在读取场景…</p>
+        <p id="fieldError" role="alert" hidden></p>
+        <div id="fieldImages" hidden></div>
+        <p class="muted">上方封面来自 UE 实拍。加载后取三路机载图和一张全景图，飞行器保持停桨。预览期间 UE 会占用显存，关闭后释放。</p>
+      </section>
+      <p class="field-note">已有城市地图　<span id="cityList"></span>　<a href="#sites">进入 City Sample 选点 →</a></p>
     </section>
     <section id="sites" aria-labelledby="sitesTitle" hidden>
       <div class="page-heading">
@@ -65,6 +88,10 @@
           <p class="muted" id="siteListStatus" role="status"></p>
           <dl id="siteDetail" class="facts"></dl>
           <a id="siteBatches" class="text-link" hidden>查看关联采集批次 →</a>
+          <div class="remote-site-actions">
+            <button id="remoteSubmit" type="button" class="primary" disabled>提交服务器渲染</button>
+            <p id="remoteStatus" class="picker-status" role="status"></p>
+          </div>
         </section>
         <section class="panel pad" aria-labelledby="pickerTitle">
           <div class="panel-heading"><h2 id="pickerTitle">新建点位组</h2></div>

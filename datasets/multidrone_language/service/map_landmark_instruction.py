@@ -103,6 +103,8 @@ def expand(req,raw,root=ROOT, *, _resolved_auto_height=None, _selection_snapshot
     if _selection_snapshot is None and not is_landmark_instruction(text,root):
         if 'landmark_resolution_sha256' in raw:raise LandmarkInstructionError('地标计划校验码不能用于非地标指令')
         return None
+    if req.get('scene_id') != 'citysample':
+        raise LandmarkInstructionError('当前地标坐标仅适用于 City Sample，请在此场景使用通用飞行指令')
     raw_capture=raw.get('capture') if isinstance(raw.get('capture'),dict) else {}
     if any(k in raw for k in ('visual_context','visual_task')) or raw_capture.get('visual') or raw_capture.get('profile') not in (None,'legacy_rgb') or req['capture'].get('visual') or req['capture'].get('profile') not in (None,'legacy_rgb'):
         raise LandmarkInstructionError('已知坐标地标指令不混用视觉/RGBD任务或视觉上下文')

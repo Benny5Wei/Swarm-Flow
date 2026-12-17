@@ -1,5 +1,9 @@
 # Bench 生成看板
 
+## 查看野外场景
+
+在 [仿真场景](http://127.0.0.1:8765/#scenes) 选择红岩峡谷、海岸风场或林间瞭望塔。操作员点击 **加载三机预览** 后可查看和放大三张机载图和一张全景图。点击 **关闭预览** 释放本机 UE。预览期间飞行器停桨，点位组仍使用 City Sample。详见[野外场景说明](../../FIELD_SCENES.md)。
+
 在工作区根目录运行 `./datasets/multidrone_language/tools/start_capture_console.sh`，打开 `http://127.0.0.1:8765/`。已由用户级 `swarm-capture-console.service` 托管时直接打开网页。原版前端封存在数据目录仓库的标签 `frontend-frozen-20261209`，本版分支为 `frontend/bench-dashboard`。
 
 ## 查看进度

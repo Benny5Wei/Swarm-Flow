@@ -270,6 +270,33 @@ def scan_runs(repo_root: Path, extra_runs_dirs: list[Path] | None = None) -> lis
     return runs
 
 
+def scan_remote_jobs(repo_root: Path) -> list[dict[str, Any]]:
+    """Read the worker's local mirror of ModelScope requests and statuses."""
+    jobs_root = repo_root / "datasets/multidrone_language/system/console/remote/jobs"
+    rows = []
+    if not jobs_root.is_dir():
+        return rows
+    for path in sorted(jobs_root.glob("JOB_*.json")):
+        value = _read_json(path)
+        if not isinstance(value, dict):
+            continue
+        request = value.get("request") or {}
+        status = value.get("status") or {}
+        ref = request.get("site_ref") or {}
+        rows.append({
+            "job_id": value.get("job_id", path.stem),
+            "state": status.get("state", "unknown"),
+            "message": status.get("message", ""),
+            "updated_at": status.get("updated_at") or _iso_mtime(path),
+            "worker_id": status.get("worker_id", ""),
+            "site_ref": ref,
+            "total": status.get("total", len((request.get("plan") or {}).get("specs", []))),
+            "done": status.get("done", status.get("completed_items", 0)),
+            "result_manifest": status.get("result_manifest"),
+        })
+    return rows
+
+
 def _make_stages(
     stage_defs: list[dict[str, Any]],
     statuses: dict[str, str],
@@ -582,6 +609,7 @@ def build_overview(repo_root: Path, extra_runs_dirs: list[Path] | None = None) -
     manifest = _load_manifest(dashboard_dir)
     env = scan_environment(repo_root, manifest)
     runs = scan_runs(repo_root, extra_runs_dirs=extra_runs_dirs)
+    remote_jobs = scan_remote_jobs(repo_root)
     tasks = scan_tasks(repo_root, manifest, runs, env["readiness"])
 
     counts = {
@@ -592,6 +620,7 @@ def build_overview(repo_root: Path, extra_runs_dirs: list[Path] | None = None) -
         "runs": len(runs),
         "scenes": len(env["scenes"]),
         "sites": len(env["sites"]),
+        "remote_jobs": len(remote_jobs),
     }
 
     by_category: dict[str, int] = {}
@@ -611,6 +640,7 @@ def build_overview(repo_root: Path, extra_runs_dirs: list[Path] | None = None) -
         "category_labels": CATEGORY_LABELS,
         "pipeline_stages": manifest.get("pipeline_stages", []),
         "counts": counts,
+        "remote_jobs": remote_jobs,
         "charts": {"category": by_category, "scene": by_scene, "drones": by_drones},
         "readiness": env["readiness"],
         "scenes": env["scenes"],

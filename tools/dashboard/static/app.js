@@ -125,7 +125,14 @@
       </tr>`;
     }).join("");
 
-    return `
+    const remoteJobs = (d.remote_jobs || []).map((job) => `
+      <article class="remote-job-row">
+        <div><code>${esc(job.job_id)}</code><span class="pill ${esc(job.state)}">${esc({queued: "排队中", claimed: "已领取", running: "GPU 渲染中", completed: "已完成", failed: "失败"}[job.state] || job.state)}</span></div>
+        <span class="muted">${esc((job.site_ref || {}).id || "")} · ${Number(job.done || 0)} / ${Number(job.total || 0)} · ${esc(job.message || "")}</span>
+      </article>`).join("");
+    const remotePanel = `<section class="surface remote-panel"><div class="section-head"><h2>ModelScope 服务器任务</h2><span class="muted">${(d.remote_jobs || []).length} 个任务</span></div>${remoteJobs || '<p class="empty">暂无服务器任务</p>'}</section>`;
+
+    return `${remotePanel}
       <dl class="progress-summary" aria-label="构题概况">
         <div class="progress-total"><dt><span class="dot"></span>任务总数</dt><dd>${c.total}</dd></div>
         <div class="progress-total run"><dt><span class="dot"></span>进行中 / 已配置</dt><dd>${c.in_progress}</dd></div>
@@ -509,4 +516,7 @@
 
   state.route = parseRoute();
   fetchOverview();
+  if (!window.__SWARMFLOW_STATIC_DATA__ && window.location.protocol !== "file:") {
+    window.setInterval(fetchOverview, 10000);
+  }
 })();
