@@ -1,8 +1,12 @@
 # Bench 生成看板
 
-## 查看野外场景
+## 按类型查看仿真场景
 
-在 [仿真场景](http://127.0.0.1:8765/#scenes) 选择红岩峡谷、海岸风场或林间瞭望塔。操作员点击 **加载三机预览** 后可查看和放大三张机载图和一张全景图。点击 **关闭预览** 释放本机 UE。预览期间飞行器停桨，点位组仍使用 City Sample。详见[野外场景说明](../../FIELD_SCENES.md)。
+[下载与安装场景包（私有时需登录）](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md) · [独立窗口与黄铜花园漫游](../../FIELD_SCENES.md#获取-2026-12-20-场景增量)。漫游入口不占用 Bench 的试飞任务，也不显示为三机卡片。
+
+在[仿真场景](http://127.0.0.1:8765/#scenes)选择 **工业与场馆**、**地形与遗迹**、**乡村** 或 **AirSim 野外**。筛选只改变卡片列表，不会中断当前预览。点击页面顶部的[六图对比](zoo_field_views.jpg)或[乡村对比](three_scenes.jpg)可直接看试飞首帧，无需加载 UE。
+
+操作员点击卡片的预览按钮后，可查看和放大一张全景图及三张独立机载图。只看预览时点击 **关闭预览** 释放本机仿真进程。AirSim 地图的飞行器保持停桨。UnrealZoo 预览可选 **三机试飞并保存**。确认后，各机前进 8 米并共同悬停至少 1 秒，四路视频和轨迹通过复核后显示在生成看板。点位组仍使用 City Sample。详见[地图、机位和试飞范围](../../FIELD_SCENES.md)。
 
 在工作区根目录运行 `./datasets/multidrone_language/tools/start_capture_console.sh`，打开 `http://127.0.0.1:8765/`。已由用户级 `swarm-capture-console.service` 托管时直接打开网页。原版前端封存在数据目录仓库的标签 `frontend-frozen-20261209`，本版分支为 `frontend/bench-dashboard`。
 

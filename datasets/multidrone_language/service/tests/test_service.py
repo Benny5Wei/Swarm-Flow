@@ -413,7 +413,20 @@ class HTTPTests(unittest.TestCase):
         r=c.getresponse();result=(r.status,dict(r.getheaders()),r.read());c.close();return result
     def test_health_and_static(self):
         self.assertEqual(json.loads(self.req('/api/health')[2])['mode'],'real')
-        self.assertIn('开始采集'.encode(),self.req('/')[2])
+        status, _, home = self.req('/')
+        self.assertEqual(status, 200)
+        self.assertIn('Swarm-Flow 主看板'.encode(), home)
+        self.assertIn(b'id="fieldTrial"', home)
+        self.assertIn(b'id="fieldGroups"', home)
+        scenes = json.loads(self.req('/api/scenes')[2])
+        covers = [scene['id'] for scene in scenes if scene.get('field_preview')]
+        self.assertIn('cargo_port', covers)
+        for key in [*covers, 'three_scenes', 'zoo_field_views']:
+            status, headers, _ = self.req(f'/bench/{key}.jpg')
+            self.assertEqual(status, 200, key)
+            self.assertEqual(headers['Content-Type'], 'image/jpeg')
+        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale'})[0], 400)
+        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale','safety_confirmed':True})[0], 409)
     def test_live_metrics_and_conditional_requests(self):
         self.app.active_id='UI_'+'b'*16
         image=preview_jpeg(Image.new('RGB',(64,48)))

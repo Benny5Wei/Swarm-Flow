@@ -6,6 +6,8 @@
 /FLIGHT_env/
 /logs/
 /downloads/
+/field-pack/
+/atom_skill/local/third_party/unrealzoo-gym/
 /test-results/*
 !/test-results/soulcity-settings.json
 /swarmcv/expert/swarm_formation/native_*/build/

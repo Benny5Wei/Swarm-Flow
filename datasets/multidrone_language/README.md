@@ -1,6 +1,8 @@
 # 三机语言指令数据集
 
-**UE5 场景**覆盖 City Sample、Soul City、红岩峡谷、海岸风场和林间瞭望塔。通过 [仿真场景页](http://127.0.0.1:8765/#scenes) 加载野外三机预览，详见[关卡生成、调研与试飞记录](FIELD_SCENES.md)。
+**场景下载**：私有库需先用获授权的账号执行 `hf auth login`，读取权限不代表可转发素材。[Hugging Face 增量包](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/389f863bab8f47e1c24582afe563590d745e5507/snapshot/FieldScenes) · [校验、安装与独立漫游](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md)。3 张 AirSim 关卡和 9 套 UnrealZoo 预设可单独下载；黄铜花园等 11 个附加入口仅供漫游。[安装器](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md)可从 UnrealZoo 官方获取 72.49 GB 原包，支持断点续传和离线校验。锁定的 HF 快照不含该 ZIP。
+
+**UE5 场景**：在[仿真场景页](http://127.0.0.1:8765/#scenes)按类型预览。UnrealZoo 除三张乡村图外，另有夜间货港、管廊厂区、灯光球场、沙海神庙、云岭遗迹和极地冰湾，均支持独立 Bench 三机试飞、轨迹及四路视频复核。AirSim 保留 City Sample、Soul City、红岩峡谷、海岸风场和林间瞭望塔。[六图 24 视角](frontend/bench/zoo_field_views.jpg) · [乡村三图](frontend/bench/three_scenes.jpg) · [选图与试飞记录](FIELD_SCENES.md)。
 
 **Bench 生成看板**是当前控制台首页。可监看本机与已配置 SSH 节点的生成进度，并进入 UE 选择点位组。[使用说明与 SSH 节点配置](frontend/bench/README.md)
 

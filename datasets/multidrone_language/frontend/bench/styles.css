@@ -142,13 +142,19 @@ kbd { background: #f1f4f6; padding: 0 4px; border: 1px solid var(--line); border
   .toolbar input { flex-basis: 100%; }
 }
 
+#scenes .page-heading, .field-comparisons, #fieldGroups { display: flex; flex-wrap: wrap; }
+.field-comparisons { gap: 8px 20px; font-size: .9rem; }
+#fieldGroups { gap: 8px; margin-bottom: 18px; }
+#fieldGroups button { font-size: .88rem; min-height: 36px; padding: 5px 12px; }
+#fieldGroups [aria-pressed="true"] { color: var(--blue); background: var(--blue-bg); border-color: var(--blue); }
 #fieldCards, #fieldImages { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0,1fr)); }
 .field-card { overflow: hidden; display: flex; flex-direction: column; }
 .field-card img, #fieldImages img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
 .field-card p { margin: 0 20px 18px; font-size: .92rem; color: var(--muted); }
 .field-card button { margin: auto 20px 20px; }
 .field-session { margin-top: 22px; padding: 0 20px 19px; }
-.field-session .panel-heading { padding-inline: 0; }
+.field-session .panel-heading { padding-inline: 0; flex-wrap: wrap; }
+.field-session h2 { margin-right: auto; }
 .field-session .muted { margin-top: 9px; }
 #fieldImages { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 18px 0; }
 #fieldImages figure { margin: 0; }

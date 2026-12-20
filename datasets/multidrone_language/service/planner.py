@@ -28,6 +28,8 @@ def normalize_request(raw):
     scene = raw.get("scene_id")
     if not isinstance(scene, str) or scene not in SCENES:
         raise InputError("请选择已登记的仿真场景")
+    if SCENES[scene].get('collection_supported') is False:
+        raise InputError('请从“仿真场景”启动 UnrealZoo 三机试飞。通用规划器仅支持 AirSim 场景')
     category = raw.get("instruction_class")
     if category not in ("F", "A"):
         raise InputError("指令类别必须为 F 或 A")

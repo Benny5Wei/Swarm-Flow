@@ -6,13 +6,14 @@
 
 | 目标 | 操作顺序 | 场景数据 |
 | --- | --- | --- |
+| 只看新增地图或安装野外关卡 | [增量包安装与漫游](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md) · [本地说明](datasets/multidrone_language/FIELD_SCENES.md) | 约 54.60 MB；安装器按需从上游另取 72.49 GB |
 | 完整复现 CitySample 和 SoulCity | [准备环境](#1-克隆代码并准备环境) → [获取配置](#2-获取场景配置和索引) → [还原工程](#3-还原两个-ue-工程) → [启动验收](#4-启动和验收) | 31 个分包约 79.88 GB，展开约 88.07 GB |
 | 开发看板或离线评测 | 第 1 节 → [第 4 节的服务与评测步骤](#4-启动和验收) | 只需代码和依赖 |
-| 查看配置或核对版本 | [创建 Python 环境](#创建-python-环境) → [第 2 节](#2-获取场景配置和索引) | 约 9.69 MB |
+| 查看配置或核对版本 | [创建 Python 环境](#创建-python-环境) → [第 2 节](#2-获取场景配置和索引) | 约 10.53 MB |
 | 独立运行 FLIGHT | [创建 Python 环境](#创建-python-环境) → 第 2 节 → [第 5 节](#5-独立运行-flight可选) | 配置及另行下载的 UnrealZoo 运行包 |
 | 用自有素材组装工程 | 第 1、2 节 → [编译 AirSim](#准备-ue-并编译-airsim) → [第 6 节](#6-用自有素材组装可选) | 配置、索引和本地授权素材 |
 
-HF 为私有数据集。打开链接显示 404 或下载时遇到 401、403，请按第 2 节获取授权离线副本。已有上个版本的工程或分包时，可直接查看[旧版复用步骤](#从旧目录升级)。
+HF 数据集设为私有时，仅限获授权的项目成员访问。无论仓库可见性如何，访问权限都不替代第三方许可；不得向非授权人员提供账号、令牌、签名链接或资产副本。打开链接显示 404 或下载遇到 401、403，请检查当前账号和令牌范围，再联系维护者核对权限。已有上个版本的工程或分包时，可直接查看[旧版复用步骤](#从旧目录升级)。
 
 ## 1. 克隆代码并准备环境
 
@@ -54,13 +55,13 @@ PYTHONPATH=swarmcv python -m unittest discover -s swarmcv/tests -p test_config.p
 
 | HF 目录 | 内容 |
 | --- | --- |
-| [configs/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/configs) | `CitySample/` 的地标、车辆和采集参数，`Blocks/` 的 SoulCity 设置，`FLIGHT_env/` 的七套配置和启动入口 |
+| [configs/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/configs) | `CitySample/` 的地标、车辆和采集参数，`Blocks/` 的 SoulCity 设置，`FLIGHT_env/` 的七套配置和启动入口，`FieldScenes/` 的地图、验证和增量包校验值 |
 | [metadata/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/metadata) | 版本和地图 `scenes.json`、发布清单 `manifest.json`、逐文件索引 `files.jsonl.gz`、自有素材改动清单 `project_changes.json` |
-| [snapshot/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/snapshot) | `CitySample/base/` 的 28 包，以及 `CitySample/custom/`、`Blocks/`、`shared/` 各 1 包，仅完整还原时需要 |
+| [snapshot/](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/main/snapshot) | `CitySample/base/` 的 28 包，以及 `CitySample/custom/`、`Blocks/`、`shared/` 各 1 包；另有 `FieldScenes/` 下的两份可选增量，单独安装 |
 
 ### 方式 A · 从 HF 下载
 
-能在自己的账号下打开 HF 文件列表时，使用本机的只读凭据登录。
+需要登录时请使用自己的 HF 账号，令牌仅需具备该库读取权限。已有凭据时跳过 `hf auth login`，无需登录时可跳过两条 `hf auth` 命令。请保留原作者署名和许可声明；商业使用、训练或再次分发前需核对各项资产的适用许可。
 
 ```bash
 unset SCENE_COPY
@@ -70,7 +71,7 @@ hf auth whoami
 python scripts/restore_scenes.py --download
 ```
 
-`--download` 仅下载锁定版本的配置、索引和说明，保存在 `.scenes/<HF 提交号>/`。脚本先用 `scenes.lock.json` 中的 SHA-256 校验 `metadata/manifest.json`，再逐一校验清单中的 32 个文件。成功时显示 `Verified 33 HF files`。第 3 节的 `--download --full` 才会拉取工程分包。
+`--download` 仅下载锁定版本的配置、索引和说明，保存在 `.scenes/<HF 提交号>/`。脚本先用 `scenes.lock.json` 中的 SHA-256 校验 `metadata/manifest.json`，再逐一校验清单中的 41 个文件。成功时显示 `Verified 42 HF files`。第 3 节的 `--download --full` 会下载全部分包，只自动解开 31 个基础包；`optional_archives` 中的场景增量需按下文单独安装。
 
 ### 方式 B · 使用授权离线副本
 
@@ -81,11 +82,11 @@ export SCENE_COPY=/absolute/path/to/scene-copy
 python scripts/restore_scenes.py --metadata-dir "$SCENE_COPY"
 ```
 
-看到 `Verified 33 HF files` 后即可继续。第 3、5 节的命令会读取 `SCENE_COPY`，换终端时重新导出这个变量。离线副本替代 HF 下载，AirSim 依赖和 FLIGHT 运行包仍需单独准备。
+看到 `Verified 42 HF files` 后即可继续。第 3、5 节的命令会读取 `SCENE_COPY`，换终端时重新导出这个变量。离线副本替代 HF 下载，AirSim 依赖和 FLIGHT 运行包仍需单独准备。
 
 ### 从旧目录升级
 
-本次整理复用了 HF 提交 `9b03a78` 的全部 31 个分包。先更新 GitHub 代码，再用方式 A 或 B 获取新版的 33 个小文件。
+本地版本锁指向 HF 提交 [`389f863`](https://huggingface.co/datasets/bennywei/Swarm-Flow/commit/389f863bab8f47e1c24582afe563590d745e5507)，复用了 `8681505` 和 `9b03a78` 的全部 31 个基础分包。使用新锁时先用方式 A 或 B 获取 42 个配套文件。只需新增地图时可直接下载 `FieldScenes/`，不必更改旧锁或重下基础快照。
 
 **已经装好两个工程**时，直接执行下面的校验。通过后可进入第 4 节。
 
@@ -143,7 +144,32 @@ bash scripts/build_projects.sh
 
 完整快照已包含车辆和地标实例。可用 `./launch-citysample-editor.sh` 和 `./launch-soulcity.sh --editor` 分别查看地图，关闭前一个窗口再切换。`./launch-blocks.sh` 打开上游 Blocks 示例。首次启动会编译着色器。
 
-### 补充野外关卡（可选）
+### 场景增量与独立漫游（可选）
+
+[下载和解压指南](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md) · [机位与关卡索引](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/scenes.json)。以下命令只取两个可选包和九个配套文件；不要将它们写入指向旧快照的软链接。
+
+```bash
+hf download bennywei/Swarm-Flow --repo-type dataset --revision 389f863bab8f47e1c24582afe563590d745e5507 \
+  --include '*/FieldScenes/*' --local-dir field-pack
+(cd field-pack && sha256sum -c configs/FieldScenes/SHA256SUMS)
+```
+
+`airsim-field.tar.zst` 提供三张已生成关卡；`unrealzoo-presets.tar.zst` 提供 9 套三机预设与漫游工具（含黄铜花园等 11 个附加入口）。UnrealZoo 共用 UE5.7 Linux v3.1.5 运行包，上游 ZIP 约 72.49 GB，不在本次锁定的快照中，且不能与第 5 节的 FLIGHT 版本混用。独立漫游无需 UE 编辑器或控制台。
+
+上面下载后，在工作区根运行 `python3 field-pack/configs/FieldScenes/install_unrealzoo.py --download`。先读[许可和来源](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/UnrealZoo-NOTICE.md)，首次安装建议留 150 GB。安装器只在缺包时从原作者处下载，支持续传，解压时校验 138 个运行文件。离线用 `--archive /path/to/UnrealZoo_UE5_7_Linux_v3.1.5.zip` 替代 `--download`。
+
+要在 Bench 中加载 UnrealZoo 三机预览或试飞，请先完成第 1 节的 Python 环境和依赖安装。首次使用时，在仓库根目录获取固定版本的 Gym 源码（已有该版本请跳过前三条命令），再安装独立运行依赖：
+
+```bash
+git init -q atom_skill/local/third_party/unrealzoo-gym
+git -C atom_skill/local/third_party/unrealzoo-gym fetch --depth 1 https://github.com/UnrealZoo/unrealzoo-gym.git 01f56d4180c8dba2f5ca65430a61cb59e76b2ba0
+git -C atom_skill/local/third_party/unrealzoo-gym checkout --detach FETCH_HEAD
+datasets/multidrone_language/tools/install_unrealzoo_runtime.sh
+```
+
+按第 4 节启动控制台，在 **仿真场景** 中选择地图。只看画面时点击 **关闭预览**；要保存轨迹和四路视频时，点击 **三机试飞并保存** 并确认。[命令行操作与复核](datasets/multidrone_language/FIELD_SCENES.md#三机试飞和复核)。
+
+### 从源生成 AirSim 野外关卡（可选）
 
 完成 Blocks 工程构建后，可在本地生成红岩峡谷、海岸风场和林间瞭望塔。这三张图由仓库内的生成脚本提供，现有 HF 快照只需照常还原一次。首次构建按场景获取并校验 Poly Haven 纹理，森林需 UE 5.8 ArchVis 模板。只构建单图时把 `all` 换成 `canyon`、`coast` 或 `forest`。
 

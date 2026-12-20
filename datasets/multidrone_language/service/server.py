@@ -38,7 +38,7 @@ from site_campaigns import SiteCampaigns
 from bench_dashboard import BenchDashboard
 from modelscope_sync import RemoteSync
 from field_preview import capture_preview
-from scene_catalog import FIELD_SCENES, available, preview_request
+from scene_catalog import PREVIEW_SCENES, UNREALZOO_SCENES, available, preview_request
 from site_collection import TYPE2_RECOVERY, SITE_GATE, SiteStore, site_ref, TYPE2_SUPPLEMENT, MOTION_SUPPLEMENT, REMAINING, E03_HEIGHT
 from selection_plugin import backend_source_hashes
 from english_landmark_instruction import LANGUAGE_SCHEMA, SELECTED_SURFACE, normalize_landmark_name
@@ -697,7 +697,14 @@ class App:
         if preview:
             raw=preview_request(raw['preview_scene'])
             if not available(SCENES[raw['scene_id']]):
+                scene=SCENES[raw['scene_id']]
+                if scene.get('backend') == 'unrealzoo':
+                    raise Conflict('UnrealZoo 场景包或独立 Gym 运行环境尚未就绪；查看 FIELD_SCENES.md 的安装步骤')
                 raise Conflict('请先构建该地图')
+        key = raw.get('scene_id') if isinstance(raw, dict) else None
+        selected_scene = SCENES.get(key) if isinstance(key, str) else None
+        if selected_scene and selected_scene.get('backend') == 'unrealzoo' and not preview:
+            raise InputError('请从“仿真场景”启动 UnrealZoo 三机试飞。AirSim 采集器不接受 UnrealCV 任务')
         # A paused preview has no instruction, flight consent or executable phases.
         plan={'request':raw} if preview else self.compile(raw)
         ref = plan['request'].get('atomic_spec',{}).get('site_ref')
@@ -788,6 +795,44 @@ class App:
             # A new capture may have identical pixels while hovering. Identify frames, not images.
             etag = '"'+str(metrics.get('frames',0))+'-'+hashlib.sha256(data).hexdigest()+'"'
             self.latest[name]=(data,metrics,etag)
+
+    def start_field_trial(self, raw):
+        """Consume only the current paused UnrealZoo preview, never an AirSim job."""
+        if set(raw) != {'preview_id', 'safety_confirmed'} or raw['safety_confirmed'] is not True:
+            raise InputError('请确认三机试飞并提供当前预览编号')
+        with self.lock:
+            state = self.scenes.status()
+            worker = self.scenes.unrealzoo_worker
+            if (not self.field_preview or raw['preview_id'] != self.field_preview[0]
+                    or self.scenes.process is not self.field_preview[1] or worker is None
+                    or self.scenes.process is not worker.process or state['status'] != 'ready'
+                    or state['scene_id'] not in UNREALZOO_SCENES or self.health()['any_busy']):
+                raise Conflict('请先加载空闲的 UnrealZoo 三机预览')
+            if shutil.disk_usage(self.root).free < 10*1024**3:
+                raise Conflict('剩余空间不足 10 GiB，拒绝试飞')
+            from unrealzoo_bench import run
+            key = state['scene_id']
+            self.cancel = threading.Event()
+            self.field_preview = None
+            self.task_provenance = {'kind': 'unrealzoo_trial', 'scene_id': key}
+
+            def work():
+                try:
+                    try:
+                        output = run(key, root=self.root, worker=worker, cancel=self.cancel)
+                    finally:
+                        self.scenes.stop()
+                    with self.scenes.lock:
+                        self.scenes.state['trial_output'] = str(output.relative_to(self.root))
+                except Exception as exc:
+                    self.scene_error = f'{type(exc).__name__}: {exc}'
+                    with self.scenes.lock:
+                        self.scenes.state.update(status='error', message=self.scene_error)
+                    traceback.print_exc()
+
+            self.job = threading.Thread(target=work, name='unrealzoo-trial', daemon=True)
+            self.job.start()
+            return {'status': 'starting', 'scene_id': key}
 
     def stop_scene_load(self, preview_id=None):
         with self.lock:
@@ -1010,7 +1055,9 @@ class Handler(BaseHTTPRequestHandler):
                 '/site-collection.js':'site-collection.js','/selection.js':'selection.js','/capture-quality.js':'capture-quality.js',
                 '/evaluation/tools.js':'evaluation/tools.js','/evaluation/distributions.js':'evaluation/distributions.js'}
             static['/bench/scenes.js']='bench/scenes.js'
-            for key in FIELD_SCENES:
+            static['/bench/three_scenes.jpg']='bench/three_scenes.jpg'
+            static['/bench/zoo_field_views.jpg']='bench/zoo_field_views.jpg'
+            for key in PREVIEW_SCENES:
                 static[f'/bench/{key}.jpg']=f'bench/{key}.jpg'
             if method=='GET' and path in static:
                 return self.file(DATA/'frontend'/static[path])
@@ -1131,6 +1178,10 @@ class Handler(BaseHTTPRequestHandler):
                 result=self.app.stop_swarm()
                 self.app.portal.audit(actor,'expert.stop')
                 return self.json(result,202)
+            if method=='POST' and path=='/api/scene/trial':
+                result = self.app.start_field_trial(self.body())
+                self.app.portal.audit(actor, 'scene.trial', result['scene_id'])
+                return self.json(result, 202)
             if method=='POST' and path=='/api/scene/stop':
                 body=self.body()
                 result=self.app.stop_scene_load(body.get('preview_id'))

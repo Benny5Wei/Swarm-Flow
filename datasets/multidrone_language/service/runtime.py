@@ -35,6 +35,7 @@ from image_capture import ImageCapture
 from capture_schedule import CaptureSchedule, RGB_HZ, normalize_sampling
 from capture_quality import capture_dimensions
 from scene_catalog import FIELD_SCENES, SCENES, available
+from unrealzoo_preview import UnrealZooPreviewWorker
 from capture_rendering import configure_capture_rendering
 from landmark_framing import LandmarkCameraRig
 from landmark_arrival import LandmarkArrival
@@ -334,6 +335,7 @@ class SceneManager:
                                lambda timeout: airsim.MultirotorClient(ip='127.0.0.1', port=port, timeout_value=timeout))
         self.process = None
         self.signature = None
+        self.unrealzoo_worker = None
         self.state = {'status':'stopped', 'scene_id':None, 'message':'尚未启动 UE 场景'}
         self.lock = threading.RLock()
 
@@ -344,7 +346,10 @@ class SceneManager:
             return copy.deepcopy(self.state)
 
     def stop(self, *, allow_force=True):
-        if self.process and self.process.poll() is None:
+        if self.unrealzoo_worker is not None:
+            self.unrealzoo_worker.stop(allow_force=allow_force)
+            self.unrealzoo_worker = None
+        elif self.process and self.process.poll() is None:
             os.killpg(self.process.pid, signal.SIGTERM)
             try:
                 self.process.wait(timeout=25)
@@ -356,7 +361,52 @@ class SceneManager:
         self.process = None
         self.signature = None
         with self.lock:
-            self.state.update(status='stopped', message='服务管理的 UE 已停止')
+            self.state.pop('scene_view', None)
+            self.state.update(status='stopped', message='服务管理的 UE 场景已停止')
+
+    def ensure_unrealzoo(self, req, scene, cancel=None):
+        signature = json.dumps({'scene':req['scene_id'], 'map':scene['map'],
+                                'binary':scene['binary'], 'drones':req.get('drone_count', 3)}, sort_keys=True)
+        if (self.signature == signature and self.process and self.process.poll() is None
+                and self.state['status'] == 'ready'):
+            return dict(backend='gym-unrealcv', map=scene['map'], settings=self.state.get('settings'))
+        self.stop()
+        stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+        session = self.root/'system/console/runtime'/stamp
+        session.mkdir(parents=True)
+        worker = UnrealZooPreviewWorker(ROOT, scene, session)
+        with self.lock:
+            self.state = {'status':'starting', 'scene_id':req['scene_id'], 'backend':'unrealzoo', 'map':scene['map'],
+                          'message':'正在启动 UnrealZoo UE5.7 场景与三架无人机',
+                          'settings':str(worker.settings_path), 'log':str(worker.log_path),
+                          'drone_count':3}
+        self.unrealzoo_worker = worker
+        try:
+            info = worker.start(cancel=cancel)
+            self.process = worker.process
+            self.signature = signature
+            with self.lock:
+                self.state.update(status='ready', message='UnrealZoo 场景已就绪，等待预览采集',
+                                  pid=info['pid'], unrealcv_port=info['port'], binary=info['binary'])
+            return dict(backend='gym-unrealcv', map=scene['map'], settings=info['settings'],
+                        pid=info['pid'], unrealcv_port=info['port'])
+        except Exception:
+            try:
+                worker.stop()
+            finally:
+                self.unrealzoo_worker = None
+                self.process = None
+                self.signature = None
+            raise
+
+    def capture_unrealzoo_preview(self, cancel=None):
+        if self.unrealzoo_worker is None:
+            raise RuntimeError('UnrealZoo 预览进程未启动')
+        result = self.unrealzoo_worker.preview(cancel=cancel)
+        with self.lock:
+            self.state['scene_view'] = result[1]
+            self.state['message'] = 'UnrealZoo 三机已暂停，四路预览已就绪'
+        return result
 
     def finish_clearance_scene(self, owned):
         """Reap only the UE process captured for this episode. Paused alone is not terminal."""
@@ -435,7 +485,13 @@ class SceneManager:
     def ensure(self, req, cancel=None, initial_headings=None, *, selection_request=None):
         scene = SCENES[req['scene_id']]
         if not available(scene):
+            if scene.get('backend') == 'unrealzoo':
+                raise RuntimeError(f"UnrealZoo 运行包或 Gym 运行环境未就绪：{scene['map']}")
             raise RuntimeError(f"未安装工程或地图 {scene['name']} · {scene['map']}")
+        if scene.get('backend') == 'unrealzoo':
+            if selection_request is not None:
+                raise RuntimeError('UnrealZoo 当前支持三机预览，不支持 AirSim UE 选点插件')
+            return self.ensure_unrealzoo(req, scene, cancel=cancel)
         settings = settings_for(req, initial_headings=initial_headings)
         settings['ApiServerPort'] = self.port
         from capture_streaming import atomic_region, prepare, wait_ready

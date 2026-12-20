@@ -17,6 +17,8 @@ VIEWS = {'forest': (-15,-8,-14,-9,12), 'coast': (-19,-32,-24,-10,29), 'canyon': 
 
 def capture_preview(manager, req, directory, cancel=None):
     key = req['scene_id']
+    if SCENES[key].get('backend') == 'unrealzoo':
+        return manager.capture_unrealzoo_preview(cancel=cancel)
     origins = {row['vehicle_name']: [row[k] for k in 'xyz'] for row in req['spawn_positions_ned_m']}
     names = sorted(origins)
     with managed_client(timeout=60, factory=manager.client_factory) as client:
