@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from english_landmark_instruction import normalize_landmark_name
+from scene_catalog import require_site_scene
 from selection_contract import digest, trace, validate_snapshot, vector
 
 SCHEMA = 'swarmflow-site-v1'
@@ -33,7 +34,8 @@ def from_snapshot(snapshot):
 
 
 def make_site(e, source, revision):
-    if e.get('scene_id') != 'citysample' or not re.fullmatch(r'SEL_[0-9a-f]{16}', source) or type(revision) is not int or revision < 1:
+    scene = require_site_scene(e.get('scene_id'))
+    if not re.fullmatch(r'SEL_[0-9a-f]{16}', source) or type(revision) is not int or revision < 1:
         raise ValueError('点位组来源无效')
     s, target, frame = e['spawn'], e['landmark'], e['coordinate_frame']
     center = vector(s['center_world_ned_m'], '出生质心')
@@ -55,11 +57,18 @@ def make_site(e, source, revision):
                 for k in ('origin_ue_cm','world_origin_location_ue'))):
         raise ValueError('缺少 UE 坐标标定')
     value = {'schema':SCHEMA, 'id':'SITE_'+digest([source,revision])[:16], 'revision':revision,
-             'source_session_id':source, 'scene_id':'citysample', 'coordinate_frame':copy.deepcopy(frame),
+             'source_session_id':source, 'scene_id':scene['id'], 'coordinate_frame':copy.deepcopy(frame),
              'center_world_ned_m':center, 'heading_degrees':float(heading), 'support_hit':support,
              'target':target,
              'scene_population':copy.deepcopy(e['preflight'].get('scene_population')),
              'flight_verified':False}
+    if scene.get('binding_error') or ('map_asset' in e and e['map_asset'] != scene['map']):
+        raise ValueError('实测 UE 关卡与点位场景不匹配')
+    # Preserve the original City Sample snapshot schema accepted on render nodes.
+    if scene['id'] != 'citysample':
+        if not e.get('map_asset'):
+            raise ValueError('缺少实测 UE 关卡')
+        value['map_asset'] = e['map_asset']
     return {**value,'sha256':digest(value)}
 
 
@@ -128,6 +137,8 @@ def origin_key(site):
 
 def site_plan(site, *, size_regime='standard', limit=None, seen=(), coverage=None, type2_parent=None, motion_parent=None):
     """Freeze an ordered list before authorizing; no environment, HTTP, RNG or state writes."""
+    if not require_site_scene(site['scene_id'])['site_batch_supported']:
+        raise ValueError('该场景支持保存点位组，尚未接入点位自动批次')
     import atomic_pilot as pilot
     from site_motion import DEFAULT_ANGLE, GAP_TEMPLATES
     if type2_parent is not None and motion_parent is not None:raise ValueError('不能混用补采范围')
@@ -244,6 +255,7 @@ def verify_imported_site(site):
     validate_site(site)
     evidence = {
         'revision': site['revision'], 'scene_id': site['scene_id'], 'coordinate_frame': site['coordinate_frame'],
+        **({'map_asset':site['map_asset']} if 'map_asset' in site else {}),
         'spawn': {k: site[k] for k in ('center_world_ned_m', 'heading_degrees', 'support_hit')},
         'landmark': site['target'],
         'preflight': {k: site[k] for k in ('identity_checks', 'scene_population')},
@@ -272,12 +284,16 @@ def _freeze_evidence(e, source, opts):
             normals = [vector(hit.get('impact_normal_world_ned'),'出生支撑面法向') for hit in (original,actual)]
             if any(n[2]>-.9 for n in normals) or math.dist(*normals)>.01:
                 raise ValueError('出生支撑面法向已改变或不水平')
-    validate_inventory(pre.get('scene_population'))
     site = make_site(e,source,e['revision'])
-    frame = site['coordinate_frame']; scale = frame['world_to_meters']; population = site['scene_population']
-    center_ue = [o+s*scale*c for o,s,c in zip(frame['origin_ue_cm'],(1,1,-1),site['center_world_ned_m'])]
-    if abs(population['radius_ue_cm']-100*scale)>.05 or math.dist(center_ue,population['center_ue_cm'])>1:
-        raise ValueError('人车核查区域不对应所选出生质心与 100 米半径')
+    population = site['scene_population']
+    if site['scene_id'] == 'citysample':
+        validate_inventory(population)
+        frame = site['coordinate_frame']; scale = frame['world_to_meters']
+        center_ue = [o+s*scale*c for o,s,c in zip(frame['origin_ue_cm'],(1,1,-1),site['center_world_ned_m'])]
+        if abs(population['radius_ue_cm']-100*scale)>.05 or math.dist(center_ue,population['center_ue_cm'])>1:
+            raise ValueError('人车核查区域不对应所选出生质心与 100 米半径')
+    elif population is not None:
+        raise ValueError('非 City Sample 点位不能使用 City Sample 人车证据')
     value = {k:v for k,v in site.items() if k!='sha256'}
     value['identity_checks'] = copy.deepcopy(pre['identity_checks'])
     value['options'] = options(opts['size_regime'],opts['limit'])

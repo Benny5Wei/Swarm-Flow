@@ -9,6 +9,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from scene_catalog import SCENES, require_site_scene
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -47,8 +49,11 @@ class SelectionStore:
         return self.directory(ident)/f'landmark-name-{revision}.json'
 
     def create(self, raw, actor='local'):
-        if not isinstance(raw, dict) or raw.get('scene_id') != 'citysample':
-            raise ValueError('场景内选点首版支持 CitySample')
+        if not isinstance(raw, dict):
+            raise ValueError('选点请求必须为 JSON 对象')
+        scene = require_site_scene(raw.get('scene_id'))
+        if scene.get('binding_error'):
+            raise ValueError(scene['binding_error'])
         raw = copy.deepcopy(raw)
         site_options = None
         if raw.get('mode') == 'site_auto':
@@ -58,6 +63,8 @@ class SelectionStore:
             site_options = options(raw.get('size_regime','standard'), raw.get('limit'))
         elif 'mode' in raw:
             raise ValueError('未知选点模式')
+        elif scene['id'] != 'citysample':
+            raise ValueError('该场景请使用点位组模式 site_auto，旧版三锚点配置仅支持 City Sample')
         source = raw.get('source_selection_ref')
         draft_ref = raw.get('source_draft_ref')
         if source is not None and draft_ref is not None:
@@ -86,12 +93,12 @@ class SelectionStore:
         if formation not in ('triangle', 'v', 'circle') or formation == 'triangle' and count != 3:
             raise ValueError('请选择三机三角、V 形或圆形编队')
         ident = 'SEL_' + uuid.uuid4().hex[:16]
-        value = {'schema': 'manual-selection-session-v1', 'id': ident, 'scene_id': 'citysample',
+        value = {'schema': 'manual-selection-session-v1', 'id': ident, 'scene_id': scene['id'],
                  'status': 'created', 'created_at': now(), 'actor': actor, 'revision': 0,
                  'drone_count': count, 'formation': formation, 'message': '选点会话已创建',
                  'flight_verified': False}
         if site_options is not None:
-            value.update(mode="site_auto",site_options=site_options)
+            value.update(mode='site_auto', site_options=site_options, map_asset=scene['map'])
             del value["drone_count"],value["formation"]
         if source is not None:
             value.update(source_selection_ref=source, reuse=raw['reuse'])
@@ -261,14 +268,15 @@ class SelectionStore:
 
 def selection_launch_request(session):
     """Temporary parked vehicles provide AirSim coordinates, never selected slots."""
-    # The operator may change the selected formation from 3 to 5 bodies without
-    # relaunching UE. Keep all five camera mounts available for measured preview
-    # calibration; these parked observers are never the selected spawn slots.
-    count = 5
-    return {'scene_id': 'citysample', 'drone_count': count,
+    scene = require_site_scene(session['scene_id'])
+    # Keep the five calibrated City Sample mounts. Other maps need only one
+    # unarmed reference pawn; their surveyed pad may be a narrow rooftop.
+    count = 5 if scene['id'] == 'citysample' else 1
+    x, y, z = scene.get('preview_spawn') or scene['default_spawn']
+    return {'scene_id': scene['id'], 'drone_count': count,
             'initial_state': {'mode': 'ground_legacy'},
-            'spawn_positions_ned_m': [{'vehicle_name': f'Drone{i+1}', 'x': -76.,
-                                      'y': 28.5+3*(i-(count-1)/2), 'z': 4.5} for i in range(count)],
+            'spawn_positions_ned_m': [{'vehicle_name': f'Drone{i+1}', 'x': x,
+                                      'y': y+3*(i-(count-1)/2), 'z': z} for i in range(count)],
             'capture': {'third_person_native_resolution': '1920×1080',
                         'obstacle_avoidance_enabled': True}}
 
@@ -282,6 +290,10 @@ def prepare_ue_request(store, session):
                'height_m': 3., 'heading_degrees': 90.}
     if session.get('mode') == 'site_auto':
         request.update(mode='site_auto',site_options=session['site_options'])
+        scene = SCENES[session['scene_id']]
+        if scene['id'] != 'citysample':
+            x, y, z = scene.get('preview_spawn') or scene['default_spawn']
+            request.update(observer_ned_m=[x, y, z - 4.], heading_degrees=scene.get('default_yaw_degrees', 0.))
     else:
         request.update(formation=session['formation'],drone_count=session['drone_count'])
     if session.get('source_selection_ref') is not None:

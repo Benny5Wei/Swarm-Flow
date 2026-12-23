@@ -1011,22 +1011,37 @@
   const parse = value => {try {return valid(JSON.parse(value));} catch {return {...defaults};}};
   let settings;
   try {settings = parse(localStorage.getItem(KEY));} catch {settings = {...defaults};}
-  const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+  // Pages with their own navigation can share language, storage and DOM bindings
+  // without mounting the legacy toolbar or changing the stored theme.
+  const languageOnly = document.currentScript?.hasAttribute('data-language-only');
+  const media = !languageOnly && typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
   const root = document.documentElement;
-  const exact = new Map(Object.entries(messages).map(([zh, en]) => [zh.trim(), en.trim()]));
   const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const templates = Object.entries(messages).filter(([zh]) => /\{\d+\}/.test(zh)).map(([zh, en]) => {
-    const ids = [];
-    const chunks = zh.trim().split(/(\{\d+\})/g);
-    const source = chunks.map(chunk => /^\{\d+\}$/.test(chunk)
-      ? (ids.push(Number(chunk.slice(1, -1))), '(.*?)') : escape(chunk)).join('');
-    return {regex: new RegExp('^' + source + '$', 's'), ids, en: en.trim(), weight: zh.replace(/\{\d+\}/g, '').length};
-  }).sort((a, b) => b.weight - a.weight);
+  const exact = new Map(), templates = [];
+  function register(catalog) {
+    for (const [zh, en] of Object.entries(catalog)) {
+      exact.set(zh.trim(), en.trim());
+      if (!/\{\d+\}/.test(zh)) continue;
+      const ids = [];
+      const chunks = zh.trim().split(/(\{\d+\})/g);
+      const source = chunks.map(chunk => /^\{\d+\}$/.test(chunk)
+        ? (ids.push(Number(chunk.slice(1, -1))), '(.*?)') : escape(chunk)).join('');
+      templates.push({regex: new RegExp('^' + source + '$', 's'), ids, en: en.trim(), weight: zh.replace(/\{\d+\}/g, '').length});
+    }
+    templates.sort((a, b) => b.weight - a.weight);
+  }
+  if (!languageOnly) register(messages);
 
   function english(source, depth = 0) {
     if (exact.has(source)) return exact.get(source);
     if (!/[\u3400-\u9fff]/.test(source)) return source;
     if (depth > 3 || source.length > 12000) return source;
+    // The dashboard joins independent status fields. Translate them separately
+    // before a count template can capture its neighbours (or hide a singular).
+    if (languageOnly && (source.includes(' · ') || source.includes(' ｜ '))) {
+      return source.split(/( · | ｜ )/).map((part, i) =>
+        i % 2 ? part.replace('｜', '|') : english(part, depth + 1)).join('');
+    }
     for (const template of templates) {
       const match = template.regex.exec(source);
       if (!match) continue;
@@ -1141,7 +1156,7 @@
   }
 
   function apply(announce = false) {
-    const theme = settings.theme === 'system' ? (media?.matches ? 'dark' : 'light') : settings.theme;
+    const theme = languageOnly ? 'light' : settings.theme === 'system' ? (media?.matches ? 'dark' : 'light') : settings.theme;
     root.dataset.theme = theme;
     root.lang = settings.language;
     root.style.colorScheme = theme;
@@ -1149,7 +1164,9 @@
     if (controls) {
       controls.theme.value = settings.theme;
       controls.language.value = settings.language;
-      render(document);
+    }
+    if (observer) render(document);
+    if (controls) {
       if (helpOwner) showHelp(helpOwner, helpTarget);
       if (announce) {controls.status.textContent = '界面偏好已更新'; render(controls.status);}
     }
@@ -1166,6 +1183,11 @@
   apply();
   globalThis.ConsolePreferences = Object.freeze({
     key: KEY, translate, update, render, get: () => ({...settings, effectiveTheme: root.dataset.theme}),
+    mountLanguageOnly(catalog) {
+      if (!languageOnly || observer) return;
+      register(catalog);
+      observe();
+    },
     markDataRoot(path) {
       if (!path?.startsWith('/tmp/sfat-readonly-') || document.getElementById('offlinePreviewNotice')) return;
       const banner=document.createElement('p'); banner.id='offlinePreviewNotice'; banner.className='notice';
@@ -1230,6 +1252,9 @@
     mountHelp();
     theme.addEventListener('change', () => update({theme: theme.value}));
     language.addEventListener('change', () => update({language: language.value}));
+    observe();
+  }
+  function observe() {
     observer = new MutationObserver(records => {
       const scopes = new Set();
       for (const record of records) {
@@ -1243,6 +1268,7 @@
     observer.observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes});
     apply();
   }
+  if (languageOnly) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once: true});
   else mount();
 })();

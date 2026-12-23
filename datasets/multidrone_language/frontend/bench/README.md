@@ -1,14 +1,30 @@
 # Bench 生成看板
 
+在 `$SWARM_FLOW_ROOT` 运行 `bash datasets/multidrone_language/tools/start_capture_console.sh`，然后打开[本机看板](http://127.0.0.1:8765/)。使用用户级 `swarm-capture-console.service` 托管时可直接打开网页。[环境准备与工程恢复](../../../../HANDOFF.md)
+
+用右上角的 **中文 / English** 切换生成看板、仿真场景和点位组的显示语言。默认中文，浏览器会记住上次选择。切换时保留已填值。任务搜索同时匹配中文原文和英文显示名。实例 ID、路径和用户填写的地标名称按原文显示。
+
+英文和数字优先使用设备已安装的 **Futura Medium** 和 **Futura Bold**。浏览器可从看板加载随包的 [Futura Renner](fonts/FuturaRenner-Regular.woff2) 作为备用字体。[字体来源](https://github.com/noirblancrouge/Formera/tree/c1a84c9fa27b38bffc55817849646a190b3565fb) · [SIL OFL 1.1](fonts/FuturaRenner-LICENSE.txt)
+
 ## 按类型查看仿真场景
 
-[下载与安装场景包（私有时需登录）](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md) · [独立窗口与黄铜花园漫游](../../FIELD_SCENES.md#获取-2026-12-20-场景增量)。漫游入口不占用 Bench 的试飞任务，也不显示为三机卡片。
+[仿真场景](http://127.0.0.1:8765/#scenes)按城市、工业与场馆、地形与遗迹、乡村、已冻结分组。筛选时当前预览继续运行。页顶的[六图对比](zoo_field_views.jpg)和[乡村对比](three_scenes.jpg)可直接查看历史首帧。
 
-在[仿真场景](http://127.0.0.1:8765/#scenes)选择 **工业与场馆**、**地形与遗迹**、**乡村** 或 **AirSim 野外**。筛选只改变卡片列表，不会中断当前预览。点击页面顶部的[六图对比](zoo_field_views.jpg)或[乡村对比](three_scenes.jpg)可直接看试飞首帧，无需加载 UE。
+14 张卡片中，[City Sample](citysample.jpg) 和 [Soul City](soulcity.jpg) 已支持 AirSim 实时预览。点 **加载场景** 查看一张全景图和三张机载图，切换前点 **关闭场景**。选点时，在卡片点 **新建点位组**，或到 **点位组 → 选点场景** 选择地图。两个城市都能交互选点和保存，只有 **City Sample** 支持点位自动批次和服务器渲染。
 
-操作员点击卡片的预览按钮后，可查看和放大一张全景图及三张独立机载图。只看预览时点击 **关闭预览** 释放本机仿真进程。AirSim 地图的飞行器保持停桨。UnrealZoo 预览可选 **三机试飞并保存**。确认后，各机前进 8 米并共同悬停至少 1 秒，四路视频和轨迹通过复核后显示在生成看板。点位组仍使用 City Sample。详见[地图、机位和试飞范围](../../FIELD_SCENES.md)。
+9 张 UnrealZoo 来源地图显示「待接入 AirSim」，需配置可编辑工程、原始关卡和实测机位。独立漫游使用 HF `snapshot/UnrealZoo/` 中的 UE5.7 Linux ZIP 和配套预设。[AirSim 工程接入](../../FIELD_SCENES.md#airsim-工程接入) · [漫游 ZIP](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/snapshot/UnrealZoo) · [安装说明](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/configs/FieldScenes/README.md)
 
-在工作区根目录运行 `./datasets/multidrone_language/tools/start_capture_console.sh`，打开 `http://127.0.0.1:8765/`。已由用户级 `swarm-capture-console.service` 托管时直接打开网页。原版前端封存在数据目录仓库的标签 `frontend-frozen-20261209`，本版分支为 `frontend/bench-dashboard`。
+红岩峡谷 `canyon`、海岸风场 `coast` 和林间瞭望塔 `forest` 的灰色卡片已冻结。仅当用户本次明确指定对应地图时，才可从命令行启动、重试或复采。[冻结规则和使用范围](../../FIELD_SCENES.md)
+
+## 离线复核
+
+将 `ZOO_RUN` 和 `COFLY_RUN` 分别设为已有 UnrealZoo 和 CoFly 实例目录的绝对路径。按实例类型执行对应命令。复核器读取录制时保存的任务，重算轨迹结果并逐路核对视频和时间戳，全程可离线运行。
+
+```bash
+cd "$SWARM_FLOW_ROOT"
+.venv-airsim/bin/python datasets/multidrone_language/benchmarks/unrealzoo/fly.py --verify "$ZOO_RUN"
+.venv-airsim/bin/python datasets/multidrone_language/benchmarks/cofly_l1/fly.py --verify "$COFLY_RUN"
+```
 
 ## 查看进度
 

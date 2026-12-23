@@ -4,7 +4,7 @@ import math
 import unittest
 from unittest.mock import Mock, patch
 
-from runtime import airsim, apply_collection_lighting, launch_args_for, SCENES
+from runtime import airsim, apply_collection_lighting, launch_args_for, preserve_authored_lighting, SCENES
 
 
 class SceneLightingTests(unittest.TestCase):
@@ -46,6 +46,14 @@ class SceneLightingTests(unittest.TestCase):
             report = apply_collection_lighting(client,{'scene_id':'soulcity'})
         fixed.assert_called_once_with(client)
         self.assertEqual(report['policy'],'legacy_fixed_daylight')
+
+    def test_soulcity_preview_verifies_immovable_sun_without_rotating_it(self):
+        client = self.client()
+        client.simListSceneObjects.return_value = ['DirectionalLight_1']
+        report = preserve_authored_lighting(client, {'scene_id':'soulcity'})
+        self.assertIn('DirectionalLight_1', report['directional_lights'])
+        self.assertFalse(report['sun_overridden'])
+        client.simSetObjectPose.assert_not_called()
 
     def test_missing_or_invalid_light_never_silently_claims_verified(self):
         client = self.client()

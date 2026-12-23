@@ -451,6 +451,12 @@ public:
                 OldCursor = PC->bShowMouseCursor;
                 CameraPos = PC->PlayerCameraManager->GetCameraLocation();
                 CameraRotation = PC->PlayerCameraManager->GetCameraRotation();
+                FVector ViewNed;
+                if (SiteMode && ReadVector(Request, TEXT("observer_ned_m"), ViewNed))
+                {
+                    CameraPos = Ue(ViewNed);
+                    CameraRotation = FRotator(-22., Heading, 0.);
+                }
                 // A new picker gets a viewing position, not a selected spawn or landmark.
                 // Start its streaming source here too: the car may not yet be loaded.
                 if (!InitialSelection.IsValid() && Scene == TEXT("citysample") &&
@@ -1400,6 +1406,7 @@ public:
         if (SiteMode)
         {
             Result->SetStringField(TEXT("mode"),TEXT("site_auto"));
+            Result->SetStringField(TEXT("map_asset"), World->GetOutermost()->GetName());
             if (AppliedNameRevision >= 0 && AppliedNameRevision == Revision-1)
                 Result->SetNumberField(TEXT("name_applied_from_revision"),AppliedNameRevision);
         }

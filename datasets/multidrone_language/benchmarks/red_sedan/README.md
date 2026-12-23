@@ -32,8 +32,10 @@ BENCH=datasets/multidrone_language/benchmarks/red_sedan
 
 特权控制器在车辆坐标系中选择两条平滑弧线，使用实测机身位置与速度闭环跟踪，以 SimpleFlight 的速度和偏航指令驱动飞行。`trajectory.jsonl` 的每行对应一个联合采样，包含两机实测位姿、速度、控制目标、指令、碰撞与相机证据。`task.py` 评分同时输出每机车身局部坐标 `car_local_pos_m`、距车距离 `distance_to_car_m`、水平偏航角误差 `heading_error_deg` 与朝向点积 `facing_dot`。原生双机前视和固定全景在物理暂停时由同一批请求采集，双视角 MP4 由同一时刻的两幅前视图拼接，并同步生成 1920×1080 三联特权示范视频 `video/demo/video.mp4`。
 
+把 `RUN` 改成上一步输出的实际实例目录，或已有的完整红车实例目录。
+
 ```bash
-RUN=datasets/multidrone_language/runs/2026-12-06/red_sedan_front_rear_001
+RUN=/path/to/red_sedan_episode
 .venv-airsim/bin/python "$BENCH/task.py" score "$RUN"
 .venv-airsim/bin/python "$BENCH/verify.py" "$RUN"
 ```

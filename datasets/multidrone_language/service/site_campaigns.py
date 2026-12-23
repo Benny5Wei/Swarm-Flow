@@ -9,6 +9,7 @@ import re
 import socket
 from english_landmark_instruction import SELECTED_SURFACE
 from evaluation import EvaluationConflict
+from scene_catalog import SCENES
 from site_collection import (RULES, SITE_GATE, TYPE2_SUPPLEMENT, TYPE2_RECOVERY, TYPE2_SUPPLEMENT_MAX, MOTION_SUPPLEMENT, REMAINING, SiteStore,
                              E03_HEIGHT, E03_TEMPLATES, E03_PER_SIDE, E03_LIMIT, e03_preview_hash,
                              coverage_axes, coverage_counts, site_plan, site_ref, supplement_options)
@@ -88,10 +89,15 @@ class SiteCampaigns:
         seen, counts, own = set(), coverage_counts(), None
         if scope is not None and scope not in SCOPES: raise ValueError('未知补采类型')
         children = {}  # Independent, immutable child per scope; never replace either manifest.
+        # A reset retires site snapshots, not the historical batch reports. Missing
+        # snapshots alone must not disable deduplication; a restored live site wins.
+        live = self.sites.root
+        retired = {p.stem for p in (live.parent/'retired').glob('*/sites/SITE_*.json')
+                   if p.is_file() and not (live/p.name).exists()}
         for path in sorted(batches.root.glob('BATCH_*.json')):
             batch = json.loads(path.read_text())
             p = batch.get('site_plan')
-            if not p or p['size_regime'] != site['options']['size_regime']:
+            if not p or p['size_regime'] != site['options']['size_regime'] or p['site_ref']['id'] in retired:
                 continue
             if p['site_ref'] == site_ref(site):
                 kind = p.get('scope')
@@ -135,7 +141,9 @@ class SiteCampaigns:
     def list(self):
         # Scanning reads no UE results, triggers, or flight endpoints.
         recent = sorted(self.sites.root.glob('SITE_*.json'),key=lambda p:p.stat().st_mtime,reverse=True)
-        return [{'site_ref':site_ref(s),'center_world_ned_m':s['center_world_ned_m'],
+        return [{'site_ref':site_ref(s),'scene_id':s['scene_id'],
+                 'site_batch_supported':SCENES[s['scene_id']]['site_batch_supported'],
+                 'center_world_ned_m':s['center_world_ned_m'],
                  'heading_degrees':s['heading_degrees'],'target':s['target']['hit_record']['actor_name'],
                  'landmark_name':s['target'].get('name_en', SELECTED_SURFACE),
                  'options':s['options']} for s in (self.sites.read(p.stem) for p in recent)]
@@ -159,6 +167,8 @@ class SiteCampaigns:
     def view(self, ident):
         with self.app.lock:
             site = self.sites.read(ident)
+            if not SCENES[site['scene_id']]['site_batch_supported']:
+                return {'scene_id':site['scene_id'], 'site':site, 'plan':None, 'batch_id':None, 'summary':None}
             seen,counts,own = self.history(site)
             if own:
                 return self._frozen_view(own,seen)

@@ -66,6 +66,7 @@ class SelectionPreflightTests(unittest.TestCase):
     def test_native_trigger_reads_picker_once_and_does_not_record(self):
         from server import Server
         self.app.lock = threading.RLock()
+        self.app.remote = SimpleNamespace(tick=lambda: None)
         self.app.selection_queue = SimpleNamespace(tick=lambda: None)
         self.app.selection_previews = self.manager
         self.app.consume_selection_save_exit = lambda ident: False

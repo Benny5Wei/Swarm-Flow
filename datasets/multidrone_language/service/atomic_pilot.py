@@ -82,6 +82,9 @@ def bind(raw, load_snapshot=None, *, legacy_site_preflight=False):
     if 'selection_ref' in raw:
         raise InputError('type2 必须走 UE 选点；自动模板不能混用 selection_ref')
     if 'site_ref' in s:
+        from scene_catalog import SCENES
+        if not SCENES[s['scene_id']]['site_batch_supported']:
+            raise InputError('该场景尚未接入点位自动批次')
         from site_collection import check_ref, site_ref, shape_names
         from manual_selection import SelectionStore
         ref = check_ref(s['site_ref'])

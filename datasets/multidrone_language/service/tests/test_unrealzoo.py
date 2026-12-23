@@ -1,7 +1,5 @@
-"""Offline UnrealZoo scene, synchronized camera, trial ownership and scoring tests."""
-import base64
+"""Offline AirSim binding checks plus re-scoring of historical UE-cm records."""
 from copy import deepcopy
-from io import BytesIO
 from itertools import combinations
 import json
 import math
@@ -9,23 +7,22 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from PIL import Image
 
 DATA = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(DATA / 'service'))
-from field_preview import capture_preview
+from manual_selection import SelectionStore, selection_launch_request, prepare_ue_request
+from runtime import launch_args_for, settings_for
 from planner import InputError, compile_plan
-from scene_catalog import SCENES, UNREALZOO_SCENES, available, preview_request
+from scene_catalog import SCENES, UNREALZOO_SCENES, airsim_binding, scene_entry, preview_request
 from server import App, Conflict
-from unrealzoo_preview import UnrealZooPreviewWorker
-from unrealzoo_scene_worker import configure_scene
 from unrealzoo_task import evaluate, make_task
 
 
 class UnrealZooScenes(unittest.TestCase):
-    def test_catalog_and_separate_backend(self):
+    def test_airsim_only_catalog(self):
         expected = {
             '工业与场馆': {'cargo_port': 'ContainerYard_Night', 'industrial_plant': 'Map_ChemicalPlant_1',
                        'stadium': 'Stadium'},
@@ -35,30 +32,99 @@ class UnrealZooScenes(unittest.TestCase):
         }
         for group, levels in expected.items():
             for key, level in levels.items():
-                self.assertEqual((SCENES[key]['preview_group'], SCENES[key]['map']), (group, level))
+                self.assertEqual((SCENES[key]['preview_group'], SCENES[key]['source_map']), (group, level))
         with self.assertRaises(ValueError):
             preview_request('medieval')
         for key in UNREALZOO_SCENES:
             scene = SCENES[key]
-            self.assertFalse(scene['collection_supported'])
-            self.assertEqual(scene['backend'], 'unrealzoo')
-            self.assertEqual(Path(scene['gym_setting']).stem, scene['map'])
-            self.assertEqual(len({tuple(row[1:4]) for row in scene['stations']}), 3)
+            self.assertFalse(scene['frozen'])
+            self.assertTrue(scene['site_selection_supported'])
+            self.assertEqual(scene['backend'], 'airsim')
+            self.assertFalse({'trial_supported','gym_setting','binary','stations'} & scene.keys())
             with Image.open(DATA / 'frontend/bench' / (key + '.jpg')) as cover:
                 self.assertEqual(cover.size, (960, 540))
-            req = preview_request(key)
-            with self.assertRaisesRegex(InputError, 'AirSim'):
-                compile_plan(req)
-            manager = Mock()
-            with patch('field_preview.managed_client') as airsim:
-                capture_preview(manager, req, None)
-                manager.capture_unrealzoo_preview.assert_called_once_with(cancel=None)
-                airsim.assert_not_called()
+
+    def test_unbound_maps_never_launch_or_replace_a_preview(self):
+        with TemporaryDirectory() as tmp:
+            app = App(Path(tmp))
+            for key in UNREALZOO_SCENES:
+                scene = dict(SCENES[key], **airsim_binding(key, Path(tmp)))
+                with self.subTest(scene=key), patch.dict(SCENES, {key:scene}), patch.object(app.scenes, 'ensure') as launch:
+                    entry = scene_entry(scene)
+                    self.assertFalse(entry['available'] or entry['site_selection_available'] or entry['collection_supported'])
+                    with self.assertRaisesRegex(Conflict, 'AirSim'):
+                        app.start_selection(dict(scene_id=key, mode='site_auto'))
+                    with self.assertRaisesRegex(ValueError, 'AirSim'):
+                        app.submit(dict(preview_scene=key), scene_only=True)
+                    with self.assertRaisesRegex(InputError, 'AirSim'):
+                        compile_plan(dict(scene_id=key))
+                    launch.assert_not_called()
+                    self.assertIsNone(app.selection_active)
+            self.assertFalse(app.selections.root.exists())
+
+    def test_all_nine_native_bindings_use_their_own_map_and_ned(self):
+        from site_collection import SiteStore, site_ref, verify_imported_site
+        from test_site_collection import picker
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = SelectionStore(root)
+            sites = SiteStore(root)
+            project = root/'Example.uproject'
+            plugins = ['AirSim', 'ManualSceneSelection', 'PythonScriptPlugin']
+            project.write_text(json.dumps(dict(Plugins=[dict(Name=n, Enabled=True) for n in plugins])))
+            for name in plugins[:2]:
+                module = root/f'Plugins/{name}/Binaries/Linux/libUnrealEditor-{name}.so'
+                module.parent.mkdir(parents=True)
+                module.write_bytes(b'offline fixture')
+            (root/'Content/Maps').mkdir(parents=True)
+            for i, (key, source) in enumerate(UNREALZOO_SCENES.items()):
+                level = source['map']
+                config = dict(project=str(project), map='/Game/Maps/'+level,
+                              preview_spawn=[30+i, 42, -1], preview_view=[0, 0, -20, -25, 90])
+                (root/(key+'.json')).write_text(json.dumps(config))
+                scene = dict(SCENES[key], **airsim_binding(key, root))
+                scene.pop('binding_error', None)
+                with self.subTest(scene=key), patch.dict(SCENES, {key: scene}):
+                    self.assertFalse(scene_entry(scene)['available'])
+                    (root/'Content/Maps'/(level+'.umap')).write_bytes(b'offline fixture')
+                    self.assertFalse(scene_entry(scene)['site_selection_available'])  # No valid plugin manifest.
+                    with patch('selection_plugin.verify_plugin', return_value={}) as verify:
+                        self.assertTrue(scene_entry(scene)['site_selection_available'])
+                        verify.assert_called_once_with(root/'Plugins/ManualSceneSelection')
+                    self.assertEqual(len(settings_for(preview_request(key))['Vehicles']), 3)
+                    session = store.create(dict(scene_id=key, mode='site_auto'))
+                    req = selection_launch_request(session)
+                    self.assertEqual(req['scene_id'], key)
+                    self.assertEqual(req['spawn_positions_ned_m'], [dict(vehicle_name='Drone1',x=30+i,y=42,z=-1)])
+                    request_path = prepare_ue_request(store, session)
+                    self.assertEqual(json.loads(request_path.read_text())['observer_ned_m'], [30+i,42,-5])
+                    cmd = launch_args_for(scene, 'settings.json', 'log', selection_request=request_path)
+                    self.assertEqual(cmd[1:3], [str(project), config['map']+'?game=/Script/AirSim.AirSimGameMode'])
+                    self.assertIn('-ManualSelectionRequest='+str(request_path), cmd)
+                    evidence = picker(session)
+                    evidence.update(scene_id=key, map_asset=config['map'])
+                    del evidence['preflight']['scene_population']
+                    saved = sites.load(site_ref(sites.save(evidence, session)))
+                    verify_imported_site(saved)
+                    self.assertEqual((saved['scene_id'], saved['map_asset']), (key, config['map']))
+                    self.assertIsNone(saved['scene_population'])
+                    with self.assertRaisesRegex(ValueError, '关卡'):
+                        sites.save(dict(evidence, map_asset=SCENES['citysample']['map']), session)
+
+    def test_bad_binding_rejected_before_any_launch(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = dict(map='/Game/Maps/Stadium', preview_spawn=[0,0,0],preview_view=[0,0,-20,-25,90])
+            for change in [dict(map='/Game/Maps/Cabin_Lake'),dict(map='/Game/../Stadium'),
+                           dict(preview_spawn=[0,0,float('nan')]),dict(preview_view=[0,0,0,120,0]),
+                           dict(project='wrong.pak'),dict(backend='other')]:
+                (root/'stadium.json').write_text(json.dumps(dict(config, **change)))
+                self.assertIn('binding_error', airsim_binding('stadium',root))
 
     def test_three_distinct_observation_legs_per_level(self):
         for key in UNREALZOO_SCENES:
             with self.subTest(scene=key):
-                scene = SCENES[key]
+                scene = dict(UNREALZOO_SCENES[key], id=key)
                 task = make_task(scene)
                 agents = task['agents']
                 self.assertEqual(set(agents), {'Drone1', 'Drone2', 'Drone3'})
@@ -74,96 +140,10 @@ class UnrealZooScenes(unittest.TestCase):
                     for point in ('start_cm', 'goal_cm'):
                         self.assertGreaterEqual(math.dist(a[point], b[point]), task['min_spacing_cm'])
 
-    def test_setting_identity_and_original_preserved(self):
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for package in ['unrealcv', 'gym']:
-                (root / package).mkdir()
-            fixture = root / 'setting.json'
-            scene = dict(SCENES['farmstead'], gym_package=tmp, runtime_packages=tmp,
-                         runtime_python=sys.executable, binary=sys.executable, gym_setting=str(fixture))
-            worker = UnrealZooPreviewWorker(root, scene, root)
-            for invalid in ['[]', '{', '{"env_map":"Other", "agents":{"drone":{}}}']:
-                fixture.write_text(invalid)
-                self.assertFalse(available(scene))
-            with self.assertRaisesRegex(ValueError, '不一致'):
-                worker._write_settings()
-            original = json.dumps(dict(env_map=scene['map'], agents=dict(drone={})))
-            fixture.write_text(original)
-            self.assertTrue(available(scene))
-            worker._write_settings()
-            actual = json.loads(worker.settings_path.read_text())
-            self.assertEqual(actual['agents']['drone']['class_name'], ['BP_Drone_customized_C'])
-            self.assertEqual(actual['swarmflow']['stations'], scene['stations'])
-            self.assertEqual(fixture.read_text(), original)
 
-    def test_wrong_running_level_rejected_before_camera_setup(self):
-        base = Mock()
-        base.unrealcv.client.request.return_value = 'OtherMap'
-        with self.assertRaisesRegex(RuntimeError, '关卡不匹配'):
-            configure_scene(base, 'StonePineForest', [], {})
-        base.unrealcv.set_new_camera.assert_not_called()
-
-    def test_preview_checks_all_four_ids_and_map(self):
-        image = Image.new('L', (960, 540))
-        image.paste(255, (0, 0, 480, 540))
-        out = BytesIO()
-        image.save(out, 'JPEG')
-        encoded = base64.b64encode(out.getvalue()).decode()
-        message = dict(frames=dict.fromkeys(['Drone1', 'Drone2', 'Drone3', 'overview'], encoded),
-                       camera_ids=[2, 3, 4], scene_view=dict(level='StonePineForest', overview_camera_id=5))
-        worker = UnrealZooPreviewWorker(DATA, SCENES['farmstead'], DATA)
-        worker.process = Mock()
-        worker.process.poll.return_value = None
-        with patch.object(worker, '_await_message', return_value=message):
-            self.assertEqual(len(worker.preview()[0]), 4)
-            message['scene_view']['overview_camera_id'] = 3
-            with self.assertRaisesRegex(RuntimeError, '独立 ID'):
-                worker.preview()
-            message['scene_view'].update(overview_camera_id=5, level='Cabin_Lake')
-            with self.assertRaisesRegex(RuntimeError, '关卡'):
-                worker.preview()
-            del message['frames']['Drone1']
-            with self.assertRaisesRegex(RuntimeError, '不完整'):
-                worker.preview()
-
-    def test_trial_requires_consent_current_owner_and_idle_scene(self):
-        with TemporaryDirectory() as tmp:
-            app = App(Path(tmp))
-            req = dict(preview_id='valid', safety_confirmed=True)
-            with self.assertRaises(InputError):
-                app.start_field_trial(dict(req, safety_confirmed=False))
-            with self.assertRaises(InputError):
-                app.start_field_trial(dict(req, goals=[]))
-            with self.assertRaises(Conflict):
-                app.start_field_trial(req)
-            worker = Mock()
-            worker.process.poll.return_value = None
-            app.scenes.state.update(status='ready', scene_id='farmstead')
-            app.scenes.unrealzoo_worker = worker
-            app.scenes.process = worker.process
-            app.field_preview = ('valid', worker.process, {})
-            with self.assertRaises(Conflict):
-                app.start_field_trial(dict(req, preview_id='stale'))
-            with patch.object(app, 'busy', return_value=True), self.assertRaises(Conflict):
-                app.start_field_trial(req)
-            with (patch('unrealzoo_bench.run', return_value=Path(tmp)/'runs/day/trial') as run,
-                  patch('server.Collector') as collector):
-                app.start_field_trial(req)
-                app.job.join(3)
-                run.assert_called_once_with('farmstead', root=Path(tmp), worker=worker, cancel=app.cancel)
-                worker.stop.assert_called_once()
-                collector.assert_not_called()
-                self.assertIsNone(app.field_preview)
-                self.assertEqual(app.scenes.status()['trial_output'], 'runs/day/trial')
-                self.assertEqual(app.store.list(), [])
-                with self.assertRaises(Conflict):
-                    app.start_field_trial(req)
-
-
-class TrialScoring(unittest.TestCase):
+class ArchivedScoring(unittest.TestCase):
     def setUp(self):
-        self.task = make_task(SCENES['farmstead'])
+        self.task = make_task(dict(UNREALZOO_SCENES['farmstead'], id='farmstead'))
         self.rows = []
         for i in range(7):
             stamp = i * 200_000_000

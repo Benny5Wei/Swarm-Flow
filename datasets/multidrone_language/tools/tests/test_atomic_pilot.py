@@ -59,6 +59,16 @@ class PilotTests(unittest.TestCase):
                 entry['quality']['collector_version'] = version
                 self.assertEqual(ac.checked_quality(entry, request, test_mode=True)[0], version == COLLECTOR_VERSION)
 
+    def test_frozen_scene_prevents_planning_even_if_reported_available(self):
+        api = PilotAPI()
+        get = api.get
+        api.get = lambda path: ([dict(id='citysample', available=True, frozen=True)]
+                                if path == '/api/scenes' else get(path))
+        result = ac.BatchRunner(self.manifest, api, Path(self.out.name)/'frozen').run()
+        self.assertEqual(result['status'], 'halted')
+        self.assertIn('冻结', result['stop_reason'])
+        self.assertFalse(any(method == 'POST' for method, _ in api.calls))
+
     def test_reject_wrong_semantics(self):
         for extra in ({'collection_type':'type1'},{'selection_ref':{}},{'instruction':'bad'}):
             with self.assertRaises(ValueError): self.plan(self.specs[1],**extra)

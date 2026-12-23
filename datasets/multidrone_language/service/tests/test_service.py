@@ -416,17 +416,56 @@ class HTTPTests(unittest.TestCase):
         status, _, home = self.req('/')
         self.assertEqual(status, 200)
         self.assertIn('Swarm-Flow 主看板'.encode(), home)
-        self.assertIn(b'id="fieldTrial"', home)
+        self.assertIn(b'id="consoleLanguage"', home)
+        self.assertIn(b'src="/shared/preferences.js" data-language-only', home)
+        self.assertIn(b'initLanguage', self.req('/bench/i18n.js')[2])
+        status, headers, font = self.req('/bench/fonts/FuturaRenner-Regular.woff2')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['Content-Type'], 'font/woff2')
+        self.assertEqual(font[:4], b'wOF2')
+        self.assertIn(b'SIL OPEN FONT LICENSE', self.req('/bench/fonts/FuturaRenner-LICENSE.txt')[2])
+        self.assertNotIn(b'id="fieldTrial"', home)
+        self.assertNotIn(b'id="fieldResult"', home)
+        self.assertIn(b'id="siteScene"', home)
+        self.assertNotIn(b'/api/scene/trial', self.req('/bench/scenes.js')[2])
         self.assertIn(b'id="fieldGroups"', home)
         scenes = json.loads(self.req('/api/scenes')[2])
         covers = [scene['id'] for scene in scenes if scene.get('field_preview')]
         self.assertIn('cargo_port', covers)
+        self.assertIn('citysample', covers)
+        self.assertIn('soulcity', covers)
+        self.assertEqual({s['id'] for s in scenes if s['frozen']}, {'canyon', 'coast', 'forest'})
+        self.assertTrue(all(not s['available'] for s in scenes if s['frozen']))
         for key in [*covers, 'three_scenes', 'zoo_field_views']:
             status, headers, _ = self.req(f'/bench/{key}.jpg')
             self.assertEqual(status, 200, key)
             self.assertEqual(headers['Content-Type'], 'image/jpeg')
-        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale'})[0], 400)
-        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale','safety_confirmed':True})[0], 409)
+        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale'})[0], 404)
+        self.assertEqual(self.req('/api/scene/trial', 'POST', {'preview_id':'stale','safety_confirmed':True})[0], 404)
+
+    def test_dashboard_uses_local_futura_and_bundled_renner(self):
+        css = self.req('/bench/styles.css')[2].decode()
+        for face in ('Futura-Medium', 'Futura-Bold'):
+            self.assertIn(f"local('{face}')", css)
+            url = f'/bench/fonts/{face}.woff2'
+            self.assertNotIn(url, css)
+            self.assertEqual(self.req(url)[0], 404)
+        self.assertEqual(self.req('/bench/fonts/Futura.ttc')[0], 404)
+        self.assertIn('/bench/fonts/FuturaRenner-Regular.woff2', css)
+
+    def test_frozen_scene_cannot_be_started_by_old_clients_or_saved_requests(self):
+        with patch.object(self.app.scenes, 'ensure') as launch, patch('server.Collector') as collect:
+            for key in ('canyon','coast','forest'):
+                raw = dict(request(), scene_id=key)
+                for path, payload in [('/api/scene/start', {'preview_scene':key}),
+                                      ('/api/scene/start', raw), ('/api/plan', raw), ('/api/collections', raw)]:
+                    status, _, body = self.req(path, 'POST', payload)
+                    self.assertEqual(status, 400)
+                    self.assertIn('已冻结', json.loads(body)['error'])
+                self.assertEqual(self.req('/api/plan','POST',dict(raw,user_requested_scene=key))[0], 200)
+            launch.assert_not_called()
+            collect.assert_not_called()
+            self.assertEqual(self.app.store.list(), [])
     def test_live_metrics_and_conditional_requests(self):
         self.app.active_id='UI_'+'b'*16
         image=preview_jpeg(Image.new('RGB',(64,48)))

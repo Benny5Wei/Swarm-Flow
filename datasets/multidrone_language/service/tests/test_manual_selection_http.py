@@ -39,6 +39,9 @@ class ManualSelectionHTTP(unittest.TestCase):
         plugin_patch.start()
         self.addCleanup(plugin_patch.stop)
         project.write_text('{}')
+        level = project.parent / 'Content/Map/Big_City_LVL.umap'
+        level.parent.mkdir(parents=True)
+        level.write_bytes(b'OFFLINE TEST FIXTURE')
         scene_patch = patch.dict(SCENES, {'citysample': {**SCENES['citysample'], 'project': str(project)}})
         scene_patch.start()
         self.addCleanup(scene_patch.stop)
@@ -334,6 +337,56 @@ class ManualSelectionHTTP(unittest.TestCase):
         self.assertIn(b'export function initSceneSelection', content)
         self.scenes.ensure.assert_not_called()
         self.scenes.stop.assert_not_called()
+
+    def test_air_sim_site_launch_checks_actual_level_and_retains_scene(self):
+        from test_site_collection import picker
+        level = '/Game/SoulCity/Maps/LV_Soul_Slum'
+        project = self.root / 'blocks/Blocks.uproject'
+        plugin = project.parent/'Plugins/ManualSceneSelection/Binaries/Linux/libUnrealEditor-ManualSceneSelection.so'
+        plugin.parent.mkdir(parents=True)
+        plugin.write_bytes(b'offline fixture')
+        project.write_text('{}')
+        asset = project.parent/'Content/SoulCity/Maps/LV_Soul_Slum.umap'
+        asset.parent.mkdir(parents=True)
+        asset.write_bytes(b'offline fixture')
+        self.scenes.status.return_value = {'status':'ready','scene_id':'soulcity'}
+        def activate(request, cancel, *, selection_request):
+            self.assertEqual(request['scene_id'],'soulcity')
+            self.assertEqual(request['spawn_positions_ned_m'], [dict(vehicle_name='Drone1', x=65,y=-9,z=-2.1)])
+            launch = json.loads(selection_request.read_text())
+            self.assertEqual(launch['scene_id'],'soulcity')
+            self.assertEqual(launch['observer_ned_m'],[65,-9,-6.1])
+            result = picker(self.app.selections.get(launch['session_id']))
+            result.update(scene_id='soulcity',map_asset=loaded)
+            del result['preflight']['scene_population']
+            write_json(launch['output_path'],result)
+        self.scenes.ensure.side_effect = activate
+        url = '/api/selection-sessions'
+        with patch.dict(SCENES, soulcity=dict(SCENES['soulcity'],project=str(project))):
+            for loaded in ('/Game/Maps/Blocks',level):
+                session = self.call_json('POST',url,dict(scene_id='soulcity',mode='site_auto'), expected=202)
+                self.app.job.join(2)
+                status = self.call_json('GET',url+'/'+session['id'])
+                if loaded != level:
+                    self.assertEqual(status['status'],'error')
+                    self.assertIn('关卡',status['message'])
+                    self.assertIsNone(self.app.selection_active)
+                    continue
+                self.assertEqual(status['status'],'ready')
+                self.assertEqual(status['scene_id'],'soulcity')
+                directory = self.app.selections.directory(session['id'])
+                write_json(directory/'save-exit-trigger.json',dict(schema='manual-selection-save-exit-trigger-v1',
+                      session_id=session['id'],revision=status['revision'],nonce='e'*32,action='site_save'))
+                self.assertTrue(self.app.consume_selection_save_exit(session['id']))
+                self.app.selection_save_worker.join(2)
+                site, = self.call_json('GET','/api/sites')['items']
+                self.assertEqual(site['scene_id'],'soulcity')
+                self.assertFalse(site['site_batch_supported'])
+                detail = '/api/sites/'+site['site_ref']['id']
+                self.assertIsNone(self.call_json('GET',detail)['plan'])
+                with patch.object(self.app.remote,'enqueue') as enqueue:
+                    self.call_json('POST',detail+'/remote',dict(site_ref=site['site_ref']),expected=409)
+                    enqueue.assert_not_called()
 
     def test_set_site_landmark_name_is_a_versioned_edit_not_a_save(self):
         from test_site_collection import picker

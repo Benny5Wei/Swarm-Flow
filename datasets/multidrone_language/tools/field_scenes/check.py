@@ -14,7 +14,7 @@ import cosysairsim as airsim
 
 DATA = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(DATA / 'service'))
-from scene_catalog import FIELD_SCENES, SCENES, preview_request
+from scene_catalog import FIELD_SCENES, SCENES, FrozenSceneError, preview_request
 from planner import compile_plan
 from runtime import Collector, SceneManager, dump, managed_client, utc, xyz
 from field_preview import capture_preview
@@ -51,8 +51,8 @@ def geometry(sim, key, directory):
     return result
 
 
-def check(key, port, geometry_only):
-    req = preview_request(key)
+def check(key, port, geometry_only, *, user_requested_scene=None):
+    req = preview_request(key, user_requested_scene=user_requested_scene)
     scene = SCENES[key]
     directory = DATA / 'system/field_scenes/checks' / key / time.strftime('%Y%m%d-%H%M%S')
     directory.mkdir(parents=True)
@@ -115,9 +115,13 @@ if __name__ == '__main__':
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, stop_validation)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('scene',choices=[*FIELD_SCENES,'all'])
+    parser.add_argument('scene', choices=FIELD_SCENES)
+    parser.add_argument('--user-requested-scene', choices=FIELD_SCENES,
+                        help='仅在用户本次明确点名冻结场景后指定该 ID')
     parser.add_argument('--port',type=int,default=41591)
     parser.add_argument('--geometry-only',action='store_true',help='只检查静态碰撞，不起飞')
     args = parser.parse_args()
-    for key in FIELD_SCENES if args.scene=='all' else [args.scene]:
-        check(key,args.port,args.geometry_only)
+    try:
+        check(args.scene, args.port, args.geometry_only, user_requested_scene=args.user_requested_scene)
+    except FrozenSceneError as exc:
+        parser.error(str(exc))

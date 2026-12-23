@@ -38,7 +38,7 @@ from site_campaigns import SiteCampaigns
 from bench_dashboard import BenchDashboard
 from modelscope_sync import RemoteSync
 from field_preview import capture_preview
-from scene_catalog import PREVIEW_SCENES, UNREALZOO_SCENES, available, preview_request
+from scene_catalog import PREVIEW_SCENES, installed, preview_request, require_site_scene, scene_entry
 from site_collection import TYPE2_RECOVERY, SITE_GATE, SiteStore, site_ref, TYPE2_SUPPLEMENT, MOTION_SUPPLEMENT, REMAINING, E03_HEIGHT
 from selection_plugin import backend_source_hashes
 from english_landmark_instruction import LANGUAGE_SCHEMA, SELECTED_SURFACE, normalize_landmark_name
@@ -300,6 +300,8 @@ class App:
 
     def start_selection(self, raw, actor='local'):
         with self.lock:
+            if not isinstance(raw, dict):
+                raise InputError('选点请求必须为 JSON 对象')
             if backend_source_hashes() != LOADED_SELECTION_SOURCE_HASHES:
                 raise Conflict('选点后端代码已更新但尚未重启；请先重启采集服务，禁止新UE插件搭配旧名称校验规则')
             if self.busy() or self.swarm.busy() or self.evaluation.busy() or self.portal.batches.busy():
@@ -307,7 +309,12 @@ class App:
             if raw.get('mode')=='site_auto' and self.selection_queue.operator is not None:
                 raise Conflict('请先暂停旧选点队列，再开始点位组')
             # The picker requires its compiled module; never silently launch an unusable window.
-            project = Path(SCENES['citysample']['project'])
+            scene = require_site_scene(raw.get('scene_id'))
+            if self.field_preview and self.field_preview[1] is self.scenes.process:
+                raise Conflict('已有场景正在运行，请先关闭该场景')
+            if not installed(scene):
+                raise Conflict(scene.get('binding_error') or f"请先安装 {scene['name']} 的 AirSim 工程和地图")
+            project = Path(scene['project'])
             plugin = project.parent/'Plugins/ManualSceneSelection'
             if not (plugin/'Binaries/Linux/libUnrealEditor-ManualSceneSelection.so').is_file():
                 raise Conflict('UE 选点模块尚未构建，请先运行 build_manual_scene_selection.sh')
@@ -329,10 +336,28 @@ class App:
                 try:
                     self.scenes.ensure(selection_launch_request(session), self.cancel,
                                        selection_request=request_path)
+                    dump(self.selections.directory(ident)/'backend-ready.json', {'session_id':ident,'ready':True})
+                    if scene['id'] != 'citysample':
+                        # City Sample has a junction preflight. Elsewhere a successful
+                        # AirSim ping alone cannot detect a fallback to the Blocks level.
+                        deadline = time.monotonic() + 30
+                        while not self.cancel.is_set():
+                            try:
+                                result = self.selections.read_result(ident)
+                            except FileNotFoundError:
+                                if time.monotonic() >= deadline:
+                                    raise RuntimeError('UE 选点插件未回传关卡，请检查插件和桌面环境')
+                                self.cancel.wait(.2)
+                                continue
+                            if (result.get('scene_id') != scene['id'] or result.get('mode') != 'site_auto'
+                                    or result.get('map_asset') != session['map_asset']):
+                                raise RuntimeError('UE 实际加载的关卡不是所选场景，已停止选点')
+                            break
                     with self.lock:
                         if self.selection_active == ident and not self.cancel.is_set():
-                            dump(self.selections.directory(ident)/'backend-ready.json', {'session_id':ident,'ready':True})
-                            self.selections.update(ident,status='selecting',message='P 记录质心与朝向，点击静态地标后可设置英文名，再选择仅保存或开始本组' if session.get('mode')=='site_auto' else '请在 UE 窗口选择出生点、地标和接近点')
+                            message = ('P 记录质心与朝向，点击静态地标后可设置英文名，按 Enter 保存本组'
+                                       if session.get('mode')=='site_auto' else '请在 UE 窗口选择出生点、地标和接近点')
+                            self.selections.update(ident,status='selecting',message=message)
                 except Exception as exc:
                     # A failed ready-file write can leave a live owned window.
                     # Close it before releasing the selection reservation.
@@ -626,6 +651,8 @@ class App:
             raise Conflict('本次保存前收到改名请求，未保存或开跑；请核对 UE 回显后再保存')
         start = response['action']=='site_start'
         if start:
+            if not SCENES[session['scene_id']]['site_batch_supported']:
+                raise Conflict('该场景仅支持保存点位组，请按 Enter 保存')
             if self.accounts.enabled:
                 user = next((u for u in self.accounts.list() if u['username']==session['actor'] and not u['disabled']),None)
                 if not user:
@@ -693,18 +720,13 @@ class App:
             raise Conflict(str(exc)) from exc
 
     def submit(self, raw, scene_only=False, batch_owner=None, provenance=None):
-        preview = scene_only and isinstance(raw,dict) and set(raw)=={'preview_scene'}
+        preview = (scene_only and isinstance(raw, dict) and 'preview_scene' in raw
+                   and set(raw) <= {'preview_scene', 'user_requested_scene'})
         if preview:
-            raw=preview_request(raw['preview_scene'])
-            if not available(SCENES[raw['scene_id']]):
-                scene=SCENES[raw['scene_id']]
-                if scene.get('backend') == 'unrealzoo':
-                    raise Conflict('UnrealZoo 场景包或独立 Gym 运行环境尚未就绪；查看 FIELD_SCENES.md 的安装步骤')
-                raise Conflict('请先构建该地图')
-        key = raw.get('scene_id') if isinstance(raw, dict) else None
-        selected_scene = SCENES.get(key) if isinstance(key, str) else None
-        if selected_scene and selected_scene.get('backend') == 'unrealzoo' and not preview:
-            raise InputError('请从“仿真场景”启动 UnrealZoo 三机试飞。AirSim 采集器不接受 UnrealCV 任务')
+            raw = preview_request(raw['preview_scene'], user_requested_scene=raw.get('user_requested_scene'))
+            scene = SCENES[raw['scene_id']]
+            if not installed(scene):
+                raise Conflict(f'请先安装 {scene["name"]} 的 AirSim 工程和地图')
         # A paused preview has no instruction, flight consent or executable phases.
         plan={'request':raw} if preview else self.compile(raw)
         ref = plan['request'].get('atomic_spec',{}).get('site_ref')
@@ -795,44 +817,6 @@ class App:
             # A new capture may have identical pixels while hovering. Identify frames, not images.
             etag = '"'+str(metrics.get('frames',0))+'-'+hashlib.sha256(data).hexdigest()+'"'
             self.latest[name]=(data,metrics,etag)
-
-    def start_field_trial(self, raw):
-        """Consume only the current paused UnrealZoo preview, never an AirSim job."""
-        if set(raw) != {'preview_id', 'safety_confirmed'} or raw['safety_confirmed'] is not True:
-            raise InputError('请确认三机试飞并提供当前预览编号')
-        with self.lock:
-            state = self.scenes.status()
-            worker = self.scenes.unrealzoo_worker
-            if (not self.field_preview or raw['preview_id'] != self.field_preview[0]
-                    or self.scenes.process is not self.field_preview[1] or worker is None
-                    or self.scenes.process is not worker.process or state['status'] != 'ready'
-                    or state['scene_id'] not in UNREALZOO_SCENES or self.health()['any_busy']):
-                raise Conflict('请先加载空闲的 UnrealZoo 三机预览')
-            if shutil.disk_usage(self.root).free < 10*1024**3:
-                raise Conflict('剩余空间不足 10 GiB，拒绝试飞')
-            from unrealzoo_bench import run
-            key = state['scene_id']
-            self.cancel = threading.Event()
-            self.field_preview = None
-            self.task_provenance = {'kind': 'unrealzoo_trial', 'scene_id': key}
-
-            def work():
-                try:
-                    try:
-                        output = run(key, root=self.root, worker=worker, cancel=self.cancel)
-                    finally:
-                        self.scenes.stop()
-                    with self.scenes.lock:
-                        self.scenes.state['trial_output'] = str(output.relative_to(self.root))
-                except Exception as exc:
-                    self.scene_error = f'{type(exc).__name__}: {exc}'
-                    with self.scenes.lock:
-                        self.scenes.state.update(status='error', message=self.scene_error)
-                    traceback.print_exc()
-
-            self.job = threading.Thread(target=work, name='unrealzoo-trial', daemon=True)
-            self.job.start()
-            return {'status': 'starting', 'scene_id': key}
 
     def stop_scene_load(self, preview_id=None):
         with self.lock:
@@ -1044,6 +1028,9 @@ class Handler(BaseHTTPRequestHandler):
                 '/workspace':'index.html','/workspace/':'index.html',
                 '/evaluation':'index.html','/evaluation/':'index.html',
                 '/bench/dashboard.js':'bench/dashboard.js','/bench/picker.js':'bench/picker.js','/bench/styles.css':'bench/styles.css',
+                '/bench/i18n.js':'bench/i18n.js',
+                '/bench/fonts/FuturaRenner-Regular.woff2':'bench/fonts/FuturaRenner-Regular.woff2',
+                '/bench/fonts/FuturaRenner-LICENSE.txt':'bench/fonts/FuturaRenner-LICENSE.txt',
                 '/workspace/app.js':'workspace/app.js','/workspace/data-tools.js':'workspace/data-tools.js', '/workspace/styles.css':'workspace/styles.css',
                 '/workspace/pilot-editor.js':'workspace/pilot-editor.js',
                 '/login':'login/index.html','/login/':'login/index.html','/login/app.js':'login/app.js',
@@ -1104,6 +1091,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('点位组版本不匹配')
                 view=self.app.site_campaigns.view(parts[2])
                 plan=view['plan']
+                if plan is None:
+                    raise Conflict('该场景尚未接入点位组服务器渲染')
                 lock_path=Path(__file__).resolve().parents[3]/'scenes.lock.json'
                 scene_lock={}
                 if lock_path.is_file():
@@ -1162,7 +1151,7 @@ class Handler(BaseHTTPRequestHandler):
                     frame=preview[2][parts[3]]
                 return self.send_bytes(frame,'image/jpeg')
             if method=='GET' and path=='/api/scenes':
-                return self.json([{**s,'available':available(s)} for s in SCENES.values()])
+                return self.json([scene_entry(s) for s in SCENES.values()])
             if method=='GET' and path=='/api/collections':
                 return self.json(self.app.store.list())
             if method=='GET' and path=='/api/swarm-expert':
@@ -1178,10 +1167,6 @@ class Handler(BaseHTTPRequestHandler):
                 result=self.app.stop_swarm()
                 self.app.portal.audit(actor,'expert.stop')
                 return self.json(result,202)
-            if method=='POST' and path=='/api/scene/trial':
-                result = self.app.start_field_trial(self.body())
-                self.app.portal.audit(actor, 'scene.trial', result['scene_id'])
-                return self.json(result, 202)
             if method=='POST' and path=='/api/scene/stop':
                 body=self.body()
                 result=self.app.stop_scene_load(body.get('preview_id'))

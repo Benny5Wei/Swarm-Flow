@@ -1,35 +1,34 @@
-# Swarm-Flow 仿真场景：UnrealZoo 与 AirSim 野外关卡
+# Swarm-Flow 仿真场景
 
 [打开本机仿真场景页](http://127.0.0.1:8765/#scenes) · [生成源](tools/field_scenes/) · [场景注册表](service/scene_catalog.py) · [纹理作者与 SHA-256 清单](tools/field_scenes/textures.json)
 
-City Sample 和 Soul City 继续使用原关卡。场景页另有 12 张可预览地图：UnrealZoo 的 9 张三机试飞图，以及 AirSim 的 3 张野外图。两套后端的坐标、起飞方式和任务入口不同。
+看板有 14 张卡片，实时预览、选点和控制只使用 **Cosys-AirSim**。11 张非冻结地图共用[点位组](http://127.0.0.1:8765/#sites)入口。[City Sample](frontend/bench/citysample.jpg) 和 [Soul City](frontend/bench/soulcity.jpg) 可在 UE 窗口选点并保存。其余 9 张 UnrealZoo 来源地图缺可编辑关卡与 AirSim 机位，显示 **待接入 AirSim**，不能加载、选点或采集。旧封面和试飞记录只用于参考，不代表已迁移。
 
-## 获取 2026-12-20 场景增量
+**冻结规则**：红岩峡谷 `canyon`、海岸风场（海风农场）`coast`、林间瞭望塔 `forest` 保留灰色卡片及历史实例，不允许从看板启动。河湾农舍 `farmstead` 没有冻结，仍需接入 AirSim。自动选图、批次、重试、复采和旧任务均不得默认启用冻结场景。只有用户本次明确点名具体场景，才可在单次请求中传同名 `user_requested_scene`，或在对应命令中加 `--user-requested-scene <ID>`。不要从任务预设、历史请求或 `scene_id` 自动填入该值；没有全局解冻开关。安全确认和原有任务约束仍然适用。离线复核不受影响。
 
-[HF 发布版本 `389f863`](https://huggingface.co/datasets/bennywei/Swarm-Flow/commit/389f863bab8f47e1c24582afe563590d745e5507) · [两个分包](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/389f863bab8f47e1c24582afe563590d745e5507/snapshot/FieldScenes) · [场景名、机位和坐标系](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/scenes.json) · [安装与漫游说明](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/README.md)
+## 下载场景增量和独立漫游包
+
+[HF 发布版本 `8b5adff`](https://huggingface.co/datasets/bennywei/Swarm-Flow/commit/8b5adff79fd88c630d44c199ee14e5a87fe17fe3) · [两个分包](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/snapshot/FieldScenes) · [场景名、机位和坐标系](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/configs/FieldScenes/scenes.json) · [安装与漫游说明](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/configs/FieldScenes/README.md)
 
 - **AirSim**：`airsim-field.tar.zst`（53.76 MB）含红岩峡谷、海岸风场、林间瞭望塔的地图、材质、网格、纹理和三机设置。用已有 Blocks 工程即可安装；森林需另用本机 UE 5.8 ArchVis 树木模板。已有手工编辑的关卡不要直接覆盖。
-- **UnrealZoo**：`unrealzoo-presets.tar.zst`（约 19 KB）含 9 套三机预设、全景与任务定义、独立漫游脚本。黄铜花园等 11 个入口仅供看图，不计入 9 张试飞图。共享运行包是 UE5.7 Linux v3.1.5。HF 存放[九图预览](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/unrealzoo.jpg)、预设、安装器和校验清单；72.49 GB 原包来自 UnrealZoo 官方 ModelScope，不是 HF 镜像。先读[来源与授权说明](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/389f863bab8f47e1c24582afe563590d745e5507/configs/FieldScenes/UnrealZoo-NOTICE.md)。
+- **UnrealZoo** 的 `unrealzoo-presets.tar.zst`（约 19 KB）提供 9 套历史三机预设、全景、任务定义和独立漫游脚本，另有黄铜花园等 11 个附加入口。HF 的 `snapshot/UnrealZoo/` 存放 UE5.7 Linux v3.1.5 原版 ZIP（72.49 GB）和随包声明。已有原包可直接校验。[九图预览](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/configs/FieldScenes/unrealzoo.jpg) · [运行包](https://huggingface.co/datasets/bennywei/Swarm-Flow/tree/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/snapshot/UnrealZoo) · [来源与许可](https://huggingface.co/datasets/bennywei/Swarm-Flow/blob/8b5adff79fd88c630d44c199ee14e5a87fe17fe3/configs/FieldScenes/UnrealZoo-NOTICE.md)
 
-若 HF 场景库设为私有，首次下载前请用获授权的个人账号执行 `hf auth login`，再通过 `hf auth whoami` 确认身份。请保留素材署名及许可，未经授权不得再次分发。
+独立漫游按[交接文档](../../HANDOFF.md#场景增量与独立漫游可选)下载和安装。看板实时控制依赖下节的可编辑 AirSim 工程。请保留素材署名和许可声明。
 
-在工作区根目录执行下面的命令（Linux、Python 3.9+、`hf`、GNU tar、`zstd` 和 `curl`）。首次安装建议预留 150 GB。已有目录则校验 138 个原始文件，不重下、不覆盖；续传只需重跑安装器。离线时把 `--download` 替换为 `--archive /path/to/UnrealZoo_UE5_7_Linux_v3.1.5.zip`。只安装 UnrealZoo 不需要 UE 编辑器、CitySample 或 AirSim。
+## AirSim 工程接入
 
-```bash
-hf download bennywei/Swarm-Flow --repo-type dataset --revision 389f863bab8f47e1c24582afe563590d745e5507 --local-dir field-pack \
-  --include 'configs/FieldScenes/*' --include 'snapshot/FieldScenes/unrealzoo-presets.tar.zst'
-python3 field-pack/configs/FieldScenes/install_unrealzoo.py --download
-```
+1. 准备获授权、能用本机 UE 编辑器打开的 `.uproject`、原始 `.umap` 和完整依赖。关卡须保留原名，置于项目的 `Content` 下。可将关卡及依赖迁入已有 Blocks 工程，或使用独立的兼容工程。不要用默认图代替缺失关卡。
+2. 在该 `.uproject` 的 `Plugins` 中启用 `AirSim`（Cosys-AirSim）、`ManualSceneSelection` 和 `PythonScriptPlugin`。项目的 `Plugins` 下须有与本机编辑器匹配的 AirSim 和本仓库选点插件。现有工程在仓库根目录执行 `bash datasets/multidrone_language/tools/build_manual_scene_selection.sh` 构建选点插件。其他工程也要使用同版插件、二进制和 `build/build-manifest.json`。检查起点、碰撞和静态地标能被本机 UE 识别。
+3. 在仓库根目录下创建 `datasets/multidrone_language/system/console/airsim-scenes/<场景 ID>.json`，每张图一个文件。ID 和原始关卡名见下表及 [注册表](service/scene_catalog.py) 中的 `UNREALZOO_SCENES`。以下为字段说明，不要套用其他图的数值。
 
-在带 GPU 的 Linux 图形桌面打开一张图（仅检查时在最后添加 `--check`）：
+   | 字段 | 要求 |
+   | --- | --- |
+   | `project` | `.uproject` 绝对路径；省略时使用现有 Blocks 工程。 |
+   | `map` | 完整资源路径，例如 `stadium` 的关卡若在 `Content/Maps/Stadium.umap`，则填 `/Game/Maps/Stadium`。 |
+   | `preview_spawn` | 实测停机中心 `[x,y,z]`，AirSim 世界 NED 米，Z 向下。中心及 Y±3 米须能接地；选点使用中心参考机，观察相机从其上方 4 米开始。 |
+   | `preview_view` | 全景相机 `[x,y,z,pitch,yaw]`，同一坐标系，俯仰角和偏航角单位为度。 |
 
-```bash
-ZOO="$PWD/downloads/unrealzoo"
-python3 "$ZOO/UnrealZooPresets/visit.py" --list
-python3 "$ZOO/UnrealZooPresets/visit.py" Brass_Gardens --runtime "$ZOO/UnrealZoo_UE5_7_Linux_v3.1.5"
-```
-
-使用 Linux 图形会话和 `systemd-run --user`。点击窗口后用 **W/A/S/D** 移动，鼠标转向，**E/Q** 升降。若镜头朝地面，按 Tab 上方反引号键输入 `BugItGo -4300 2300 1500 -14 0 0` 到黄铜花园中庭。输入 `open ContainerYard_Night` 可看夜间货港，**Alt+F4** 退出。独立窗口不提供 UnrealCV 控制端口。要做三机试飞，请按[交接文档](../../HANDOFF.md#场景增量与独立漫游可选)准备 Gym 依赖，使用本仓库的 Bench 或命令行入口。
+4. 确认控制台、队列和导出均空闲后，重启用户服务 `systemctl --user restart swarm-capture-console.service` 并刷新看板。检查 `GET /api/scenes`，再分别验证四路预览、接地、实际关卡和选点保存。配置检查通过不等于实景验收通过。预设中的旧 UE 世界厘米、Z 向上坐标不可直接当作 AirSim NED 机位。
 
 ## UnrealZoo：工业、场馆、地形与遗迹
 
@@ -52,9 +51,9 @@ python3 "$ZOO/UnrealZooPresets/visit.py" Brass_Gardens --runtime "$ZOO/UnrealZoo
 - `Desert_ruins` 逆光下残柱对比度偏低，`Colosseum_Desert` 近处高墙挡住中央视线。`AsianTemple` 屋檐与树冠密集，`TemplesOfCambodia_01_01_Exterior` 在初勘高度几乎全黑。
 - `racing_track` 可再沿赛道内侧取景，测试连续弯道；`PlanetOutDoor` 可作为非写实外观迁移测试。两者暂未注册。`KoreanPalace` 回读为 `SuburbNeighborhood_Day`，已拒绝，绝不把默认关卡作为成功样例。
 
-**适用范围。** 官方目录为 `World Football Stadium` 标有渲染兼容性提醒，`Egyptian Pyramid` 的智能体栏只列人类。这里仅确认本机 Linux UE5.7 v3.1.5 + `BP_Drone_customized` 的指定镜头与短航段；不能推断其他版本、天气或任务均可用。目录的基础资产 GenAI 标记中，夜间货港为 Yes，其余五图为 No；这些标记不是数据使用或再分发许可。本次 HF 增量提供 UnrealZoo 预设和检查摘要，未镜像第三方地图二进制或发布原始视频。训练、发布或迁移前须另核对应条款。
+**适用范围。** 官方目录为 `World Football Stadium` 标有渲染兼容性提醒，`Egyptian Pyramid` 的智能体栏只列人类。这里仅确认本机 Linux UE5.7 v3.1.5 + `BP_Drone_customized` 的指定镜头与短航段；不能推断其他版本、天气或任务均可用。目录的基础资产 GenAI 标记中，夜间货港为 Yes，其余五图为 No；这些标记不是数据使用或再分发许可。HF 提供 UnrealZoo 预设、检查摘要和独立运行包，原始视频由采集者保存。训练、发布或迁移前须另核对应条款。
 
-## AirSim：野外关卡
+## AirSim：野外关卡（已冻结）
 
 | 红岩峡谷 `canyon` | 海岸风场 `coast` | 林间瞭望塔 `forest` |
 | --- | --- | --- |
@@ -76,45 +75,40 @@ python3 "$ZOO/UnrealZooPresets/visit.py" Brass_Gardens --runtime "$ZOO/UnrealZoo
 
 **河湾农舍**有较大的草甸和分散的住宅，适合比较河道两侧的观测。**冰湖雪村**的木桥、沿湖村道、木屋和水塔相距较近，方便安排多机分区。**水上渔村**用栈桥和船只区分相似木屋。上图取自本机四路视频的首帧。各机名下的地标是人工核对的初始视野。试飞评分检查航迹与悬停，不自动判断语义目标是否可见。
 
-独立打包的 UE5.7 使用 Gym-UnrealCV。每次启动先校验 `vget /level/name`，在本次 Gym 配置副本中选用有原生相机和导航接口的 `BP_Drone_customized`。三个机位和一个独立的全景机位按地图设置，位置采用 UE 世界厘米坐标，Z 向上。`stations` 每行依次为地标名、X、Y、Z、俯仰角、偏航角和水平视场角，角度单位为度。位置表示机体出生点。原始 Gym 文件不改动。切换场景后恢复包内的 `unrealcv.ini`。
-
 ## 打开和使用
 
-1. 本机服务运行时，打开 **Bench → 仿真场景**。选择 **工业与场馆**、**地形与遗迹**、**乡村** 或 **AirSim 野外**，点击地图卡片上的预览按钮，等待后端就绪，可放大一张场景全景图和三张机载图。AirSim 地图的无人机保持停桨；UnrealZoo 由 Gym 初始化三机并暂停。只查看时点 **关闭预览** 释放显存。点击 **三机试飞并保存** 并确认后开始固定航段，结束时自动关闭场景，可查看试飞首末帧。
-2. 未运行控制台时，在工作区根目录执行 `./datasets/multidrone_language/tools/start_capture_console.sh`。AirSim 地图显示“未安装地图”时按下节生成所需关卡；UnrealZoo 卡片只有在运行包和 Gym 运行时均可用时才会启用。
-3. UnrealZoo 首次使用时，先按[场景安装说明](#获取-2026-12-20-场景增量)安装并核对共享运行包。确认 `atom_skill/local/third_party/unrealzoo-gym/` 已有 [Gym 源码](https://github.com/UnrealZoo/unrealzoo-gym/tree/01f56d4180c8dba2f5ca65430a61cb59e76b2ba0)（版本 `01f56d4`），再执行 `datasets/multidrone_language/tools/install_unrealzoo_runtime.sh`。运行包约 72.5 GB；安装脚本把依赖放在独立的 `runtime-packages/` 目录，使用 `.venv-airsim` 解释器，不向其中安装包。
-4. 要进入 AirSim 野外关卡的实际 UE 窗口，执行以下命令。每次选一条，场景名可替换为 `canyon`、`coast` 或 `forest`。关闭窗口后结束该实例。
+1. 未运行服务时，在工作区根目录执行 `./datasets/multidrone_language/tools/start_capture_console.sh`。在 **Bench → 仿真场景** 点 **加载场景**，查看全景和三路机载画面。预览时停桨接地、仿真暂停，不起飞、不采集。点 **关闭场景** 释放显存后再选点或切图。看板不再提供试飞操作。
+   - **City Sample**：`Big_City_LVL` 路口，世界 NED 米 `(-76, 25.5/28.5/31.5, 4.5)`、航向 90°。
+   - **Soul City**：`LV_Soul_Slum` 屋顶，世界 NED 米 `(65, -12/-9/-6, -2.1)`，保留关卡夜景。预览停机位不替换采集默认出生点。
+2. 在卡片点 **新建点位组**，或到 **点位组 → 选点场景** 选择已接入的地图，点 **进入 UE 选点**。按 `P` 锁定中心及朝向，点击静态地标，可按 `F2` 命名；在名称框外按 `Enter` 仅保存并退出。已保存点位组显示所属场景，不跨图复用。
+3. 点位组的[自动批次](SITE_AUTO_COLLECTION.md)及服务器渲染仍限 City Sample；其他地图只保存，不显示启动批次选项。旧三锚点模式和现有语义地标库也仅用于 City Sample。
+4. 仅在用户明确要求打开某个已冻结关卡时才使用独立窗口。下面以用户指定 `forest` 为例，每次选一条，关闭窗口后结束该实例。
 
 ```bash
-.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/launch.py forest
-.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/launch.py canyon --editor
+.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/launch.py forest --user-requested-scene forest
+.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/launch.py forest --user-requested-scene forest --editor
 ```
 
 第一条使用 `AirSimGameMode` 和三架 SimpleFlight 飞行器，默认 RPC 为 `127.0.0.1:41592`，可用 `--port` 改为空闲端口。第二条仅打开关卡编辑器。控制台预览共用本机采集服务，独立窗口和校验脚本各自启动进程。首次打开可能需要等待 UE 编译着色器。
 
-### 通用飞行和预览接口
+### 场景与点位组接口
 
-- `GET /api/scenes` 返回登记地图。AirSim `available` 检查工程和非空关卡文件；UnrealZoo `available` 检查 Linux 运行文件、Gym 配置和隔离 Python 环境。
-- `POST /api/scene/start` 接收 `{"preview_scene":"forest"}` 或 `{"preview_scene":"farmstead"}`。仅启动预览，不生成样本。AirSim 地图推进 2 秒仿真使机体接地，然后暂停，预热 12 批四路相机；UnrealZoo 通过 Gym 初始化三架 `drone` agent，执行三机与相机的一对一匹配，再读回三路机载 RGB 和场景全景。
-- `GET /api/health` 的 `field_preview_id` 有值后，通过 `GET /api/field-preview/<id>/overview` 获取全景。将 `overview` 替换为 `Drone1`、`Drone2`、`Drone3` 获取各机画面。`POST /api/scene/stop` 发送 `{"preview_id":"<id>"}` 结束这一预览。控制台操作员共享预览，过期编号不能关闭其他进程。
-- AirSim 野外地图的编队飞行沿用 `POST /api/plan` 通用 F 类请求，坐标为世界 NED 米制，Z 向下。三机默认位置为 `(0,-3,0)`、`(0,0,0)`、`(0,3,0)`，朝 +X。UnrealZoo 仅开放下述独立 Bench 任务。AirSim 的通用规划、点位组和 `POST /api/collections` 不接受这些地图。
-- 野外地图未登记 City Sample 专属选点、语义地标或原子任务。现有地标库仅包含 City Sample 坐标，解析器会拒绝跨图套用，包括在 Soul City 中使用这些坐标。原子模板维持原有城市范围及点位校验。
+- `GET /api/scenes`：`backend=airsim`。按 `installed` 检查工程和地图，按 `available` 判断是否可调度，按 `site_selection_available` 决定能否新建点位组。`site_selection_supported` 是接入能力，不是安装状态；`site_batch_supported` 单独表示点位组自动批次能力。冻结图和缺少工程的图不能直接启动。配置文件缺失或无效时返回 `binding_error`。
+- `POST /api/scene/start`：例如 `{"preview_scene":"soulcity"}`。`GET /api/health` 返回 `field_preview_id` 后，从 `GET /api/field-preview/<id>/<视角>` 读取 `overview`、`Drone1`、`Drone2` 或 `Drone3`。`POST /api/scene/stop` 发送 `{"preview_id":"<id>"}` 关闭当前预览。过期编号不能关闭其他进程。
+- `POST /api/selection-sessions`：例如 `{"scene_id":"soulcity","mode":"site_auto"}`。等待 UE 实际关卡核验后交互选点；服务复核出生支撑面和地标身份。`GET /api/sites` 查看已保存点位组。非 City Sample 点位不生成城市停车库存，不允许启动自动批次。
+- `POST /api/scene/start`、`/api/plan` 和 `/api/collections` 的冻结例外均要求本次明确指定的 `user_requested_scene` 与目标场景 ID 完全相同。该例外不开放看板选点。
 
-### 三机试飞和复核
+### 历史记录的离线复核
 
-操作员从当前预览提交 `POST /api/scene/trial`，正文为 `{"preview_id":"<id>","safety_confirmed":true}`。该操作只接受当前空闲的 UnrealZoo 预览，沿用已加载的三架无人机。试飞过程中看板显示 BenchJob 状态。通过复核的结果发布到 `runs/YYYY-MM-DD/unrealzoo_<场景 ID>_approach_v1_<时间>/`，不进入 AirSim 审核库。若只使用命令行，在工作区根目录运行以下入口。场景参数可替换为上表任一 ID。
+在工作区根目录用已有的 UnrealZoo 实例目录替换 `/path/to/unrealzoo_episode`，即可离线复核轨迹与视频。[任务判定](service/unrealzoo_task.py) · [媒体复核](service/unrealzoo_bench.py) · [CoFly-S 案例](benchmarks/cofly_l1/README.md)
 
 ```bash
-.venv-airsim/bin/python datasets/multidrone_language/benchmarks/unrealzoo/fly.py --scene cargo_port
-# 将最后一项替换为上条命令打印的实例目录
-.venv-airsim/bin/python datasets/multidrone_language/benchmarks/unrealzoo/fly.py --verify <实例目录>
+.venv-airsim/bin/python datasets/multidrone_language/benchmarks/unrealzoo/fly.py --verify /path/to/unrealzoo_episode
 ```
 
-[试飞任务与判定](service/unrealzoo_task.py)让三架无人机从不同空中观察位沿各自航向前进 8 米。蓝图通过 `nav_to_goal` 驱动飞行，每推进 6 个引擎帧暂停采集一次。每一组使用同一架无人机的 `GetGameTimeSinceCreation` 仿真时钟，读取机群和相机实际位姿，记录三路机载 RGB 和固定全景。时间戳间隔超过 250 毫秒、重叠查询非空或采样点机间距小于 3 米都会终止复核。重叠和间距仅覆盖采样时刻，不能证明整个航段无碰撞。三架机需同时报告 `Succeeded`，位置误差不超过 0.5 米、航向误差不超过 10°、速度不超过 0.25 米/秒，并在结束前连续满足至少 1 秒。
+历史 `stations` 为地标名、UE 世界 XYZ 厘米、俯仰角、偏航角和水平视场角，各角度单位为度。复核读取 `task.json`、`trajectory.jsonl` 和 `success.json`，解码四路视频并核对时间戳。2026 年 12 月 18 日本机三图试飞均通过，四路分辨率各为 960×540，每路 30 帧，实测约 5 Hz，末帧最大位置误差约 5.94 厘米。
 
-[记录与复核](service/unrealzoo_bench.py)会重读 `task.json`、`trajectory.jsonl` 和 `success.json`，逐路解码 `video/<机名或 overview>/video.mp4`，核对 `timestamps.csv` 与轨迹。`scene.json` 保存首帧位姿和相机配置。`start_finish.jpg` 的第一排为起点，第二排为终点。2026 年 12 月 18 日本机三图试飞均通过，四路分辨率各为 960×540，每路 30 帧，实测约 5 Hz，末帧最大位置误差约 5.94 厘米。
-
-**2026 年 12 月 20 日复测**：新增六图各发布一个独立 Bench 实例。共 24 路 960×540 视频，每路 30 帧，均通过轨迹与时间戳复核。每次共同悬停 1.00 秒，18 架次末帧最大位置误差 5.94 厘米。下表是本机 `runs/2026-12-20/` 下的实例名，最小间距取该次全部联合采样、全部机对。`runs/` 和 `system/` 不随 Git 分发。
+**2026 年 12 月 20 日复测**：新增六图各发布一个独立 Bench 实例。共 24 路 960×540 视频，每路 30 帧，均通过轨迹与时间戳复核。每次共同悬停 1.00 秒，18 架次末帧最大位置误差 5.94 厘米。下表最小间距取该次全部联合采样、全部机对。原始实例保存在采集端。
 
 | 场景 | 已复核实例 | 最小采样机间距 |
 | --- | --- | ---: |
@@ -125,9 +119,11 @@ python3 "$ZOO/UnrealZooPresets/visit.py" Brass_Gardens --runtime "$ZOO/UnrealZoo
 | 云岭遗迹 | `unrealzoo_ridge_ruins_approach_v1_223934_506543` | 26.71 m |
 | 极地冰湾 | `unrealzoo_arctic_approach_v1_223455_326275` | 43.08 m |
 
-本机初勘截图、配置与错误日志在 `system/field_scenes/zoo_20261220/<关卡名>/`。工作区的 `reports/swarm-flow/unrealzoo-2026-12-20/` 保存未选候选拼图、正式实例复核结果及六图四视角合辑。合辑每图约 6 秒；原始时间轴从第 0 帧到第 29 帧约 5.8 秒。
+每张图的原始时间轴从第 0 帧到第 29 帧约 5.8 秒。
 
 ## 生成与迁移
+
+本节及下方碰撞和飞行记录针对三张冻结的野外关卡，不是 9 张 UnrealZoo 地图的工程来源。
 
 命令从含 `UE5/`、`.venv-airsim/` 和 `datasets/` 的工作区根目录执行。先还原并编译现有 Blocks 工程。实测环境为 Linux、UE 5.8.3、Cosys-AirSim 3.5.0、采集器 v74。构建需要 UE 的 PythonScriptPlugin、Geometry Scripting 和可写的本地派生数据缓存。关闭正在编辑同一关卡的 UE 窗口后再重建。重建会更新生成目录内的同名关卡、材质和网格，请先另存手工编辑版本。
 
@@ -135,11 +131,9 @@ python3 "$ZOO/UnrealZooPresets/visit.py" Brass_Gardens --runtime "$ZOO/UnrealZoo
 # 全部生成。只需一张时将 all 换成场景名
 datasets/multidrone_language/tools/field_scenes/build.sh all
 
-# 只读检查游戏内地面、地标和路径碰撞，三机停桨
-.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/check.py all --geometry-only
-
-# 启动隔离的 UE 试飞并执行四路视频质检
-.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/check.py all
+# 不进行全图轮测。仅当用户本次指定 forest 时才检查该图，三机停桨；
+# 另获明确试飞要求后才能去掉 --geometry-only，执行固定短航段和四路视频质检。
+.venv-airsim/bin/python datasets/multidrone_language/tools/field_scenes/check.py forest --user-requested-scene forest --geometry-only
 ```
 
 - 构建脚本在 `datasets/multidrone_language/system/releases/collection-v12-20261020/projects/Blocks/Content/SwarmFlow/Field/` 生成约 49 MiB 的三图及依赖。游戏内路径以 `/Game/SwarmFlow/Field/` 开头。生成器使用固定种子和静态网格，无需在运行时重新布景。构建日志为 `system/field_scenes/build.log`。

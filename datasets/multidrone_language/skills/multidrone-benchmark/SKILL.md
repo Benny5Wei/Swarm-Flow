@@ -1,11 +1,17 @@
 ---
 name: multidrone-benchmark
-description: 根据一句自然语言飞行任务描述，在本地 CitySample / Cosys-AirSim 中构建或续做多无人机仿真 benchmark。适用于双机或多机协同观测、分工到达、编队及按序动作，需要生成初始点、终止点、成功判定函数、特权示范轨迹和同步实例视频并保存到 runs 的请求。
+description: 根据一句自然语言飞行任务描述，在本地 Cosys-AirSim 场景中构建或续做多无人机 benchmark，或离线复核 UnrealZoo 和 CoFly 历史实例。适用于双机或多机协同观测、分工到达、编队及按序动作，需要生成初始点、终止点、成功判定函数、特权示范轨迹和同步实例视频并保存到 runs 的请求。
 ---
 
 # 从飞行任务描述构建多无人机 benchmark
 
 用户只给任务描述时，默认交付一个可复算的任务和一个通过判定的仿真实例。先在当前工作区定位 `datasets/multidrone_language`，下文以它为数据根目录。先读最接近的 `benchmarks/<任务>/`。已有定义与新描述一致时复用它，按请求生成新实例或复核指定实例。新任务的代码放在独立任务目录。用户说“继续”时，先检查已有定义、运行进程、暂存日志和已发布目录，从尚缺的交付物接着做。
+
+**选图前先查 `service/scene_catalog.py` 或 `GET /api/scenes`。** 实时控制使用 Cosys-AirSim，按任务要求核对 `available`。交互选点还要核对 `site_selection_available`。City Sample 和 Soul City 支持选点与保存，点位自动批次和服务器渲染仅支持 City Sample。
+
+9 张 UnrealZoo 来源地图待接入可编辑工程、原始关卡和实测 NED 机位。缺少绑定时报告缺项，保留用户指定的地图。HF `snapshot/UnrealZoo/` 提供独立漫游 ZIP。历史厘米坐标仅用于离线复核，旧记录用对应的 `benchmarks/unrealzoo/fly.py --verify` 或 `benchmarks/cofly_l1/fly.py --verify` 复算。[场景使用范围](../../FIELD_SCENES.md) · [离线复核命令](../../frontend/bench/README.md#离线复核)
+
+红岩峡谷 `canyon`、海岸风场 `coast`、林间瞭望塔 `forest` 已冻结。仅在用户本次明确点名对应场景后，才可启动、复采或重试该图。禁止自动补填 `user_requested_scene` 或将冻结地图用作回退。仅给出任务编号、历史样例、“继续”或“全量采集”时，保留冻结状态。旧实例可离线复核。
 
 例如，可以直接输入“三架无人机从横队变为边长 6 米的等边三角形，机号可互换，最后共同悬停 2 秒”。也可以在指令前加 `$multidrone-benchmark` 显式调用。
 

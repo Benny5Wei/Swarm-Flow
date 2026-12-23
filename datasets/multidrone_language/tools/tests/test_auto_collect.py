@@ -1,6 +1,7 @@
 """Offline regression tests. All HTTP/flight behavior below is in memory."""
 import copy
 from datetime import datetime, timedelta, timezone
+from functools import cached_property
 from pathlib import Path
 import sys
 import tempfile
@@ -39,7 +40,11 @@ class MemoryAPI:
         self.forbid_calls = False
         self.marker = ac.MOCK_MARKER
         self.release_reads = 0
-        self.compile = ac.catalog_module().compile_plan
+
+    @cached_property
+    def compile(self):
+        # Atomic pilots use their own planner and ship without the old A/F handoff.
+        return ac.catalog_module().compile_plan
 
     def get(self, path):
         if self.forbid_calls:

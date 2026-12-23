@@ -1,14 +1,36 @@
-import {$, api, el} from '/shared/core.js';
+import {$, api, el, raw} from '/shared/core.js';
 
 const activeStates = new Set(['loading', 'selecting', 'ready', 'validating', 'committing', 'cancelling']);
 const sessionKey = 'bench-site-picker';
 
 export function initPicker(auth) {
   let health = null, session = null, sites = [], libraryKey = null, remoteJobs = [];
+  let scenes = [], catalogKey = null, requestedScene = null;
+  const sceneSelect = $('siteScene');
+  const selectedScene = () => scenes.find(scene => scene.id === sceneSelect.value);
+  const sceneName = id => scenes.find(scene => scene.id === id)?.name || id;
   let visible = false, polling = false, writing = false, revision = 0, timer;
   let feedback = '', connectionError = '', remembered = null, justSaved = null;
   const canOperate = auth && (!auth.enabled || ['admin', 'operator'].includes(auth.identity?.role));
   try { remembered = sessionStorage.getItem(sessionKey); } catch {}
+
+  function updateScenes(catalog) {
+    const key = JSON.stringify(catalog);
+    if (key === catalogKey && !requestedScene) return;
+    const previous = requestedScene || sceneSelect.value;
+    requestedScene = null;
+    catalogKey = key;
+    scenes = catalog.filter(s => s.site_selection_supported && !s.frozen && s.backend === 'airsim');
+    sceneSelect.replaceChildren(...scenes.map(scene => {
+      const reason = scene.available ? '选点插件未就绪' : '待接入 AirSim';
+      const label = scene.site_selection_available ? scene.name : `${scene.name} · ${reason}`;
+      const option = new Option(label, scene.id);
+      option.disabled = !scene.site_selection_available;
+      return option;
+    }));
+    // An explicit link to an unavailable map must never open a different scene.
+    if (previous) sceneSelect.value = previous;
+  }
 
   function accept(value) {
     session = value?.mode === 'site_auto' ? value : null;
@@ -24,20 +46,26 @@ export function initPicker(auth) {
     const site = sites.find(row => row.site_ref.id === $('siteList').value);
     const detail = $('siteDetail');
     detail.replaceChildren();
-    $('siteBatches').hidden = !site;
-    $('remoteSubmit').disabled = !site || !canOperate || writing || remoteJobs.some(job => ['queued','claimed','running'].includes(job.state));
+    const batch = !!site?.site_batch_supported;
+    $('siteBatches').hidden = !batch;
+    $('remoteSiteActions').hidden = !batch;
+    $('remoteSubmit').disabled = !batch || !canOperate || writing || remoteJobs.some(job => ['queued','claimed','running'].includes(job.state));
     $('remoteSubmit').textContent = remoteJobs.some(job => ['queued','claimed','running'].includes(job.state)) ? '服务器任务进行中' : '提交服务器渲染';
-    $('remoteStatus').textContent = remoteJobs.map(job => `${job.job_id} · ${remoteStateLabel(job.state)}`).join(' ｜ ');
+    $('remoteStatus').textContent = batch ? remoteJobs.map(job => `${job.job_id} · ${remoteStateLabel(job.state)}`).join(' ｜ ') : '';
     if (!site) return;
     const facts = [
-      ['地标', site.landmark_name || site.target],
-      ['点位组 ID', site.site_ref.id],
+      ['选点场景', sceneName(site.scene_id)],
+      ['地标', site.landmark_name || site.target, true],
+      ['点位组 ID', site.site_ref.id, true],
       ['出生中心 · NED', site.center_world_ned_m.map(n => Number(n).toFixed(2)).join(', ') + ' m'],
       ['初始朝向', Number(site.heading_degrees).toFixed(1) + '°'],
-      ['采集规模', site.options?.size_regime === 'scale_test' ? '规模测试' : '常规'],
-      ['最多尝试', site.options?.limit ?? '全部可用组合'],
     ];
-    for (const [name, value] of facts) detail.append(el('dt', name), el('dd', value));
+    if (batch) facts.push(['采集规模', site.options?.size_regime === 'scale_test' ? '规模测试' : '常规'],
+                          ['最多尝试', site.options?.limit ?? '全部可用组合']);
+    for (const [name, value, verbatim] of facts) {
+      const item = el('dd', value);
+      detail.append(el('dt', name), verbatim ? raw(item) : item);
+    }
     $('siteBatches').href = '#batches?site=' + encodeURIComponent(site.site_ref.id);
   }
 
@@ -53,7 +81,7 @@ export function initPicker(auth) {
       libraryKey = key;
       sites = items;
       select.replaceChildren(...items.map(site => new Option(
-        (site.landmark_name || site.target) + ' · ' + site.site_ref.id, site.site_ref.id)));
+        [sceneName(site.scene_id), site.landmark_name || site.target, site.site_ref.id].join(' · '), site.site_ref.id)));
       if (items.some(row => row.site_ref.id === previous)) select.value = previous;
       select.disabled = !items.length;
       $('siteCount').textContent = items.length + ' 组';
@@ -69,19 +97,32 @@ export function initPicker(auth) {
   function renderControls() {
     const active = activeStates.has(session?.status);
     const ready = health?.site_auto_schema === 'swarmflow-site-v1' && !health.selection_backend_restart_required;
-    const busy = health?.any_busy || health?.selection_queue?.running;
-    $('enterSite').disabled = !canOperate || writing || !ready || busy || active;
+    const busy = health?.any_busy || health?.selection_queue?.running || !!health?.field_preview_id;
+    if (active) sceneSelect.value = session.scene_id;
+    const scene = selectedScene();
+    sceneSelect.disabled = !canOperate || active || writing || !scenes.length;
+    $('siteBatchOptions').hidden = !scene?.site_batch_supported;
+    $('siteLimit').disabled = !scene?.site_batch_supported;
+    $('enterSite').disabled = !canOperate || writing || !ready || busy || active || !scene?.site_selection_available;
     $('cancelSelection').hidden = !active || !canOperate;
     $('cancelSelection').disabled = writing || !health || health.selection_id !== session?.id || session?.status === 'cancelling';
-    let message = '本机可选点';
+    let message = '本机可选点', landmark;
     if (active || session?.status === 'site_saved') {
-      message = [session.message, session.preview?.landmark_name].filter(Boolean).join(' · ');
+      message = session.message || '';
+      landmark = session.preview?.landmark_name;
     } else if (!canOperate) message = '当前账户可查看已保存点位组';
     else if (!health) message = '正在连接本机服务…';
     else if (!ready) message = '本机选点服务需要加载匹配版本';
+    else if (!scene?.site_selection_available) message = scene?.binding_error || '请检查 AirSim 工程、地图及选点插件';
+    else if (health.field_preview_id) message = '已有场景正在运行，请先关闭该场景';
     else if (busy) message = '本机控制台已被其他任务占用';
     else if (session?.message) message = session.message;
-    $('pickerStatus').textContent = connectionError || feedback || message;
+    else if (!scene.site_batch_supported) message = '可交互选点并保存，暂不支持点位自动批次。';
+    const status = $('pickerStatus');
+    status.textContent = connectionError || feedback || message;
+    if (landmark && !connectionError && !feedback) {
+      status.append(message ? ' · ' : '', raw(el('span', landmark)));
+    }
   }
 
   async function poll() {
@@ -91,15 +132,18 @@ export function initPicker(auth) {
     const token = revision;
     try {
       const selected = $('siteList').value;
-      const requests = [api('/api/health'), api('/api/sites')];
-      if (selected) requests.push(api('/api/sites/' + encodeURIComponent(selected)));
-      const [state, library, detail] = await Promise.allSettled(requests);
+      const requests = [api('/api/health'), api('/api/sites'), api('/api/scenes')];
+      if (sites.find(site => site.site_ref.id === selected)?.site_batch_supported)
+        requests.push(api('/api/sites/' + encodeURIComponent(selected)));
+      const [state, library, catalog, detail] = await Promise.allSettled(requests);
       if (token !== revision) return;
+      if (catalog.status === 'rejected') throw catalog.reason;
+      updateScenes(catalog.value);
+      if (selected === $('siteList').value) remoteJobs = detail?.value?.remote_jobs || [];
       if (library.status === 'fulfilled') updateLibrary(library.value.items);
       else $('siteListStatus').textContent = '点位组刷新失败 · ' + library.reason.message;
       if (state.status === 'rejected') throw state.reason;
       health = state.value;
-      if (detail?.status === 'fulfilled') remoteJobs = detail.value.remote_jobs || [];
       connectionError = '';
       const ident = health.selection_id || remembered;
       if (ident) {
@@ -141,7 +185,12 @@ export function initPicker(auth) {
     finally { writing = false; renderControls(); void poll(); }
   }
 
-  $('siteList').addEventListener('change', renderDetail);
+  sceneSelect.addEventListener('change', () => {
+    if (!activeStates.has(session?.status)) session = null;
+    feedback = '';
+    renderControls();
+  });
+  $('siteList').addEventListener('change', () => { remoteJobs = []; renderDetail(); void poll(); });
   $('remoteSubmit').addEventListener('click', () => {
     const site = sites.find(row => row.site_ref.id === $('siteList').value);
     if (!site || $('remoteSubmit').disabled) return;
@@ -149,22 +198,30 @@ export function initPicker(auth) {
   });
   $('pickerForm').addEventListener('submit', event => {
     event.preventDefault();
-    if ($('enterSite').disabled) return;
+    const scene = selectedScene();
+    if ($('enterSite').disabled || !scene?.site_selection_available) return;
     const input = $('siteLimit');
-    const limit = input.value === '' ? null : input.valueAsNumber;
+    const limit = !scene.site_batch_supported || input.value === '' ? null : input.valueAsNumber;
     if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) {
       feedback = '尝试次数须为正整数'; renderControls(); return;
     }
     void write(() => api('/api/selection-sessions', {
-      scene_id: 'citysample', mode: 'site_auto', size_regime: $('siteRegime').value, limit,
+      scene_id: scene.id, mode: 'site_auto',
+      ...(scene.site_batch_supported ? {size_regime: $('siteRegime').value, limit} : {}),
     }));
   });
   $('cancelSelection').addEventListener('click', () => {
     if (!$('cancelSelection').disabled)
       void write(() => api('/api/selection-sessions/' + encodeURIComponent(session.id) + '/cancel', {}));
   });
-  return show => {
+  return (show, sceneId) => {
     visible = show;
+    if (show && sceneId) {
+      requestedScene = sceneId;
+      if (!activeStates.has(session?.status)) session = null;
+      feedback = '';
+      $('enterSite').disabled = true;
+    }
     clearTimeout(timer);
     if (visible) void poll();
   };

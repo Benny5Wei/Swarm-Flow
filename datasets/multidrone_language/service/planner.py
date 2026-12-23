@@ -3,7 +3,7 @@ from capture_schedule import normalize_sampling
 from capture_quality import normalize_resolutions
 import math
 import re
-from scene_catalog import SCENES
+from scene_catalog import SCENES, require_scene_enabled
 
 class InputError(ValueError):
     pass
@@ -28,8 +28,12 @@ def normalize_request(raw):
     scene = raw.get("scene_id")
     if not isinstance(scene, str) or scene not in SCENES:
         raise InputError("请选择已登记的仿真场景")
-    if SCENES[scene].get('collection_supported') is False:
-        raise InputError('请从“仿真场景”启动 UnrealZoo 三机试飞。通用规划器仅支持 AirSim 场景')
+    try:
+        require_scene_enabled(scene, raw.get('user_requested_scene'))
+    except ValueError as exc:
+        raise InputError(str(exc)) from exc
+    if SCENES[scene].get('binding_error') or SCENES[scene]['backend'] != 'airsim':
+        raise InputError(SCENES[scene].get('binding_error') or '只支持 AirSim 工程')
     category = raw.get("instruction_class")
     if category not in ("F", "A"):
         raise InputError("指令类别必须为 F 或 A")
@@ -90,6 +94,8 @@ def normalize_request(raw):
             "spawn_positions_ned_m": positions, "safety_confirmed": True,
             "capture": {**resolutions, **sampling, "retain_raw_frames": False, "review_required": True,
                         "obstacle_avoidance_enabled": obstacle_avoidance}}
+    if SCENES[scene]['frozen']:
+        result['user_requested_scene'] = raw['user_requested_scene']
     if airborne or "initial_state" in raw:
         result["initial_state"] = initial
     if "spawn_preset_id" in raw:

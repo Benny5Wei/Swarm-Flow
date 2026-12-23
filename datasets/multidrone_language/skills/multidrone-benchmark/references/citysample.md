@@ -1,6 +1,6 @@
 # 本地场景、代码入口与复现
 
-本工作区为 `$SWARM_FLOW_ROOT`。下表的路径相对 `datasets/multidrone_language/`。换工作区时，从当前目录向上寻找这个数据目录以及工作区根目录内的 `.venv-airsim/bin/python`。先确认用户给的描述与已有定义是否一致，尤其是角色、视角和时间条件。
+`$SWARM_FLOW_ROOT` 指向 Swarm-Flow 仓库根目录，下表的路径相对 `datasets/multidrone_language/`。先确认用户给的描述与已有定义是否一致，尤其是角色、视角和时间条件。红车任务使用 City Sample。Soul City 也支持交互选点和保存，自动批次和服务器渲染仅支持 City Sample。[场景与离线复核](../../../frontend/bench/README.md)
 
 | 要做的事 | 从哪里开始读 | 可复用的部分 |
 |---|---|---|
@@ -20,15 +20,15 @@
 
 ## 红车实例的运行命令
 
-以下命令在同一 shell 中从工作区根目录运行。先用已发布的数据复核定义、角色与媒体，不需要启动 UE。
+以下命令在同一 shell 中执行。`BENCH_RUN` 指向已有红车实例，示例采用 2026 年 12 月 22 日归档后的路径。使用其他录制时，将它替换为实际实例目录。任务定义和单元测试可独立运行，评分与媒体复核需要录制文件。
 
 ```bash
-cd $SWARM_FLOW_ROOT
+cd "$SWARM_FLOW_ROOT"
 BENCH_DATA=datasets/multidrone_language
 BENCH_PY=.venv-airsim/bin/python
 BENCH_CASE="$BENCH_DATA/benchmarks/red_sedan"
 BENCH_SKILL="$BENCH_DATA/skills/multidrone-benchmark"
-BENCH_RUN="$BENCH_DATA/runs/2026-12-06/red_sedan_front_rear_001"
+BENCH_RUN="$BENCH_DATA/system/console/retired/2026-12-22/runs/2026-12-06/red_sedan_front_rear_001"
 
 BENCH_TMP=$(mktemp -d)
 "$BENCH_PY" "$BENCH_CASE/task.py" define "$BENCH_TMP/task.json"
@@ -38,7 +38,7 @@ BENCH_TMP=$(mktemp -d)
 "$BENCH_PY" "$BENCH_SKILL/scripts/verify_media.py" "$BENCH_RUN" --require-view overview dual_fpv
 ```
 
-收到生成新红车实例的请求时，运行下面的入口。它创建独立的离屏场景，执行飞行，重判并解码，最后打印新发布的实例目录。需要指定新目录时，可传 `--output`。
+收到生成新红车实例的请求时，运行下面的入口。它创建独立的离屏场景，执行飞行，重判并解码，最后打印新发布的实例目录。需要指定新目录时，可传 `--output`。多 GPU 主机可用 `--graphics-adapter` 指定 Vulkan 设备，冷启动用 `--startup-timeout` 指定超时秒数。新实例含 `video/demo/video.mp4` 三联示范，可用 `verify.py --require-demo` 一并核对。
 
 ```bash
 "$BENCH_PY" "$BENCH_CASE/fly.py"
@@ -52,6 +52,6 @@ BENCH_TMP=$(mktemp -d)
 
 例如，用户只说“三架无人机按 1、2、3 的顺序飞过同一条地面标线，最后在另一侧排成一排”。在游戏中登记标线两端、可通行宽度和飞行方向，给三机选定起始侧与终止排的槽位。在地面投影中用实测相邻位置识别有方向的越线，并检查交点落在指定线段上。记录每机越线时刻和最终队形误差。仅有相同采样时刻、无法分辨先后时，按定义给出证据不足或提高采样率重录。反例可以保持三机末位完全正确，只交换前两机的越线顺序。全景应能同时辨认标线和各机，关键预览取越线时刻与最终编队。此例用来说明怎样从动作推导证据。
 
-实现时从配置读取角色集合，计算所有相关机对距离。红车例中的 `NAMES`、双机距离计算、车模型探针、红色像素、车辆周围的弧线、拼图标签和四路固定尺寸都依赖那份任务。新目录优先导入共享的采集和编码组件，仅替换任务特有的定义、判定、控制与证据。当前 `ImageCapture` 支持 1 到 10 个不同机名且包含 `Drone1`，全景附在 `Drone1`。任务角色可以映射到这些仿真机名。
+实现时从配置读取角色集合，计算所有相关机对距离。红车例中的 `NAMES`、双机距离计算、车模型探针、红色像素、车辆周围的弧线、拼图标签和各路固定尺寸都依赖那份任务。新目录优先导入共享的采集和编码组件，仅替换任务特有的定义、判定、控制与证据。当前 `ImageCapture` 支持 1 到 10 个不同机名且包含 `Drone1`，全景附在 `Drone1`。任务角色可以映射到这些仿真机名。
 
 通用媒体检查器适配本地 `VideoSink` 的“一行联合采样对应每路一帧”格式。从 `task.json.agents` 读取机名，从每机 `camera.size_px` 读取原生分辨率。它检查所有已写出的视角目录，额外承诺的全景、拼图需用 `--require-view` 点名，这样整路缺失也能检出。若用户指定不同采样协议，按实际传感器时间戳修改对齐方式，并保存对应关系供重放。

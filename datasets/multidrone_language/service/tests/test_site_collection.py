@@ -226,6 +226,35 @@ class SiteTests(ConsoleFixture):
         self.assertEqual(seen,seen2);self.assertFalse(any(c2.values()))
         write_json(directory/'state.json',{'mode':'mock','items':rows});self.assertFalse(self.campaign.history(self.site)[0])
 
+    def test_retired_sites_leave_batch_history_but_not_planning_weights(self):
+        plan = self.plan(limit=1)
+        spec, = plan['specs']
+        manager = self.portal.batches
+        bid = manager.create({'pilot_specs': [spec]}, ACTOR, site_plan=plan)['id']
+        _, directory, _ = manager.record(bid)
+        ident, _ = self.app.store.create(self.app.compile(dict(atomic_spec=spec, safety_confirmed=True)))
+        self.app.store.update(ident, status='pending_review', quality={'pass': True})
+        write_json(directory/'state.json', dict(mode='real', items=[dict(
+            case_id=spec['case_id'], post_attempted=True, episode_id=ident, status=ac.GOOD)]))
+
+        # A new selection at exactly the old coordinates would normally be deduplicated.
+        other = self.campaign.sites.save(dict(self.e, revision=self.e['revision']+1), self.session)
+        live = self.campaign.sites.root/(self.ref['id']+'.json')
+        retired = live.parent.parent/'retired'/'test-reset'/'sites'/live.name
+        retired.parent.mkdir(parents=True)
+        missing = self.root/live.name
+        live.rename(missing)
+        seen, counts, _ = self.campaign.history(other)
+        self.assertEqual(seen, {spec['case_id']})  # Missing alone is not a reset.
+        self.assertTrue(counts['task'])
+        missing.rename(retired)
+        seen, counts, own = self.campaign.history(other)
+        self.assertFalse(seen or any(counts.values()) or own)
+        self.assertIn(spec['case_id'], {s['case_id'] for s in self.campaign.view(other['id'])['plan']['specs']})
+        self.assertEqual(manager.record(bid)[0]['site_plan']['site_ref'], self.ref)
+        retired.rename(live)
+        self.assertEqual(self.campaign.history(other)[0], {spec['case_id']})
+
     def test_preview_consent_and_per_submission_backend_version(self):
         plan=self.plan(limit=8); body=dict(safety_confirmed=True,site_ref=self.ref,preview_sha256='0'*64)
         with self.assertRaisesRegex(EvaluationConflict,'刷新'):self.campaign.start(self.ref['id'],body,ACTOR)
@@ -305,6 +334,32 @@ class SiteTests(ConsoleFixture):
             rep=self.native_action('site_save',nonce='b'*32);self.assertEqual(rep['status'],'saved');self.assertIsNone(rep['batch_id']);self.assertEqual(rep['site_ref'],self.ref)
             self.assertIsNone(self.app.selection_active);self.assertFalse(self.app.consume_selection_save_exit(self.session['id']))
             self.assertFalse(list(self.portal.batches.root.glob('BATCH_*.json')))
+
+    def test_soulcity_native_site_checks_its_own_map_without_a_city_population(self):
+        from site_collection import verify_imported_site
+        self.session = self.store.create({'scene_id':'soulcity','mode':'site_auto'})
+        self.e = picker(self.session)
+        self.e.update(scene_id='soulcity', map_asset='/Game/SoulCity/Maps/LV_Soul_Slum')
+        with self.assertRaisesRegex(ValueError, '人车'):
+            self.campaign.sites.save(self.e, self.session)
+        del self.e['preflight']['scene_population']
+        for change in ({'scene_id':'citysample'}, {'map_asset':'/Game/Map/Big_City_LVL'}, {'map_asset':None}):
+            with self.assertRaises(ValueError):
+                self.campaign.sites.save(dict(self.e, **change), self.session)
+        with patch.object(self.campaign, 'start') as start:
+            self.assertEqual(self.native_action('site_start')['status'], 'error')
+            receipt = self.native_action('site_save', nonce='b'*32)
+            start.assert_not_called()
+        saved = self.campaign.sites.load(receipt['site_ref'])
+        verify_imported_site(saved)
+        self.assertEqual(saved['scene_id'], 'soulcity')
+        self.assertEqual(saved['map_asset'], self.e['map_asset'])
+        self.assertIsNone(saved['scene_population'])
+        self.assertFalse(saved['flight_verified'])
+        self.assertIsNone(self.campaign.view(saved['id'])['plan'])
+        self.assertEqual({s['scene_id'] for s in self.campaign.list()}, {'citysample', 'soulcity'})
+        with self.assertRaisesRegex(ValueError,'自动批次'):
+            site_plan(saved)
 
     def test_save_cannot_beat_a_name_request_queued_during_native_preflight(self):
         self.e['revision']+=1;rev=self.e['revision'];ident=self.session['id']

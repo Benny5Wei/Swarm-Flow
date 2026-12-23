@@ -1,9 +1,11 @@
 // Included inside FSelection: this mode records anchors, never pretend a preview fleet exists.
 void BuildSiteFields(const TSharedRef<SVerticalBox>& Box)
 {
+    const FString Title = Scene == TEXT("citysample")
+        ? FString::Printf(TEXT("按点位自动采集 · %s · %s"), SiteScaleTest ? TEXT("规模测试 7–10") : TEXT("常规 3–6"), *SiteBudgetText)
+        : FString::Printf(TEXT("点位组 · %s · 仅保存"), *Scene);
     Box->AddSlot().AutoHeight().Padding(4)[SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(
-        FString::Printf(TEXT("按点位自动采集 · %s · %s\n右键转向，WASD/QE 移动。P 锁定出生 XYZ 和朝向，然后点击一个静态地标。无需指定机数、队形或到达点。"),
-            SiteScaleTest ? TEXT("规模测试 7–10") : TEXT("常规 3–6"), *SiteBudgetText)))];
+        Title + TEXT("\n右键转向，WASD/QE 移动。P 锁定出生 XYZ 和朝向，然后点击一个静态地标。无需指定机数、队形或到达点。")))];
     Box->AddSlot().AutoHeight()[Button(TEXT("记录出生中心和朝向 / P"), [this]() { CaptureCameraSpawn(); })];
     Box->AddSlot().AutoHeight()[Button(TEXT("点击所选目标表面 / 2"), [this]() { Tool = 2; })];
     Box->AddSlot().AutoHeight().Padding(3)[SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(TEXT("地标名称（英文，可选） / F2\n点击地标后可修改，例如 blue mailbox。输入框内 Enter 只结束编辑，不保存点位。")))];
@@ -18,7 +20,8 @@ void BuildSiteFields(const TSharedRef<SVerticalBox>& Box)
             TEXT("\nUE Actor：") + LandmarkHit->GetStringField(TEXT("actor_name")) : TEXT("尚未选择");
         return FText::FromString(Origin + TEXT("\n已选地标：") + Target + TEXT("\n") + Message); })];
     Box->AddSlot().AutoHeight().Padding(3)[Button(TEXT("仅保存本组并退出（不飞） / Enter"), [this]() { RequestSiteSave(false); })];
-    Box->AddSlot().AutoHeight().Padding(3)[Button(TEXT("保存并开始本组仿真采集"), [this]() { RequestSiteSave(true); })];
+    if (Scene == TEXT("citysample"))
+        Box->AddSlot().AutoHeight().Padding(3)[Button(TEXT("保存并开始本组仿真采集"), [this]() { RequestSiteSave(true); })];
     Box->AddSlot().AutoHeight().Padding(3)[Button(TEXT("取消 / Esc"), [this]() { Cancel(); })];
 }
 
@@ -61,11 +64,17 @@ void RequestSiteSave(bool Start)
     FObject SupportProbe = SpawnHit;
     if (!ReferenceCurrent(SupportProbe, true, A) || !ReferenceCurrent(LandmarkHit, false, B))
     { Changed(TEXT("出生支撑面或所选目标已改变，请重新核对。")); return; }
-    const auto Population = ReadScenePopulation(World.Get(), Ue(Center()), 100. * Scale());
-    if (!Population->GetBoolField(TEXT("pass"))) { Changed(TEXT("点位场景人车证据不完整，未保存。")); return; }
+    // Only Big City has the Mass parked-vehicle inventory used by its batch runner.
+    FObject Population;
+    if (Scene == TEXT("citysample"))
+    {
+        Population = ReadScenePopulation(World.Get(), Ue(Center()), 100. * Scale());
+        if (!Population->GetBoolField(TEXT("pass"))) { Changed(TEXT("点位场景人车证据不完整，未保存。")); return; }
+    }
     auto Checks = Object(); Checks->SetObjectField(TEXT("spawn"), A); Checks->SetObjectField(TEXT("landmark"), B);
     Preflight = Object(); Preflight->SetStringField(TEXT("schema"), TEXT("site-anchor-check-v1"));
-    Preflight->SetObjectField(TEXT("identity_checks"), Checks); Preflight->SetObjectField(TEXT("scene_population"), Population);
+    Preflight->SetObjectField(TEXT("identity_checks"), Checks);
+    if (Population.IsValid()) Preflight->SetObjectField(TEXT("scene_population"), Population);
     Preflight->SetBoolField(TEXT("streaming_complete"), true); Preflight->SetBoolField(TEXT("flight_verified"), false);
     Preflight->SetBoolField(TEXT("pass"), true); State = TEXT("ready");
     RequestSaveVariant(true, Start ? TEXT("site_start") : TEXT("site_save"));

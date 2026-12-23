@@ -826,8 +826,8 @@ class BatchRunner:
                     and health['scene'].get('pid') == measured['scene_pid'],
                     '自动预检后 UE 实例改变；请重新进行未解锁预检')
         scenes = self.api.get('/api/scenes')
-        available = {s['id'] for s in scenes if s.get('available') is True}
-        require(all(r['scene_id'] in available for r in self.manifest['items']), '批次场景工程不可用')
+        available = {s['id'] for s in scenes if s.get('available') is True and not s.get('frozen')}
+        require(all(r['scene_id'] in available for r in self.manifest['items']), '批次场景已冻结或工程不可用')
         # Preflight every plan, before the first flight. /api/plan does not launch UE.
         for item, record in zip(self.manifest['items'], self.state['items']):
             request = copy.deepcopy(item['request'])

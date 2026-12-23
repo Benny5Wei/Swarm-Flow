@@ -1,7 +1,10 @@
 import {$, api, el, link} from '/shared/core.js';
 import {sessionReady} from '/shared/session.js';
+import {initLanguage} from '/bench/i18n.js';
 import {initScenes} from '/bench/scenes.js';
 import {initPicker} from '/bench/picker.js';
+
+initLanguage();
 
 const kinds = {bench: 'bench', batches: 'batch', evaluations: 'evaluation'};
 const labels = {
@@ -186,11 +189,15 @@ function taskView(task, entries, first) {
 function renderRecords(rows) {
   const wantedNode = $('nodeFilter').value, stateFilter = $('statusFilter').value;
   const query = $('searchJobs').value.trim().toLowerCase();
+  function contains(field) {
+    const text = String(field ?? '');
+    return text.toLowerCase().includes(query) ||
+      (/[\u3400-\u9fff]/.test(text) && ConsolePreferences.translate(text, 'en').toLowerCase().includes(query));
+  }
   const matches = rows.filter(({job, node, state}) =>
     job.kind === kind && (!wantedNode || node.id === wantedNode) &&
     (!stateFilter || (stateFilter === 'attention' ? attention.has(state) : stateFilter === state)) &&
-    (!query || [job.title, job.task, job.instance, job.site_id, node.label, job.stage, ...Object.keys(job.tasks || {})]
-      .some(field => String(field || '').toLowerCase().includes(query))));
+    (!query || [job.title, job.task, job.instance, job.site_id, node.label, job.stage, ...Object.keys(job.tasks || {})].some(contains)));
   matches.sort((a, b) => Number(b.state === 'running') - Number(a.state === 'running') ||
     (b.job.updated_at || '').localeCompare(a.job.updated_at || '') || a.job.id.localeCompare(b.job.id));
   const groups = new Map();
@@ -270,7 +277,7 @@ function navigate() {
   $('nodeFilter').value = '';
   document.title = (onBoard ? 'Bench 生成看板' : onScenes ? '仿真场景' : '点位组') + ' · Colab UAVs';
   clearTimeout(timer);
-  showPicker(onSites);
+  showPicker(onSites, new URLSearchParams(params).get('scene'));
   showScenes(onScenes);
   if (onBoard) { render(); void refresh(); }
 }

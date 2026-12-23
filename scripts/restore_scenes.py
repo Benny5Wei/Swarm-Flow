@@ -37,8 +37,12 @@ def metadata(directory, download, full):
     if download:
         command = ['hf', 'download', LOCK['repo_id'], '--repo-type', LOCK['repo_type'],
                    '--revision', LOCK['revision'], '--local-dir', directory]
-        if not full:
-            command.extend(['--exclude', '*.tar.zst'])
+        # Field add-ons and the standalone UnrealZoo ZIP have separate installers.
+        patterns = ['README.md', 'configs/*', 'metadata/*']
+        if full:
+            patterns.extend(['snapshot/CitySample/*', 'snapshot/Blocks/*', 'snapshot/shared/*'])
+        for pattern in patterns:
+            command.extend(['--include', pattern])
         subprocess.run(command, check=True)
     manifest = directory / LOCK.get('manifest_path', 'manifest.json')
     if not manifest.is_file():
@@ -236,7 +240,7 @@ def main():
     parser.add_argument('--download', action='store_true', help='Fetch the pinned metadata using the hf CLI')
     parser.add_argument('--flight', action='store_true', help='Install FLIGHT settings, scripts and links')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--full', action='store_true', help='Restore all UE archives from the locked HF revision')
+    mode.add_argument('--full', action='store_true', help='Restore CitySample, Blocks and the shared AirSim assets')
     mode.add_argument('--citysample', type=Path, help='City Sample folder containing CitySample.uproject')
     mode.add_argument('--snapshot', type=Path, help='Extracted licensed reference with CitySample, Blocks, shared')
     mode.add_argument('--verify-projects', action='store_true', help='Check installed base files and links')

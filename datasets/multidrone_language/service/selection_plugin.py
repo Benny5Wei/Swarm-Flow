@@ -14,7 +14,7 @@ def backend_source_hashes():
     root = Path(__file__).resolve().parent
     hashes = {name: file_hash(root/name) for name in (
         'server.py', 'site_collection.py','site_campaigns.py','site_landmark.py','site_landmark_audit.py','site_landmark_live.py','site_view_depth.py','landmark_framing.py','motion_guard.py','console_portal.py','atomic_pilot.py', '../tools/auto_collect.py', 'planner.py', 'selection_plugin.py', 'manual_selection.py',
-        'selection_contract.py', 'selection_preview.py', 'runtime.py', 'capture_streaming.py', 'ambient_population.py', 'map_landmark_instruction.py',
+        'scene_catalog.py', 'selection_contract.py', 'selection_preview.py', 'runtime.py', 'capture_streaming.py', 'ambient_population.py', 'map_landmark_instruction.py',
         'english_landmark_instruction.py', 'approach_course.py', 'formation_motion.py',
         'swarm_navigation.py', 'full_navigation.py', 'full_trajectory.py', 'route_visibility.py', 'landmark_altitude.py',
         'automatic_altitude.py', 'airborne_start.py','landing.py','site_motion.py','site_m06_clearance.py','episode_release.py', 'initial_visibility.py', 'initial_visibility_ue.py')}

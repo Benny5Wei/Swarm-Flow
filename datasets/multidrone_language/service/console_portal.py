@@ -19,7 +19,7 @@ from collection_workflow import manifest_view
 from console_exports import ArchiveExports
 from evaluation import EvaluationConflict, EvaluationRunner, load_adapter, validate_batch
 from runtime import SCENES, dump, utc
-from scene_catalog import available
+from scene_catalog import scene_entry
 
 TOOLS = Path(__file__).resolve().parents[1]/'tools'
 if str(TOOLS) not in sys.path:
@@ -429,7 +429,7 @@ class BatchManager:
                     if path == '/api/collections':
                         return manager.app.store.list()
                     if path == '/api/scenes':
-                        return [{**s, 'available': available(s)} for s in SCENES.values()]
+                        return [scene_entry(s) for s in SCENES.values()]
                     raise ValueError('批次内部接口不允许此路径')
 
                 def post(self, path, body):
