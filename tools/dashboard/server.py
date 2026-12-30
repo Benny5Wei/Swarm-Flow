@@ -9,9 +9,12 @@ import mimetypes
 from pathlib import Path
 import re
 import socket
+import sys
 from urllib.parse import unquote, urlparse
 
 from tools.dashboard.scanner import build_overview
+from tools.dashboard.reviews import Conflict, ReviewStore
+from tools.dashboard.review_sync import ModelScope, ReviewSync
 
 DASHBOARD_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = DASHBOARD_DIR / "templates"
@@ -64,6 +67,8 @@ class DashboardHTTPServer(ThreadingHTTPServer):
     def __init__(self, server_address, repo_root: Path, extra_runs_dirs: list[Path] | None = None):
         self.repo_root = repo_root.resolve()
         self.extra_runs_dirs = [p.resolve() for p in (extra_runs_dirs or [])]
+        self.reviews = ReviewStore(self.repo_root / "work_dirs/cofly-review")
+        self.sync = ReviewSync(self.reviews, ModelScope())
         super().__init__(server_address, DashboardHandler)
 
     def runs_root_map(self) -> dict[str, Path]:
@@ -175,6 +180,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(size))
+        if content_type.startswith(("text/", "application/javascript", "application/json")):
+            self.send_header("Cache-Control", "no-store")
+        if content_type.startswith("text/html"):
+            host = urlparse("//" + self.headers.get("Host", "")).hostname or ""
+            ancestors = "'self'"
+            if path.name == "home.html" and re.fullmatch(r"[a-zA-Z0-9.-]+", host):
+                ancestors += f" http://{host}:8415"
+            self.send_header("Content-Security-Policy", "frame-ancestors " + ancestors)
         self.end_headers()
         if self.command != "HEAD":
             try:
@@ -190,9 +203,56 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_HEAD(self) -> None:
         self.do_GET()
 
+    def do_POST(self) -> None:
+        if self.path not in ("/api/review", "/api/sync"):
+            return self._send_json({"error": "接口不存在"}, 404)
+        origin = self.headers.get("Origin")
+        if origin and origin != "http://" + self.headers.get("Host", ""):
+            return self._send_json({"error": "仅允许在本站提交"}, 403)
+        if self.headers.get_content_type() != "application/json":
+            return self._send_json({"error": "仅接受 JSON"}, 415)
+        length = self.headers.get("Content-Length", "")
+        if not re.fullmatch(r"[0-9]{1,5}", length) or not 0 < int(length) <= 32768:
+            return self._send_json({"error": "请求大小无效"}, 413)
+        try:
+            data = json.loads(self.rfile.read(int(length)))
+        except (ValueError, RecursionError):
+            return self._send_json({"error": "请求格式有误"}, 400)
+        if not isinstance(data, dict):
+            return self._send_json({"error": "请提供 JSON 对象"}, 400)
+        try:
+            if self.path == "/api/review":
+                result = self.server.reviews.save(data)
+            else:
+                result = self.server.sync.start(data.get("kind"), data.get("action"))
+        except Conflict as exc:
+            return self._send_json({"error": str(exc)}, 409)
+        except ValueError as exc:
+            return self._send_json({"error": str(exc)}, 400)
+        except OSError:
+            return self._send_json({"error": "写入失败，请检查存储状态"}, 503)
+        self._send_json(result)
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
+
+        if path in ("/", "/review", "/review/"):
+            template = "home.html" if path == "/" else "review.html"
+            return self._send_file(TEMPLATES_DIR / template)
+
+        if path in ("/api/review", "/api/sync"):
+            try:
+                result = self.server.reviews.view() if path == "/api/review" else self.server.sync.status()
+            except (OSError, ValueError, KeyError):
+                return self._send_json({"error": "无法读取评审数据，请核对题目和视频包"}, 503)
+            return self._send_json(result)
+
+        if path.startswith("/media/review/"):
+            video = self.server.reviews.media.get(path.removeprefix("/media/review/"))
+            if video is None:
+                return self._send_json({"error": "视频不存在或已更新"}, 404)
+            return self._send_file(video)
 
         if path == "/api/health":
             self._send_json({"status": "ok", "service": "swarm-flow-dashboard"})
@@ -253,7 +313,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_file(target)
             return
 
-        if path in ("/", "/progress", "/progress/", "/tasks", "/tasks/", "/scenes", "/scenes/", "/runs", "/runs/") or path.startswith("/task/"):
+        if path in ("/progress", "/progress/", "/tasks", "/tasks/", "/scenes", "/scenes/", "/runs", "/runs/") or path.startswith("/task/"):
             html = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8").encode("utf-8")
             self._send_bytes(html, "text/html; charset=utf-8")
             return
@@ -272,6 +332,7 @@ def main() -> None:
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8416)
     parser.add_argument("--root", type=Path, default=DASHBOARD_DIR.parents[1])
+    parser.add_argument("--modelscope-stdin", action="store_true", help="Read the ModelScope credential from stdin")
     parser.add_argument("--runs-dir", action="append", type=Path, default=[], help="Additional runs directory to scan")
     parser.add_argument("--export-html", type=Path, default=None, help="Export a self-contained static HTML snapshot and exit")
     args = parser.parse_args()
@@ -283,6 +344,9 @@ def main() -> None:
         return
 
     srv = create_server(args.root, host=args.host, port=args.port, extra_runs_dirs=args.runs_dir)
+    if args.modelscope_stdin:
+        srv.sync.remote = ModelScope(sys.stdin.read().strip())
+    srv.reviews.refresh()
     host_display = args.host if args.host != "0.0.0.0" else socket.gethostname()
     print(f"Swarm-Flow Dashboard listening on http://{args.host}:{args.port}/ (host: {host_display})")
     try:

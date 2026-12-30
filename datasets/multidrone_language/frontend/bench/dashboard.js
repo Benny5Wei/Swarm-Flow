@@ -6,6 +6,29 @@ import {initPicker} from '/bench/picker.js';
 
 initLanguage();
 
+function attachReviewBoard() {
+  const origin = location.protocol + '//' + location.hostname + ':8416';
+  const entry = link('评审与同步', origin + '/');
+  $('sitesLink').after(entry);
+  const frame = el('iframe');
+  frame.title = 'CoFly-S 评审与同步';
+  frame.height = '0';
+  frame.style.cssText = 'display:block;width:100%;border:0';
+  window.addEventListener('message', event => {
+    if (event.origin !== origin || event.source !== frame.contentWindow) return;
+    const height = event.data?.reviewHeight;
+    if (Number.isFinite(height) && height > 0) {
+      frame.height = String(Math.min(2400, Math.ceil(height)));
+      frame.style.marginBottom = '18px';
+    }
+  });
+  frame.src = origin + '/?embed=1';
+  $('board').querySelector('.metric-grid').after(frame);
+  $('refreshBoard').addEventListener('click', () => frame.contentWindow.postMessage('refresh', origin));
+}
+
+if (location.port === '8415') attachReviewBoard();
+
 const kinds = {bench: 'bench', batches: 'batch', evaluations: 'evaluation'};
 const labels = {
   running: '进行中', queued: '待开始', completed: '已结束', halted: '已停止',
