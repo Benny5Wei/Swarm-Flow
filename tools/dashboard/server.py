@@ -287,10 +287,42 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json({"runs": ov["runs"], "readiness": ov["readiness"]})
             return
 
+        if path == "/api/evals":
+            ov = build_overview(self.server.repo_root, self.server.extra_runs_dirs)
+            self._send_json(ov["evals"])
+            return
+
         if path.startswith("/static/"):
             parts = [p for p in path[len("/static/"):].split("/") if p]
             target = _safe_under(STATIC_DIR, parts)
             if target is None:
+                self._send_bytes(b"Not found", "text/plain; charset=utf-8", status=404)
+                return
+            self._send_file(target)
+            return
+
+        if path.startswith("/media/evals/") or path.startswith("/media/eval/"):
+            prefix = "/media/evals/" if path.startswith("/media/evals/") else "/media/eval/"
+            parts = [p for p in path[len(prefix):].split("/") if p]
+            if not parts:
+                self._send_bytes(b"Not found", "text/plain; charset=utf-8", status=404)
+                return
+            eval_root = (self.server.repo_root / "tools/cofly_eval/results").resolve()
+            target = _safe_under(eval_root, parts)
+            if target is None or target.suffix.lower() != ".mp4":
+                self._send_bytes(b"Not found", "text/plain; charset=utf-8", status=404)
+                return
+            self._send_file(target)
+            return
+
+        if path.startswith("/media/benchmarks/"):
+            parts = [p for p in path[len("/media/benchmarks/"):].split("/") if p]
+            if len(parts) < 2:
+                self._send_bytes(b"Not found", "text/plain; charset=utf-8", status=404)
+                return
+            bench_root = (self.server.repo_root / "datasets/multidrone_language/benchmarks").resolve()
+            target = _safe_under(bench_root, parts)
+            if target is None or target.suffix.lower() not in {".mp4", ".jpg", ".png"}:
                 self._send_bytes(b"Not found", "text/plain; charset=utf-8", status=404)
                 return
             self._send_file(target)
@@ -313,7 +345,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_file(target)
             return
 
-        if path in ("/progress", "/progress/", "/tasks", "/tasks/", "/scenes", "/scenes/", "/runs", "/runs/") or path.startswith("/task/"):
+        if path in ("/progress", "/progress/", "/evals", "/evals/", "/tasks", "/tasks/", "/scenes", "/scenes/", "/runs", "/runs/") or path.startswith("/task/"):
             html = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8").encode("utf-8")
             self._send_bytes(html, "text/html; charset=utf-8")
             return

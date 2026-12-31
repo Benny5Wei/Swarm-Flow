@@ -1,0 +1,304 @@
+{
+  "id": "L2-8__s3_fishing_village",
+  "parent_task_id": "L2-8",
+  "variant_id": "s3_fishing_village",
+  "scene_slot": "S3",
+  "task_id": "L2-8__s3_fishing_village",
+  "task_slug": "cofly_l2_8_multi_target_orbit",
+  "task_version": "cofly-s-l2-8-fishing_village-full-orbit-v2",
+  "level": "L2",
+  "primary_dimension": "multi_target_allocation_and_orbit",
+  "scenario_family_id": "fishing_village_single_owner_full_orbit",
+  "split": "dev",
+  "title": "L2-8 四地标全周绕飞 S3",
+  "scene_id": "fishing_village",
+  "backend": "unrealzoo",
+  "map": "Cabin_Lake",
+  "prompt_zh": "三架无人机自行分工，顺时针绕飞前方高脚木屋和三座水亭。每处由一架绕满一圈，完成后悬停。",
+  "scene_cues": {
+    "landmarks": [
+      "高脚木屋",
+      "水亭",
+      "水亭",
+      "水亭"
+    ]
+  },
+  "instruction": "Divide the four visible landmarks among three drones. Each landmark must be orbited clockwise by one drone for a full turn. Hover when all four are complete.",
+  "public_rubric_zh": [
+    "全程无碰撞，任意两机距离至少2米。",
+    "每处由同一架无人机面向目标连续顺时针绕满360度。",
+    "三架无人机完成四处目标后稳定悬停。"
+  ],
+  "milestones_zh": [
+    "三架无人机面向四处参照物就位。",
+    "三架无人机分赴三个不同参照物并开始绕飞。",
+    "一架先完成的无人机接续剩余参照物。",
+    "四处参照物都各由一架绕满一圈后，全队悬停。"
+  ],
+  "scene": {
+    "scene_id": "fishing_village",
+    "map": "Cabin_Lake",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "allocation": {
+    "mode": "under_allocated",
+    "max_concurrency_per_target": 1,
+    "standby_zone": {
+      "center_xy_ned_m": [
+        -23,
+        -65
+      ],
+      "radius_m": 16.0,
+      "max_agl_m": 20.0,
+      "default_ground_z_ned_m": 0
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -18.0,
+          -65.0,
+          -18
+        ],
+        "yaw_deg": 90.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -23.0,
+          -65.0,
+          -18
+        ],
+        "yaw_deg": 90.0
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          -28.0,
+          -65.0,
+          -18
+        ],
+        "yaw_deg": 90.0
+      }
+    }
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "label": "高脚木屋",
+      "actor_label": "BP_cabin2_7",
+      "center_2d_ned_m": [
+        2.18,
+        9.25
+      ],
+      "look_at_world_ned_m": [
+        2.18,
+        9.25,
+        -4.5
+      ],
+      "ground_z_ned_m": 0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -13.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": -108.73306074404258,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 14.3,
+      "start_point_ned_m": [
+        -1.9950734395988756,
+        -3.0613265643453715,
+        -13.0
+      ]
+    },
+    "T2": {
+      "target_id": "T2",
+      "label": "水亭",
+      "actor_label": "SM_Houses_Cube_618",
+      "center_2d_ned_m": [
+        30.69,
+        22.17
+      ],
+      "look_at_world_ned_m": [
+        30.69,
+        22.17,
+        -6.5
+      ],
+      "ground_z_ned_m": 0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -13.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": -145.0,
+      "target_arc_deg": 401.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 14.3,
+      "start_point_ned_m": [
+        20.041023424243107,
+        14.713506327436406,
+        -13.0
+      ]
+    },
+    "T3": {
+      "target_id": "T3",
+      "label": "水亭",
+      "actor_label": "SM_Houses_Cube_619",
+      "center_2d_ned_m": [
+        -23.37,
+        23.11
+      ],
+      "look_at_world_ned_m": [
+        -23.37,
+        23.11,
+        -6.5
+      ],
+      "ground_z_ned_m": 0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -13.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": -89.75939945738025,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 14.3,
+      "start_point_ned_m": [
+        -23.315409628979967,
+        10.110114620067147,
+        -13.0
+      ]
+    },
+    "T4": {
+      "target_id": "T4",
+      "label": "水亭",
+      "actor_label": "SM_Houses_Cube_630",
+      "center_2d_ned_m": [
+        -71.56,
+        24.71
+      ],
+      "look_at_world_ned_m": [
+        -71.56,
+        24.71,
+        -4.5
+      ],
+      "ground_z_ned_m": 0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -13.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": -61.57332800727407,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 14.3,
+      "start_point_ned_m": [
+        -65.37156259775266,
+        13.277448118706562,
+        -13.0
+      ]
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -18,
+    "hfov_deg": 103,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -18,
+    "hfov_deg": 103,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -2300.0,
+      -7500.0,
+      4600
+    ],
+    "eye_ned_m": [
+      -23.0,
+      -75.0,
+      -46
+    ],
+    "look_ned_m": [
+      -23,
+      21,
+      -5.5
+    ],
+    "rotation_pyr_deg": [
+      -22.873665190626713,
+      90.0,
+      0.0
+    ],
+    "hfov_deg": 106.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "phase_order": [
+    "initial_staging_ready",
+    "first_wave_started",
+    "sequential_reassigned",
+    "all_targets_orbited_and_hold"
+  ],
+  "milestone_order": [
+    "initial_staging_ready",
+    "first_wave_started",
+    "sequential_reassigned",
+    "all_targets_orbited_and_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.55,
+    "start_speed_mps": 0.3,
+    "orbit_min_radius_m": 9.0,
+    "orbit_max_radius_m": 18.0,
+    "orbit_min_agl_m": 4.0,
+    "orbit_max_agl_m": 18.0,
+    "entry_max_radial_rate_mps": 0.45,
+    "entry_max_vertical_rate_mps": 0.35,
+    "max_radial_error_m": 0.9,
+    "max_altitude_error_m": 0.9,
+    "max_heading_error_deg": 18.0,
+    "min_orbit_angle_deg": 360.0,
+    "max_reverse_backtrack_deg": 3.5,
+    "max_hold_speed_mps": 0.35,
+    "min_hold_duration_s": 1.0,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.2,
+    "default_ground_z_ned_m": 0
+  }
+}

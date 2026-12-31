@@ -1,0 +1,347 @@
+{
+  "id": "L2-9",
+  "task_id": "L2-9",
+  "parent_task_id": "L2-9",
+  "variant_id": "L2-9__S1",
+  "scene_slot": "S1",
+  "scene_id": "soulcity",
+  "backend": "airsim",
+  "map": "/Game/SoulCity/Maps/LV_Soul_Slum",
+  "task_version": "cofly-s-l2-9-s1-surveyed-city-v4",
+  "title": "L2-9 S1",
+  "maneuver": "scout",
+  "face_staging_landmark": true,
+  "prompt_zh": "到楼后会合。",
+  "milestones_zh": [
+    "先导机前出获得路况视野，其余三机在初始位置等候。",
+    "确认路线后，后三机沿可行通路跟进。",
+    "四机在地标后方会合悬停。"
+  ],
+  "public_rubric_zh": [
+    "先导机前出获得路况视野，其余三机在初始位置等候。",
+    "确认路线后，后三机沿可行通路跟进。",
+    "四机在地标后方会合悬停。"
+  ],
+  "primary_dimension": "scout_path_selection_and_causal_follower_bypass",
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          65.0,
+          -29.5,
+          -2.4
+        ],
+        "yaw_deg": 90.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          68.2,
+          -34.0,
+          -2.4
+        ],
+        "yaw_deg": 90.0
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          65.0,
+          -34.0,
+          -2.4
+        ],
+        "yaw_deg": 90.0
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          61.8,
+          -34.0,
+          -2.4
+        ],
+        "yaw_deg": 90.0
+      }
+    }
+  },
+  "camera_pitch_deg": -5.0,
+  "flight_control": {
+    "translation_speed_mps": 1.25,
+    "scout_speed_mps": 1.45,
+    "position_gain": 1.6,
+    "velocity_feedback_gain": 1.0
+  },
+  "criteria": {
+    "min_agl_m": 2.5,
+    "min_separation_m": 2.0,
+    "joint_hold_s": 1.2,
+    "max_hold_speed_mps": 0.35,
+    "max_altitude_error_m": 1.5,
+    "max_sample_gap_s": 0.12,
+    "min_wide_formation_span_m": 6.0,
+    "wall_clearance_m": 2.0
+  },
+  "native_scout_survey": {
+    "kind": "street",
+    "starts_xy_ned_m": [[69.4, -17.8], [70.0, -18.5]],
+    "flight_z_ned_m": [-5.9],
+    "headings_deg": [102.0, 98.0],
+    "blocked_offsets_m": [6.5, 8.5],
+    "peek_stations_m": [-1.0, 3.0],
+    "witness_stations_m": [1.5, 5.0],
+    "length_m": 9.5,
+    "departure_s_m": [-11.0, -12.5, -14.0],
+    "scout_start_ahead_m": [-2.8, 2.8, 4.5],
+    "goal_beyond_exit_m": 14.0,
+    "approach_offsets_m": [-3.5, -4.2, -5.0],
+    "exit_offsets_m": [-3.0, 2.0],
+    "altitude_offsets_m": [[-9.0, 0.0], [-2.0, -0.75], [5.0, -0.75], [10.0, -0.7], [12.0, 0.0]],
+    "measured_approaches": [
+      {"origin_ned_m":[70.0,-18.5,-5.9],"heading_deg":102.0,"blocked_lane_r_m":8.5,
+       "scout_peek_s_m":3.0,"witness_s_m":1.5,"start_s_m":-12.5,"scout_start_ahead_m":-2.8,
+       "centerline_r_samples":[[-12.5,-5.0],[-1.0,0.0],[9.5,0.0],[18.5,-3.0]]},
+      {"origin_ned_m":[70.0,-18.5,-5.9],"heading_deg":102.0,"blocked_lane_r_m":8.5,
+       "scout_peek_s_m":3.0,"witness_s_m":1.5,"start_s_m":-14.0,"scout_start_ahead_m":-2.8,
+       "centerline_r_samples":[[-14.0,-5.0],[-1.0,0.0],[9.5,0.0],[18.5,2.0]]}
+    ],
+    "follower_staging_adjustments_m": [[-4.8,0.0],[-5.5,0.0],[-6.0,0.0],[-5.5,0.4],[-4.8,-0.4]],
+    "reference_ned_m": [59.5, -17.1, -4.2]
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        65,
+        -16,
+        -2.4
+      ],
+      "heading_deg": 90.0,
+      "length_m": 8.0,
+      "reference_anchor_local": [
+        4.0,
+        7.0,
+        -2.0
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -2.0,
+      "witness_s_m": 1.5,
+      "blocked_lane_r_m": 6.5
+    }
+  ],
+  "site": {
+    "origin_ned_m": [
+      65,
+      -16,
+      -2.4
+    ],
+    "heading_deg": 90.0,
+    "length_m": 8.0,
+    "reference_anchor_local": [
+      4.0,
+      7.0,
+      -2.0
+    ],
+    "side_trace_extent_m": 12.0,
+    "scout_peek_s_m": -2.0,
+    "witness_s_m": 1.5,
+    "blocked_lane_r_m": 6.5,
+    "bounds_r_m": [
+      -12.0,
+      4.22913330078125
+    ],
+    "ground_z_ned_m": 6.864824829101563,
+    "landmark_actor": "SM_Slums_Wall_02h_189",
+    "scout_probe": [
+      {
+        "actor": "SM_Slums_Wall_02h_189",
+        "point_ned_m": [
+          59.38755480901376,
+          -17.16266337698448,
+          -2.4000000017150556
+        ],
+        "distance_m": 17.748111572265625
+      },
+      null
+    ]
+  },
+  "origin_ue_cm": [
+    -3088.746826171875,
+    568.570068359375,
+    122.73919677734375
+  ],
+  "survey_provenance": {
+    "trace_candidate_index": 3,
+    "native_collision_data": {
+      "wet": [
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -34.0,
+            6.86482478015947
+          ],
+          "distance_m": 9.264824829101563
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -15.5,
+            10.795990725651755
+          ],
+          "distance_m": 13.1959912109375
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -14.0,
+            11.646279078140033
+          ],
+          "distance_m": 14.046279296875
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -12.0,
+            12.313385854979387
+          ],
+          "distance_m": 14.71338623046875
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -10.0,
+            12.896390455661932
+          ],
+          "distance_m": 15.296390380859375
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            -8.5,
+            13.417361282483506
+          ],
+          "distance_m": 15.81736083984375
+        },
+        {
+          "actor": "Landscape_0",
+          "point_ned_m": [
+            65.0,
+            8.0,
+            19.299126609202577
+          ],
+          "distance_m": 21.6991259765625
+        }
+      ],
+      "roof": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sides": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "actor": "SM_Slums_Wall_02h_180",
+          "point_ned_m": [
+            60.770866379078164,
+            -11.999999868813452,
+            -2.400000018277097
+          ],
+          "distance_m": 4.22913330078125
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      "closed": [
+        {
+          "actor": "SM_Slums_Wall_02h_189",
+          "point_ned_m": [
+            59.35104690127166,
+            -17.283500403422952,
+            -2.4000016512304603
+          ],
+          "distance_m": 6.08379638671875
+        },
+        {
+          "actor": "SM_Slums_Wall_02h_189",
+          "point_ned_m": [
+            58.668230655766074,
+            -17.104747577672743,
+            -2.4000016296982527
+          ],
+          "distance_m": 6.267399291992188
+        },
+        {
+          "actor": "SM_Slums_Wall_02h_179",
+          "point_ned_m": [
+            57.01168000756768,
+            -10.691831796426145,
+            -2.336690437916178
+          ],
+          "distance_m": 12.8838623046875
+        }
+      ],
+      "open": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "reference": {
+        "actor": "SM_Slums_Wall_02h_189",
+        "point_ned_m": [
+          59.50417757604897,
+          -16.72741515047499,
+          -2.0859530068536607
+        ],
+        "distance_m": 18.128565673828124
+      },
+      "scout_seen": [
+        {
+          "actor": "SM_Slums_Wall_02h_189",
+          "point_ned_m": [
+            59.38755480901376,
+            -17.16266337698448,
+            -2.4000000017150556
+          ],
+          "distance_m": 17.748111572265625
+        },
+        null
+      ]
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -5.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      92.0,
+      -21.0,
+      -28.4
+    ],
+    "look_ned_m": [
+      65.0,
+      -12.0,
+      -2.4
+    ],
+    "hfov_deg": 100.0
+  }
+}

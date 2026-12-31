@@ -1,0 +1,433 @@
+{
+  "id": "L3-7",
+  "task_id": "L3-7",
+  "parent_task_id": "L3-7",
+  "variant_id": "L3-7",
+  "scene_slot": "S1",
+  "scene_id": "farmstead",
+  "backend": "unrealzoo",
+  "map": "StonePineForest",
+  "task_version": "cofly-s-l3-7-s1-native-v4",
+  "level": "L3",
+  "title": "L3-7 红顶房屋分路并队",
+  "primary_dimension": "split_inspection_visual_anomaly_dynamic_leader_zipper_merge",
+  "maneuver": "zipper",
+  "prompt_zh": "两组各绕红顶房屋一侧，先到路口的一组领头，四机不停飞，交替排成单列。",
+  "instruction_zh": "两组各绕红顶房屋一侧，先到路口的一组领头，四机不停飞，交替排成单列。",
+  "milestones_zh": [
+    "两组各从红顶房屋的一侧绕过。",
+    "先到路口的一组领头，四机不停飞，逐架交替并为单列。",
+    "保持单列继续飞至少12米，然后悬停。"
+  ],
+  "public_rubric_zh": [
+    "两组各从红顶房屋的一侧绕过。",
+    "先到路口的一组领头，四机不停飞，逐架交替并为单列。",
+    "保持单列继续飞至少12米，然后悬停。"
+  ],
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "camera_pitch_deg": -6.0,
+  "criteria": {
+    "start_slot_error_m": 0.5,
+    "start_agl_error_m": 0.75,
+    "start_speed_mps": 0.3,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 3.0,
+    "max_agl_m": 9.5,
+    "min_left_channel_clearance_m": 2.5,
+    "min_right_channel_clearance_m": 1.2,
+    "pier_zone_pad_m": 0.5,
+    "max_intra_group_dist_m": 6.5,
+    "min_internal_order_gap_m": 1.5,
+    "min_anomaly_hover_s": 1.5,
+    "anomaly_hover_max_speed_mps": 0.45,
+    "anomaly_max_obs_range_m": 20.0,
+    "max_clear_branch_hover_s": 1.0,
+    "min_arrival_lead_s": 0.5,
+    "max_merge_duration_s": 10.0,
+    "max_mission_duration_s": 45.0,
+    "min_merge_forward_speed_mps": 0.6,
+    "min_continuation_forward_speed_mps": 0.8,
+    "min_adjacent_spacing_m": 2.5,
+    "max_adjacent_spacing_m": 6.0,
+    "max_spacing_spread_m": 1.5,
+    "column_collinear_tol_m": 0.75,
+    "column_hold_collinear_tol_m": 0.55,
+    "column_vertical_tol_m": 0.8,
+    "gate_clearance_margin_m": 0.6,
+    "post_gate_margin_m": 0.5,
+    "continuation_min_distance_m": 12.0,
+    "heading_error_deg": 15.0,
+    "hold_heading_error_deg": 12.0,
+    "max_hold_speed_mps": 0.25,
+    "joint_hold_s": 1.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 1.8,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.443
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": 18.953,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.443
+        ]
+      },
+      "branch_r_m": [
+        -13.5,
+        13.0
+      ],
+      "branch_clearance_m": 12.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 0,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.443
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": -161.047,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.443
+        ]
+      },
+      "branch_r_m": [
+        -13.5,
+        13.0
+      ],
+      "branch_clearance_m": 12.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 1,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.943
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": 31.0,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.943
+        ]
+      },
+      "branch_r_m": [
+        -14.5,
+        14.0
+      ],
+      "branch_clearance_m": 13.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 28.0,
+      "leader_group": 0,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.943
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": -149.0,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.943
+        ]
+      },
+      "branch_r_m": [
+        -14.5,
+        14.0
+      ],
+      "branch_clearance_m": 13.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 28.0,
+      "leader_group": 1,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.943
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": 108.953,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.943
+        ]
+      },
+      "branch_r_m": [
+        -14.5,
+        13.5
+      ],
+      "branch_clearance_m": 12.95,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 0,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        295.024,
+        274.86,
+        -28.943
+      ],
+      "ground_z_ned_m": -21.943,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": -71.047,
+      "landmark": {
+        "actor_name": "SM_house_02_147",
+        "target_ned_m": [
+          295.024,
+          274.86,
+          -28.943
+        ]
+      },
+      "branch_r_m": [
+        -14.5,
+        13.5
+      ],
+      "branch_clearance_m": 12.95,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 1,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        345.795,
+        38.946,
+        -33.452
+      ],
+      "ground_z_ned_m": -29.152,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": -66.209,
+      "landmark": {
+        "actor_name": "SM_House_70",
+        "target_ned_m": [
+          345.795,
+          38.946,
+          -33.452
+        ]
+      },
+      "branch_r_m": [
+        -12.8,
+        12.2
+      ],
+      "branch_clearance_m": 11.65,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 0,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        345.795,
+        38.946,
+        -33.452
+      ],
+      "ground_z_ned_m": -29.152,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": 113.791,
+      "landmark": {
+        "actor_name": "SM_House_70",
+        "target_ned_m": [
+          345.795,
+          38.946,
+          -33.452
+        ]
+      },
+      "branch_r_m": [
+        -12.8,
+        12.2
+      ],
+      "branch_clearance_m": 11.65,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 26.0,
+      "leader_group": 1,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        345.795,
+        38.946,
+        -33.952
+      ],
+      "ground_z_ned_m": -29.152,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": 23.791,
+      "landmark": {
+        "actor_name": "SM_House_70",
+        "target_ned_m": [
+          345.795,
+          38.946,
+          -33.952
+        ]
+      },
+      "branch_r_m": [
+        -13.5,
+        13.0
+      ],
+      "branch_clearance_m": 12.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 27.0,
+      "leader_group": 0,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    },
+    {
+      "origin_ned_m": [
+        345.795,
+        38.946,
+        -33.952
+      ],
+      "ground_z_ned_m": -29.152,
+      "range_s_m": [
+        -23.0,
+        56.0
+      ],
+      "heading_deg": -156.209,
+      "landmark": {
+        "actor_name": "SM_House_70",
+        "target_ned_m": [
+          345.795,
+          38.946,
+          -33.952
+        ]
+      },
+      "branch_r_m": [
+        -13.5,
+        13.0
+      ],
+      "branch_clearance_m": 12.45,
+      "split_s_m": [
+        -11.0,
+        11.0
+      ],
+      "merge_s_m": 27.0,
+      "leader_group": 1,
+      "speed_mps": 2.7,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 4.5
+    }
+  ],
+  "center_initial_vertical_bounds": true,
+  "check_native_landmark_clearance": true,
+  "flight_tracking": {
+    "cruise_feedforward_gain": 0.85,
+    "velocity_error_gain": 1.65
+  }
+}

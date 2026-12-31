@@ -1,0 +1,429 @@
+{
+  "id": "L2-2__s2_fishing_village",
+  "parent_task_id": "L2-2",
+  "variant_id": "s2_fishing_village",
+  "scene_slot": "S2",
+  "task_id": "L2-2__s2_fishing_village",
+  "task_slug": "cofly_l2_2_shift_relief__s2_fishing_village",
+  "task_version": "cofly-s-l2-2-fishing_village-forward-departure-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "shift_relief_arrive_and_retreat",
+  "scenario_family_id": "fishing_village_watch_handover_and_forward_departure",
+  "split": "dev",
+  "title": "L2-2 高脚木屋接班后飞离",
+  "backend": "unrealzoo",
+  "map": "Cabin_Lake",
+  "scene_id": "fishing_village",
+  "instruction": "The pair watching the stilt house holds still. Once the relief pair approaches and hovers with the target in view for one second, the first pair turns and flies over the rocks at the end of the jetty.",
+  "prompt_zh": "两机悬停监视高脚木屋，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到栈桥尽头的礁石堆上方。",
+  "instruction_zh": "两机悬停监视高脚木屋，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到栈桥尽头的礁石堆上方。",
+  "public_rubric_zh": [
+    "交接时四机共同观察至少1秒，接班后监视不中断。"
+  ],
+  "milestones_zh": [
+    "原组面向高脚木屋稳定悬停，接替组在外围待命。",
+    "接替组飞近并稳定观察高脚木屋。",
+    "接班两机悬停，四机共同观察同一目标至少1秒。",
+    "原组掉头后向前飞至栈桥尽头的礁石堆上方。",
+    "原组在目的地悬停，接替组持续观察。"
+  ],
+  "scene_cues": {
+    "landmark_label": "高脚木屋",
+    "landmark_actor": "SM_Houses_Cube_618"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y"
+  },
+  "site": {
+    "site_id": "FISHING_VILLAGE_HANDOVER_V2",
+    "ground_z_ned_m": 0.7,
+    "target_base_z_ned_m": 0.7,
+    "group_a_watch_center_ned_m": [
+      44.7,
+      22.2,
+      -13.5
+    ],
+    "group_a_retreat_center_ned_m": [
+      59.8,
+      10,
+      -13.5
+    ],
+    "group_a_retreat_unit_xy": [
+      0.7778443249244469,
+      -0.6284570042435931
+    ],
+    "group_b_start_center_ned_m": [
+      54.0345,
+      45.5345,
+      -15.0
+    ],
+    "group_b_watch_center_ned_m": [
+      41.3066,
+      32.8066,
+      -15.0
+    ]
+  },
+  "target": {
+    "label": "高脚木屋",
+    "description": "SM_Houses_Cube_618",
+    "target_2d_ned_m": [
+      30.7,
+      22.2
+    ],
+    "look_at_world_ned_m": [
+      30.7,
+      22.2,
+      -6.5
+    ],
+    "base_radius_m": 6.5,
+    "height_m": 10.35
+  },
+  "groups": {
+    "GroupA": {
+      "members": [
+        "Drone1",
+        "Drone2"
+      ],
+      "role": "outgoing_watch",
+      "spacing_m": 4.0,
+      "slots_body_m": {
+        "Drone1": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    "GroupB": {
+      "members": [
+        "Drone3",
+        "Drone4"
+      ],
+      "role": "relief_watch",
+      "spacing_m": 3.6,
+      "slots_body_m": {
+        "Drone3": [
+          0.0,
+          -1.8,
+          0.0
+        ],
+        "Drone4": [
+          0.0,
+          1.8,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -20,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "type": "fixed_downward_front_rgb",
+    "pitch_deg": -20,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      7800,
+      4600,
+      3200
+    ],
+    "look_at_ue_cm": [
+      4300,
+      2100,
+      800
+    ],
+    "rotation_pyr_deg": [
+      -29.16102201329911,
+      -144.46232220802563,
+      0.0
+    ],
+    "hfov_deg": 84.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "group_a_initial_radial_dist_m": 14.000000000000004,
+    "group_a_target_retreat_increment_m": 19.412624758130978,
+    "group_a_z_ned_m": -13.5,
+    "group_b_start_radial_dist_m": 32.999966371194986,
+    "group_b_watch_radial_dist_m": 14.999997570666475,
+    "group_b_z_ned_m": -15.0
+  },
+  "milestone_order": [
+    "initial_watch_and_staging",
+    "relief_arrived",
+    "overlap_handover_hold",
+    "outgoing_forward_departure",
+    "relief_steady_watch_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          44.7,
+          24.2,
+          -13.5
+        ],
+        "ue_cm": [
+          4470.0,
+          2420.0,
+          1350.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "watch": {
+        "world_ned_m": [
+          44.7,
+          24.2,
+          -13.5
+        ],
+        "ue_cm": [
+          4470.0,
+          2420.0,
+          1350.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "goal": {
+        "world_ned_m": [
+          59.8,
+          12.0,
+          -13.5
+        ],
+        "ue_cm": [
+          5980.0,
+          1200.0,
+          1350.0
+        ],
+        "yaw_deg": -38.93637463148827
+      }
+    },
+    "Drone2": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          44.7,
+          20.2,
+          -13.5
+        ],
+        "ue_cm": [
+          4470.0,
+          2020.0,
+          1350.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "watch": {
+        "world_ned_m": [
+          44.7,
+          20.2,
+          -13.5
+        ],
+        "ue_cm": [
+          4470.0,
+          2020.0,
+          1350.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "goal": {
+        "world_ned_m": [
+          59.8,
+          8.0,
+          -13.5
+        ],
+        "ue_cm": [
+          5980.0,
+          800.0,
+          1350.0
+        ],
+        "yaw_deg": -38.93637463148827
+      }
+    },
+    "Drone3": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        -1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          52.76170779386422,
+          46.807292206135784,
+          -15.0
+        ],
+        "ue_cm": [
+          5276.171,
+          4680.729,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      },
+      "watch": {
+        "world_ned_m": [
+          40.03380779386422,
+          34.079392206135786,
+          -15.0
+        ],
+        "ue_cm": [
+          4003.381,
+          3407.939,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      },
+      "goal": {
+        "world_ned_m": [
+          40.03380779386422,
+          34.079392206135786,
+          -15.0
+        ],
+        "ue_cm": [
+          4003.381,
+          3407.939,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      }
+    },
+    "Drone4": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          55.307292206135784,
+          44.26170779386422,
+          -15.0
+        ],
+        "ue_cm": [
+          5530.729,
+          4426.171,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      },
+      "watch": {
+        "world_ned_m": [
+          42.579392206135786,
+          31.533807793864217,
+          -15.0
+        ],
+        "ue_cm": [
+          4257.939,
+          3153.381,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      },
+      "goal": {
+        "world_ned_m": [
+          42.579392206135786,
+          31.533807793864217,
+          -15.0
+        ],
+        "ue_cm": [
+          4257.939,
+          3153.381,
+          1500.0
+        ],
+        "yaw_deg": -135.0
+      }
+    }
+  },
+  "criteria": {
+    "initial_watch_speed_mps": 0.3,
+    "initial_b_outside_watch_min_dist_m": 8.0,
+    "initial_b_min_radial_dist_m": 22.0,
+    "watch_min_radial_dist_m": 10.0,
+    "watch_max_radial_dist_m": 20.0,
+    "watch_min_agl_m": 5.0,
+    "watch_max_agl_m": 22.0,
+    "max_relief_pair_span_m": 8.0,
+    "watch_station_tol_m": 0.75,
+    "watch_speed_mps": 0.4,
+    "watch_heading_tol_deg": 14.0,
+    "min_overlap_hold_s": 1.0,
+    "retreat_departure_tol_m": 0.75,
+    "min_retreat_increment_m": 8.0,
+    "max_inward_reversal_m": 0.5,
+    "max_cross_track_error_m": 0.6,
+    "max_alt_error_m": 0.6,
+    "max_axis_deviation_3d_m": 0.75,
+    "max_formation_slot_error_m": 0.65,
+    "max_formation_spacing_error_m": 0.65,
+    "heading_error_deg": 14.0,
+    "min_target_in_frame_fraction": 0.92,
+    "min_final_hold_s": 1.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.15,
+    "departure_goal_tolerance_m": 1.1
+  },
+  "departure": {
+    "label_zh": "栈桥尽头的礁石堆上方",
+    "hover_center_ned_m": [
+      59.8,
+      10,
+      -13.5
+    ],
+    "actor_names": [
+      "SM_Rock_116",
+      "SM_Rock_95"
+    ]
+  }
+}

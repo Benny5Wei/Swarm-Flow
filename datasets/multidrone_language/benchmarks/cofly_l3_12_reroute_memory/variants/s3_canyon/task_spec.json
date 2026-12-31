@@ -1,0 +1,7671 @@
+{
+  "id": "L3-12__s3_citysample",
+  "task_id": "L3-12__s3_citysample",
+  "parent_task_id": "L3-12",
+  "variant_id": "L3-12__s3_citysample",
+  "scene_slot": "S3",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "task_version": "cofly-s-l3-12-s3-native-v2",
+  "level": "L3",
+  "title": "L3-12 S3",
+  "primary_dimension": "per_channel_reroute_memory_and_batched_bypass",
+  "maneuver": "reroute",
+  "prompt_zh": "从拱窗街角分两批沿街飞，在第一个和第四个路口转弯，途中听令改道。",
+  "instruction_zh": "从拱窗街角分两批沿街飞，在第一个和第四个路口转弯，途中听令改道。",
+  "milestones_zh": [
+    "从起点沿街数路口，记住两处转弯点。",
+    "听到改道指令，只更新指定的转弯点。",
+    "两批依次按新路线转弯，最后会合悬停。"
+  ],
+  "public_rubric_zh": [
+    "从起点沿街数路口，记住两处转弯点。",
+    "听到改道指令，只更新指定的转弯点。",
+    "两批依次按新路线转弯，最后会合悬停。"
+  ],
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -118.0,
+          33.0,
+          -5.3
+        ],
+        "yaw_deg": 112.0362269401454
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -118.0,
+          29.8,
+          -5.3
+        ],
+        "yaw_deg": 108.9084880689635
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          -118.0,
+          26.6,
+          -5.3
+        ],
+        "yaw_deg": 106.53627650262504
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          -118.0,
+          23.4,
+          -5.3
+        ],
+        "yaw_deg": 104.68121020508205
+      }
+    }
+  },
+  "camera_pitch_deg": -6.0,
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "start_agl_error_m": 0.7,
+    "start_speed_mps": 0.4,
+    "start_heading_error_deg": 15.0,
+    "staging_hold_radius_m": 0.75,
+    "staging_hold_max_speed_mps": 0.45,
+    "max_los_range_m": 75.0,
+    "min_obs_hold_s": 0.4,
+    "stack_clearance_margin_m": 0.4,
+    "barrier_clearance_margin_m": 0.4,
+    "aisle_lateral_margin_m": 0.6,
+    "gate_overhead_ceiling_up_m": 13.0,
+    "min_agl_m": 3.5,
+    "max_agl_m": 22.0,
+    "max_intra_batch_dist_m": 6.5,
+    "heading_error_deg": 15.0,
+    "hold_heading_error_deg": 15.0,
+    "max_hold_speed_mps": 0.45,
+    "rally_max_radius_m": 8.0,
+    "rally_max_dz_m": 1.2,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        -118,
+        45,
+        -4.1
+      ],
+      "ground_z_ned_m": 5.42,
+      "range_s_m": [
+        -12.0,
+        120.0
+      ],
+      "heading_deg": 90.0,
+      "landmark": {
+        "target_ned_m": [
+          -115.0,
+          52.0,
+          -0.6
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ]
+      },
+      "memory_view_ned_m": [
+        -115.0,
+        52.0,
+        -0.6
+      ],
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                10,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                12.5,
+                -8.5
+              ],
+              "scan_s_m": 10,
+              "scan_r_m": 0.0,
+              "approach_s_m": 4.0,
+              "departure_s_m": 16.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                42,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                44.5,
+                -8.5
+              ],
+              "scan_s_m": 42,
+              "scan_r_m": 0.0,
+              "approach_s_m": 36.0,
+              "departure_s_m": 48.0
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                85,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                87.5,
+                8.5
+              ],
+              "scan_s_m": 85,
+              "scan_r_m": 0.0,
+              "approach_s_m": 79.0,
+              "departure_s_m": 91.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                118,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                120.5,
+                8.5
+              ],
+              "scan_s_m": 118,
+              "scan_r_m": 0.0,
+              "approach_s_m": 112.0,
+              "departure_s_m": 124.0
+            }
+          ]
+        }
+      ],
+      "speed_mps": 1.55,
+      "search_city_turns": [
+        [
+          0,
+          60,
+          -1
+        ],
+        [
+          62,
+          112,
+          1
+        ]
+      ],
+      "scan_from_aisle_mouths": true,
+      "measure_city_frontage": true,
+      "staging_gap_m": 3.2,
+      "street_survey_z_ned_m": 0.55,
+      "reroute_start_r_m": 0.0,
+      "reroute_end_r_m": 0.0,
+      "connect_native_streets": true
+    },
+    {
+      "origin_ned_m": [
+        -118,
+        45,
+        -5.3
+      ],
+      "ground_z_ned_m": 5.42,
+      "range_s_m": [
+        -12.0,
+        120.0
+      ],
+      "heading_deg": 90.0,
+      "landmark": {
+        "target_ned_m": [
+          -115.0,
+          52.0,
+          -0.6
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ]
+      },
+      "memory_view_ned_m": [
+        -115.0,
+        52.0,
+        -0.6
+      ],
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                10,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                12.5,
+                -8.5
+              ],
+              "scan_s_m": 10,
+              "scan_r_m": 0.0,
+              "approach_s_m": 4.0,
+              "departure_s_m": 16.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                42,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                44.5,
+                -8.5
+              ],
+              "scan_s_m": 42,
+              "scan_r_m": 0.0,
+              "approach_s_m": 36.0,
+              "departure_s_m": 48.0
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                85,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                87.5,
+                8.5
+              ],
+              "scan_s_m": 85,
+              "scan_r_m": 0.0,
+              "approach_s_m": 79.0,
+              "departure_s_m": 91.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                118,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                120.5,
+                8.5
+              ],
+              "scan_s_m": 118,
+              "scan_r_m": 0.0,
+              "approach_s_m": 112.0,
+              "departure_s_m": 124.0
+            }
+          ]
+        }
+      ],
+      "speed_mps": 1.55,
+      "search_city_turns": [
+        [
+          0,
+          60,
+          -1
+        ],
+        [
+          62,
+          112,
+          1
+        ]
+      ],
+      "scan_from_aisle_mouths": true,
+      "measure_city_frontage": true,
+      "staging_gap_m": 3.2,
+      "street_survey_z_ned_m": 0.55,
+      "reroute_start_r_m": 0.0,
+      "reroute_end_r_m": 0.0,
+      "connect_native_streets": true
+    },
+    {
+      "origin_ned_m": [
+        -118,
+        45,
+        -6.2
+      ],
+      "ground_z_ned_m": 5.42,
+      "range_s_m": [
+        -12.0,
+        120.0
+      ],
+      "heading_deg": 90.0,
+      "landmark": {
+        "target_ned_m": [
+          -115.0,
+          52.0,
+          -0.6
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ]
+      },
+      "memory_view_ned_m": [
+        -115.0,
+        52.0,
+        -0.6
+      ],
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                10,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                12.5,
+                -8.5
+              ],
+              "scan_s_m": 10,
+              "scan_r_m": 0.0,
+              "approach_s_m": 4.0,
+              "departure_s_m": 16.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                42,
+                -8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                44.5,
+                -8.5
+              ],
+              "scan_s_m": 42,
+              "scan_r_m": 0.0,
+              "approach_s_m": 36.0,
+              "departure_s_m": 48.0
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                85,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                87.5,
+                8.5
+              ],
+              "scan_s_m": 85,
+              "scan_r_m": 0.0,
+              "approach_s_m": 79.0,
+              "departure_s_m": 91.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                118,
+                8.5
+              ],
+              "half_width_m": 2.8,
+              "after_turn": [
+                120.5,
+                8.5
+              ],
+              "scan_s_m": 118,
+              "scan_r_m": 0.0,
+              "approach_s_m": 112.0,
+              "departure_s_m": 124.0
+            }
+          ]
+        }
+      ],
+      "speed_mps": 1.55,
+      "search_city_turns": [
+        [
+          0,
+          60,
+          -1
+        ],
+        [
+          62,
+          112,
+          1
+        ]
+      ],
+      "scan_from_aisle_mouths": true,
+      "measure_city_frontage": true,
+      "staging_gap_m": 3.2,
+      "street_survey_z_ned_m": 0.55,
+      "reroute_start_r_m": 0.0,
+      "reroute_end_r_m": 0.0,
+      "connect_native_streets": true
+    }
+  ],
+  "initial_route": [
+    1,
+    2
+  ],
+  "route_update": {
+    "segment": 2,
+    "ordinal": 1
+  },
+  "update_t_s": 8.5,
+  "update_prompt_zh": "第二次转弯改到第三个路口。",
+  "update_prompt_en": "Make the second turn at junction 3.",
+  "site": {
+    "origin_ned_m": [
+      -118,
+      45,
+      -5.3
+    ],
+    "ground_z_ned_m": 5.42,
+    "range_s_m": [
+      -12.0,
+      104.0
+    ],
+    "heading_deg": 90.0,
+    "landmark": {
+      "target_ned_m": [
+        -125.13073775286074,
+        50.617116801185404,
+        -2.7
+      ],
+      "surface_extent_m": [
+        [
+          -1.3,
+          1.3
+        ],
+        [
+          -1.3,
+          1.3
+        ],
+        [
+          -2.2,
+          2.2
+        ]
+      ],
+      "actor_name": "FastGeoSurrogateActor_0"
+    },
+    "memory_view_ned_m": [
+      -125.13073775286074,
+      50.617116801185404,
+      -2.7
+    ],
+    "rows": [
+      {
+        "openings": [
+          {
+            "ordinal": 1,
+            "center": [
+              15.0,
+              -8.5
+            ],
+            "half_width_m": 2.8,
+            "after_turn": [
+              17.5,
+              -8.5
+            ],
+            "scan_s_m": 15.0,
+            "scan_r_m": -2.125,
+            "approach_s_m": 9.6,
+            "departure_s_m": 20.4,
+            "approach_r_m": 0.0,
+            "departure_r_m": 0.0
+          },
+          {
+            "ordinal": 2,
+            "center": [
+              34.0,
+              -8.5
+            ],
+            "half_width_m": 2.8,
+            "after_turn": [
+              36.5,
+              -8.5
+            ],
+            "scan_s_m": 34.0,
+            "scan_r_m": -12.75,
+            "approach_s_m": 27.6,
+            "departure_s_m": 40.4,
+            "approach_r_m": 0.0,
+            "departure_r_m": 0.0
+          }
+        ]
+      },
+      {
+        "openings": [
+          {
+            "ordinal": 1,
+            "center": [
+              81.0,
+              -8.5
+            ],
+            "half_width_m": 2.8,
+            "after_turn": [
+              83.5,
+              -8.5
+            ],
+            "scan_s_m": 81.0,
+            "scan_r_m": 0.0,
+            "approach_s_m": 75.6,
+            "departure_s_m": 86.4,
+            "approach_r_m": 0.0,
+            "departure_r_m": 0.0
+          },
+          {
+            "ordinal": 2,
+            "center": [
+              97.0,
+              8.5
+            ],
+            "half_width_m": 2.8,
+            "after_turn": [
+              99.5,
+              8.5
+            ],
+            "scan_s_m": 97.0,
+            "scan_r_m": 0.0,
+            "approach_s_m": 91.6,
+            "departure_s_m": 102.4,
+            "approach_r_m": 0.0,
+            "departure_r_m": 0.0
+          }
+        ]
+      }
+    ],
+    "speed_mps": 1.55,
+    "search_city_turns": [
+      [
+        0,
+        60,
+        -1
+      ],
+      [
+        62,
+        112,
+        1
+      ]
+    ],
+    "scan_from_aisle_mouths": true,
+    "measure_city_frontage": true,
+    "staging_gap_m": 3.2,
+    "street_survey_z_ned_m": 0.55,
+    "reroute_start_r_m": 0.0,
+    "reroute_end_r_m": 0.0,
+    "connect_native_streets": true,
+    "street_scout_route": [
+      [
+        -12.0,
+        0.0
+      ],
+      [
+        -8.5,
+        0.0
+      ],
+      [
+        -5.0,
+        0.0
+      ],
+      [
+        -1.5,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ],
+      [
+        5.5,
+        0.0
+      ],
+      [
+        9.0,
+        0.0
+      ],
+      [
+        12.5,
+        0.0
+      ],
+      [
+        13.0,
+        0.0
+      ],
+      [
+        15.0,
+        -2.125
+      ],
+      [
+        16.0,
+        -2.125
+      ],
+      [
+        17.0,
+        -2.125
+      ],
+      [
+        17.5,
+        -2.125
+      ],
+      [
+        19.5,
+        -4.25
+      ],
+      [
+        23.0,
+        -6.375
+      ],
+      [
+        26.5,
+        -8.5
+      ],
+      [
+        30.0,
+        -10.625
+      ],
+      [
+        33.5,
+        -12.75
+      ],
+      [
+        34.0,
+        -12.75
+      ],
+      [
+        37.0,
+        -10.625
+      ],
+      [
+        40.5,
+        -8.5
+      ],
+      [
+        44.0,
+        -6.375
+      ],
+      [
+        47.5,
+        -4.25
+      ],
+      [
+        51.0,
+        -2.125
+      ],
+      [
+        54.5,
+        0.0
+      ],
+      [
+        58.0,
+        0.0
+      ],
+      [
+        61.5,
+        0.0
+      ],
+      [
+        65.0,
+        0.0
+      ],
+      [
+        68.5,
+        0.0
+      ],
+      [
+        72.0,
+        0.0
+      ],
+      [
+        75.5,
+        0.0
+      ],
+      [
+        79.0,
+        0.0
+      ],
+      [
+        81.0,
+        0.0
+      ],
+      [
+        82.5,
+        0.0
+      ],
+      [
+        83.0,
+        0.0
+      ],
+      [
+        83.5,
+        0.0
+      ],
+      [
+        86.0,
+        0.0
+      ],
+      [
+        89.5,
+        0.0
+      ],
+      [
+        93.0,
+        0.0
+      ],
+      [
+        96.5,
+        0.0
+      ],
+      [
+        97.0,
+        0.0
+      ]
+    ],
+    "street_flight_route": [
+      [
+        -12.0,
+        0.0
+      ],
+      [
+        -8.5,
+        0.0
+      ],
+      [
+        -5.0,
+        0.0
+      ],
+      [
+        -1.5,
+        0.0
+      ],
+      [
+        2.0,
+        -2.125
+      ],
+      [
+        5.5,
+        -4.25
+      ],
+      [
+        9.0,
+        -6.375
+      ],
+      [
+        12.5,
+        -8.5
+      ],
+      [
+        13.0,
+        -8.5
+      ],
+      [
+        15.0,
+        -8.5
+      ],
+      [
+        16.0,
+        -8.5
+      ],
+      [
+        17.0,
+        -8.5
+      ],
+      [
+        17.5,
+        -8.5
+      ],
+      [
+        19.5,
+        -8.5
+      ],
+      [
+        23.0,
+        -8.5
+      ],
+      [
+        26.5,
+        -8.5
+      ],
+      [
+        30.0,
+        -10.625
+      ],
+      [
+        33.5,
+        -12.75
+      ],
+      [
+        34.0,
+        -12.75
+      ],
+      [
+        37.0,
+        -10.625
+      ],
+      [
+        40.5,
+        -8.5
+      ],
+      [
+        44.0,
+        -6.375
+      ],
+      [
+        47.5,
+        -4.25
+      ],
+      [
+        51.0,
+        -2.125
+      ],
+      [
+        54.5,
+        0.0
+      ],
+      [
+        58.0,
+        0.0
+      ],
+      [
+        61.5,
+        0.0
+      ],
+      [
+        65.0,
+        0.0
+      ],
+      [
+        68.5,
+        -2.125
+      ],
+      [
+        72.0,
+        -4.25
+      ],
+      [
+        75.5,
+        -6.375
+      ],
+      [
+        79.0,
+        -8.5
+      ],
+      [
+        81.0,
+        -8.5
+      ],
+      [
+        82.5,
+        -8.5
+      ],
+      [
+        83.0,
+        -8.5
+      ],
+      [
+        83.5,
+        -8.5
+      ],
+      [
+        86.0,
+        -6.375
+      ],
+      [
+        89.5,
+        -4.25
+      ],
+      [
+        93.0,
+        -2.125
+      ],
+      [
+        96.5,
+        0.0
+      ],
+      [
+        97.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0
+      ],
+      [
+        103.5,
+        0.0
+      ],
+      [
+        104.0,
+        0.0
+      ]
+    ]
+  },
+  "scene_proof": {
+    "geometry": {
+      "open": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sides": [],
+      "scout_seen": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "floor": []
+    },
+    "route": {
+      "open": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "floor": [
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            32.999999682803974,
+            5.3297776802277665
+          ],
+          "distance_m": 10.62977783203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.05085171046718,
+            5.330345231541915
+          ],
+          "distance_m": 10.630345458984374
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.76685086152233,
+            5.3383363830806685
+          ],
+          "distance_m": 10.638336181640625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            35.74169940124943,
+            5.3613636561142695
+          ],
+          "distance_m": 10.661363525390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            39.044225464631964,
+            5.396209499566785
+          ],
+          "distance_m": 10.696209716796876
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999996839543,
+            43.3523918739178,
+            5.396496343612671
+          ],
+          "distance_m": 10.69649658203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000000245012,
+            48.09997296445901,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            52.623240314957435,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.9999997508878,
+            56.30764084954935,
+            5.262300896644592
+          ],
+          "distance_m": 10.562301025390624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.44213867422746,
+            58.734474526838675,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.8869148201379,
+            59.82758333517391,
+            5.300039462555308
+          ],
+          "distance_m": 10.6000390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.875,
+            60.0,
+            5.300040700544759
+          ],
+          "distance_m": 10.600040283203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.875,
+            60.00437688328959,
+            5.300040729940365
+          ],
+          "distance_m": 10.600040283203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.875,
+            60.47354700760632,
+            5.300043880935786
+          ],
+          "distance_m": 10.6000439453125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.87499953893698,
+            62.25921418007078,
+            5.262300896644592
+          ],
+          "distance_m": 10.562301025390624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.48697185307101,
+            65.4391352302608,
+            5.300090090024669
+          ],
+          "distance_m": 10.60009033203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.87173860601048,
+            69.47380278520322,
+            5.300067482235168
+          ],
+          "distance_m": 10.600067138671875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -108.14137687452326,
+            73.51410659634126,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -106.3591414903669,
+            76.70901449977748,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25000032132345,
+            78.51324235533743,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25000032132345,
+            78.99493159578378,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25000032132345,
+            79.00000057598824,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25011385688573,
+            79.05291402617793,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.29880877694028,
+            79.42659404579696,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -106.12788178583637,
+            80.36018599106472,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.3749995827704,
+            81.99002099241007,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.08051680488512,
+            84.36318706348877,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.78943808050462,
+            87.45111360414427,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.14064863038423,
+            91.16315590336912,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.77817776235068,
+            95.3601796422663,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            99.86814539701041,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999999819818,
+            104.49169209123858,
+            -1.3548910522460937
+          ],
+          "distance_m": 3.9451089477539063
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            109.02772561761151,
+            5.410034003314884
+          ],
+          "distance_m": 10.7100341796875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            113.27899734237256,
+            5.384560224018051
+          ],
+          "distance_m": 10.684560546875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            117.06769240085202,
+            5.358160228554734
+          ],
+          "distance_m": 10.658160400390624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999972263366,
+            120.24901297997556,
+            5.392792141702689
+          ],
+          "distance_m": 10.692791748046876
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999972263366,
+            122.72476471029077,
+            5.406505941708945
+          ],
+          "distance_m": 10.70650634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000014125064,
+            124.45693760769147,
+            5.412086849212646
+          ],
+          "distance_m": 10.71208740234375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000009297364,
+            125.4812934196071,
+            5.412128238677979
+          ],
+          "distance_m": 10.71212890625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000003071517,
+            125.92095002054317,
+            5.412130489349365
+          ],
+          "distance_m": 10.71213134765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000008285816,
+            125.99996421643722,
+            5.412130184173584
+          ],
+          "distance_m": 10.712130126953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000032151162,
+            126.00107450130326,
+            5.412130184173584
+          ],
+          "distance_m": 10.712130126953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006514776,
+            126.68941498356722,
+            5.41212755203247
+          ],
+          "distance_m": 10.712127685546875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.9999999429952,
+            129.49466243790147,
+            5.412222270965576
+          ],
+          "distance_m": 10.712222900390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000673157,
+            133.971474626124,
+            5.371346750047983
+          ],
+          "distance_m": 10.671346435546875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000673157,
+            138.45937262675622,
+            5.435214978206229
+          ],
+          "distance_m": 10.73521484375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000014365156,
+            141.29069831692215,
+            5.396496343612671
+          ],
+          "distance_m": 10.69649658203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            141.9985744631163,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            141.9999953513453,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            141.98339005530335,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            141.8838609790962,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            141.63465499813182,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000014365156,
+            141.17979799314264,
+            5.396496343612671
+          ],
+          "distance_m": 10.69649658203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999998015497,
+            140.4735341120731,
+            5.423496717009186
+          ],
+          "distance_m": 10.723497314453125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999998015497,
+            139.47976488905525,
+            5.424061246566839
+          ],
+          "distance_m": 10.724061279296874
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000673157,
+            138.17148835022465,
+            5.430355156156268
+          ],
+          "distance_m": 10.730355224609376
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000673157,
+            136.53023833007475,
+            5.402423435713911
+          ],
+          "distance_m": 10.702423095703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000673157,
+            134.5455235378831,
+            5.368576861894553
+          ],
+          "distance_m": 10.66857666015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000001941909,
+            132.21426686670128,
+            5.374660511016845
+          ],
+          "distance_m": 10.67466064453125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000021989035,
+            129.5402441054806,
+            5.412229976654053
+          ],
+          "distance_m": 10.712230224609375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000008335584,
+            126.53352445569475,
+            5.412128162384033
+          ],
+          "distance_m": 10.71212890625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999972263366,
+            123.20990703390922,
+            5.410116775273614
+          ],
+          "distance_m": 10.7101171875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999972263366,
+            119.59036308846113,
+            5.39497178044345
+          ],
+          "distance_m": 10.694971923828126
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            115.70047473087641,
+            5.367463523120036
+          ],
+          "distance_m": 10.66746337890625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            111.56987060973638,
+            5.397323247422569
+          ],
+          "distance_m": 10.697322998046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            107.23166961023216,
+            5.409968526939531
+          ],
+          "distance_m": 10.70996826171875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            102.72191872016803,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.30332940882668,
+            98.079028303204,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.9501138316968,
+            93.34321791299935,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.58944389664626,
+            88.55595101304397,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -108.44817216562762,
+            83.75937527468432,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25000032132345,
+            78.99576175344835,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.4948663381573,
+            74.30694353959625,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.58098967016035,
+            69.73375716082282,
+            5.300062704877041
+          ],
+          "distance_m": 10.600062255859376
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.56640364035731,
+            65.31547819353021,
+            5.300089350843232
+          ],
+          "distance_m": 10.600089111328124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.875,
+            61.08926303017702,
+            5.300048016148725
+          ],
+          "distance_m": 10.600047607421875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000010259362,
+            57.08958698915994,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            53.34768504009866,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            49.89098795758495,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            46.74256452010377,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            43.920559175075034,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            41.4376306269005,
+            5.4148247823745415
+          ],
+          "distance_m": 10.71482421875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            39.30039472071483,
+            5.398871458436779
+          ],
+          "distance_m": 10.698870849609374
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            37.50885781626217,
+            5.3802548702221955
+          ],
+          "distance_m": 10.680255126953124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            36.055860009573735,
+            5.365156179384967
+          ],
+          "distance_m": 10.66515625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            34.92651325007399,
+            5.3514641565451395
+          ],
+          "distance_m": 10.651463623046874
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            34.09764051695405,
+            5.3420282733016435
+          ],
+          "distance_m": 10.64202880859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.53721499554544,
+            5.335773454058965
+          ],
+          "distance_m": 10.63577392578125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.203799253691976,
+            5.332052254509174
+          ],
+          "distance_m": 10.632052001953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.045984418124135,
+            5.330290908473737
+          ],
+          "distance_m": 10.63029052734375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            33.00182935083074,
+            5.329798100858778
+          ],
+          "distance_m": 10.629798583984375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            32.999999682803974,
+            5.3297776802277665
+          ],
+          "distance_m": 10.62977783203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            34.44434044249014,
+            5.345897735492137
+          ],
+          "distance_m": 10.645897216796875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.79999990024917,
+            5.294062996559928
+          ],
+          "distance_m": 10.5940625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.600000117694364,
+            5.287984753950289
+          ],
+          "distance_m": 10.587984619140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            37.54311382293934,
+            5.380610838312273
+          ],
+          "distance_m": 10.6806103515625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            31.864226186276937,
+            5.31710149463303
+          ],
+          "distance_m": 10.61710205078125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.62848107276026,
+            5.287644168874994
+          ],
+          "distance_m": 10.58764404296875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.400000335139485,
+            5.326251454079027
+          ],
+          "distance_m": 10.626251220703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            40.64030645826897,
+            5.412795025961368
+          ],
+          "distance_m": 10.71279541015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            34.9626760999651,
+            5.351903312824227
+          ],
+          "distance_m": 10.651903076171875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            29.284045837855157,
+            5.138382120132446
+          ],
+          "distance_m": 10.438382568359375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            23.691543414089974,
+            5.32276508147437
+          ],
+          "distance_m": 10.622764892578125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99412567802123,
+            43.73601086682262,
+            5.262300896644592
+          ],
+          "distance_m": 10.562301025390624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            38.05956356287665,
+            5.385977477491208
+          ],
+          "distance_m": 10.685977783203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            32.3821758789599,
+            5.322882247972725
+          ],
+          "distance_m": 10.622882080078124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            26.70379993492548,
+            5.28674347996613
+          ],
+          "distance_m": 10.5867431640625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.87724875838438,
+            46.830316637414654,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            41.15498004672554,
+            5.414808321879855
+          ],
+          "distance_m": 10.714808349609376
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            35.4787618283218,
+            5.358170581273448
+          ],
+          "distance_m": 10.658170166015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            29.801613891697272,
+            5.294081010059281
+          ],
+          "distance_m": 10.594080810546876
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.82310935408982,
+            49.923316077844284,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.85286154534624,
+            44.24901810481082,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            38.573895092963866,
+            5.39132210549056
+          ],
+          "distance_m": 10.691322021484375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            32.89790198637813,
+            5.328638184234378
+          ],
+          "distance_m": 10.6286376953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.92113954746077,
+            53.015100659927704,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.85799937792196,
+            47.341767253225186,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            41.66766714460005,
+            5.414838178826355
+          ],
+          "distance_m": 10.714837646484375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            35.99275569068188,
+            5.364412446412635
+          ],
+          "distance_m": 10.664412841796874
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.16852332521594,
+            56.10576185538521,
+            5.300001879978545
+          ],
+          "distance_m": 10.60000244140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.75014277438008,
+            50.43331984285425,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.46667829217506,
+            44.76017057126286,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            39.08626647632249,
+            5.39664636480848
+          ],
+          "distance_m": 10.696646728515624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            59.19539113593695,
+            5.300013997182657
+          ],
+          "distance_m": 10.600013427734375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.66820067906316,
+            53.523767337593014,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.66981044116488,
+            47.85149482003777,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0000004505935,
+            42.178525815014,
+            5.414861250875556
+          ],
+          "distance_m": 10.71486083984375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5000000178392,
+            62.28407995675181,
+            4.278027868163594
+          ],
+          "distance_m": 9.578027954101563
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.7275938247786,
+            56.61320121176999,
+            5.300002380609826
+          ],
+          "distance_m": 10.60000244140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.71495912383106,
+            50.94173227497828,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.91515940016994,
+            45.26962632940726,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.49999999970693,
+            65.37191983850462,
+            4.136667332256048
+          ],
+          "distance_m": 9.43666748046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            59.701712937105256,
+            5.300016775216034
+          ],
+          "distance_m": 10.60001708984375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.62498546615564,
+            54.03097440164929,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.2423444201969,
+            48.359657397817934,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            68.45900220535874,
+            5.300064823792679
+          ],
+          "distance_m": 10.600064697265625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5000000178392,
+            62.78939397904778,
+            4.278027868163594
+          ],
+          "distance_m": 9.578027954101563
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5230767688161,
+            57.11931267382271,
+            5.300002922910994
+          ],
+          "distance_m": 10.60000244140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.48020551920898,
+            51.448711437348756,
+            5.29999755859375
+          ],
+          "distance_m": 10.59999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.49995446323038,
+            71.54541854348874,
+            5.300036044900887
+          ],
+          "distance_m": 10.60003662109375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            65.8763358281317,
+            5.300050653489566
+          ],
+          "distance_m": 10.600050048828125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000000074753,
+            60.20683855598465,
+            4.136667332256048
+          ],
+          "distance_m": 9.43666748046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.56486642717834,
+            54.53687991522907,
+            5.300000581248626
+          ],
+          "distance_m": 10.6
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.39608778033434,
+            74.63126029658274,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            68.96262993726312,
+            5.300063236188014
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5000000178392,
+            63.29364354554422,
+            4.278027868163594
+          ],
+          "distance_m": 9.578027954101563
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            57.62425430467599,
+            5.300005376833808
+          ],
+          "distance_m": 10.6000048828125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.41543846917426,
+            77.7166195745123,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.43627559423636,
+            72.04836778443358,
+            5.300030303043875
+          ],
+          "distance_m": 10.600030517578125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            66.37981908055906,
+            5.300053415948692
+          ],
+          "distance_m": 10.6000537109375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000000074753,
+            60.710926074920316,
+            4.136667332256048
+          ],
+          "distance_m": 9.43666748046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -106.70238088666825,
+            80.80158671665056,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.37388369845809,
+            75.13364082645916,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            69.46545665194375,
+            5.300057942551193
+          ],
+          "distance_m": 10.600057373046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5000000178392,
+            63.79698671937676,
+            4.278027868163594
+          ],
+          "distance_m": 9.578027954101563
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -108.59198417313586,
+            83.88625371763872,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.2597611820756,
+            78.21854114112848,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.15293452957194,
+            72.55064772743164,
+            5.300023026533527
+          ],
+          "distance_m": 10.600023193359375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            66.88252765961799,
+            5.300056174157419
+          ],
+          "distance_m": 10.60005615234375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.24991757507595,
+            86.9707120491986,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.19285306247606,
+            81.30315909049321,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.27993102188746,
+            75.63548377765102,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.5,
+            69.96764041253296,
+            5.300052655683235
+          ],
+          "distance_m": 10.600052490234376
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.97561492976936,
+            90.05505318305204,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.10165104169529,
+            84.38758666477402,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25000032132345,
+            78.72005684834436,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -108.66052351550941,
+            73.05241643561534,
+            5.300014288047496
+          ],
+          "distance_m": 10.6000146484375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.84663900336382,
+            93.13936859092108,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.81243127629568,
+            87.4719153356929,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.3696760206789,
+            81.80445732421504,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -106.95539931328923,
+            76.13694721329513,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.88003359808368,
+            96.22374974452738,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -112.4687168167274,
+            90.55623657497162,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.41440011938364,
+            84.88877719106812,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -105.25761655689145,
+            79.22132475929531,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99678893299978,
+            99.30828811559299,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -114.17284280048042,
+            93.64064185433206,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.29678129989217,
+            87.97310792062541,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -107.387362305664,
+            82.30563948095147,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            102.39307517583966,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.01015913387208,
+            96.7252226454961,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.03046054005245,
+            91.05754098460886,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.49937113715045,
+            85.38998335965621,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000020234496,
+            105.47820171244831,
+            5.396496343612671
+          ],
+          "distance_m": 10.69649658203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            99.81007042018562,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -114.69005454941464,
+            94.14216785474025,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.56828635585421,
+            88.47444786713149,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            108.56376011975415,
+            5.410017089154655
+          ],
+          "distance_m": 10.71001708984375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            102.89527665012251,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.37669694557073,
+            97.22708000274153,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.48574854647988,
+            91.55912447509908,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.05127043153654,
+            111.64984205631131,
+            5.3828446936621255
+          ],
+          "distance_m": 10.68284423828125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            105.98093169406657,
+            5.410493779339263
+          ],
+          "distance_m": 10.710494384765624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            100.31236890033443,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.24620724836612,
+            94.64410465528097,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.36434072124771,
+            114.73653856893277,
+            5.365434779747586
+          ],
+          "distance_m": 10.6654345703125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            109.06712922809889,
+            5.410035439798812
+          ],
+          "distance_m": 10.710035400390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            103.39812601924106,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.91414166751623,
+            97.72947987939894,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.56144528069387,
+            117.82394112933976,
+            5.404948592255307
+          ],
+          "distance_m": 10.70494873046875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.49370992840849,
+            112.15395963253974,
+            5.370745919968292
+          ],
+          "distance_m": 10.670745849609375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            106.48444171470274,
+            5.410176963365441
+          ],
+          "distance_m": 10.710177001953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000056005389,
+            100.81534161917487,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.59614303967028,
+            120.9121413046807,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -114.8221599295325,
+            115.24151437911037,
+            5.36329738781646
+          ],
+          "distance_m": 10.663297119140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            109.57140966983192,
+            5.410053823666215
+          ],
+          "distance_m": 10.7100537109375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.99999999819818,
+            103.90178030058225,
+            -1.3548910522460937
+          ],
+          "distance_m": 3.9451089477539063
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.49999884991107,
+            124.00122806790198,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.14769870406904,
+            118.32988493953209,
+            5.411134959054275
+          ],
+          "distance_m": 10.71113525390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.0736923020445,
+            112.65912026143509,
+            5.369033597040638
+          ],
+          "distance_m": 10.669033203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000006049567,
+            106.988889412583,
+            5.409959676231487
+          ],
+          "distance_m": 10.709959716796876
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000021087675,
+            127.09129960778645,
+            5.255832767486572
+          ],
+          "distance_m": 10.55583251953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.37580428940302,
+            121.41916284775212,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -114.27576550562866,
+            115.7476649612335,
+            5.374204251759632
+          ],
+          "distance_m": 10.6742041015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.9997832134951,
+            110.07675950808752,
+            5.408470110852975
+          ],
+          "distance_m": 10.708470458984374
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.19868914654697,
+            130.18243971700886,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.49999884991107,
+            124.50943715644607,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -112.58846982212985,
+            118.83713524094848,
+            5.41025040667068
+          ],
+          "distance_m": 10.710250244140624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.89099484954698,
+            113.16548200613157,
+            5.3683258419137925
+          ],
+          "distance_m": 10.668326416015624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.25002551328973,
+            133.27474588928385,
+            5.4070242605611565
+          ],
+          "distance_m": 10.70702392578125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000006769201,
+            127.6008059633732,
+            5.255832614898682
+          ],
+          "distance_m": 10.55583251953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.92127434905458,
+            121.9276226012321,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.8950000183977,
+            116.25514837843639,
+            5.384806477754
+          ],
+          "distance_m": 10.684805908203124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -114.94676847120093,
+            136.3683055754844,
+            5.367726406136501
+          ],
+          "distance_m": 10.667725830078124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.59264653972278,
+            130.69335439097785,
+            5.396496343612671
+          ],
+          "distance_m": 10.69649658203125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000007481678,
+            125.01921820745643,
+            5.255832271575928
+          ],
+          "distance_m": 10.55583251953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -112.05979000827196,
+            119.34585009672327,
+            5.410042463291343
+          ],
+          "distance_m": 10.710042724609375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.61682042720058,
+            139.46321161149,
+            5.424095101906578
+          ],
+          "distance_m": 10.724095458984374
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.62085825605493,
+            133.78717617942283,
+            5.396565000233463
+          ],
+          "distance_m": 10.69656494140625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000244786352,
+            128.11201260516057,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -110.3504809354301,
+            122.43767862824443,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            142.55955552732667,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.47216692794231,
+            136.88236246199577,
+            5.3776362597376055
+          ],
+          "distance_m": 10.67763671875
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.62896487956662,
+            131.20610136912717,
+            5.423746573902301
+          ],
+          "distance_m": 10.723746337890624
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50000009138311,
+            125.53072528807785,
+            5.255832424163819
+          ],
+          "distance_m": 10.55583251953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.65742858563763,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.19523664895009,
+            139.97900486043676,
+            5.42379187043749
+          ],
+          "distance_m": 10.72379150390625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.74644957731667,
+            134.30157155713619,
+            5.38790136339059
+          ],
+          "distance_m": 10.687901611328124
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -109.50246817349006,
+            128.62508039916392,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            148.64798778041103,
+            5.300069477725426
+          ],
+          "distance_m": 10.600069580078125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            143.0771949052415,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.79303911666429,
+            137.39851615535713,
+            5.388013677285646
+          ],
+          "distance_m": 10.688013916015626
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -111.75801436965747,
+            131.72083962868507,
+            5.423763960335384
+          ],
+          "distance_m": 10.723763427734376
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            149.0,
+            5.30006363663993
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.73366407344744,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -117.69024944413687,
+            140.49702663550931,
+            5.423488847422636
+          ],
+          "distance_m": 10.72348876953125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -113.76385611423437,
+            134.81809008555476,
+            5.379956677540504
+          ],
+          "distance_m": 10.679957275390626
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            149.0,
+            5.30006363663993
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.79999986479504,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            142.59999998505475,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -115.87472585801719,
+            137.91692471869945,
+            5.396709989318854
+          ],
+          "distance_m": 10.696710205078125
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            149.0,
+            5.30006363663993
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.79999986479504,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            142.59999998505475,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.54955999457627,
+            139.39999995852799,
+            5.4234820613359895
+          ],
+          "distance_m": 10.723482666015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            149.0,
+            5.30006363663993
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.79999986479504,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            142.59999998505475,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.54955999457627,
+            139.39999995852799,
+            5.4234820613359895
+          ],
+          "distance_m": 10.723482666015625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.0,
+            149.0,
+            5.30006363663993
+          ],
+          "distance_m": 10.6000634765625
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000018077117,
+            145.79999986479504,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -118.00000000994973,
+            142.59999998505475,
+            5.269997596740723
+          ],
+          "distance_m": 10.56999755859375
+        },
+        {
+          "actor": "FastGeoSurrogateActor_0",
+          "point_ned_m": [
+            -116.54955999457627,
+            139.39999995852799,
+            5.4234820613359895
+          ],
+          "distance_m": 10.723482666015625
+        }
+      ]
+    }
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -80.0,
+      91.0,
+      -43.3
+    ],
+    "look_ned_m": [
+      -118.0,
+      91.0,
+      -5.3
+    ],
+    "hfov_deg": 95.0
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "origin_ue_cm": [
+    -72172.265625,
+    -38796.578125,
+    599.999755859375
+  ]
+}

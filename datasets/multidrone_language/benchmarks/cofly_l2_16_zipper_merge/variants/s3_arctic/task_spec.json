@@ -1,0 +1,227 @@
+{
+  "id": "L2-16__s3_arctic",
+  "parent_task_id": "L2-16",
+  "variant_id": "s3_arctic",
+  "scene_slot": "S3",
+  "task_id": "L2-16__s3_arctic",
+  "task_slug": "cofly_l2_16_zipper_merge__s3_arctic",
+  "task_version": "cofly-s-l2-16-s3-arctic-v2",
+  "level": "L2",
+  "primary_dimension": "column_zipper_merge_and_uniform_convoy_transit",
+  "scenario_family_id": "arctic_channel_zipper_merge",
+  "scene_id": "arctic",
+  "backend": "unrealzoo",
+  "map": "Arctic",
+  "title": "L2-16 浮冰前交替并队",
+  "instruction": "Keep both columns moving forward. Before reaching the isolated floe, merge alternately into one evenly spaced file. Pass the floe and hover.",
+  "prompt_zh": "两列无人机保持前飞，在独立浮冰前左右交替并成一列，等距通过后悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.12秒。",
+    "双列至少前飞5.0米。",
+    "过门前左右交替并队，相邻间距3.0至6.2米。",
+    "并队至尾机通过，每2.5秒净前进速度≥0.15米/秒，速度变异系数≤0.9，纵向加速度绝对值≤5.0米/秒²，纵向速率≤0.1米/秒不得超过0.5秒。",
+    "保持到末帧，连续≥2.0秒，速度≤0.35米/秒。"
+  ],
+  "milestones_zh": [
+    "四机排成左右两列。",
+    "两列保持队形继续前飞。",
+    "抵达独立浮冰前左右交替并成一列。",
+    "保持间距飞过浮冰。",
+    "尾机越过浮冰后共同悬停。"
+  ],
+  "scene_cues": {
+    "scene_id": "arctic",
+    "map": "Arctic",
+    "primary_landmark": "原生独立浮冰",
+    "ground_z_ue_cm": 1800.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "corridor": {
+    "origin_xy_ned_m": [
+      -37.379922266845156,
+      -5.331080184840337
+    ],
+    "heading_deg": 0.0,
+    "cruise_z_ned_m": -27.387583351135255,
+    "ground_z_ned_m": -18.0,
+    "half_lateral_span_m": 3.5,
+    "gate_s_m": 25.0,
+    "merge_start_s_m": 8.0,
+    "merge_end_s_m": 21.0,
+    "final_lead_s_m": 50.65852725334241,
+    "target_file_spacing_m": 4.5,
+    "exit_s_m": 32.65852725334241
+  },
+  "landmark": {
+    "label_zh": "独立浮冰",
+    "survey_required": false,
+    "actor_label": "iceberg_floaters18",
+    "center_2d_ned_m": [
+      -8.550658640173946,
+      7.886206187630794
+    ],
+    "bounds_x_m": [
+      -12.379922266845153,
+      -4.721395013502741
+    ],
+    "bounds_y_m": [
+      1.6689198151596634,
+      14.103492560101925
+    ]
+  },
+  "camera": {
+    "mount_pitch_deg": -8.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -8.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -5337.992226684516,
+      -3733.108018484034,
+      5338.758335113525
+    ],
+    "eye_ned_m": [
+      -53.379922266845156,
+      -37.33108018484034,
+      -53.387583351135255
+    ],
+    "look_at_world_ned_m": [
+      -8.550658640173946,
+      -3.331080184840337,
+      -27.387583351135255
+    ],
+    "rotation_pyr_deg": [
+      -24.801912237593648,
+      37.17788596154469,
+      0.0
+    ],
+    "hfov_deg": 78.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "phase_order": [
+    "initial_staging",
+    "parallel_column_cruise",
+    "zipper_merge_complete",
+    "single_file_gate_transit",
+    "post_gate_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -37.379922266845156,
+          -1.8310801848403369,
+          -27.387583351135255
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -43.379922266845156,
+          -1.8310801848403369,
+          -27.387583351135255
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          -37.379922266845156,
+          -8.831080184840337,
+          -27.387583351135255
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          -43.379922266845156,
+          -8.831080184840337,
+          -27.387583351135255
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "criteria": {
+    "start_speed_mps": 0.25,
+    "start_yaw_error_deg": 10.0,
+    "min_parallel_travel_m": 5.0,
+    "min_pre_merge_col_sep_m": 4.0,
+    "merge_centerline_tol_m": 0.65,
+    "altitude_error_m": 0.75,
+    "min_file_spacing_m": 3.0,
+    "max_file_spacing_m": 6.2,
+    "max_spacing_spread_m": 1.6,
+    "min_post_gate_lead_m": 12.0,
+    "min_tail_past_gate_m": 1.0,
+    "joint_hold_s": 2.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "downwash_h_sep_m": 1.6,
+    "downwash_v_sep_m": 2.5,
+    "min_agl_m": 2.5,
+    "max_sample_gap_s": 0.12,
+    "progress_window_s": 2.5,
+    "min_forward_progress_mps": 0.15,
+    "max_transit_speed_cv": 0.9,
+    "max_transit_acceleration_mps2": 5.0,
+    "stall_speed_mps": 0.1,
+    "max_transit_hover_s": 0.5
+  },
+  "floe_survey": {
+    "center_ned_m": [
+      53.6,
+      -123.0
+    ],
+    "radius_m": 145.0,
+    "actor_pattern": "(?:ice.?berg|ice.?floe|floe|(?:^|_)ice(?:_?[0-9]|_|$))"
+  },
+  "site": {
+    "ground_z_ned_m": -18.0
+  }
+}

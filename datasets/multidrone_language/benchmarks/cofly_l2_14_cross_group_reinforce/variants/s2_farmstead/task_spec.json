@@ -1,0 +1,324 @@
+{
+  "id": "L2-14__s2_farmstead",
+  "parent_task_id": "L2-14",
+  "variant_id": "s2_farmstead",
+  "scene_slot": "S2",
+  "task_id": "L2-14__s2_farmstead",
+  "task_slug": "cofly_l2_14_cross_group_reinforce__s2_farmstead",
+  "task_version": "cofly-s-l2-14-s2-farmstead-v1",
+  "level": "L2",
+  "primary_dimension": "progress_driven_cross_group_reinforcement_and_rally",
+  "scenario_family_id": "farmstead_farmhouse_vs_barns_reinforce_rally",
+  "scene_id": "farmstead",
+  "backend": "unrealzoo",
+  "map": "StonePineForest",
+  "title": "L2-14 (S2 河湾农舍) 跨组增援与归队 — 红顶农舍与五座木仓不均衡巡检及农舍前合队",
+  "instruction": "Four drones form two 2-drone pairs on the StonePineForest meadow: one pair inspects the Red-Roof Farmhouse first while the other pair inspects five wooden barns (max 1 team per structure concurrently). Whichever pair finishes first reinforces one or more unstarted wooden barns with zero overlap or duplicate inspection. Once all six structures are inspected, all four drones converge in front of the Red-Roof Farmhouse and hold a 4-drone line-abreast formation facing the Farmhouse.",
+  "prompt_zh": "两组并行检查红顶农舍和五座木仓，农舍组先完成并增援未检木仓，零重复全检后在农舍前排横队悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.25秒，允许原地转向搜索。",
+    "并行巡检，每处稳拍≥1.0秒，首目标组先完成。",
+    "首目标组增援至少一处尚未开始的目标。",
+    "六处全检，零重复、零冲突。",
+    "保持到末帧，连续≥1.5秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "四架无人机在草坡牧场分两组完成初始悬停集结。",
+    "负责红顶农舍的小组率先完成农舍悬停巡检，另一小组同步巡检五座木仓。",
+    "先完成农舍巡检的小组转往增援尚未开工的木仓，全程零重复、零冲突。",
+    "红顶农舍与五座木仓全部零遗漏完成巡检。",
+    "全队汇合至红顶农舍前方，面向农舍组成四机横队并稳定悬停。"
+  ],
+  "scene_cues": {
+    "scene_id": "farmstead",
+    "map": "StonePineForest",
+    "primary_landmark": "红顶农舍 (SM_House_211)",
+    "secondary_landmarks": "草坡五座木仓 (WoodenBarn_1..5)",
+    "rally_landmark": "红顶农舍前方草坡悬停区",
+    "ground_z_ue_cm": 1520.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["east", "north", "down"],
+    "ue_origin_cm": [0.0, 0.0, 0.0],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+  "initial_subsets": {
+    "small": ["T1"],
+    "large": ["T2", "T3", "T4", "T5", "T6"]
+  },
+  "staging": {
+    "ground_z_ned_m": -15.2,
+    "clusters": [
+      {
+        "cluster_id": "south_meadow",
+        "center_ned_m": [497.0, 434.0, -24.5],
+        "slots": [
+          {"world_ned_m": [495.5, 435.5, -24.5], "yaw_deg": 45.0},
+          {"world_ned_m": [498.5, 432.5, -24.5], "yaw_deg": 45.0}
+        ]
+      },
+      {
+        "cluster_id": "north_meadow",
+        "center_ned_m": [472.0, 426.0, -24.5],
+        "slots": [
+          {"world_ned_m": [470.5, 427.5, -24.5], "yaw_deg": -125.0},
+          {"world_ned_m": [473.5, 424.5, -24.5], "yaw_deg": -125.0}
+        ]
+      }
+    ],
+    "slots": [
+      {"world_ned_m": [495.5, 435.5, -24.5], "yaw_deg": 45.0},
+      {"world_ned_m": [498.5, 432.5, -24.5], "yaw_deg": 45.0},
+      {"world_ned_m": [470.5, 427.5, -24.5], "yaw_deg": -125.0},
+      {"world_ned_m": [473.5, 424.5, -24.5], "yaw_deg": -125.0}
+    ]
+  },
+  "agents": {
+    "Drone1": {"start": {"world_ned_m": [495.5, 435.5, -24.5], "yaw_deg": 45.0}},
+    "Drone2": {"start": {"world_ned_m": [498.5, 432.5, -24.5], "yaw_deg": 45.0}},
+    "Drone3": {"start": {"world_ned_m": [470.5, 427.5, -24.5], "yaw_deg": -125.0}},
+    "Drone4": {"start": {"world_ned_m": [473.5, 424.5, -24.5], "yaw_deg": -125.0}}
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "kind": "primary",
+      "initial_subset": "small",
+      "label": "RedRoofFarmhouse",
+      "actor_label": "SM_House_211",
+      "spawned": false,
+      "center_2d_ned_m": [518.5, 457.8],
+      "ground_z_ned_m": -15.8,
+      "inspect_z_ned_m": -25.0,
+      "standoff_m": 19.0,
+      "vantage_center_ned_m": [505.0, 444.3, -25.0],
+      "standoff_slots_ned_m": [
+        [503.6, 445.7, -25.0],
+        [506.4, 442.9, -25.0]
+      ],
+      "look_at_world_ned_m": [518.5, 457.8, -21.0],
+      "anchor_samples_ned_m": [
+        [516.0, 455.5, -18.5],
+        [518.5, 457.8, -21.5],
+        [521.0, 460.0, -18.5]
+      ],
+      "mast_occupancy_radius_m": 9.5,
+      "max_concurrency_teams": 1
+    },
+    "T2": {
+      "target_id": "T2",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "WoodenBarn_1",
+      "actor_label": "L2_14_S2_Barn_1",
+      "spawned": true,
+      "barn_yaw_deg": 90.0,
+      "center_2d_ned_m": [485.0, 405.0],
+      "ground_z_ned_m": -15.5,
+      "inspect_z_ned_m": -24.5,
+      "standoff_m": 14.0,
+      "vantage_center_ned_m": [485.0, 419.0, -24.5],
+      "standoff_slots_ned_m": [
+        [483.0, 419.0, -24.5],
+        [487.0, 419.0, -24.5]
+      ],
+      "look_at_world_ned_m": [485.0, 405.0, -18.5],
+      "anchor_samples_ned_m": [
+        [483.0, 405.0, -17.5],
+        [485.0, 405.0, -19.5],
+        [487.0, 405.0, -17.5]
+      ],
+      "mast_occupancy_radius_m": 8.5,
+      "max_concurrency_teams": 1
+    },
+    "T3": {
+      "target_id": "T3",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "WoodenBarn_2",
+      "actor_label": "L2_14_S2_Barn_2",
+      "spawned": true,
+      "barn_yaw_deg": 90.0,
+      "center_2d_ned_m": [456.0, 402.0],
+      "ground_z_ned_m": -15.0,
+      "inspect_z_ned_m": -24.0,
+      "standoff_m": 14.0,
+      "vantage_center_ned_m": [456.0, 416.0, -24.0],
+      "standoff_slots_ned_m": [
+        [454.0, 416.0, -24.0],
+        [458.0, 416.0, -24.0]
+      ],
+      "look_at_world_ned_m": [456.0, 402.0, -18.0],
+      "anchor_samples_ned_m": [
+        [454.0, 402.0, -17.0],
+        [456.0, 402.0, -19.0],
+        [458.0, 402.0, -17.0]
+      ],
+      "mast_occupancy_radius_m": 8.5,
+      "max_concurrency_teams": 1
+    },
+    "T4": {
+      "target_id": "T4",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "WoodenBarn_3",
+      "actor_label": "L2_14_S2_Barn_3",
+      "spawned": true,
+      "barn_yaw_deg": 0.0,
+      "center_2d_ned_m": [432.0, 422.0],
+      "ground_z_ned_m": -15.0,
+      "inspect_z_ned_m": -24.0,
+      "standoff_m": 14.0,
+      "vantage_center_ned_m": [446.0, 422.0, -24.0],
+      "standoff_slots_ned_m": [
+        [446.0, 420.0, -24.0],
+        [446.0, 424.0, -24.0]
+      ],
+      "look_at_world_ned_m": [432.0, 422.0, -18.0],
+      "anchor_samples_ned_m": [
+        [432.0, 420.0, -17.0],
+        [432.0, 422.0, -19.0],
+        [432.0, 424.0, -17.0]
+      ],
+      "mast_occupancy_radius_m": 8.5,
+      "max_concurrency_teams": 1
+    },
+    "T5": {
+      "target_id": "T5",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "WoodenBarn_4",
+      "actor_label": "L2_14_S2_Barn_4",
+      "spawned": true,
+      "barn_yaw_deg": -90.0,
+      "center_2d_ned_m": [448.0, 448.0],
+      "ground_z_ned_m": -14.8,
+      "inspect_z_ned_m": -24.0,
+      "standoff_m": 14.0,
+      "vantage_center_ned_m": [448.0, 434.0, -24.0],
+      "standoff_slots_ned_m": [
+        [446.0, 434.0, -24.0],
+        [450.0, 434.0, -24.0]
+      ],
+      "look_at_world_ned_m": [448.0, 448.0, -18.0],
+      "anchor_samples_ned_m": [
+        [446.0, 448.0, -17.0],
+        [448.0, 448.0, -19.0],
+        [450.0, 448.0, -17.0]
+      ],
+      "mast_occupancy_radius_m": 8.5,
+      "max_concurrency_teams": 1
+    },
+    "T6": {
+      "target_id": "T6",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "WoodenBarn_5",
+      "actor_label": "L2_14_S2_Barn_5",
+      "spawned": true,
+      "barn_yaw_deg": -90.0,
+      "center_2d_ned_m": [478.0, 452.0],
+      "ground_z_ned_m": -14.8,
+      "inspect_z_ned_m": -24.0,
+      "standoff_m": 14.0,
+      "vantage_center_ned_m": [478.0, 438.0, -24.0],
+      "standoff_slots_ned_m": [
+        [476.0, 438.0, -24.0],
+        [480.0, 438.0, -24.0]
+      ],
+      "look_at_world_ned_m": [478.0, 452.0, -18.0],
+      "anchor_samples_ned_m": [
+        [476.0, 452.0, -17.0],
+        [478.0, 452.0, -19.0],
+        [480.0, 452.0, -17.0]
+      ],
+      "mast_occupancy_radius_m": 8.5,
+      "max_concurrency_teams": 1
+    }
+  },
+  "rally_zone": {
+    "label": "红顶农舍前方悬停区",
+    "anchor_target_id": "T1",
+    "anchor_xy_ned_m": [518.5, 457.8],
+    "anchor_ground_z_ned_m": -15.8,
+    "min_standoff_m": 13.0,
+    "max_standoff_m": 34.0,
+    "min_tower_agl_m": 4.0,
+    "max_tower_agl_m": 20.0,
+    "default_center_ned_m": [501.0, 440.3, -25.0],
+    "default_yaw_deg": 45.0,
+    "default_slots_ned_m": [
+      [497.18, 444.12, -25.0],
+      [499.73, 441.57, -25.0],
+      [502.27, 439.03, -25.0],
+      [504.82, 436.48, -25.0]
+    ]
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -14.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "camera_mount": {
+    "pitch_deg": -14.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [44200.0, 49600.0, 6200.0],
+    "eye_ned_m": [442.0, 496.0, -62.0],
+    "look_ned_m": [478.0, 428.0, -18.0],
+    "rotation_pyr_deg": [-29.36, -62.09, 0.0],
+    "hfov_deg": 94.0,
+    "size_px": [1280, 720]
+  },
+  "milestone_order": [
+    "initial_staging",
+    "farmhouse_complete",
+    "reinforce_unstarted_warehouse",
+    "all_towers_inspected",
+    "farmhouse_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.40,
+    "max_team_pair_dist_m": 8.0,
+    "min_inter_team_dist_m": 8.0,
+    "heading_error_deg": 18.0,
+    "standoff_min_radius_m": 10.0,
+    "standoff_max_radius_m": 22.0,
+    "standoff_min_tower_agl_m": 4.0,
+    "standoff_max_tower_agl_m": 18.0,
+    "standoff_heading_error_deg": 25.0,
+    "standoff_engage_heading_deg": 40.0,
+    "standoff_max_pair_span_m": 12.0,
+    "mast_occupancy_radius_m": 8.5,
+    "max_hold_speed_mps": 0.45,
+    "waypoint_hold_s": 1.0,
+    "min_visible_anchors": 2,
+    "rally_min_standoff_m": 13.0,
+    "rally_max_standoff_m": 34.0,
+    "rally_min_tower_agl_m": 4.0,
+    "rally_max_tower_agl_m": 20.0,
+    "rally_facing_error_deg": 25.0,
+    "rally_heading_spread_deg": 20.0,
+    "rally_collinearity_tol_m": 0.90,
+    "rally_max_alt_spread_m": 1.20,
+    "rally_max_spacing_m": 8.0,
+    "rally_spacing_spread_m": 1.50,
+    "rally_hold_s": 1.5,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.25,
+    "default_ground_z_ned_m": -15.2
+  }
+}

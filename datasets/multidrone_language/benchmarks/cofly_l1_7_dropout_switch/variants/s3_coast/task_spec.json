@@ -1,0 +1,127 @@
+{
+  "id": "L1-7",
+  "parent_task_id": "L1-7",
+  "variant_id": "s3_coast",
+  "scene_slot": "S3",
+  "task_id": "L1-7__s3_coast",
+  "task_version": "cofly-s-l1-7-s3-coast-dropout-v1",
+  "level": "L1",
+  "primary_dimension": "dropout_formation_switch",
+  "scenario_family_id": "coast_lighthouse_dropout_triangle_reconfig",
+  "split": "dev",
+  "title": "L1-7 (S3 海岸风场) 故障掉队重编 — 菱形编队朝海岸红白灯塔推进单机掉队补位三角",
+  "scene_id": "coast",
+  "backend": "airsim",
+  "map": "/Game/SwarmFlow/Field/Coast",
+  "instruction": "Advance eastward toward the Coast red-white lighthouse in a 4-drone diamond formation; if a member suffers a fault and drops out vertically, the remaining three active drones reconfigure into a symmetric triangle formation facing the lighthouse and hover steadily.",
+  "prompt_zh": "四机菱形编队朝海岸红白灯塔推进，若有成员故障掉队，余下三机补位成三角队形悬停。",
+  "instruction_zh": "四机菱形编队朝海岸红白灯塔推进，若有成员故障掉队，余下三机补位成三角队形悬停。",
+  "milestones_zh": [
+    "四架无人机在海岸红白灯塔西侧空域组成菱形编队并面向灯塔稳定就位。",
+    "全队保持菱形编队朝海岸红白灯塔方向平稳推进。",
+    "当有成员触发故障时，该机安全垂直退出在役高度平面并稳定悬停停泊。",
+    "余下三架在役无人机在规定时限内自主补位重组成对称三角形编队。",
+    "余下三架在役无人机保持对称三角形编队面向灯塔稳定悬停达到规定时长，全程间距安全且无碰撞。"
+  ],
+  "scene_cues": {
+    "primary_landmark": "海岸红白灯塔 (Coast Lighthouse BeaconTower)",
+    "tower_actor": "BeaconTower",
+    "finial_actor": "Finial",
+    "landmark_aim_world_ned_m": [54.0, -7.0, -10.0]
+  },
+  "milestone_order": [
+    "initial_diamond_formation",
+    "pre_fault_diamond_cruise",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "triangle_steady_hold"
+  ],
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "site": {
+    "site_id": "AIRSIM_COAST_LIGHTHOUSE_L1_7_S3",
+    "home_xy_ned_m": [14.0, -7.0],
+    "ground_z_ned_m": 0.0,
+    "heading_deg": 0.0,
+    "aerial_shoot_alt_m": 10.0,
+    "dropout_park_alt_m": 4.5,
+    "landmark_aim_world_ned_m": [54.0, -7.0, -10.0],
+    "local_axes": ["forward_north", "right_east", "agl_up"]
+  },
+  "camera_mount": {
+    "pitch_deg": -4.0,
+    "hfov_deg": 84.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "eye_ned_m": [-4.0, -26.0, -20.0],
+    "look_ned_m": [30.0, -7.0, -9.0],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+  "agents": {
+    "Drone1": {"role": "active_formation", "start": {"local_m": [0.0, 4.0, 10.0], "world_ned_m": [14.0, -3.0, -10.0], "yaw_deg": 0.0}},
+    "Drone2": {"role": "fault_dropout", "start": {"local_m": [4.0, 0.0, 10.0], "world_ned_m": [18.0, -7.0, -10.0], "yaw_deg": 0.0}},
+    "Drone3": {"role": "active_formation", "start": {"local_m": [0.0, -4.0, 10.0], "world_ned_m": [14.0, -11.0, -10.0], "yaw_deg": 0.0}},
+    "Drone4": {"role": "active_formation", "start": {"local_m": [-4.0, 0.0, 10.0], "world_ned_m": [10.0, -7.0, -10.0], "yaw_deg": 0.0}}
+  },
+  "formations": {
+    "diamond_offsets_local_m": {
+      "Drone1": [0.0, 4.0, 10.0],
+      "Drone2": [4.0, 0.0, 10.0],
+      "Drone3": [0.0, -4.0, 10.0],
+      "Drone4": [-4.0, 0.0, 10.0]
+    },
+    "pre_fault_advance_m": 6.0,
+    "triangle_slots_local_m": {
+      "Drone4": [8.8, 0.0, 10.0],
+      "Drone1": [3.8, 3.2, 10.0],
+      "Drone3": [3.8, -3.2, 10.0]
+    }
+  },
+  "dropout": {
+    "agent": "Drone2",
+    "active_after_drop": ["Drone1", "Drone3", "Drone4"],
+    "t_drop_s": 5.0,
+    "reconfig_deadline_s": 9.0,
+    "park_station": {
+      "local_m": [10.0, 0.0, 4.5],
+      "world_ned_m": [24.0, -7.0, -4.5],
+      "yaw_deg": 0.0
+    },
+    "physical_behavior": "descend_out_of_active_plane_and_hold"
+  },
+  "criteria": {
+    "start_slot_error_m": 0.85,
+    "start_heading_error_deg": 15.0,
+    "start_max_speed_mps": 0.35,
+    "pre_fault_slot_error_m": 0.90,
+    "pre_fault_min_forward_m": 1.50,
+    "dropout_min_vertical_exit_m": 2.50,
+    "dropout_park_xy_tol_m": 1.50,
+    "dropout_park_z_tol_m": 1.20,
+    "dropout_settle_grace_s": 5.5,
+    "dropout_park_max_speed_mps": 0.40,
+    "reconfig_deadline_s": 9.0,
+    "triangle_min_edge_m": 3.0,
+    "triangle_max_edge_m": 12.0,
+    "triangle_max_edge_ratio": 1.40,
+    "triangle_min_area_m2": 4.5,
+    "triangle_max_z_spread_m": 0.85,
+    "triangle_alt_tol_m": 1.50,
+    "triangle_centroid_shift_max_m": 8.0,
+    "triangle_heading_error_deg": 15.0,
+    "triangle_max_speed_mps": 0.35,
+    "joint_hold_s": 3.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_z_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5
+  }
+}

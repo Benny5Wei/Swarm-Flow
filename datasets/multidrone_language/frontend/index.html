@@ -118,6 +118,13 @@
             <div class="actions"><button id="enterSite" type="submit" class="primary" disabled>进入 UE 选点</button>
               <button id="cancelSelection" type="button" class="secondary" hidden disabled>结束选点</button></div>
           </form>
+          <div id="pickerViewport" hidden>
+            <p>右键拖动视角，WASD 移动，Q/E 升降。按 P 锁定机位，点击地标，按 F2 命名，按 Enter 保存。</p>
+            <img id="pickerFrame" alt="等待 UE 选点画面" tabindex="0" width="1280" height="720"
+                 style="width:100%;height:auto;cursor:crosshair" />
+            <button id="pickerFullscreen" type="button" class="secondary">全屏选点</button>
+            <span id="pickerError" role="status"></span>
+          </div>
           <p id="pickerStatus" class="picker-status" role="status">正在连接本机服务…</p>
         </section>
       </div>

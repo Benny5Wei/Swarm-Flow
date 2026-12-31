@@ -1,0 +1,209 @@
+{
+  "id": "L3-14__s2_coast",
+  "parent_task_id": "L3-14",
+  "variant_id": "s2_coast",
+  "scene_slot": "S2",
+  "task_id": "L3-14__s2_coast",
+  "task_slug": "cofly_l3_14_multishift_traceback__s2_coast",
+  "task_version": "cofly-s-l3-14-s2-coast-v1",
+  "protocol_version": "cofly-s-l3-v2",
+  "level": "L3",
+  "primary_dimension": "multi_shift_relay_overtaking_and_alarm_traceback",
+  "composition": "L2-11 + L2-15",
+  "title": "L3-14 (S2 海岸风场) 多班交替接力与亮灯先后回溯 — 海岸四座风机交替接力与最早亮灯塔复核",
+  "scene_id": "coast",
+  "map": "/Game/SwarmFlow/Field/Coast",
+  "backend": "airsim",
+  "prompt_zh": "两组沿海岸线交替巡查四座风机，始终至少一组保持观察，记住红灯顺序，灯灭后继续巡查。巡完末站，一组留守警戒，另一组直飞最早亮红灯处复核。",
+  "instruction_zh": "两组沿海岸线交替巡查四座风机，始终至少一组保持观察，记住红灯顺序，灯灭后继续巡查。巡完末站，一组留守警戒，另一组直飞最早亮红灯处复核。",
+  "instruction": "Two 2-drone teams stage offshore along the southern Coast beach corridor and execute an alternating leapfrog relay patrol northward along four coastal wind turbines (T1 -> T2 -> T3 -> T4) in separated inner/outer coastal lanes. Each turbine carries an adjacent high-contrast dark-charcoal beacon tower with a progress-triggered bright-red alarm beacon. During active patrol, three turbines flash red sequentially (T2, then T1, then T3), all extinguishing before final turbine T4 is settled. After T4 is settled, the non-returning team holds steady north-end overwatch while the other team executes a first-shot direct express return via the outer offshore lane to the earliest alarm turbine (T2) and holds steady verification hover (>= 1.5 s).",
+  "milestones_zh": [
+    "两对四架无人机在海岸线南段安全分道就位，准备沿海岸线向北交替推进。",
+    "两组沿平行海上航道交替超越接力巡查前三座风机，在无断档重叠盯防期间依次目击三座风机红灯亮灭并记下先后顺序。",
+    "所有红灯熄灭后继续完成最北侧末塔（四号风机）交替接力盯防。",
+    "巡完末站，一组留守警戒，另一组直飞最早亮红灯处复核。",
+    "返查组面向最早亮红灯处稳停复核至少1.5秒，留守组持续警戒，全程安全无碰撞。"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "alarms_observed_in_overlap",
+    "north_relay_complete",
+    "first_shot_return_earliest",
+    "return_verify_hold_complete"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "两对四架无人机在海岸线南段安全分道就位，准备沿海岸线向北交替推进。",
+    "alarms_observed_in_overlap": "两组沿平行海上航道交替超越接力巡查前三座风机，在无断档重叠盯防期间依次目击三座风机红灯亮灭并记下先后顺序。",
+    "north_relay_complete": "所有红灯熄灭后继续完成最北侧末塔（四号风机）交替接力盯防。",
+    "first_shot_return_earliest": "巡完末站，一组留守警戒，另一组直飞最早亮红灯处复核。",
+    "return_verify_hold_complete": "返查组面向最早亮红灯处稳停复核至少1.5秒，留守组持续警戒，全程安全无碰撞。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging": "两组分道就位",
+      "alarms_observed_in_overlap": "持续留组观察，交接重叠至少0.4秒，记住三次红灯先后",
+      "north_relay_complete": "灯灭后继续交替巡完余站，每站至少0.9秒",
+      "first_shot_return_earliest": "一组留守，另一组首跳直达最早亮红灯处",
+      "return_verify_hold_complete": "面向最早亮灯处稳停复核1.5秒"
+    },
+    "safety": "全程无碰撞，机间距离至少2米，满足下洗安全和采样要求。",
+    "criteria_keys": [
+      "start_min_x_ned_m", "start_max_x_ned_m", "max_start_speed_mps", "min_lane_separation_m",
+      "station_x_tol_m", "station_anchor_x_tol_m", "max_station_y_dist_m", "station_heading_tol_deg",
+      "station_hold_speed_mps", "station_hold_s", "min_handover_overlap_s", "min_handover_count",
+      "min_lead_swap_count", "max_observation_gap_frames", "min_alarm_flash_duration_s",
+      "max_alarm_flash_duration_s", "min_alarm_fov_fraction", "min_alarm_watch_fraction",
+      "min_post_extinguish_stations", "return_visit_perimeter_xy_m", "return_hold_x_tol_m",
+      "return_hold_y_dist_m", "return_hold_speed_mps", "return_hold_s", "max_sample_gap_s",
+      "min_separation_m", "downwash_z_same_layer_m", "downwash_r_dw_m", "downwash_h_dw_m", "min_agl_m"
+    ]
+  },
+  "scene_cues": {
+    "primary_landmarks": [
+      "一号海岸风机与南段灯塔 (Turbine_1 / T1)",
+      "二号海岸风机与中南灯塔 (Turbine_2 / T2)",
+      "三号海岸风机与中北灯塔 (Turbine_3 / T3)",
+      "四号海岸风机与北段灯塔 (Turbine_4 / T4)"
+    ],
+    "visual_cues": "高对比度深炭黑海岸信标塔 + 巡检进度触发高亮红灯信标 (Progress-Triggered Red Alarm Beacon)"
+  },
+  "milestone_order": [
+    "initial_staging",
+    "alarms_observed_in_overlap",
+    "north_relay_complete",
+    "first_shot_return_earliest",
+    "return_verify_hold_complete"
+  ],
+  "roster": {
+    "Pair1": ["Drone1", "Drone2"],
+    "Pair2": ["Drone3", "Drone4"]
+  },
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "ue_origin_cm": [0.0, 0.0, 100.0],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "site": {
+    "site_id": "COAST_WINDFARM_MULTISHIFT_TRACEBACK_L3_14_S2_V1",
+    "ground_z_ned_m": 0.53
+  },
+  "camera_mount": {
+    "type": "fixed_downward_front_rgb",
+    "pitch_deg": -14.0,
+    "hfov_deg": 88.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [20.0, -78.0, -52.0],
+    "look_ned_m": [122.0, 14.0, -6.0],
+    "hfov_deg": 90.0,
+    "size_px": [1280, 720]
+  },
+  "corridor": {
+    "progression_axis": "+x",
+    "corridor_max_y_ned_m": -4.0,
+    "staging_x_ned_m": 22.0,
+    "inner_y_slots_m": [-18.2, -15.0],
+    "outer_y_slots_m": [-27.2, -24.0],
+    "express_return_y_ned_m": -52.0,
+    "patrol_z_ned_m": -19.5,
+    "patrol_yaw_deg": 90.0,
+    "return_z_ned_m": -20.5,
+    "return_yaw_deg": 90.0
+  },
+  "beacon_visuals": {
+    "tower_base_rgb": [14, 17, 24],
+    "tower_shaft_rgb": [18, 22, 30],
+    "tower_collar_rgb": [220, 228, 240],
+    "tower_cap_off_rgb": [36, 44, 56],
+    "alarm_beacon_rgb": [255, 28, 28],
+    "tower_base_size_m": [3.0, 3.0, 2.0],
+    "tower_shaft_size_m": [1.5, 1.5, 8.0],
+    "tower_collar_size_m": [2.2, 2.2, 0.6],
+    "tower_cap_size_m": [1.8, 1.8, 1.2],
+    "alarm_beacon_size_m": [2.8, 2.8, 2.8],
+    "hidden_beacon_ned_m": [100.0, -60.0, 45.0],
+    "alarm_beacon_z_above_ground_m": 11.5
+  },
+  "station_order": ["T1", "T2", "T3", "T4"],
+  "alarm_candidates": ["T1", "T2", "T3"],
+  "alarm_order": ["T2", "T1", "T3"],
+  "expected_earliest_station": "T2",
+  "stations": {
+    "T1": {
+      "station_id": "T1",
+      "label": "一号海岸风机",
+      "turbine_ned_m": [47.0, 34.0, 1.34],
+      "pos_ned_m": [47.0, 22.0, 1.34],
+      "beacon_ned_m": [47.0, 22.0, -10.16],
+      "local_ground_z_ned_m": 1.34,
+      "standoff_x_ned_m": 47.0
+    },
+    "T2": {
+      "station_id": "T2",
+      "label": "二号海岸风机",
+      "turbine_ned_m": [88.0, 14.0, 2.70],
+      "pos_ned_m": [88.0, 2.0, 2.70],
+      "beacon_ned_m": [88.0, 2.0, -8.80],
+      "local_ground_z_ned_m": 2.70,
+      "standoff_x_ned_m": 88.0
+    },
+    "T3": {
+      "station_id": "T3",
+      "label": "三号海岸风机",
+      "turbine_ned_m": [139.0, 42.0, -5.34],
+      "pos_ned_m": [139.0, 26.0, -5.34],
+      "beacon_ned_m": [139.0, 26.0, -16.84],
+      "local_ground_z_ned_m": -5.34,
+      "standoff_x_ned_m": 139.0
+    },
+    "T4": {
+      "station_id": "T4",
+      "label": "四号海岸风机",
+      "turbine_ned_m": [198.0, 14.0, -0.80],
+      "pos_ned_m": [198.0, 2.0, -0.80],
+      "beacon_ned_m": [198.0, 2.0, -12.30],
+      "local_ground_z_ned_m": -0.80,
+      "standoff_x_ned_m": 198.0
+    }
+  },
+  "staging": {
+    "Drone1": {"world_ned_m": [22.0, -18.2, -19.5], "yaw_deg": 90.0},
+    "Drone2": {"world_ned_m": [22.0, -15.0, -19.5], "yaw_deg": 90.0},
+    "Drone3": {"world_ned_m": [22.0, -27.2, -19.5], "yaw_deg": 90.0},
+    "Drone4": {"world_ned_m": [22.0, -24.0, -19.5], "yaw_deg": 90.0}
+  },
+  "criteria": {
+    "start_min_x_ned_m": 16.0,
+    "start_max_x_ned_m": 30.0,
+    "max_start_speed_mps": 0.45,
+    "min_lane_separation_m": 4.0,
+    "station_x_tol_m": 6.0,
+    "station_anchor_x_tol_m": 7.5,
+    "max_station_y_dist_m": 54.0,
+    "station_heading_tol_deg": 28.0,
+    "station_hold_speed_mps": 0.90,
+    "station_hold_s": 0.90,
+    "min_handover_overlap_s": 0.40,
+    "min_handover_count": 2,
+    "min_lead_swap_count": 2,
+    "max_observation_gap_frames": 0,
+    "min_alarm_flash_duration_s": 1.0,
+    "max_alarm_flash_duration_s": 4.5,
+    "min_alarm_fov_fraction": 0.85,
+    "min_alarm_watch_fraction": 0.70,
+    "min_post_extinguish_stations": 1,
+    "return_visit_perimeter_xy_m": 48.0,
+    "return_hold_x_tol_m": 5.0,
+    "return_hold_y_dist_m": 48.0,
+    "return_hold_speed_mps": 0.55,
+    "return_hold_s": 1.50,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.00,
+    "downwash_z_same_layer_m": 1.00,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "min_agl_m": 3.00
+  }
+}

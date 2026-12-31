@@ -344,6 +344,8 @@ class App:
                         while not self.cancel.is_set():
                             try:
                                 result = self.selections.read_result(ident)
+                                if os.environ.get('SWARM_FLOW_PICKER_PLUGIN') and not result.get('map_asset'):
+                                    raise FileNotFoundError('等待运行时关卡标识')
                             except FileNotFoundError:
                                 if time.monotonic() >= deadline:
                                     raise RuntimeError('UE 选点插件未回传关卡，请检查插件和桌面环境')
@@ -694,6 +696,7 @@ class App:
                     'active_id':self.active_id,'selection_id':self.selection_active,'error':self.scene_error,'free_disk_gb':round(shutil.disk_usage(self.root).free/1e9,1),
                     'selection_language_schema':LANGUAGE_SCHEMA,'site_auto_schema':'swarmflow-site-v1',
                     'selection_queue':self.selection_queue.view(),
+                    'browser_picker':bool(os.environ.get('SWARM_FLOW_PICKER_PLUGIN')),
                     'selection_backend_restart_required':not self.site_backend_current(),
                     'remote':self.remote.view(),
                     'raw_frames_saved':False,'swarm_expert':swarm_status}
@@ -1105,6 +1108,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(self.app.remote.view())
             if len(parts)==4 and parts[:3]==['api','remote','jobs'] and method=='GET':
                 return self.json(self.app.remote.view_one(parts[3]))
+            if (len(parts) == 4 and parts[:2] == ['api', 'selection-sessions']
+                    and (method, parts[3]) in {('GET', 'frame'), ('POST', 'input')}
+                    and os.environ.get('SWARM_FLOW_PICKER_PLUGIN')):
+                from picker_display import interact, wait_for_input
+                event = self.body(1024) if method == 'POST' else None
+                with self.app.lock:
+                    if self.app.selection_active != parts[2] or not self.app.scenes.process:
+                        raise Conflict('当前选点会话已结束')
+                    if self.app.selections.get(parts[2])['status'] not in ('selecting', 'ready'):
+                        raise Conflict('请等待 UE 选点就绪')
+                    directory = self.app.selections.directory(parts[2])
+                    if event is not None:
+                        interact(directory, event)
+                if event is None:
+                    return self.send_bytes(interact(directory, None), 'image/jpeg')
+                wait_for_input(directory)
+                return self.json({'ok': True})
             if method=='POST' and path=='/api/selection-sessions':
                 result=self.app.start_selection(self.body(), actor['username'])
                 self.app.portal.audit(actor,'selection.start',result['id'])

@@ -1,0 +1,157 @@
+{
+  "id": "L2-11",
+  "task_id": "L2-11",
+  "task_version": "cofly-s-l2-11-orbit-locate-verify-v2",
+  "level": "L2",
+  "primary_dimension": "orbit_locate_and_stationary_verify",
+  "scenario_family_id": "forest_lookout_tower_locate_verify",
+  "title": "L2-11 绕飞定位与定点复核 — 林间瞭望塔外壁红色标识复核",
+  "map": "/Game/SwarmFlow/Field/Forest",
+  "scene_id": "forest",
+  "instruction": "Two drones inspect the Forest lookout tower: one drone orbits a full 360 degrees around the tower to search its exterior wall for a 3D red anomaly marker while the other waits outside on standby; after visually observing the red marker and flying clear of that side, the standby drone flies close in front of the red marker, centers it in camera view, and hovers steadily to verify while the orbiter finishes the full orbit and holds clear with zero collisions.",
+  "prompt_zh": "一机绕林间瞭望塔一周搜寻外壁红色标识，另一机塔外待命；发现并飞离该侧后，待命机近距正对标识悬停复核。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.5米，采样间隔≤0.1秒。",
+    "绕飞机看见红标≥0.15秒，另一机保持待命。",
+    "绕飞机离开标识侧后复核机才可抵近。",
+    "绕飞≥350.0°，缺口≤2.0°，复核稳拍≥1.5秒，保持到末帧，连续≥1.5秒，速度≤0.35米/秒。"
+  ],
+  "milestones_zh": [
+    "两机在林间瞭望塔外围安全就位，自主分工由一机绕塔搜寻、另一机塔外待命。",
+    "绕飞无人机环绕瞭望塔外壁巡查并在机载视野中发现红色标识，期间待命机持续在塔外悬停等待。",
+    "绕飞无人机发现标识后继续绕行并安全飞离该侧，待命机直至该侧腾空才启动抵近。",
+    "待命机抵近红色标识正前方将其置于视野中央稳定悬停复核，同时绕飞无人机完成整周绕飞并安全保持，全程无碰撞。"
+  ],
+  "milestones_zh_simple": [
+    "两机在林间瞭望塔外围安全就位，自主分工由一机绕塔搜寻、另一机塔外待命。",
+    "绕飞无人机环绕瞭望塔外壁巡查并在机载视野中发现红色标识，期间待命机持续在塔外悬停等待。",
+    "绕飞无人机发现标识后继续绕行并安全飞离该侧，待命机直至该侧腾空才启动抵近。",
+    "待命机抵近红色标识正前方将其置于视野中央稳定悬停复核，同时绕飞无人机完成整周绕飞并安全保持，全程无碰撞。"
+  ],
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth"
+  },
+  "target": {
+    "label": "ForestLookoutTower",
+    "actor_prefix": "Roof",
+    "target_2d_ned_m": [46.0, 14.0],
+    "look_at_world_ned_m": [46.0, 14.0, -11.2]
+  },
+  "site": {
+    "site_id": "FOREST_LOOKOUT_TOWER_LOCATE_VERIFY_V2",
+    "ground_z_ned_m": -0.8328663119703248,
+    "deck_z_ned_m": -10.832866311970325,
+    "orbit_z_ned_m": -11.8,
+    "orbit_radius_m": 8.0,
+    "verify_z_ned_m": -11.8,
+    "verify_radius_m": 6.5
+  },
+  "marker": {
+    "actor_name": "TowerRedMarker",
+    "frame_actor_name": "TowerRedMarkerFrame",
+    "asset_name": "Cube",
+    "color_label": "red",
+    "azimuth_deg": 270.0,
+    "wall_half_extent_m": 3.88,
+    "frame_half_extent_m": 3.80,
+    "max_wall_tangent_m": 2.2,
+    "z_offset_above_deck_m": 0.70,
+    "size_m": [0.22, 2.2, 1.24],
+    "frame_size_m": [0.10, 2.48, 1.48],
+    "preferred_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_SignalRed",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionRed"
+    ],
+    "frame_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_Chalk",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionWhite"
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "position_world_ned_m": [23.5, 1.5, -18.5],
+    "look_at_world_ned_m": [46.0, 14.0, -8.5],
+    "hfov_deg": 72.0,
+    "size_px": [1280, 720]
+  },
+  "parameters": {
+    "drone_count": 2,
+    "orbit_radius_m": 8.0,
+    "orbit_z_ned_m": -11.8,
+    "orbit_direction": "clockwise",
+    "orbit_start_az_deg": 175.0,
+    "orbit_target_arc_deg": 360.0,
+    "marker_azimuth_deg": 270.0,
+    "verify_radius_m": 6.5,
+    "verify_z_ned_m": -11.8,
+    "verify_standoff_m": 2.62,
+    "vacate_radius_m": 4.5,
+    "vacate_sector_deg": 35.0
+  },
+  "phase_order": [
+    "staging",
+    "marker_observed",
+    "sector_cleared",
+    "verify_and_orbit_complete"
+  ],
+  "roles": {
+    "Drone1": {
+      "role": "orbit_scout",
+      "staging_polar": [11.5, 175.0],
+      "start_az_deg": 175.0,
+      "end_az_deg": 535.0,
+      "direction": "clockwise",
+      "color_rgb": [87, 222, 255]
+    },
+    "Drone2": {
+      "role": "verification_drone",
+      "staging_polar": [14.5, 205.0],
+      "color_rgb": [52, 211, 153]
+    }
+  },
+  "criteria": {
+    "min_staging_radius_m": 8.5,
+    "start_speed_mps": 0.50,
+    "alt_min_ned_m": -14.5,
+    "alt_max_ned_m": -8.0,
+    "orbit_r_min_m": 5.2,
+    "orbit_r_max_m": 12.0,
+    "min_orbit_arc_deg": 350.0,
+    "max_uncovered_gap_deg": 2.0,
+    "max_reverse_angle_deg": 15.0,
+    "scout_marker_min_front_cos": 0.35,
+    "scout_marker_max_dist_m": 12.0,
+    "scout_marker_uv_margin": 0.04,
+    "scout_marker_min_obs_s": 0.15,
+    "standby_hold_tol_m": 1.0,
+    "min_standby_radius_m": 9.5,
+    "vacate_radius_m": 4.5,
+    "vacate_sector_deg": 35.0,
+    "verify_min_dist_m": 1.5,
+    "verify_max_dist_m": 3.8,
+    "verify_min_front_cos": 0.82,
+    "verify_fov_center_u_tol": 0.18,
+    "verify_fov_center_v_tol": 0.22,
+    "verify_hold_speed_mps": 0.35,
+    "verify_hold_s": 1.5,
+    "joint_hold_s": 1.5,
+    "max_hold_speed_mps": 0.35,
+    "scout_terminal_clear_m": 4.5,
+    "max_sample_gap_s": 0.10,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.80,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "ground_contact_margin_m": 0.50,
+    "min_scout_tower_in_frame_fraction": 0.85,
+    "min_target_in_frame_fraction": 0.85
+  }
+}

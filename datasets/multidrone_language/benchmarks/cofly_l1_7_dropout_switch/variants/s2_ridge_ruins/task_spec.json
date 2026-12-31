@@ -1,0 +1,140 @@
+{
+  "id": "L1-7",
+  "parent_task_id": "L1-7",
+  "variant_id": "s2_ridge_ruins",
+  "scene_slot": "S2",
+  "task_id": "L1-7__s2_ridge_ruins",
+  "task_version": "cofly-s-l1-7-s2-ridge-ruins-dropout-v1",
+  "level": "L1",
+  "primary_dimension": "dropout_formation_switch",
+  "scenario_family_id": "ridge_ruins_dropout_triangle_reconfig",
+  "split": "dev",
+  "title": "L1-7 (S2 云岭遗迹) 故障掉队重编 — 菱形编队朝山顶石拱门推进单机掉队补位三角",
+  "scene_id": "ridge_ruins",
+  "backend": "unrealzoo",
+  "map": "AncientRuins",
+  "instruction": "Advance forward over the AncientRuins ridge walls toward the hilltop stone arch in a 4-drone diamond formation; if a member suffers a fault and drops out vertically, the remaining three active drones reconfigure into a symmetric triangle formation facing the hilltop arch and hover steadily.",
+  "prompt_zh": "四机保持菱形朝山顶石拱门推进，故障机垂直下降后，余下三机在故障起9秒内成对称三角并悬停3秒。",
+  "instruction_zh": "四机保持菱形朝山顶石拱门推进，故障机垂直下降后，余下三机在故障起9秒内成对称三角并悬停3秒。",
+  "public_rubric_zh": [
+    "起始菱形机位误差≤0.85米，速度≤0.35米/秒。故障前持续保持菱形，机位误差≤0.9米，航向误差≤15°，队心前进≥1.5米时须有全机速度≤2.5米/秒的时刻。",
+    "故障后才可垂直退出，较故障前末帧和原飞行层均下降≥0.5米识别为掉队。水平漂移≤1.5米，故障5.5秒后降幅须保持≥2.5米且速度≤0.4米/秒。",
+    "自故障起9秒内，余下三机成对称三角，边长3–12米，最长边与最短边之比≤1.4，面积≥4.5平方米。",
+    "队心较故障前横向平面位移≤8米且不退至起点后方。高差≤0.85米，原高度偏差≤1.5米，航向误差≤15°，以≤0.35米/秒共同悬停≥3秒，结束时仍达标。",
+    "同步采样间隔≤0.15秒，机距≥2米，全程无碰撞。高差在1米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "四架无人机在遗迹山脊近侧空域组成菱形编队并面向山顶石拱门稳定就位。",
+    "全队保持菱形编队朝山顶石拱门方向平稳推进。",
+    "当有成员触发故障时，该机安全垂直退出在役高度平面并稳定悬停停泊。",
+    "余下三架在役无人机在规定时限内自主补位重组成对称三角形编队。",
+    "余下三架在役无人机保持对称三角形编队面向山顶石拱门稳定悬停达到规定时长，全程间距安全且无碰撞。"
+  ],
+  "scene_cues": {
+    "primary_landmark": "山脊残墙与山顶石拱门 (AncientRuins Ridge Walls & Hilltop Stone Arch)",
+    "arch_actor": "arch_middle__polySurface499_25",
+    "landmark_aim_ue_cm": [-5012.0, 1055.0, -21380.0],
+    "landmark_aim_world_ned_m": [-50.12, 10.55, 213.8]
+  },
+  "milestone_order": [
+    "initial_diamond_formation",
+    "pre_fault_diamond_cruise",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "triangle_steady_hold"
+  ],
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x", "y", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "site": {
+    "site_id": "UNREALZOO_ANCIENT_RUINS_RIDGE_ARCH_L1_7_S2",
+    "home_xy_ned_m": [-92.0, 10.55],
+    "ground_z_ned_m": 219.12,
+    "heading_deg": 0.0,
+    "aerial_shoot_alt_m": 13.5,
+    "dropout_park_alt_m": 8.5,
+    "landmark_aim_ue_cm": [-5012.0, 1055.0, -21380.0],
+    "landmark_aim_world_ned_m": [-50.12, 10.55, 213.8],
+    "local_axes": ["forward_x", "right_y", "agl_up"]
+  },
+  "camera_mount": {
+    "pitch_deg": -14.0,
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [-11500.0, -900.0, -19550.0],
+    "eye_ned_m": [-115.0, -9.0, 195.5],
+    "look_ned_m": [-74.0, 10.55, 209.5],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+  "agents": {
+    "Drone1": {"role": "active_formation", "start": {"local_m": [0.0, 4.0, 13.5], "world_ned_m": [-92.0, 14.55, 205.62], "ue_cm": [-9200.0, 1455.0, -20562.0], "yaw_deg": 0.0}},
+    "Drone2": {"role": "fault_dropout", "start": {"local_m": [4.0, 0.0, 13.5], "world_ned_m": [-88.0, 10.55, 205.62], "ue_cm": [-8800.0, 1055.0, -20562.0], "yaw_deg": 0.0}},
+    "Drone3": {"role": "active_formation", "start": {"local_m": [0.0, -4.0, 13.5], "world_ned_m": [-92.0, 6.55, 205.62], "ue_cm": [-9200.0, 655.0, -20562.0], "yaw_deg": 0.0}},
+    "Drone4": {"role": "active_formation", "start": {"local_m": [-4.0, 0.0, 13.5], "world_ned_m": [-96.0, 10.55, 205.62], "ue_cm": [-9600.0, 1055.0, -20562.0], "yaw_deg": 0.0}}
+  },
+  "formations": {
+    "diamond_offsets_local_m": {
+      "Drone1": [0.0, 4.0, 13.5],
+      "Drone2": [4.0, 0.0, 13.5],
+      "Drone3": [0.0, -4.0, 13.5],
+      "Drone4": [-4.0, 0.0, 13.5]
+    },
+    "pre_fault_advance_m": 4.0,
+    "triangle_slots_local_m": {
+      "Drone4": [6.8, 0.0, 13.5],
+      "Drone1": [1.8, 3.2, 13.5],
+      "Drone3": [1.8, -3.2, 13.5]
+    }
+  },
+  "dropout": {
+    "agent": "Drone2",
+    "active_after_drop": ["Drone1", "Drone3", "Drone4"],
+    "t_drop_s": 5.0,
+    "reconfig_deadline_s": 9.0,
+    "park_station": {
+      "local_m": [8.0, 0.0, 8.5],
+      "world_ned_m": [-84.0, 10.55, 210.62],
+      "ue_cm": [-8400.0, 1055.0, -21062.0],
+      "yaw_deg": 0.0
+    },
+    "physical_behavior": "descend_out_of_active_plane_and_hold"
+  },
+  "criteria": {
+    "start_slot_error_m": 0.85,
+    "start_heading_error_deg": 15.0,
+    "start_max_speed_mps": 0.35,
+    "pre_fault_slot_error_m": 0.90,
+    "pre_fault_min_forward_m": 1.50,
+    "dropout_min_vertical_exit_m": 2.50,
+    "dropout_park_xy_tol_m": 1.50,
+    "pre_fault_cruise_speed_mps": 2.5,
+    "dropout_trigger_drop_m": 0.5,
+    "dropout_settle_grace_s": 5.5,
+    "dropout_park_max_speed_mps": 0.40,
+    "reconfig_deadline_s": 9.0,
+    "triangle_min_edge_m": 3.0,
+    "triangle_max_edge_m": 12.0,
+    "triangle_max_edge_ratio": 1.40,
+    "triangle_min_area_m2": 4.5,
+    "triangle_max_z_spread_m": 0.85,
+    "triangle_alt_tol_m": 1.50,
+    "triangle_centroid_shift_max_m": 8.0,
+    "triangle_heading_error_deg": 15.0,
+    "triangle_max_speed_mps": 0.35,
+    "joint_hold_s": 3.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_z_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5
+  }
+}

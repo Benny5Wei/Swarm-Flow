@@ -1,0 +1,170 @@
+{
+  "parent_task_id": "L2-11",
+  "variant_id": "s3_pyramid",
+  "scene_slot": "S3",
+  "id": "L2-11__s3_pyramid",
+  "task_id": "L2-11__s3_pyramid",
+  "task_slug": "cofly_l2_11_orbit_locate_verify__s3_pyramid",
+  "task_version": "cofly-s-l2-11-s3-pyramid-v1",
+  "level": "L2",
+  "primary_dimension": "orbit_locate_and_stationary_verify",
+  "scenario_family_id": "pyramid_obelisk_locate_verify",
+  "title": "L2-11 (S3 沙海神庙) 绕飞定位与定点复核 — 方尖碑石壁红色标识复核",
+  "scene_id": "pyramid",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "instruction": "Two drones inspect the Pyramid West Obelisk: one drone orbits a full 360 degrees around the obelisk to search its stone wall for a 3D red anomaly marker while the other waits outside on standby; after visually observing the red marker and flying clear of that side, the standby drone flies close in front of the red marker, centers it in camera view, and hovers steadily to verify while the orbiter finishes the full orbit and holds clear with zero collisions.",
+  "prompt_zh": "一机绕沙海方尖碑一周搜寻石壁红色标识，另一机碑外待命；发现并飞离后，待命机近距正对标识悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.5米，采样间隔≤0.2秒。",
+    "绕飞机看见红标≥0.15秒，另一机保持待命。",
+    "绕飞机离开标识侧后复核机才可抵近。",
+    "绕飞≥350.0°，缺口≤3.0°，复核稳拍≥1.5秒，保持到末帧，连续≥1.5秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "两机在沙海方尖碑外围安全就位，一机绕碑搜寻、另一机碑外待命。",
+    "绕飞无人机环绕方尖碑石壁巡查并在视野中发现红色标识，期间待命机在碑外悬停等待。",
+    "绕飞无人机发现标识后继续绕行并安全飞离该侧，待命机直至该侧腾空才启动抵近。",
+    "待命机抵近红色标识正前方将其置于视野中央稳定悬停复核，同时绕飞无人机完成整周绕飞并安全保持，全程无碰撞。"
+  ],
+  "scene_cues": {
+    "landmark_label": "沙海方尖碑",
+    "landmark_actor": "WestObelisk",
+    "target_2d_ned_m": [41.94, -1.9],
+    "ground_z_ned_m": -0.3
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y",
+    "azimuth_convention": "azimuth in [0, 360) deg (+X=0, +Y=90, -X=180, -Y=270); clockwise increases azimuth"
+  },
+  "target": {
+    "label": "WestObelisk",
+    "actor_name": "WestObelisk",
+    "target_2d_ned_m": [41.94, -1.9],
+    "look_at_world_ned_m": [41.94, -1.9, -12.0]
+  },
+  "site": {
+    "site_id": "PYRAMID_OBELISK_LOCATE_VERIFY_S3",
+    "ground_z_ned_m": -0.3,
+    "deck_z_ned_m": -12.0,
+    "orbit_z_ned_m": -12.0,
+    "orbit_radius_m": 8.5,
+    "verify_z_ned_m": -12.0,
+    "verify_radius_m": 6.32
+  },
+  "marker": {
+    "actor_name": "ObeliskRedMarker",
+    "frame_actor_name": "ObeliskRedMarkerFrame",
+    "asset_name": "/Game/HumanCharacter/ThirdPersonBP/Blueprints/cube.Cube",
+    "color_label": "red",
+    "azimuth_deg": 180.0,
+    "wall_half_extent_x_m": 2.02,
+    "wall_half_extent_y_m": 2.46,
+    "frame_half_extent_x_m": 1.97,
+    "frame_half_extent_y_m": 2.41,
+    "min_wall_r_m": 1.5,
+    "max_wall_r_m": 3.6,
+    "max_wall_tangent_m": 1.0,
+    "z_offset_above_deck_m": 0.0,
+    "size_m": [0.16, 1.9, 1.18],
+    "frame_size_m": [0.1, 2.2, 1.45],
+    "red_rgb": [238, 24, 24],
+    "frame_rgb": [245, 245, 245]
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -4.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "camera_mount": {
+    "pitch_deg": -4.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [1900.0, -2500.0, 2600.0],
+    "look_at_ue_cm": [4194.0, -190.0, 1150.0],
+    "position_world_ned_m": [19.0, -25.0, -26.0],
+    "look_at_world_ned_m": [41.94, -1.9, -11.5],
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "parameters": {
+    "drone_count": 2,
+    "orbit_radius_m": 8.5,
+    "orbit_z_ned_m": -12.0,
+    "orbit_direction": "clockwise",
+    "orbit_start_az_deg": 90.0,
+    "orbit_target_arc_deg": 360.0,
+    "marker_azimuth_deg": 180.0,
+    "verify_radius_m": 6.32,
+    "verify_z_ned_m": -12.0,
+    "verify_standoff_m": 4.3,
+    "vacate_radius_m": 4.5,
+    "vacate_sector_deg": 35.0
+  },
+  "phase_order": [
+    "staging",
+    "marker_observed",
+    "sector_cleared",
+    "verify_and_orbit_complete"
+  ],
+  "roles": {
+    "Drone1": {
+      "role": "orbit_scout",
+      "staging_polar": [12.0, 90.0],
+      "start_az_deg": 90.0,
+      "end_az_deg": 450.0,
+      "direction": "clockwise",
+      "color_rgb": [87, 222, 255]
+    },
+    "Drone2": {
+      "role": "verification_drone",
+      "staging_polar": [14.0, 215.0],
+      "color_rgb": [52, 211, 153]
+    }
+  },
+  "criteria": {
+    "min_staging_radius_m": 9.5,
+    "start_speed_mps": 0.5,
+    "alt_min_ned_m": -16.0,
+    "alt_max_ned_m": -8.0,
+    "orbit_r_min_m": 5.5,
+    "orbit_r_max_m": 12.5,
+    "min_orbit_arc_deg": 350.0,
+    "max_uncovered_gap_deg": 3.0,
+    "max_reverse_angle_deg": 15.0,
+    "scout_marker_min_front_cos": 0.35,
+    "scout_marker_max_dist_m": 12.5,
+    "scout_marker_uv_margin": 0.04,
+    "scout_marker_min_obs_s": 0.15,
+    "standby_hold_tol_m": 1.0,
+    "min_standby_radius_m": 10.0,
+    "vacate_radius_m": 4.5,
+    "vacate_sector_deg": 35.0,
+    "verify_min_dist_m": 1.5,
+    "verify_max_dist_m": 4.6,
+    "verify_min_front_cos": 0.82,
+    "verify_fov_center_u_tol": 0.18,
+    "verify_fov_center_v_tol": 0.22,
+    "verify_hold_speed_mps": 0.45,
+    "verify_hold_s": 1.5,
+    "joint_hold_s": 1.5,
+    "max_hold_speed_mps": 0.45,
+    "scout_terminal_clear_m": 4.5,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "min_scout_tower_in_frame_fraction": 0.85,
+    "min_target_in_frame_fraction": 0.85
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "id": "L1-4b",
+  "task_id": "L1-4b",
+  "task_version": "cofly-s-l1-4b-bypass-right-grid-v5",
+  "level": "L1",
+  "primary_dimension": "landmark_side_bypass_right",
+  "scenario_family_id": "citysample_plaza_tree_right_bypass",
+  "title": "L1-4b 绕经 — 广场树池右绕",
+  "map": "/Game/Map/Big_City_LVL",
+  "instruction": "Keep four drones in a square and at their starting heading. Pass to the right of the tree in the square planter ahead, then hover together beyond it.",
+  "semantic_plan": {
+    "task_id": "L1-4b",
+    "formation_template": "grid",
+    "bypass_side": "right",
+    "heading_reference": "initial_departure_heading",
+    "departure_heading_deg": 329.0,
+    "pier_label": "Tree in the square plaza planter",
+    "pier_actor": "FastGeoSurrogateActor0"
+  },
+  "frame": {
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "site": {
+    "site_id": "CITYSAMPLE_SQUARE_PLANTER_RIGHT_BYPASS",
+    "ground_z_ned_m": 5.29,
+    "heading_deg": 329.0,
+    "bypass_side": "right",
+    "start_center_ned_m": [
+      429.426726,
+      298.753434,
+      2.05
+    ],
+    "approach_center_ned_m": [
+      439.809862,
+      297.006155,
+      2.05
+    ],
+    "abreast_center_ned_m": [
+      443.409965,
+      294.842995,
+      2.05
+    ],
+    "clear_pier_center_ned_m": [
+      449.410136,
+      291.237729,
+      2.05
+    ],
+    "goal_center_ned_m": [
+      450.786008,
+      283.819543,
+      2.05
+    ],
+    "finish_along_m": 5.0,
+    "pier": {
+      "label": "Tree in the square plaza planter",
+      "actor_name": "FastGeoSurrogateActor0",
+      "center_ned_m": [
+        440.5,
+        290.0
+      ],
+      "radius_m": 3.0,
+      "height_m": 6.8,
+      "radial_contacts_ned_m": [
+        [
+          442.492,
+          288.85,
+          1.6
+        ],
+        [
+          442.439,
+          290.52,
+          1.6
+        ],
+        [
+          441.473,
+          291.686,
+          1.6
+        ],
+        [
+          439.948,
+          292.06,
+          1.6
+        ],
+        [
+          438.328,
+          291.254,
+          1.6
+        ],
+        [
+          437.724,
+          289.256,
+          1.6
+        ],
+        [
+          439.018,
+          287.434,
+          1.6
+        ],
+        [
+          441.2,
+          287.388,
+          1.6
+        ]
+      ]
+    },
+    "turn_start_along_m": -7.5
+  },
+  "formation": {
+    "template_id": "grid",
+    "slots_body_m": {
+      "Drone1": [
+        1.1,
+        -1.1,
+        0.0
+      ],
+      "Drone2": [
+        1.1,
+        1.1,
+        0.0
+      ],
+      "Drone3": [
+        -1.1,
+        -1.1,
+        0.0
+      ],
+      "Drone4": [
+        -1.1,
+        1.1,
+        0.0
+      ]
+    },
+    "roles": {
+      "Drone1": "front_left",
+      "Drone2": "front_right",
+      "Drone3": "rear_left",
+      "Drone4": "rear_right"
+    },
+    "nominal_edges_m": {
+      "Drone1-Drone2": 2.2,
+      "Drone1-Drone3": 2.2,
+      "Drone1-Drone4": 3.111269837220809,
+      "Drone2-Drone3": 3.111269837220809,
+      "Drone2-Drone4": 2.2,
+      "Drone3-Drone4": 2.2
+    },
+    "verify_initial_template": true
+  },
+  "camera_mount": {
+    "pitch_deg": -1.0,
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      451.1428907239931,
+      305.77114063843004,
+      -10
+    ],
+    "look_ned_m": [
+      441.787595,
+      292.142918,
+      1.6
+    ],
+    "hfov_deg": 94.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "bypass_side": "right",
+    "flight_z_ned_m": 2.05,
+    "nominal_agl_m": 3.24
+  },
+  "phase_order": [
+    "initial_formation",
+    "approach_pier",
+    "pass_pier_right",
+    "clear_pier_corridor",
+    "cross_finish_line_hold"
+  ],
+  "criteria": {
+    "start_slot_error_m": 0.4,
+    "start_agl_error_m": 0.75,
+    "start_speed_mps": 0.25,
+    "max_slot_error_m": 0.55,
+    "hold_slot_error_m": 0.45,
+    "neighbor_spacing_error_m": 0.55,
+    "heading_error_deg": 15.0,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 3.0,
+    "max_agl_m": 8.0,
+    "min_pier_lateral_clearance_m": 1.2,
+    "pier_zone_pad_m": 0.5,
+    "max_hold_speed_mps": 0.2,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.1,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "prompt_zh": "四机保持正方点阵，从正前方方形树池的右侧绕过，在后方空地悬停。",
+  "public_rubric_zh": "保持正方点阵和原航向，右侧净空至少1.2米。四机都越过树池后缘2米后，在后方空地悬停至少1.5秒。",
+  "milestones_zh": [
+    "四机保持正方点阵与原航向。",
+    "从正前方的方形树池右侧绕过。",
+    "全队越过树池后缘，在后方空地共同悬停。"
+  ],
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "drone_count": 4,
+  "split": "dev",
+  "milestones": {
+    "initial_formation": {
+      "Drone1": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          430.4290220461585,
+          297.2178871763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          427.60036995384155,
+          298.9175128236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    },
+    "approach_pier": {
+      "Drone1": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          440.47775204615846,
+          295.4965451763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          437.6490999538415,
+          297.1961708236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    },
+    "pass_pier_right": {
+      "Drone1": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          444.33500504615847,
+          293.1788731763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          441.50635295384154,
+          294.8784988236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    },
+    "clear_pier_corridor": {
+      "Drone1": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          450.33517604615844,
+          289.5736071763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          447.5065239538415,
+          291.27323282360163,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    },
+    "cross_finish_line_hold": {
+      "Drone1": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          452.20033404615845,
+          282.9697301763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          449.3716819538415,
+          284.6693558236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "role": "front",
+      "start": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          430.4290220461585,
+          297.2178871763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "goal": {
+        "body_m": [
+          1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          452.20033404615845,
+          282.9697301763984,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    },
+    "Drone2": {
+      "role": "rear",
+      "start": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          427.60036995384155,
+          298.9175128236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      },
+      "goal": {
+        "body_m": [
+          -1.65,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          449.3716819538415,
+          284.6693558236016,
+          1.6
+        ],
+        "yaw_deg": 329.0
+      }
+    }
+  }
+}

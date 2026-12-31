@@ -3,102 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoFly-S · 主看板 | SWARM-FLOW</title>
+  <title>Swarm-Flow · 评审与同步</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
   <link rel="stylesheet" href="/static/home.css">
   <script defer src="/static/home.js"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap top">
-      <a href="/" class="brand">CoFly-S</a>
-      <nav aria-label="主导航">
-        <a href="/" aria-current="page">主看板</a>
-        <a href="/review/">视频评审</a>
-        <a href="/progress/">构题进度</a>
-        <a href="/tasks/">任务列表</a>
-        <a href="/scenes/">场景资产</a>
-        <a href="/runs/">实机录制</a>
-        <a id="bench" target="_blank" rel="noopener noreferrer">Bench 生成看板 ↗</a>
-      </nav>
+  <nav class="dashboard-nav" aria-label="看板导航">
+    <a class="dashboard-brand" href="/progress/">SWARM-FLOW</a>
+    <div class="nav-links">
+      <a href="/" aria-current="page">主看板</a>
+      <a href="/review/">视频评审</a>
+      <a href="/progress/">构题进度</a>
+      <a href="/evals/">零特权评测</a>
+      <a href="/tasks/">任务列表</a>
+      <a href="/scenes/">场景资产</a>
+      <a href="/runs/">实机录制</a>
     </div>
-  </header>
-  <main class="wrap">
-    <div class="heading">
-      <h1>评审与同步</h1>
-      <div class="actions">
-        <button id="refresh">刷新看板</button>
-        <a class="primary button" id="start" href="/review/">进入评审</a>
+  </nav>
+  <main class="dash-page">
+    <header class="dash-header">
+      <div class="brand">
+        <h1 class="brand-mark">SWARM-FLOW<span class="dim">·</span>评审与同步</h1>
+        <span class="brand-sub">COFLY-S · VIDEO REVIEW &amp; DATA SYNC</span>
       </div>
+      <div class="connection">
+        <a class="mini-btn" id="bench" href="/">Bench 生成看板 ↗</a>
+        <button class="mini-btn" id="refresh">刷新</button>
+        <a class="mini-btn primary" id="start" href="/review/">评审下一项</a>
+      </div>
+    </header>
+
+    <section class="surface eval-panel" aria-labelledby="sync-title">
+      <div class="section-head">
+        <h2 id="sync-title">ModelScope 同步</h2>
+        <div class="connection">
+          <a class="mini-btn" href="https://www.modelscope.cn/datasets/bennywei/swarm-flow_temp/files"
+             target="_blank" rel="noopener noreferrer">查看数据集 ↗</a>
+          <button class="mini-btn primary" data-kind="all" data-action="check" disabled>检查全部</button>
+        </div>
+      </div>
+      <p id="sync-error" class="notice error" role="alert" hidden></p>
+      <table class="progress-table sync-table" aria-labelledby="sync-title">
+        <thead>
+          <tr><th>同步内容</th><th>状态</th><th>核对结果</th><th>上次检查</th><th>上次同步</th><th>操作</th></tr>
+        </thead>
+        <tbody id="channels" aria-live="polite"></tbody>
+      </table>
+      <p class="hint">上传覆盖远端，下载先备份再覆盖本地。数据集公开，评审人以匿名编号同步，请勿在评语中填写敏感信息。</p>
+    </section>
+
+    <p id="review-error" class="notice error" role="alert" hidden></p>
+    <div class="matrix-bar">
+      <div class="progress-line">
+        <strong id="totals" aria-live="polite">正在加载评审清单…</strong>
+        <progress id="overall" aria-label="已审比例" max="1" value="0"></progress>
+        <span id="percent">—</span>
+      </div>
+      <div id="levels"></div>
     </div>
-    <div class="overview">
-      <section aria-labelledby="review-title">
-        <div class="heading">
-          <h2 id="review-title">评审进度</h2>
-          <span id="totals" aria-live="polite">正在加载…</span>
-        </div>
-        <p id="review-error" class="error" role="alert" hidden></p>
-        <div class="progress-line">
-          <strong id="percent">—</strong>
-          <progress id="overall" aria-label="全部场景评审进度"></progress>
-        </div>
-        <div class="counts" id="counts"></div>
-        <div id="levels"></div>
-        <p class="hint">只统计当前版本。多人结论不同时，优先显示需修改，其次为待讨论。</p>
-      </section>
-      <section aria-labelledby="sync-title">
-        <div class="heading">
-          <h2 id="sync-title">ModelScope 同步</h2>
-          <button data-kind="all" data-action="check" disabled>检查全部</button>
-        </div>
-        <p id="sync-error" class="error" role="alert" hidden></p>
-        <div id="channels" aria-live="polite"></div>
-        <p class="hint">目标数据集公开。评审人以匿名编号同步，请勿在评语中填写敏感信息。
-          <a href="https://www.modelscope.cn/datasets/bennywei/swarm-flow_temp/files" target="_blank" rel="noopener noreferrer">查看数据集 ↗</a>
-        </p>
-      </section>
-    </div>
+    <dl class="progress-summary" id="counts" aria-label="按评审状态筛选"></dl>
+
     <section class="details" aria-labelledby="detail-title">
-      <div class="heading">
-        <h2 id="detail-title">评审明细 <small id="matches"></small></h2>
-        <div class="filters">
-          <input type="search" id="search" aria-label="搜索评审" placeholder="搜索编号、任务、场景或意见">
-          <select id="level" aria-label="任务级别">
-            <option value="">全部级别</option><option>L1</option><option>L2</option><option>L3</option>
-          </select>
-          <select id="scene" aria-label="场景"><option value="">全部场景</option></select>
-          <select id="status" aria-label="评审状态">
-            <option value="">全部状态</option><option>未审</option><option>需修改</option>
-            <option>待讨论</option><option>通过</option>
-          </select>
-          <select id="sort" aria-label="排序方式">
-            <option value="default">按任务编号</option><option value="recent">最近评审优先</option>
-          </select>
+      <div class="dash-toolbar">
+        <h2 id="detail-title">评审明细</h2>
+        <span class="dash-count" id="matches"></span>
+        <div class="search-wrap">
+          <input class="dash-search" id="search" type="search" aria-label="搜索评审" placeholder="搜索编号、任务、场景或意见">
         </div>
+        <select id="level" aria-label="任务级别">
+          <option value="">全部级别</option><option>L1</option><option>L2</option><option>L3</option>
+        </select>
+        <select id="scene" aria-label="场景"><option value="">全部场景</option></select>
+        <select id="status" aria-label="评审状态">
+          <option value="">全部状态</option><option>未审</option><option>需修改</option>
+          <option>待讨论</option><option>通过</option>
+        </select>
+        <select id="sort" aria-label="排序方式">
+          <option value="default">按任务编号</option><option value="recent">最近评审优先</option>
+        </select>
       </div>
-      <div class="scroll">
-        <table>
+      <div class="surface progress-table-wrap">
+        <table class="progress-table">
           <thead>
             <tr><th>任务编号</th><th>任务与场景</th><th>评审状态</th><th>最近意见</th><th>最近评审</th><th>操作</th></tr>
           </thead>
           <tbody id="rows"></tbody>
         </table>
+        <p class="empty" id="empty" hidden>没有符合条件的任务。</p>
       </div>
-      <p id="empty" hidden>没有符合条件的任务。</p>
+      <footer class="dash-foot">
+        <span>仅调整版式的题目沿用原片评审，收到新意见后以新版为准。</span>
+        <span>多人结论不同时优先显示需修改。</span>
+      </footer>
     </section>
   </main>
   <template id="channel">
-    <article>
-      <div class="heading">
-        <div class="label"><h3></h3><span class="badge">加载中</span></div>
+    <tr>
+      <th scope="row"><strong></strong><span class="path task-id-sub"></span></th>
+      <td><span class="badge pill">加载中</span></td>
+      <td class="message"></td>
+      <td class="checked muted"></td>
+      <td class="synced muted"></td>
+      <td>
         <div class="actions">
-          <button data-action="check" disabled>检查同步</button>
-          <button class="primary" data-action="upload" disabled></button>
+          <button class="mini-btn" data-action="check" disabled>检查同步</button>
+          <button class="mini-btn" data-action="upload" disabled>上传覆盖远端</button>
+          <button class="mini-btn" data-action="download" disabled>下载覆盖本地</button>
         </div>
-      </div>
-      <div class="path"></div>
-      <p class="message"></p>
-      <div class="times"><span class="checked"></span><span class="synced"></span></div>
-    </article>
+      </td>
+    </tr>
   </template>
 </body>
 </html>

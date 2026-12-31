@@ -1,0 +1,355 @@
+{
+  "id": "L3-11__s2_industrial_plant",
+  "parent_task_id": "L3-11",
+  "variant_id": "s2_industrial_plant",
+  "scene_slot": "S2",
+  "task_id": "L3-11__s2_industrial_plant",
+  "task_slug": "cofly_l3_11_interrupt_ledger_recovery__s2_industrial_plant",
+  "level": "L3",
+  "task_version": "cofly-s-l3-11-s2-industrial-plant-v1-native-rgb",
+  "scene_id": "industrial_plant",
+  "map": "Map_ChemicalPlant_1",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "沿屋顶逐排清点风扇。",
+  "instruction_zh": "沿屋顶逐排清点风扇。",
+  "instruction": "Count the rooftop fans row by row.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "primary_dimension": "native_rgb_recovery",
+  "mission": {
+    "mode": "recovery",
+    "stations": [
+      {
+        "eye": [
+          -3.44,
+          -63,
+          108
+        ],
+        "look": [
+          -3.44,
+          -61.12,
+          123.5
+        ],
+        "counter": "fan",
+        "actor_region": [
+          "^SM_Cooler_",
+          [
+            [
+              -8.44,
+              1.56
+            ],
+            [
+              -66.12,
+              -56.12
+            ],
+            [
+              111.5,
+              131.5
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          97.12,
+          -30.2,
+          99.5
+        ],
+        "look": [
+          97.12,
+          -27.2,
+          114.98
+        ],
+        "counter": "fan",
+        "actor_region": [
+          "^SM_Cooler_",
+          [
+            [
+              90,
+              104
+            ],
+            [
+              -30.5,
+              -24
+            ],
+            [
+              111,
+              122
+            ]
+          ]
+        ],
+        "survey_angles": [
+          [
+            0,
+            1,
+            99.5
+          ],
+          [
+            4,
+            0.96,
+            99.5
+          ],
+          [
+            -7,
+            1.05,
+            99.5
+          ],
+          [
+            10,
+            0.66,
+            100
+          ],
+          [
+            -10,
+            0.6,
+            100
+          ],
+          [
+            0,
+            0.2,
+            100
+          ],
+          [
+            45,
+            0.18,
+            100
+          ],
+          [
+            -90,
+            0.25,
+            100
+          ],
+          [
+            90,
+            0.25,
+            100
+          ],
+          [
+            170,
+            0.3,
+            99
+          ],
+          [
+            15,
+            0.5,
+            101
+          ],
+          [
+            -28,
+            1,
+            97.5
+          ]
+        ]
+      },
+      {
+        "eye": [
+          15.63,
+          19.31,
+          101.5
+        ],
+        "look": [
+          15.63,
+          23.31,
+          117.5
+        ],
+        "counter": "fan",
+        "actor_region": [
+          "^SM_Cooler_",
+          [
+            [
+              10.63,
+              20.63
+            ],
+            [
+              18.31,
+              28.31
+            ],
+            [
+              106.0,
+              126.0
+            ]
+          ]
+        ],
+        "survey_angles": [
+          [
+            -28,
+            1,
+            99.5
+          ],
+          [
+            -30,
+            1,
+            99.5
+          ],
+          [
+            -26,
+            1,
+            99.5
+          ],
+          [
+            -25,
+            1,
+            100.5
+          ],
+          [
+            -32,
+            1,
+            100.5
+          ],
+          [
+            0,
+            1,
+            101.5
+          ],
+          [
+            4,
+            1,
+            101.5
+          ],
+          [
+            -5,
+            1,
+            101.5
+          ],
+          [
+            15,
+            0.9,
+            100.5
+          ],
+          [
+            -15,
+            0.9,
+            100.5
+          ],
+          [
+            -100,
+            1,
+            99.5
+          ]
+        ]
+      },
+      {
+        "eye": [
+          126.24,
+          -39,
+          108
+        ],
+        "look": [
+          126.24,
+          -36.08,
+          125
+        ],
+        "counter": "fan",
+        "actor_region": [
+          "^SM_Cooler_",
+          [
+            [
+              121.24,
+              131.24
+            ],
+            [
+              -41.08,
+              -31.08
+            ],
+            [
+              113,
+              133
+            ]
+          ]
+        ]
+      }
+    ],
+    "overview": [
+      [
+        -43,
+        -107,
+        64
+      ],
+      [
+        56,
+        -45,
+        111
+      ]
+    ],
+    "start_cue": [
+      -3.44,
+      -61.12,
+      123.5
+    ],
+    "starts": [
+      [
+        -28,
+        -79,
+        96
+      ],
+      [
+        -33,
+        -84,
+        93
+      ],
+      [
+        -38,
+        -91,
+        96
+      ]
+    ],
+    "cruise_z": 81,
+    "handoff_after": 1,
+    "fault_eye": [
+      43,
+      -88,
+      109
+    ],
+    "alternate_fault_eyes": [
+      [40, -88, 109],
+      [46, -88, 109],
+      [43, -92, 109],
+      [43, -84, 109],
+      [38, -92, 109],
+      [48, -92, 109],
+      [38, -84, 109],
+      [48, -84, 109]
+    ],
+    "away_look": [
+      43,
+      -112,
+      109
+    ],
+    "rally": [
+      [
+        113,
+        -53,
+        92
+      ],
+      [
+        119,
+        -53,
+        92
+      ]
+    ],
+    "separation": 2.5
+  },
+  "phase_order": [
+    "system_failure_then_next_station",
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "correct_census_total",
+    "survivors_rally"
+  ],
+  "milestones_zh_by_key": {
+    "system_failure_then_next_station": "系统触发失效和断画面，余机从下一处继续",
+    "in_order_without_recounts": "依次完成各段清点且无重复",
+    "rgb_counts_match_native_census": "机载观测计数与原生资产记录一致",
+    "survivors_rally": "余机安全集结悬停",
+    "correct_census_total": "报告清点总数"
+  }
+}

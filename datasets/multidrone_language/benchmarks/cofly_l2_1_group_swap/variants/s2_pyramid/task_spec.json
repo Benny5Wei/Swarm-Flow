@@ -1,0 +1,374 @@
+{
+  "id": "L2-1__s2_pyramid",
+  "task_id": "L2-1__s2_pyramid",
+  "level": "L2",
+  "backend": "unrealzoo",
+  "scene_id": "pyramid",
+  "map": "Pyramid",
+  "scene_slot": "S2",
+  "task_version": "cofly-s-l2-1-pyramid-coverage-v2",
+  "task_slug": "cofly_l2_1_group_swap__s2_pyramid",
+  "prompt_zh": "四架无人机分两组拍全两座石塔之间的庙门和方尖碑，互换后再各拍一遍，然后在庙门前排成横队悬停。",
+  "instruction": "Split into two pairs. Each pair covers its complete landmark, then the pairs swap and repeat. Rejoin in a line abreast and hover.",
+  "title": "L2-1 两座石塔之间的庙门与独立方尖碑换点复查",
+  "camera": {
+    "mount_pitch_deg": -2.692610223183418,
+    "hfov_deg": 100,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -2.692610223183418,
+    "hfov_deg": 100,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      1000,
+      -8500,
+      6900
+    ],
+    "rotation_pyr_deg": [
+      -32.393406134290935,
+      59.78867761416518,
+      0.0
+    ],
+    "hfov_deg": 104,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "targets": {
+    "Target1": {
+      "label": "两座石塔之间的庙门",
+      "first_outline_ned_m": [
+        [
+          66,
+          25,
+          -17
+        ],
+        [
+          66,
+          25,
+          -0.5
+        ],
+        [
+          77.4,
+          25,
+          -17
+        ],
+        [
+          77.4,
+          25,
+          -0.5
+        ]
+      ],
+      "scan": {
+        "positions_ned_m": [
+          [
+            72,
+            -8,
+            -10
+          ]
+        ],
+        "aim_ned_m": [
+          [
+            71.7,
+            25,
+            -9.5
+          ]
+        ],
+        "required_anchors_ned_m": [
+          [
+            [
+              66,
+              25,
+              -17
+            ],
+            [
+              66,
+              25,
+              -0.5
+            ],
+            [
+              77.4,
+              25,
+              -17
+            ],
+            [
+              77.4,
+              25,
+              -0.5
+            ]
+          ]
+        ],
+        "pair_offset_axis_xy": [
+          1,
+          0
+        ],
+        "position_tolerance_m": 1.8
+      }
+    },
+    "Target2": {
+      "label": "独立方尖碑",
+      "first_outline_ned_m": [
+        [
+          39.9,
+          -1.9,
+          -43.4
+        ],
+        [
+          39.9,
+          -1.9,
+          -0.5
+        ],
+        [
+          43.9,
+          -1.9,
+          -43.4
+        ],
+        [
+          43.9,
+          -1.9,
+          -0.5
+        ]
+      ],
+      "scan": {
+        "positions_ned_m": [
+          [
+            18,
+            -40,
+            -22
+          ]
+        ],
+        "aim_ned_m": [
+          [
+            41.94,
+            -1.9,
+            -22
+          ]
+        ],
+        "required_anchors_ned_m": [
+          [
+            [
+              39.9,
+              -1.9,
+              -43.4
+            ],
+            [
+              39.9,
+              -1.9,
+              -0.5
+            ],
+            [
+              43.9,
+              -1.9,
+              -43.4
+            ],
+            [
+              43.9,
+              -1.9,
+              -0.5
+            ]
+          ]
+        ],
+        "pair_offset_axis_xy": [
+          1,
+          0
+        ],
+        "position_tolerance_m": 1.8
+      }
+    }
+  },
+  "ground_z_ned_m": 0.58,
+  "transit_z_ned_m": [
+    -52,
+    -60
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "round1_inspection_settled",
+    "swap_crossover_deconflicted",
+    "round2_inspection_settled",
+    "rally_rejoin_hold"
+  ],
+  "milestones_zh": [
+    "四架无人机在能够看见两个地标的位置就位。",
+    "两组分别拍全各自地标。",
+    "两组安全互换地标。",
+    "换点后两组再次分别完成覆盖。",
+    "四架无人机排成横队稳定悬停。"
+  ],
+  "criteria": {
+    "max_start_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "max_sample_gap_s": 0.25,
+    "min_agl_m": 2.0,
+    "max_rally_speed_mps": 0.45,
+    "rally_hold_s": 2.0,
+    "rally_slot_tolerance_m": 1.05,
+    "staging_slot_tolerance_m": 0.75
+  },
+  "parent_task_id": "L2-1",
+  "variant_id": "s2_pyramid",
+  "phases": {
+    "staging": {
+      "Drone1": {
+        "ue_cm": [
+          4700,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          47,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone2": {
+        "ue_cm": [
+          5300,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          53,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone3": {
+        "ue_cm": [
+          5900,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          59,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone4": {
+        "ue_cm": [
+          6500,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          65,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "ue_cm": [
+          4700,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          47,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    },
+    "Drone2": {
+      "start": {
+        "ue_cm": [
+          5300,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          53,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    },
+    "Drone3": {
+      "start": {
+        "ue_cm": [
+          5900,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          59,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    },
+    "Drone4": {
+      "start": {
+        "ue_cm": [
+          6500,
+          -7500,
+          2400
+        ],
+        "world_ned_m": [
+          65,
+          -75,
+          -24
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    }
+  },
+  "rally": {
+    "poses": {
+      "Drone1": {
+        "world_ned_m": [
+          66.9,
+          3,
+          -13
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone2": {
+        "world_ned_m": [
+          70.1,
+          3,
+          -13
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone3": {
+        "world_ned_m": [
+          73.3,
+          3,
+          -13
+        ],
+        "yaw_deg": 87.97863505964398
+      },
+      "Drone4": {
+        "world_ned_m": [
+          76.5,
+          3,
+          -13
+        ],
+        "yaw_deg": 87.97863505964398
+      }
+    }
+  }
+}

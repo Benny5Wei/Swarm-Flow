@@ -1,0 +1,727 @@
+{
+  "id": "L2-12",
+  "task_id": "L2-12",
+  "task_slug": "cofly_l2_12_leapfrog_advance",
+  "task_version": "cofly-s-l2-12-citysample-stone-facade-v5",
+  "level": "L2",
+  "primary_dimension": "behavioral_leapfrog_advance_and_landmark_rendezvous",
+  "protocol_version": "cofly-s-l2-v2",
+  "title": "L2-12 石雕楼前交替超越与横队悬停",
+  "scene_id": "citysample",
+  "map": "/Game/Map/Big_City_LVL",
+  "backend": "airsim",
+  "instruction": "In two pairs, alternate overtaking twice toward the carved stone building across the crosswalk. Wait for the front pair to settle before moving. Then hover abreast.",
+  "prompt_zh": "两组朝斑马线对面的石雕楼交替超越两次，等前组停稳再超，最后横排悬停。",
+  "instruction_zh": "两组朝斑马线对面的石雕楼交替超越两次，等前组停稳再超，最后横排悬停。",
+  "public_rubric_zh": [
+    "每次超越时只有一组移动，超过另一组至少4米并稳定停留至少1秒。",
+    "横队在楼前10至30米处悬停至少1.5秒。",
+    "全程机距至少2米，离地至少6米，无碰撞和下洗冲突。"
+  ],
+  "milestones_zh": [
+    "两组面向斑马线对面的石雕楼就位。",
+    "一组前出并停稳，另一组留守。",
+    "后组超越并停稳。",
+    "两组交换领头角色，再超越一次。",
+    "四机在石雕楼前排成横队悬停。"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "step1_overwatch_established",
+    "swap1_lead_changed",
+    "swap2_lead_changed",
+    "destination_abreast_rally_hold"
+  ],
+  "frame": {
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "site": {
+    "site_id": "citysample_stone_facade_crosswalk",
+    "ground_z_ned_m": 5.42,
+    "ground_z_up_m": -5.42,
+    "cruise_alt_up_m": 11.0,
+    "side_street_sight": {
+      "blocked_from_ned_m": [
+        412.660233,
+        323.268011,
+        -11.0
+      ],
+      "clear_from_ned_m": [
+        422.784521,
+        333.732178,
+        -11.0
+      ],
+      "look_at_ned_m": [
+        413.784421,
+        349.320578,
+        -11.0
+      ]
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -23.0,
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      416,
+      302,
+      -53
+    ],
+    "look_ned_m": [
+      421,
+      331,
+      -9
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "landmarks": {
+    "start_landmark": {
+      "label": "转角街段入口",
+      "center_world_ned_m": [
+        403.0,
+        320.0,
+        -11.0
+      ]
+    },
+    "dest_landmark": {
+      "label": "斑马线对面的石雕楼",
+      "center_world_ned_m": [
+        444.217,
+        343.797,
+        -5.961
+      ],
+      "anchor_samples_ned_m": [
+        [
+          444.217,
+          343.797,
+          -5.961
+        ],
+        [
+          445.126,
+          342.012,
+          -5.972
+        ],
+        [
+          443.308,
+          345.581,
+          -5.95
+        ]
+      ]
+    }
+  },
+  "corridor": {
+    "origin_ned_m": [
+      403.0,
+      320.0,
+      -11.0
+    ],
+    "axis_unit_xy": [
+      0.8660221834311623,
+      0.5000055777740108
+    ],
+    "perp_unit_xy": [
+      -0.5000055777740108,
+      0.8660221834311623
+    ],
+    "corridor_yaw_deg": 30.000369,
+    "west_lane_offsets_m": [
+      -5.0,
+      -2.0
+    ],
+    "east_lane_offsets_m": [
+      2.0,
+      5.0
+    ],
+    "heading_deg": 30.000369
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {
+        "world_ned_m": [
+          405.500028,
+          315.669889,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -31622.262824999998,
+          -7229.589225,
+          1699.999755859375
+        ]
+      },
+      "Drone2": {
+        "world_ned_m": [
+          404.000011,
+          318.267956,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -31772.264525000006,
+          -6969.782524999999,
+          1699.999755859375
+        ]
+      },
+      "Drone3": {
+        "world_ned_m": [
+          401.999989,
+          321.732044,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -31972.266724999994,
+          -6623.373725000001,
+          1699.999755859375
+        ]
+      },
+      "Drone4": {
+        "world_ned_m": [
+          400.499972,
+          324.330111,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -32122.268425000002,
+          -6363.567025,
+          1699.999755859375
+        ]
+      }
+    },
+    "step1": {
+      "Drone1": {
+        "world_ned_m": [
+          414.16025,
+          320.669945,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30756.240625,
+          -6729.583625000003,
+          1699.999755859375
+        ]
+      },
+      "Drone2": {
+        "world_ned_m": [
+          412.660233,
+          323.268011,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30906.242325,
+          -6469.777024999999,
+          1699.999755859375
+        ]
+      },
+      "Drone3": {
+        "world_ned_m": [
+          401.999989,
+          321.732044,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -31972.266724999994,
+          -6623.373725000001,
+          1699.999755859375
+        ]
+      },
+      "Drone4": {
+        "world_ned_m": [
+          400.499972,
+          324.330111,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -32122.268425000002,
+          -6363.567025,
+          1699.999755859375
+        ]
+      }
+    },
+    "step2": {
+      "Drone1": {
+        "world_ned_m": [
+          414.16025,
+          320.669945,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30756.240625,
+          -6729.583625000003,
+          1699.999755859375
+        ]
+      },
+      "Drone2": {
+        "world_ned_m": [
+          412.660233,
+          323.268011,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30906.242325,
+          -6469.777024999999,
+          1699.999755859375
+        ]
+      },
+      "Drone3": {
+        "world_ned_m": [
+          422.784521,
+          333.732178,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -29893.813525000005,
+          -5423.3603250000015,
+          1699.999755859375
+        ]
+      },
+      "Drone4": {
+        "world_ned_m": [
+          421.284505,
+          336.330245,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30043.815125,
+          -5163.5536250000005,
+          1699.999755859375
+        ]
+      }
+    },
+    "step3": {
+      "Drone1": {
+        "world_ned_m": [
+          434.07876,
+          332.170073,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28764.389625000003,
+          -5579.5708250000025,
+          1699.999755859375
+        ]
+      },
+      "Drone2": {
+        "world_ned_m": [
+          432.578743,
+          334.76814,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28914.391325000004,
+          -5319.7641250000015,
+          1699.999755859375
+        ]
+      },
+      "Drone3": {
+        "world_ned_m": [
+          422.784521,
+          333.732178,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -29893.813525000005,
+          -5423.3603250000015,
+          1699.999755859375
+        ]
+      },
+      "Drone4": {
+        "world_ned_m": [
+          421.284505,
+          336.330245,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -30043.815125,
+          -5163.5536250000005,
+          1699.999755859375
+        ]
+      }
+    },
+    "rally": {
+      "Drone1": {
+        "world_ned_m": [
+          436.426824,
+          334.103101,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28529.583225000002,
+          -5386.268025000005,
+          1699.999755859375
+        ]
+      },
+      "Drone2": {
+        "world_ned_m": [
+          434.926807,
+          336.701168,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28679.584925000003,
+          -5126.461325000004,
+          1699.999755859375
+        ]
+      },
+      "Drone3": {
+        "world_ned_m": [
+          433.42679,
+          339.299234,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28829.586625000004,
+          -4866.654725,
+          1699.999755859375
+        ]
+      },
+      "Drone4": {
+        "world_ned_m": [
+          431.926774,
+          341.897301,
+          -11.0
+        ],
+        "yaw_deg": 30.000369,
+        "ue_cm": [
+          -28979.588225,
+          -4606.848024999999,
+          1699.999755859375
+        ]
+      }
+    }
+  },
+  "planner_reference": {
+    "staging": {
+      "Drone1": {
+        "world_ned_m": [
+          405.500028,
+          315.669889,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone2": {
+        "world_ned_m": [
+          404.000011,
+          318.267956,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone3": {
+        "world_ned_m": [
+          401.999989,
+          321.732044,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone4": {
+        "world_ned_m": [
+          400.499972,
+          324.330111,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "step1": {
+      "Drone1": {
+        "world_ned_m": [
+          414.16025,
+          320.669945,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone2": {
+        "world_ned_m": [
+          412.660233,
+          323.268011,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone3": {
+        "world_ned_m": [
+          401.999989,
+          321.732044,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone4": {
+        "world_ned_m": [
+          400.499972,
+          324.330111,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "step2": {
+      "Drone1": {
+        "world_ned_m": [
+          414.16025,
+          320.669945,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone2": {
+        "world_ned_m": [
+          412.660233,
+          323.268011,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone3": {
+        "world_ned_m": [
+          422.784521,
+          333.732178,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone4": {
+        "world_ned_m": [
+          421.284505,
+          336.330245,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "step3": {
+      "Drone1": {
+        "world_ned_m": [
+          434.07876,
+          332.170073,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone2": {
+        "world_ned_m": [
+          432.578743,
+          334.76814,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone3": {
+        "world_ned_m": [
+          422.784521,
+          333.732178,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone4": {
+        "world_ned_m": [
+          421.284505,
+          336.330245,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "rally": {
+      "Drone1": {
+        "world_ned_m": [
+          436.426824,
+          334.103101,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone2": {
+        "world_ned_m": [
+          434.926807,
+          336.701168,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone3": {
+        "world_ned_m": [
+          433.42679,
+          339.299234,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      },
+      "Drone4": {
+        "world_ned_m": [
+          431.926774,
+          341.897301,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    }
+  },
+  "criteria": {
+    "start_origin_max_dist_xy_m": 32.0,
+    "max_start_speed_mps": 0.45,
+    "min_lane_separation_m": 2.5,
+    "max_pair_fwd_spread_m": 2.5,
+    "overtake_lead_margin_m": 4.0,
+    "min_overwatch_hold_s": 1.0,
+    "max_hold_speed_mps": 0.45,
+    "anchor_drift_tol_m": 1.2,
+    "min_role_swaps": 2,
+    "standoff_min_dist_xy_m": 10.0,
+    "standoff_max_dist_xy_m": 30.0,
+    "standoff_min_alt_up_m": 8.0,
+    "standoff_max_alt_up_m": 32.0,
+    "standoff_heading_error_deg": 35.0,
+    "min_visible_anchors": 2,
+    "rally_hold_s": 1.5,
+    "rally_max_alt_spread_m": 1.2,
+    "rally_heading_spread_deg": 20.0,
+    "rally_collinearity_tol_m": 0.85,
+    "rally_max_spacing_m": 10.0,
+    "rally_spacing_spread_m": 1.5,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 6.0
+  },
+  "scene_slot": "S1",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "target": {
+    "label": "Carved stone building across the crosswalk",
+    "look_at_world_ned_m": [
+      444.217,
+      343.797,
+      -5.961
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -23.0,
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "parameters": {
+    "record_hz": 10
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          405.500028,
+          315.669889,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          404.000011,
+          318.267956,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          401.999989,
+          321.732044,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          400.499972,
+          324.330111,
+          -11.0
+        ],
+        "yaw_deg": 30.000369
+      }
+    }
+  },
+  "initial_state": {
+    "mode": "airborne_formation",
+    "heading_degrees": 30.000369,
+    "spawn_positions_ned_m": {
+      "Drone1": [
+        405.500028,
+        315.669889,
+        -11.0
+      ],
+      "Drone2": [
+        404.000011,
+        318.267956,
+        -11.0
+      ],
+      "Drone3": [
+        401.999989,
+        321.732044,
+        -11.0
+      ],
+      "Drone4": [
+        400.499972,
+        324.330111,
+        -11.0
+      ]
+    }
+  },
+  "hz": 10
+}

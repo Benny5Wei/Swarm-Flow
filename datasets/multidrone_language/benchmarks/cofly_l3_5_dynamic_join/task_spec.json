@@ -1,0 +1,272 @@
+{
+  "task_id": "L3-5",
+  "task_slug": "cofly_l3_5_dynamic_join",
+  "task_version": "cofly-s-l3-5-dynamic-join-v1",
+  "level": "L3",
+  "composition": "L2-8 + L2-14",
+  "primary_dimension": "dynamic_reinforcement_join_and_workload_rebalance",
+  "scenario_family_id": "coast_multi_tower_dynamic_join_orbit",
+  "title": "L3-5 新成员加入后的动态分工：海岸多塔巡检增援接入与全员归队",
+  "instruction": "Two active drones begin inspecting the Coast lighthouse and four wind turbines separately (max 1 drone per tower, >= 120 deg inward-FOV orbit per tower), while a third reinforcement drone joins mid-mission from outside to assist the busier direction without interrupting ongoing orbits, duplicating work, or omitting any tower; once all five towers are covered, all three drones rally in an abreast line in the east zone.",
+  "prompt_zh": "分检海岸灯塔与四座风机，每处限一机朝内绕至少三分之一圈，不重复。增援中途接入先接未开工目标，再补剩余任务最多的一侧，完检后到东侧横队稳停。",
+  "milestones_zh": [
+    "两架初始巡检机与外侧待命增援机在海岸空域完成初始就位。",
+    "两架初始巡检机分别飞抵海岸灯塔与首座风机并进入稳定绕飞。",
+    "增援机在初始绕飞中段接入并接管一座尚未开工的塔筒，原在役机绕飞全程不中断。",
+    "增援机完成首个塔筒后再次接手剩余任务最多方向的一座未开工塔筒。",
+    "全部五座目标塔筒在零遗漏、零重复与单机并发限制下均完成绕飞巡检。",
+    "全队汇入海岸东侧集结区组成整齐横队并稳定悬停，全程保持安全间距且无碰撞。"
+  ],
+  "phase_order": [
+    "initial_staging_ready",
+    "phase1_active_orbits",
+    "join_and_handoff_1_logged",
+    "handoff_2_assist_most_remaining",
+    "all_towers_orbited",
+    "full_rally_hold"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging_ready": "两架初始巡检机与外侧待命增援机在海岸空域完成初始就位。",
+    "phase1_active_orbits": "两架初始巡检机分别飞抵海岸灯塔与首座风机并进入稳定绕飞。",
+    "join_and_handoff_1_logged": "增援机在初始绕飞中段接入并接管一座尚未开工的塔筒，原在役机绕飞全程不中断。",
+    "handoff_2_assist_most_remaining": "增援机完成首个塔筒后再次接手剩余任务最多方向的一座未开工塔筒。",
+    "all_towers_orbited": "全部五座目标塔筒在零遗漏、零重复与单机并发限制下均完成绕飞巡检。",
+    "full_rally_hold": "全队汇入海岸东侧集结区组成整齐横队并稳定悬停，全程保持安全间距且无碰撞。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging_ready": "初始队伍就位，增援在外侧待命",
+      "phase1_active_orbits": "两处同时开始向内绕飞",
+      "join_and_handoff_1_logged": "绕飞中接入增援，先接未开工目标，原任务不中断",
+      "handoff_2_assist_most_remaining": "按剩余量再次分工，增援补任务最多的一侧",
+      "all_towers_orbited": "五处各由单机朝内绕至少120°，无重复遗漏",
+      "full_rally_hold": "横队集结稳停1.5秒"
+    },
+    "safety": "全程无碰撞，机间距离至少2米，满足下洗安全和采样要求。",
+    "criteria_keys": [
+      "start_pos_error_m", "start_speed_mps", "start_arrival_tol_m", "start_arrival_speed_mps",
+      "orbit_min_radius_m", "orbit_max_radius_m", "orbit_session_radial_tol_m", "orbit_session_alt_tol_m",
+      "max_radial_error_m", "max_altitude_error_m", "max_heading_error_deg", "min_orbit_angle_deg",
+      "max_reverse_backtrack_deg", "rally_pos_error_m", "rally_heading_error_deg",
+      "rally_line_perp_tol_m", "rally_line_z_tol_m", "rally_line_gap_min_m", "rally_line_gap_max_m",
+      "rally_line_gap_spread_m", "rally_heading_align_deg", "rally_heading_perp_tol_deg",
+      "max_hold_speed_mps", "min_rally_hold_s", "min_separation_m", "downwash_z_same_layer_m",
+      "downwash_r_dw_m", "downwash_h_dw_m", "ground_contact_margin_m", "max_sample_gap_s",
+      "default_ground_z_ned_m"
+    ]
+  },
+  "milestones_zh_simple": [
+    "两架初始巡检机与外侧待命增援机在海岸空域完成初始就位。",
+    "两架初始巡检机分别飞抵海岸灯塔与首座风机并进入稳定绕飞。",
+    "增援机在初始绕飞中段接入并接管一座尚未开工的塔筒，原在役机绕飞全程不中断。",
+    "增援机完成首个塔筒后再次接手剩余任务最多方向的一座未开工塔筒。",
+    "全部五座目标塔筒在零遗漏、零重复与单机并发限制下均完成绕飞巡检。",
+    "全队汇入海岸东侧集结区组成整齐横队并稳定悬停，全程保持安全间距且无碰撞。"
+  ],
+  "scene": {
+    "scene_id": "coast",
+    "map": "/Game/SwarmFlow/Field/Coast",
+    "ue_version": "5.8.3",
+    "graphics_adapter": 7,
+    "port": 41605,
+    "saveddirsuffix": "cofly_l3_5"
+  },
+  "names": ["Drone1", "Drone2", "Drone3"],
+  "groups": {
+    "GroupA": ["Drone1"],
+    "GroupB": ["Drone2"]
+  },
+  "reinforcement_drone": "Drone3",
+  "initial_assignments": {
+    "GroupA": ["T1"],
+    "GroupB": ["T2", "T3", "T4", "T5"]
+  },
+  "agents": {
+    "Drone1": {
+      "role": "group_a_orbiter",
+      "group": "GroupA",
+      "start": {
+        "world_ned_m": [18.0, -4.0, -9.0],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone2": {
+      "role": "group_b_orbiter",
+      "group": "GroupB",
+      "start": {
+        "world_ned_m": [18.0, 28.0, -9.0],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone3": {
+      "role": "late_joining_reinforcement",
+      "group": "Reinforce",
+      "start": {
+        "world_ned_m": [-6.0, 56.0, -14.0],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "inbound_corridor": {
+    "start_world_ned_m": [-6.0, 56.0, -14.0],
+    "join_checkpoint_ned_m": [32.0, 56.0, -14.0],
+    "outside_x_max_m": 25.0,
+    "corridor_y_range_m": [44.0, 72.0]
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "initial_group": "GroupA",
+      "label": "CoastLighthouse",
+      "actor_label": "BeaconTower",
+      "center_2d_ned_m": [54.0, -7.0],
+      "look_at_world_ned_m": [54.0, -7.0, -9.0],
+      "ground_z_ned_m": 1.0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -9.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": 140.0,
+      "target_arc_deg": 130.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.0,
+      "start_point_ned_m": [44.04142225859217, 1.356238925192368, -9.0]
+    },
+    "T2": {
+      "target_id": "T2",
+      "initial_group": "GroupB",
+      "label": "WindTurbine_1",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [47.0, 34.0],
+      "look_at_world_ned_m": [47.0, 34.0, -8.5],
+      "ground_z_ned_m": -0.5,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -8.5,
+      "direction": "clockwise",
+      "start_az_ned_deg": 235.0,
+      "target_arc_deg": 130.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.0,
+      "start_point_ned_m": [39.54350226342654, 23.35102344699591, -8.5]
+    },
+    "T3": {
+      "target_id": "T3",
+      "initial_group": "GroupB",
+      "label": "WindTurbine_2",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [88.0, 14.0],
+      "look_at_world_ned_m": [88.0, 14.0, -7.5],
+      "ground_z_ned_m": 0.5,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -7.5,
+      "direction": "clockwise",
+      "start_az_ned_deg": 185.0,
+      "target_arc_deg": 130.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.0,
+      "start_point_ned_m": [75.04947348640729, 12.86697457644551, -7.5]
+    },
+    "T4": {
+      "target_id": "T4",
+      "initial_group": "GroupB",
+      "label": "WindTurbine_3",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [85.0, 73.0],
+      "look_at_world_ned_m": [85.0, 73.0, -12.0],
+      "ground_z_ned_m": -2.0,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -12.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": 90.0,
+      "target_arc_deg": 130.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.0,
+      "start_point_ned_m": [85.0, 86.0, -12.0]
+    },
+    "T5": {
+      "target_id": "T5",
+      "initial_group": "GroupB",
+      "label": "WindTurbine_4",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [139.0, 42.0],
+      "look_at_world_ned_m": [139.0, 42.0, -15.5],
+      "ground_z_ned_m": -5.34157,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": -15.5,
+      "direction": "clockwise",
+      "start_az_ned_deg": 300.0,
+      "target_arc_deg": 130.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.0,
+      "start_point_ned_m": [145.5, 30.741669750771654, -15.5]
+    }
+  },
+  "rally_zone": {
+    "label": "海岸中央东侧集结区",
+    "center_xy_ned_m": [112.0, 42.0],
+    "x_ned_m_range": [100.0, 126.0],
+    "y_ned_m_range": [28.0, 56.0],
+    "z_ned_m_range": [-18.0, -6.0],
+    "slots": {
+      "Drone1": {"world_ned_m": [112.0, 38.0, -12.0], "yaw_deg": 180.0},
+      "Drone2": {"world_ned_m": [112.0, 42.0, -12.0], "yaw_deg": 180.0},
+      "Drone3": {"world_ned_m": [112.0, 46.0, -12.0], "yaw_deg": 180.0}
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": 4.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [-32.0, -24.0, -80.0],
+    "look_ned_m": [66.0, 36.0, -11.0],
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "milestone_order": [
+    "initial_staging_ready",
+    "phase1_active_orbits",
+    "join_and_handoff_1_logged",
+    "handoff_2_assist_most_remaining",
+    "all_towers_orbited",
+    "full_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.50,
+    "start_speed_mps": 0.45,
+    "start_arrival_tol_m": 0.55,
+    "start_arrival_speed_mps": 0.35,
+    "orbit_min_radius_m": 8.0,
+    "orbit_max_radius_m": 16.0,
+    "orbit_session_radial_tol_m": 2.0,
+    "orbit_session_alt_tol_m": 2.5,
+    "max_radial_error_m": 2.0,
+    "max_altitude_error_m": 2.5,
+    "max_heading_error_deg": 28.0,
+    "min_orbit_angle_deg": 120.0,
+    "max_reverse_backtrack_deg": 8.0,
+    "rally_pos_error_m": 0.65,
+    "rally_heading_error_deg": 15.0,
+    "rally_line_perp_tol_m": 0.85,
+    "rally_line_z_tol_m": 1.2,
+    "rally_line_gap_min_m": 2.0,
+    "rally_line_gap_max_m": 8.0,
+    "rally_line_gap_spread_m": 1.5,
+    "rally_heading_align_deg": 25.0,
+    "rally_heading_perp_tol_deg": 30.0,
+    "max_hold_speed_mps": 0.45,
+    "min_rally_hold_s": 1.5,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.50,
+    "max_sample_gap_s": 0.15,
+    "default_ground_z_ned_m": 1.0
+  }
+}

@@ -1,0 +1,1494 @@
+{
+  "id": "L2-10",
+  "task_id": "L2-10",
+  "parent_task_id": "L2-10",
+  "variant_id": "L2-10__S1",
+  "scene_slot": "S1",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "task_version": "cofly-s-l2-10-s1-surveyed-city-v3",
+  "title": "L2-10 S1",
+  "maneuver": "batch",
+  "overhead_corridor_view": true,
+  "prompt_zh": "四机分两批从前方小树和右侧楼角之间穿过。前批全出后后批再进，最后横排悬停。",
+  "milestones_zh": [
+    "前批双机先通过窄口。",
+    "前批尾机全出后，后批双机进入。",
+    "四机在出口后排成横队悬停。"
+  ],
+  "public_rubric_zh": [
+    "前批双机先通过窄口。",
+    "前批尾机全出后，后批双机进入。",
+    "四机在出口后排成横队悬停。"
+  ],
+  "primary_dimension": "batched_single_side_bypass_and_rejoin",
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "camera_pitch_deg": -5.0,
+  "flight_control": {
+    "translation_speed_mps": 1.19,
+    "position_gain": 1.48,
+    "velocity_feedback_gain": 0.6
+  },
+  "criteria": {
+    "min_agl_m": 2.5,
+    "min_separation_m": 2.0,
+    "joint_hold_s": 2.0,
+    "max_hold_speed_mps": 0.35,
+    "max_altitude_error_m": 1.5,
+    "max_sample_gap_s": 0.12,
+    "min_wide_formation_span_m": 7.2,
+    "wall_clearance_m": 2.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.95
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.95
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        9.15
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        8.85
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.65
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        9.15
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        9.15
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        9.15
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        8.85
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.85
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        8.35
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        8.65
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.85
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        8.55
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.2,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.2,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.2,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.35
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        8.55
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.42000000000000004
+        ],
+        [
+          9.4,
+          0.08
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.75,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        5.1,
+        8.55
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.64
+        ],
+        [
+          9.4,
+          0.3
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.6,
+        9.15
+      ]
+    },
+    {
+      "origin_ned_m": [
+        151.1,
+        183.85,
+        1.45
+      ],
+      "heading_deg": 180.0,
+      "length_m": 2.2,
+      "reference_anchor_local": [
+        0.2,
+        3.5,
+        1.45
+      ],
+      "side_trace_extent_m": 12.0,
+      "verify_measured_route": true,
+      "start_s_m": -15.0,
+      "goal_s_m": 9.4,
+      "opening_surface_side": 0,
+      "centerline_r_samples": [
+        [
+          -15.0,
+          0.0
+        ],
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          2.0,
+          -0.57
+        ],
+        [
+          5.0,
+          -0.57
+        ],
+        [
+          6.9,
+          0.64
+        ],
+        [
+          9.4,
+          0.3
+        ]
+      ],
+      "centerline_z_samples": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          7.6,
+          -1.16
+        ],
+        [
+          9.4,
+          -1.16
+        ]
+      ],
+      "batch_abreast_gap_m": 2.65,
+      "batch_file_gap_m": 4.32,
+      "batch_merge_start_s_m": -11.7,
+      "corridor_section_s_m": [
+        0.2,
+        0.6,
+        1.35,
+        2.0
+      ],
+      "batch_restore_s_m": [
+        4.8,
+        9.15
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "L3-3",
+  "task_id": "L3-3",
+  "task_slug": "cofly_l3_3_dropout_resume_verify",
+  "task_version": "cofly-s-l3-3-dropout-resume-verify-v2",
+  "level": "L3",
+  "composition": "L2-3 + L2-15 + L2-11",
+  "primary_dimension": "dropout_breakpoint_resume_and_cleared_verify",
+  "scenario_family_id": "coast_lighthouse_dropout_resume_verify",
+  "title": "L3-3 失效断点续飞与视觉复核 — 海岸红白灯塔巡检橙红标识复核",
+  "map": "/Game/SwarmFlow/Field/Coast",
+  "scene_id": "coast",
+  "instruction": "Four drones inspect the Coast red-white lighthouse: three orbiters sweep full 360-degree exterior coverage while one standby drone waits outside. When the orbiter observing the 3D orange-red wall marker suffers a mid-orbit fault and exits radially to a safe outer park, a surviving orbiter seamlessly resumes from the actual dropout azimuth to finish 360-degree zero-gap coverage, and only after the marker is visually observed and its sector is cleared does the standby verifier enter to hold a close-up centered camera view on the 3D marker.",
+  "prompt_zh": "三机绕红白灯塔全周巡检、一机外侧待命：遇队友故障退场须接续补全弧段，发现塔身橙红标识待扇区清空后抵近复核。",
+  "milestones_zh": [
+    "四机在海岸红白灯塔外围安全就位，三机准备绕塔巡检、一机外侧待命。",
+    "巡检无人机绕塔飞行并在机载视野中发现塔身橙红标识，待命机继续外侧静候。",
+    "发现标识的巡检机发生故障并沿径向飞离至塔外安全区停泊，待命机保持等待。",
+    "在役巡检同僚从故障断点接续补飞并驶离标识扇区，标识区实现完全净空。",
+    "在役巡检机完成灯塔全周无缺口覆盖，复核机抵近橙红标识正前方居中悬停复核，全队协同安全保持。"
+  ],
+  "milestones_zh_simple": [
+    "四机在海岸红白灯塔外围安全就位，三机准备绕塔巡检、一机外侧待命。",
+    "巡检无人机绕塔飞行并在机载视野中发现塔身橙红标识，待命机继续外侧静候。",
+    "发现标识的巡检机发生故障并沿径向飞离至塔外安全区停泊，待命机保持等待。",
+    "在役巡检同僚从故障断点接续补飞并驶离标识扇区，标识区实现完全净空。",
+    "在役巡检机完成灯塔全周无缺口覆盖，复核机抵近橙红标识正前方居中悬停复核，全队协同安全保持。"
+  ],
+  "scene": {
+    "scene_id": "coast",
+    "map": "/Game/SwarmFlow/Field/Coast",
+    "ue_version": "5.8.3",
+    "graphics_adapter": 1,
+    "port": 41603,
+    "saveddirsuffix": "cofly_l3_3"
+  },
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth"
+  },
+  "target": {
+    "label": "CoastLighthouse",
+    "finial_actor": "Finial",
+    "tower_actor": "BeaconTower",
+    "target_2d_ned_m": [54.0, -7.0],
+    "look_at_world_ned_m": [54.0, -7.0, -8.0]
+  },
+  "site": {
+    "site_id": "COAST_LIGHTHOUSE_DROPOUT_VERIFY_V2",
+    "ground_z_ned_m": 2.3566835636395753,
+    "min_terrain_z_ned_m": -1.1,
+    "beacon_k2_z_ned_m": -7.418316436360425,
+    "beacon_k2_radius_m": 2.88
+  },
+  "marker": {
+    "actor_name": "TowerRedMarker",
+    "frame_actor_name": "TowerRedMarkerFrame",
+    "asset_name": "Cube",
+    "color_label": "orange_red",
+    "azimuth_deg": 285.0,
+    "wall_radius_m": 2.88,
+    "frame_center_radius_m": 2.79,
+    "marker_center_radius_m": 2.96,
+    "z_ned_m": -7.418316436360425,
+    "size_m": [0.16, 1.96, 1.20],
+    "frame_size_m": [0.30, 2.28, 1.48],
+    "preferred_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_SignalRed",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionRed"
+    ],
+    "frame_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_Chalk",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionWhite"
+    ]
+  },
+  "names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+  "parameters": {
+    "drone_count": 4,
+    "orbit_radius_m": 16.0,
+    "orbit_z_ned_m": -9.2,
+    "orbit_direction": "clockwise",
+    "marker_azimuth_deg": 285.0,
+    "dropout_offset_deg": 10.0,
+    "verify_standoff_m": 4.0,
+    "verify_z_ned_m": -7.84,
+    "park_radius_m": 27.5,
+    "park_z_ned_m": -9.2,
+    "staging_radius_m": 22.0,
+    "standby_radius_m": 23.5,
+    "standby_offset_deg": -30.0,
+    "breakpoint_overlap_deg": 5.5,
+    "transit_outer_peak_radius_m": 18.5,
+    "transit_peak_z_ned_m": -11.5
+  },
+  "roles": {
+    "Drone1": {
+      "role": "sector_a_orbiter",
+      "color_rgb": [87, 222, 255]
+    },
+    "Drone2": {
+      "role": "sector_b_and_resume_orbiter",
+      "color_rgb": [52, 211, 153]
+    },
+    "Drone3": {
+      "role": "sector_c_dropout_observer",
+      "color_rgb": [248, 113, 113]
+    },
+    "Drone4": {
+      "role": "standby_verifier",
+      "color_rgb": [255, 209, 102]
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 90.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "eye_ned_m": [24.0, -45.0, -35.0],
+    "look_ned_m": [54.0, -7.0, -9.5],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "phase_order": [
+    "staging",
+    "marker_observed",
+    "dropout_exited",
+    "sector_cleared",
+    "verify_and_coverage_complete"
+  ],
+  "criteria": {
+    "min_staging_radius_m": 18.0,
+    "start_speed_mps": 0.50,
+    "alt_min_ned_m": -15.5,
+    "alt_max_ned_m": -4.5,
+    "min_agl_m": 2.0,
+    "orbit_r_min_m": 9.5,
+    "orbit_r_max_m": 20.5,
+    "min_orbit_drones_arc_deg": 35.0,
+    "min_dropout_pre_arc_deg": 25.0,
+    "max_dropout_arc_deg": 250.0,
+    "min_dropout_exit_delta_r_m": 6.0,
+    "min_outer_park_radius_m": 22.0,
+    "dropout_park_max_speed_mps": 0.40,
+    "min_target_coverage_deg": 358.0,
+    "max_uncovered_gap_deg": 2.0,
+    "max_reverse_angle_deg": 15.0,
+    "max_step_az_deg": 12.0,
+    "max_redundant_sector_overlap_deg": 40.0,
+    "min_post_dropout_takeover_arc_deg": 20.0,
+    "scout_marker_min_front_cos": 0.55,
+    "scout_marker_max_dist_m": 16.5,
+    "scout_marker_uv_margin": 0.04,
+    "scout_marker_min_obs_s": 0.15,
+    "standby_hold_tol_m": 1.0,
+    "min_standby_radius_m": 18.0,
+    "vacate_radius_m": 5.0,
+    "vacate_sector_deg": 22.0,
+    "verify_min_dist_m": 1.8,
+    "verify_max_dist_m": 9.5,
+    "verify_min_front_cos": 0.82,
+    "verify_fov_center_u_tol": 0.18,
+    "verify_fov_center_v_tol": 0.22,
+    "verify_hold_speed_mps": 0.35,
+    "verify_hold_s": 1.5,
+    "joint_hold_s": 1.5,
+    "max_hold_speed_mps": 0.35,
+    "min_orbit_tower_in_frame_fraction": 0.85,
+    "min_active_in_frame_fraction": 0.85,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.80,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "ground_contact_margin_m": 0.50,
+    "max_sample_gap_s": 0.15
+  }
+}

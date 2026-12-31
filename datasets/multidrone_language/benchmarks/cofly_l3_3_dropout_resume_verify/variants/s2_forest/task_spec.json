@@ -1,0 +1,74 @@
+{
+  "id": "L3-3__s2_forest",
+  "parent_task_id": "L3-3",
+  "variant_id": "s2_forest",
+  "scene_slot": "S2",
+  "task_id": "L3-3__s2_forest",
+  "task_slug": "cofly_l3_3_dropout_resume_verify__s2_forest",
+  "level": "L3",
+  "task_version": "cofly-s-l3-3-s2-forest-v1-native-rgb",
+  "scene_id": "pyramid",
+  "map": "Pyramid",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "留一机待命，其余绕前方方尖碑合拍一圈，最后靠近拍清碑尖并悬停。",
+  "instruction_zh": "留一机待命，其余绕前方方尖碑合拍一圈，最后靠近拍清碑尖并悬停。",
+  "instruction": "Keep one drone on standby. Together film a full circle around the obelisk ahead, then hover for a close-up of its tip.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "primary_dimension": "native_rgb_orbit",
+  "mission": {
+    "mode": "orbit",
+    "center": [
+      41.94195,
+      -1.9,
+      -27.2
+    ],
+    "radius": 13,
+    "orbit_z": -35.0,
+    "start_angle": 180,
+    "feature": [
+      41.94195,
+      -1.9,
+      -40.0
+    ],
+    "verify_radius": 6.5,
+    "verify_distance": 10,
+    "actor_check": [
+      "StaticMeshActor_304"
+    ],
+    "overview": [
+      [
+        -7,
+        -57,
+        -52
+      ],
+      [
+        41.94195,
+        -1.9,
+        -23.5
+      ]
+    ]
+  },
+  "phase_order": [
+    "mid_orbit_loss",
+    "360_coverage",
+    "overlap_within_40deg",
+    "close_same_feature_after_clear"
+  ],
+  "milestones_zh_by_key": {
+    "mid_orbit_loss": "巡检过程中在役设备失去动力且画面中断",
+    "360_coverage": "覆盖目标全周",
+    "overlap_within_40deg": "接续巡检避免长段重复",
+    "close_same_feature_after_clear": "在覆盖完成后抵近复拍目标特征并悬停"
+  }
+}

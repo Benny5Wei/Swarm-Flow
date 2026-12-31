@@ -1,0 +1,161 @@
+{
+  "id": "L1-5",
+  "parent_task_id": "L1-5",
+  "variant_id": "s2_ridge_ruins",
+  "scene_slot": "S2",
+  "task_id": "L1-5__s2_ridge_ruins",
+  "task_version": "cofly-s-l1-5-s2-ridge-ruins-morph-v1",
+  "level": "L1",
+  "primary_dimension": "in_flight_column_to_line_morphing",
+  "scenario_family_id": "ridge_ruins_arch_column_to_abreast_morph",
+  "split": "dev",
+  "title": "L1-5 (S2 云岭遗迹) 行进间队形变换 — 单列纵队穿山顶石拱门后不停顿展开横队续飞",
+  "scene_id": "ridge_ruins",
+  "backend": "unrealzoo",
+  "map": "AncientRuins",
+  "instruction": "Start west of the AncientRuins hilltop stone arch in a 4-drone single-file column facing east, fly continuously forward through the stone arch opening, immediately expand in flight without stopping into a wide 4-drone line-abreast formation after exiting the arch, and continue flying forward over the open east ridge.",
+  "prompt_zh": "四机保持纵队连续前飞穿过山顶残墙间的石拱门，尾机穿出后不停顿地展开为至少8.5米宽的横队，再前飞至少8米。",
+  "instruction_zh": "四机保持纵队连续前飞穿过山顶残墙间的石拱门，尾机穿出后不停顿地展开为至少8.5米宽的横队，再前飞至少8米。",
+  "public_rubric_zh": [
+    "从洞口前纵队出发，宽≤0.9米，初速≤0.35米/秒，初始高度误差≤1.2米，航向误差≤12°。",
+    "纵队宽≤1.25米，相邻前后距2–6.5米，间距极差≤1.8米。洞口前后各扩0.5米内保持在通道中，顶部净空≥0.85米。",
+    "队心前速达1.8米/秒或进入洞口后至尾机穿出，任一机前速或位移折算前速≤0.1米/秒的连续时长不得超过0.5秒。",
+    "全部穿出后展开，宽达1.6米开始计变形。变形及续飞时队心前速≥1.8米/秒，各机≥1.2米/秒。",
+    "横队宽8.5–16米，前后差≤1.25米，横向间距2–6米，间距极差≤1.2米，成队后续飞≥8米。",
+    "编队高度差≤1米，航向误差≤18°，离地2.2–12米。",
+    "同步采样间隔≤0.15秒，机距≥2米，全程无碰撞。高差不足0.8米时水平间距≥2米，高差在0.8米至不足2.5米时水平间距≥1.4米。"
+  ],
+  "milestones_zh": [
+    "四机在山顶石拱门西侧石道组成单列纵队就位。",
+    "全队保持单列纵队连续前飞并安全穿过山顶石拱门。",
+    "全队穿出石拱门后在持续前飞状态下开始向横队展开。",
+    "四机在不低于安全前向速度的连续前飞中完成宽幅横队展开。",
+    "全队保持宽幅横队沿东侧开阔山脊继续前飞一定距离，全程安全无碰撞。"
+  ],
+  "scene_cues": {
+    "primary_landmark": "山顶石拱门 (AncientRuins Hilltop Stone Arch)",
+    "arch_actor": "arch_middle__polySurface499_25",
+    "approach_corridor": "遗迹石板道 (West-to-East Paved Ridge Path)",
+    "downstream_zone": "东侧山脊开阔空域 (Open East Ridge Slope)"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x_east", "y_north", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +X East toward +Y North"
+  },
+  "site": {
+    "site_id": "UNREALZOO_ANCIENT_RUINS_HILLTOP_ARCH_L1_5_S2",
+    "ground_z_ned_m": 218.5,
+    "arch_floor_z_ned_m": 216.6,
+    "heading_deg": 0.0,
+    "centerline_y_ned_m": 10.55,
+    "start_center_ned_m": [-68.0, 10.55, 213.2],
+    "morph_start_center_ned_m": [-43.0, 10.55, 213.2],
+    "morph_done_center_ned_m": [-23.0, 10.55, 213.2],
+    "end_center_ned_m": [-6.0, 10.55, 213.2],
+    "arch": {
+      "label": "HilltopStoneArch",
+      "actor_name": "arch_middle__polySurface499_25",
+      "center_ned_m": [-50.12, 10.55],
+      "center_ue_cm": [-5012.0, 1055.0, -21380.0],
+      "throat_x_range_ned_m": [-52.0, -48.5],
+      "open_y_range_ned_m": [9.25, 11.85],
+      "ceiling_z_ned_m": 212.0
+    }
+  },
+  "formations": {
+    "column": {
+      "template_id": "single_file_column_4",
+      "slots_body_m": {
+        "Drone1": [4.5, 0.0, 0.0],
+        "Drone2": [1.5, 0.0, 0.0],
+        "Drone3": [-1.5, 0.0, 0.0],
+        "Drone4": [-4.5, 0.0, 0.0]
+      },
+      "adjacent_spacing_m": 3.0,
+      "longitudinal_span_m": 9.0
+    },
+    "abreast": {
+      "template_id": "wide_line_abreast_4",
+      "slots_body_m": {
+        "Drone1": [0.0, -5.4, 0.0],
+        "Drone2": [0.0, -1.8, 0.0],
+        "Drone3": [0.0, 1.8, 0.0],
+        "Drone4": [0.0, 5.4, 0.0]
+      },
+      "adjacent_spacing_m": 3.6,
+      "lateral_span_m": 10.8
+    }
+  },
+  "agents": {
+    "Drone1": {"role": "column_lead_abreast_left", "start_ned_m": [-63.5, 10.55, 213.2]},
+    "Drone2": {"role": "column_second_abreast_inner_left", "start_ned_m": [-66.5, 10.55, 213.2]},
+    "Drone3": {"role": "column_third_abreast_inner_right", "start_ned_m": [-69.5, 10.55, 213.2]},
+    "Drone4": {"role": "column_trail_abreast_right", "start_ned_m": [-72.5, 10.55, 213.2]}
+  },
+  "camera_mount": {
+    "pitch_deg": -10.0,
+    "hfov_deg": 84.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [-8900.0, -600.0, -20100.0],
+    "eye_ned_m": [-89.0, -6.0, 201.0],
+    "look_ned_m": [-42.0, 10.55, 213.2],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "parameters": {
+    "drone_names": ["Drone1", "Drone2", "Drone3", "Drone4"],
+    "flight_z_ned_m": 213.2,
+    "flight_z_ue_cm": -21320.0,
+    "nominal_agl_m": 5.3,
+    "nominal_cruise_speed_mps": 3.4,
+    "nominal_hz": 10
+  },
+  "phase_order": [
+    "initial_column_formation",
+    "column_through_arch",
+    "post_arch_morph_started",
+    "abreast_line_formed",
+    "continued_abreast_forward_cruise"
+  ],
+  "criteria": {
+    "start_speed_mps": 0.35,
+    "start_agl_error_m": 1.2,
+    "start_heading_error_deg": 12.0,
+    "start_max_lateral_span_m": 0.9,
+    "heading_error_deg": 18.0,
+    "formation_max_z_spread_m": 1.0,
+    "column_max_lateral_span_m": 1.25,
+    "column_min_order_gap_m": 2.0,
+    "column_max_order_gap_m": 6.5,
+    "column_max_order_gap_spread_m": 1.8,
+    "arch_zone_pad_m": 0.5,
+    "arch_ceiling_margin_m": 0.85,
+    "morph_trigger_lateral_span_m": 1.6,
+    "stall_speed_mps": 0.1,
+    "max_stall_s": 0.5,
+    "min_morph_center_speed_mps": 1.8,
+    "min_morph_agent_speed_mps": 1.2,
+    "abreast_min_lateral_span_m": 8.5,
+    "abreast_max_lateral_span_m": 16.0,
+    "abreast_max_longitudinal_span_m": 1.25,
+    "abreast_max_spacing_m": 6.0,
+    "abreast_max_spacing_spread_m": 1.2,
+    "min_cruise_center_speed_mps": 1.8,
+    "min_cruise_agent_speed_mps": 1.2,
+    "min_post_morph_cruise_dist_m": 8.0,
+    "min_agl_m": 2.2,
+    "max_agl_m": 12.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  }
+}

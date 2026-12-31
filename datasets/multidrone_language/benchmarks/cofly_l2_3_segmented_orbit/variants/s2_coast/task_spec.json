@@ -1,0 +1,228 @@
+{
+  "id": "L2-3__s2_coast",
+  "parent_task_id": "L2-3",
+  "variant_id": "s2_coast",
+  "scene_slot": "S2",
+  "task_id": "L2-3__s2_coast",
+  "task_slug": "cofly_l2_3_segmented_orbit__s2_coast",
+  "task_version": "cofly-s-l2-3-industrial-tank-v2",
+  "level": "L2",
+  "primary_dimension": "segmented_cooperative_orbit",
+  "scenario_family_id": "industrial_tank_segmented_orbit",
+  "title": "L2-3 三机分段环绕独立储罐",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "scene_id": "industrial_plant",
+  "instruction": "Fly three clockwise segments around the freestanding cylindrical tank, together cover all sides, then hover.",
+  "prompt_zh": "三架无人机分段顺时针绕飞正前方的独立圆筒储罐，合力看完一整圈后悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.5米，采样间隔≤0.15秒。",
+    "各机入轨方位间隔≥70.0°，半径8.0至16.0米。",
+    "每机顺时针90.0至360.0°，反向累计≤4.0°。",
+    "最大缺口≤0.05°，保持到末帧，连续≥1.0秒，速度≤0.25米/秒。"
+  ],
+  "controller_only_criteria": [
+    "entry_radius_error_m",
+    "entry_speed_mps"
+  ],
+  "milestones_zh": [
+    "三架无人机面向圆筒储罐就位。",
+    "三架无人机到达储罐周围各自的起点。",
+    "每架无人机顺时针扫过各自的罐壁。",
+    "三段覆盖储罐一整圈，全队悬停。"
+  ],
+  "scene_cues": {
+    "landmark_label": "独立圆筒储罐",
+    "landmark_actor": "SM_DistillationTank_01_210",
+    "target_2d_ned_m": [
+      46.78,
+      35.85
+    ],
+    "look_at_world_ned_m": [
+      46.78,
+      35.85,
+      113.0
+    ]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_north",
+      "y_east",
+      "z_up"
+    ],
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth"
+  },
+  "target": {
+    "label": "Cylindrical storage tank",
+    "actor_name": "SM_DistillationTank_01_210",
+    "target_2d_ned_m": [
+      46.78,
+      35.85
+    ],
+    "look_at_world_ned_m": [
+      46.78,
+      35.85,
+      113.0
+    ]
+  },
+  "site": {
+    "site_id": "INDUSTRIAL_DISTILLATION_TANK_210",
+    "ground_z_ned_m": 128.24,
+    "orbit_z_ned_m": 108.5,
+    "orbit_radius_m": 14.0
+  },
+  "camera_mount": {
+    "pitch_deg": -14.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      1400,
+      600,
+      -9300
+    ],
+    "look_at_ue_cm": [
+      4678,
+      3585,
+      -11300
+    ],
+    "position_world_ned_m": [
+      14.0,
+      6.0,
+      93.0
+    ],
+    "look_at_world_ned_m": [
+      46.78,
+      35.85,
+      113.0
+    ],
+    "rotation_pyr_deg": [
+      -24.27,
+      42.33,
+      0.0
+    ],
+    "hfov_deg": 84.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "drone_count": 3,
+    "orbit_radius_m": 14.0,
+    "orbit_z_ned_m": 108.5,
+    "orbit_direction": "clockwise",
+    "target_arc_deg": 128.0,
+    "min_arc_deg": 90.0,
+    "full_coverage_deg": 360.0,
+    "seam_overlap_deg": 8.0
+  },
+  "phase_order": [
+    "initial_staging",
+    "sector_start_arrival",
+    "arc_mid_sweep",
+    "full_coverage_and_hold"
+  ],
+  "sectors": {
+    "Drone1": {
+      "role": "sector_north_east",
+      "start_az_deg": 0.0,
+      "end_az_deg": 128.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        18.5,
+        -180.0
+      ],
+      "r_pull_frac": 0.3,
+      "color_rgb": [
+        87,
+        222,
+        255
+      ]
+    },
+    "Drone2": {
+      "role": "sector_south",
+      "start_az_deg": 120.0,
+      "end_az_deg": 248.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        22.5,
+        174.0
+      ],
+      "r_pull_frac": 0.6,
+      "color_rgb": [
+        52,
+        211,
+        153
+      ]
+    },
+    "Drone3": {
+      "role": "sector_west_north",
+      "start_az_deg": 240.0,
+      "end_az_deg": 368.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        22.5,
+        210.0
+      ],
+      "r_pull_frac": 0.75,
+      "color_rgb": [
+        255,
+        209,
+        102
+      ]
+    }
+  },
+  "criteria": {
+    "start_speed_mps": 0.25,
+    "min_staging_radius_m": 17.5,
+    "orbit_min_radius_m": 8.0,
+    "orbit_max_radius_m": 16.0,
+    "orbit_min_agl_m": 5.0,
+    "orbit_max_agl_m": 22.0,
+    "min_start_sector_spacing_deg": 70.0,
+    "entry_max_radial_rate_mps": 0.6,
+    "entry_max_vertical_rate_mps": 0.5,
+    "entry_radius_error_m": 0.5,
+    "entry_speed_mps": 0.25,
+    "orbit_radius_error_m": 0.65,
+    "altitude_error_m": 0.55,
+    "heading_error_deg": 15.0,
+    "min_arc_deg": 90.0,
+    "max_arc_deg": 360.0,
+    "max_reverse_angle_deg": 4.0,
+    "max_uncovered_gap_deg": 0.05,
+    "max_hold_speed_mps": 0.25,
+    "joint_hold_s": 1.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "min_target_in_frame_fraction": 0.85,
+    "max_repeated_coverage_deg": 40.0
+  },
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  }
+}

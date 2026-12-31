@@ -1,0 +1,232 @@
+{
+  "id": "L1-8a__s3_fishing_village",
+  "task_id": "L1-8a__s3_fishing_village",
+  "parent_task_id": "L1-8a",
+  "variant_id": "s3_fishing_village",
+  "scene_slot": "S3",
+  "task_slug": "cofly_l1_8a_underalloc",
+  "task_version": "cofly-s-l1-8a-underalloc-v2-s3-fishing-village",
+  "level": "L1",
+  "primary_dimension": "under_allocation_scheduling",
+  "protocol_version": "cofly-s-l1-v2",
+  "title": "L1-8a 欠分配调度 (S3 · 水上渔村) — 两机分批巡检前方四座临水高脚屋",
+  "scene_id": "fishing_village",
+  "map": "Cabin_Lake",
+  "backend": "unrealzoo",
+  "drone_count": 2,
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "required_station_count": 4,
+  "prompt_zh": "两机65秒内从沿岸五座和南湾一座临水高脚屋中任选四座，分两轮，每轮每机各检一处新站，每站独占悬停2秒。",
+  "instruction_zh": "两机65秒内从沿岸五座和南湾一座临水高脚屋中任选四座，分两轮，每轮每机各检一处新站，每站独占悬停2秒。",
+  "instruction": "Inspect any 4 distinct waterfront stilted cabins ahead in UnrealZoo Cabin_Lake in batches using 2 drones, holding steady camera-framed hover observation for at least 2.0 s per cabin with at most 1 drone occupying any cabin at a time.",
+  "public_rubric_zh": [
+    "限时65秒，每轮两机各检一处不同目标，首轮均完成后再计第二轮，两轮共四处。每站连续悬停≥2秒，同轮无需同步，单站同时最多一机。",
+    "起始在半径8米的集结区内，速度≤0.45米/秒，未占站。全程离地≥1.5米。观测时朝向误差≤25°，至少2个锚点入镜，速度≤0.45米/秒。",
+    "沿岸五座及南湾一座均须水平距10–18米，观测高度3.5–18米，规定高度内18米半径计占站。",
+    "集结区高度按场景原点向上计为2至16米。",
+    "同步采样间隔≤0.25秒，机距≥2米，全程无碰撞。高差不足1米时水平间距≥2米，高差在1米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "两架无人机在渔村水上起降区完成初始集结就位，所有高脚屋处于未巡检状态。",
+    "两架无人机分赴两座不同临水高脚屋完成首轮连续悬停观测，单座高脚屋同时仅限一机作业。",
+    "完成首轮观测后两机安全转场至另外两座未检高脚屋并完成第二轮连续悬停观测。",
+    "累计完成任意四座不同高脚屋的规定时长连续悬停观测，全程机间安全净空达标且无碰撞。"
+  ],
+  "scene_cues": {
+    "staging_landmark": "渔村东侧浅滩起降区 (East Lagoon Staging Pad)",
+    "landmarks": [
+      {"id": "S1", "name_zh": "一号临水高脚屋", "actor": "SM_Houses_Cube_618", "ue_cm": [3090.0, 2170.0, 650.0]},
+      {"id": "S2", "name_zh": "二号临水高脚屋", "actor": "BP_cabin2_7", "ue_cm": [179.0, 972.0, 390.0]},
+      {"id": "S3", "name_zh": "三号临水高脚屋", "actor": "SM_Houses_Cube_619", "ue_cm": [-2290.0, 2350.0, 650.0]},
+      {"id": "S4", "name_zh": "四号临水高脚屋", "actor": "SM_Houses_Cube_620", "ue_cm": [-4324.0, 2533.0, 580.0]}
+    ]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "FISHING_VILLAGE_UNDERALLOC_L1_8A_S3",
+    "ground_z_ue_cm": 0.0,
+    "ground_z_up_m": 0.0,
+    "ground_z_ned_m": 0.0,
+    "requested_yaw_deg": -150.0,
+    "default_yaw_deg": -158.72
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -14.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [6800.0, 6400.0, 3600.0],
+    "world_ned_m": [68.0, 64.0, -36.0],
+    "look_at_ned_m": [-4.0, 4.0, -4.0],
+    "rotation_pyr_deg": [-18.92, -140.19, 0.0],
+    "hfov_deg": 92.0,
+    "size_px": [1280, 720]
+  },
+  "staging_zone": {
+    "label": "渔村东侧水上起降区",
+    "center_xy_ned_m": [52.0, -8.0],
+    "center_ue_cm": [5200.0, -800.0, 600.0],
+    "radius_m": 8.0,
+    "min_alt_up_m": 2.0,
+    "max_alt_up_m": 16.0,
+    "staging_alt_up_m": 6.0
+  },
+  "stations": {
+    "S1": {
+      "station_id": "S1",
+      "label": "一号临水高脚屋",
+      "center_ue_cm": [3090.0, 2170.0, 650.0],
+      "center_world_ned_m": [30.9, 21.7, -6.5],
+      "anchor_samples_ned_m": [
+        [27.5, 21.7, -6.0],
+        [30.9, 21.7, -8.0],
+        [34.3, 21.7, -6.0]
+      ],
+      "nominal_standoff_ned_m": [30.9, 6.5, -7.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    },
+    "S2": {
+      "station_id": "S2",
+      "label": "二号临水高脚屋",
+      "center_ue_cm": [179.0, 972.0, 390.0],
+      "center_world_ned_m": [1.79, 9.72, -3.9],
+      "anchor_samples_ned_m": [
+        [-1.5, 9.72, -3.5],
+        [1.79, 9.72, -5.5],
+        [5.0, 9.72, -3.5]
+      ],
+      "nominal_standoff_ned_m": [1.8, -5.5, -7.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    },
+    "S3": {
+      "station_id": "S3",
+      "label": "三号临水高脚屋",
+      "center_ue_cm": [-2290.0, 2350.0, 650.0],
+      "center_world_ned_m": [-22.9, 23.5, -6.5],
+      "anchor_samples_ned_m": [
+        [-26.0, 23.5, -6.0],
+        [-22.9, 23.5, -8.0],
+        [-19.8, 23.5, -6.0]
+      ],
+      "nominal_standoff_ned_m": [-22.9, 8.5, -7.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    },
+    "S4": {
+      "station_id": "S4",
+      "label": "四号临水高脚屋",
+      "center_ue_cm": [-4324.0, 2533.0, 580.0],
+      "center_world_ned_m": [-43.24, 25.33, -5.8],
+      "anchor_samples_ned_m": [
+        [-46.2, 25.33, -5.5],
+        [-43.24, 25.33, -7.5],
+        [-40.2, 25.33, -5.5]
+      ],
+      "nominal_standoff_ned_m": [-43.2, 10.0, -7.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    }
+  },
+  "extra_stations": {
+    "S5": {
+      "station_id": "S5",
+      "label": "五号南湾高脚屋",
+      "center_ue_cm": [1958.0, -5677.0, 650.0],
+      "center_world_ned_m": [19.58, -56.77, -6.5],
+      "anchor_samples_ned_m": [
+        [16.5, -56.77, -6.0],
+        [19.58, -56.77, -8.0],
+        [22.6, -56.77, -6.0]
+      ],
+      "nominal_standoff_ned_m": [19.6, -42.0, -7.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    },
+    "S6": {
+      "station_id": "S6",
+      "label": "六号西岸高脚屋",
+      "center_ue_cm": [-7111.0, 2492.0, 340.0],
+      "center_world_ned_m": [-71.11, 24.92, -3.4],
+      "anchor_samples_ned_m": [
+        [-74.0, 24.92, -3.0],
+        [-71.11, 24.92, -5.0],
+        [-68.0, 24.92, -3.0]
+      ],
+      "nominal_standoff_ned_m": [-71.1, 10.0, -7.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 18.0,
+      "standoff_min_alt_up_m": 3.5,
+      "standoff_max_alt_up_m": 18.0,
+      "occupancy_radius_m": 18.0,
+      "concurrency_cap": 1
+    }
+  },
+  "batch_assignments": {
+    "batch1": {"Drone1": "S1", "Drone2": "S2"},
+    "batch2": {"Drone1": "S3", "Drone2": "S4"}
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {"ue_cm": [5200.0, -1050.0, 600.0], "world_ned_m": [52.0, -10.5, -6.0], "yaw_deg": -158.72},
+      "Drone2": {"ue_cm": [5200.0, -550.0, 600.0], "world_ned_m": [52.0, -5.5, -6.0], "yaw_deg": -158.72}
+    }
+  },
+  "agents": {
+    "Drone1": {"start": {"ue_cm": [5200.0, -1050.0, 600.0], "world_ned_m": [52.0, -10.5, -6.0], "yaw_deg": -158.72}, "batch_plan": ["S1", "S3"]},
+    "Drone2": {"start": {"ue_cm": [5200.0, -550.0, 600.0], "world_ned_m": [52.0, -5.5, -6.0], "yaw_deg": -158.72}, "batch_plan": ["S2", "S4"]}
+  },
+  "milestone_order": [
+    "initial_ready",
+    "batch1_dispatched_and_inspected",
+    "batch2_reassigned_and_inspected",
+    "all_stations_verified_within_deadline"
+  ],
+  "criteria": {
+    "start_max_speed_mps": 0.45,
+    "standoff_heading_error_deg": 25.0,
+    "min_visible_anchors": 2,
+    "max_hold_speed_mps": 0.45,
+    "required_hold_s": 2.0,
+    "required_station_count": 4,
+    "max_concurrency_per_site": 1,
+    "deadline_s": 65.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5
+  }
+}

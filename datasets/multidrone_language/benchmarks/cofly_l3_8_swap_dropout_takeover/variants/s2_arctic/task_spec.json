@@ -1,0 +1,100 @@
+{
+  "id": "L3-8__s2_arctic",
+  "parent_task_id": "L3-8",
+  "variant_id": "s2_arctic",
+  "scene_slot": "S2",
+  "task_id": "L3-8__s2_arctic",
+  "task_slug": "cofly_l3_8_swap_dropout_takeover",
+  "level": "L3",
+  "task_version": "cofly-s-l3-8-s2-arctic-v1-native-rgb",
+  "scene_id": "arctic",
+  "map": "Arctic",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "arctic",
+    "map": "Arctic",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "两组分别稳拍浮冰带和突出的岩岸1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction_zh": "两组分别稳拍浮冰带和突出的岩岸1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction": "In two groups, hold a one-second shot of the floating ice and the jutting rocky shore respectively. Swap targets and repeat from at least 18 degrees away from the first view. Regroup at equal spacing and hover for 1.5 seconds.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "primary_dimension": "native_rgb_swap",
+  "mission": {
+    "mode": "swap",
+    "targets": [
+      {
+        "center": [
+          -12,
+          14,
+          -19.5
+        ],
+        "eyes": [
+          [
+            9,
+            16,
+            -32
+          ],
+          [
+            1,
+            27,
+            -31
+          ]
+        ]
+      },
+      {
+        "center": [
+          -14,
+          -22,
+          -19.5
+        ],
+        "eyes": [
+          [
+            7,
+            -23,
+            -32
+          ],
+          [
+            -1,
+            -35,
+            -31
+          ]
+        ]
+      }
+    ],
+    "rally": [
+      15,
+      -3,
+      -33
+    ],
+    "cruise_z": -42,
+    "overview": [
+      [
+        38,
+        -43,
+        -65
+      ],
+      [
+        -13,
+        -4,
+        -19.5
+      ]
+    ]
+  },
+  "phase_order": [
+    "visible_two_rounds_1",
+    "visible_two_rounds_2",
+    "survivor_triangle_1_5s"
+  ],
+  "milestones_zh_by_key": {
+    "visible_two_rounds_1": "浮冰带两轮各稳拍1秒，视角差至少18°",
+    "visible_two_rounds_2": "突出的岩岸两轮各稳拍1秒，视角差至少18°",
+    "survivor_triangle_1_5s": "在役三机成三角并稳定悬停"
+  }
+}

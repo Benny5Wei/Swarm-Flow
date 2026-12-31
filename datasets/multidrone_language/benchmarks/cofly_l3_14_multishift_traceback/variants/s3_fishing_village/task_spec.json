@@ -1,0 +1,199 @@
+{
+  "id": "L3-14__s3_fishing_village",
+  "parent_task_id": "L3-14",
+  "variant_id": "s3_fishing_village",
+  "scene_slot": "S3",
+  "task_id": "L3-14__s3_fishing_village",
+  "task_slug": "cofly_l3_14_multishift_traceback__s3_fishing_village",
+  "level": "L3",
+  "task_version": "cofly-s-l3-14-s3-fishing-village-v1-native-rgb",
+  "scene_id": "fishing_village",
+  "map": "Cabin_Lake",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "fishing_village",
+    "map": "Cabin_Lake",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "首机沿栈桥数船，第二架在第二处同拍后接着数。两机飞离，第二架听令回查。",
+  "instruction_zh": "首机沿栈桥数船，第二架在第二处同拍后接着数。两机飞离，第二架听令回查。",
+  "instruction": "Count boats along the boardwalk. The lead drone counts the first two moorings. Both film the second at handoff, then the other counts the later moorings. Both fly out of sight before the second drone waits for recall.",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "primary_dimension": "native_rgb_relay",
+  "mission": {
+    "mode": "relay",
+    "query": "most",
+    "recall_prompt_zh": "直接回到停船最多的泊船点，悬停复拍。",
+    "stations": [
+      {
+        "eye": [
+          20,
+          -13,
+          -18
+        ],
+        "look": [
+          16.8,
+          -1.45,
+          0.93
+        ],
+        "actors": [
+          "SM_boat_12",
+          "SM_boat_13"
+        ]
+      },
+      {
+        "eye": [
+          13,
+          -33,
+          -17
+        ],
+        "look": [
+          4.37,
+          -27.07,
+          0.94
+        ],
+        "actors": [
+          "SM_boat_11"
+        ],
+        "relay_eye": [
+          17,
+          -34,
+          -19
+        ],
+        "survey_angles": [
+          [
+            0,
+            1.0,
+            -17
+          ],
+          [
+            35,
+            1.0,
+            -20
+          ],
+          [
+            -35,
+            1.0,
+            -20
+          ],
+          [
+            70,
+            1.35,
+            -13
+          ],
+          [
+            -70,
+            1.35,
+            -13
+          ],
+          [
+            105,
+            1.3,
+            -11
+          ],
+          [
+            -105,
+            1.3,
+            -11
+          ],
+          [
+            160,
+            1.2,
+            -14
+          ],
+          [
+            0,
+            1.7,
+            -12
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -14,
+          25,
+          -18
+        ],
+        "look": [
+          -23.9,
+          34.1,
+          0.93
+        ],
+        "actors": [
+          "SM_Boat_01_586",
+          "SM_boat_2",
+          "SM_boat_22",
+          "SM_boat_23"
+        ]
+      }
+    ],
+    "overview": [
+      [
+        -26,
+        -18,
+        -29
+      ],
+      [
+        4,
+        12,
+        -1
+      ]
+    ],
+    "start_cue": [
+      16.8,
+      -1.45,
+      0.93
+    ],
+    "starts": [
+      [
+        24,
+        -15,
+        -21
+      ],
+      [
+        30,
+        -20,
+        -23
+      ]
+    ],
+    "cruise_z": -31,
+    "handoff_after": 1,
+    "away": [
+      [
+        -33,
+        15,
+        -22
+      ],
+      [
+        -40,
+        17,
+        -26
+      ]
+    ],
+    "away_look": [
+      -72,
+      -8,
+      -23
+    ],
+    "separation": 2.5,
+    "recall_prompt": "Second drone: fly straight back to the mooring with the most boats. Hover and film."
+  },
+  "phase_order": [
+    "observed_handoff_overlap",
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "answer_unique_and_prior_scene_hidden",
+    "first_revisit_and_verify"
+  ],
+  "milestones_zh_by_key": {
+    "observed_handoff_overlap": "首机与接手的第二架同时拍到交接处。",
+    "in_order_without_recounts": "第二架从下一处开始，按顺序计数，每处只记一次。",
+    "rgb_counts_match_native_census": "记录的数量与各处画面中可见的实物一致。",
+    "answer_unique_and_prior_scene_hidden": "两架离开已查地点的视野后，第二架收到回查指令。",
+    "first_revisit_and_verify": "第二架首站直达指定目标，悬停复拍。"
+  }
+}

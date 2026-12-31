@@ -1,0 +1,425 @@
+{
+  "id": "L2-2",
+  "parent_task_id": "L2-2",
+  "variant_id": "s1_cargo_port",
+  "scene_slot": "S1",
+  "task_id": "L2-2",
+  "task_slug": "cofly_l2_2_shift_relief",
+  "task_version": "cofly-s-l2-2-cargo_port-forward-departure-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "shift_relief_arrive_and_retreat",
+  "scenario_family_id": "cargo_port_watch_handover_and_forward_departure",
+  "split": "dev",
+  "title": "L2-2 红色岸桥接班后飞离",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "scene_id": "cargo_port",
+  "instruction": "The pair watching the red quay crane holds still. Once the relief pair approaches and hovers with the target in view for one second, the first pair turns and flies over the blue ship.",
+  "prompt_zh": "两机悬停监视红色岸桥，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到蓝色货轮上方。",
+  "instruction_zh": "两机悬停监视红色岸桥，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到蓝色货轮上方。",
+  "public_rubric_zh": [
+    "交接时四机共同观察至少1秒，接班后监视不中断。"
+  ],
+  "milestones_zh": [
+    "原组面向红色岸桥稳定悬停，接替组在外围待命。",
+    "接替组飞近并稳定观察红色岸桥。",
+    "接班两机悬停，四机共同观察同一目标至少1秒。",
+    "原组掉头后向前飞至蓝色货轮上方。",
+    "原组在目的地悬停，接替组持续观察。"
+  ],
+  "scene_cues": {
+    "landmark_label": "红色岸桥",
+    "landmark_actor": "SM_CraneBase2"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y"
+  },
+  "site": {
+    "site_id": "CARGO_PORT_HANDOVER_V2",
+    "ground_z_ned_m": -0.58,
+    "target_base_z_ned_m": -0.58,
+    "group_a_watch_center_ned_m": [
+      -37,
+      -1,
+      -20.8
+    ],
+    "group_a_retreat_center_ned_m": [
+      -51.94,
+      -25,
+      -38.0
+    ],
+    "group_a_retreat_unit_xy": [
+      -0.528471877921984,
+      -0.8489508079068019
+    ],
+    "group_b_start_center_ned_m": [
+      -10,
+      39,
+      -20.8
+    ],
+    "group_b_watch_center_ned_m": [
+      -26,
+      25,
+      -20.8
+    ]
+  },
+  "target": {
+    "label": "红色岸桥",
+    "description": "SM_CraneBase2",
+    "target_2d_ned_m": [
+      -39,
+      15
+    ],
+    "look_at_world_ned_m": [
+      -39,
+      15,
+      -18
+    ],
+    "base_radius_m": 6.5,
+    "height_m": 10.35
+  },
+  "groups": {
+    "GroupA": {
+      "members": [
+        "Drone1",
+        "Drone2"
+      ],
+      "role": "outgoing_watch",
+      "spacing_m": 4.0,
+      "slots_body_m": {
+        "Drone1": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    "GroupB": {
+      "members": [
+        "Drone3",
+        "Drone4"
+      ],
+      "role": "relief_watch",
+      "spacing_m": 3.6,
+      "slots_body_m": {
+        "Drone3": [
+          0.0,
+          -1.8,
+          0.0
+        ],
+        "Drone4": [
+          0.0,
+          1.8,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -7,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "type": "fixed_downward_front_rgb",
+    "pitch_deg": -7,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      0,
+      -4500,
+      6200
+    ],
+    "look_at_ue_cm": [
+      -3800,
+      800,
+      2000
+    ],
+    "rotation_pyr_deg": [
+      -32.782480009522985,
+      125.63980919808668,
+      0.0
+    ],
+    "hfov_deg": 84.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "group_a_initial_radial_dist_m": 16.1245154965971,
+    "group_a_target_retreat_increment_m": 28.270189245917685,
+    "group_a_z_ned_m": -20.8,
+    "group_b_start_radial_dist_m": 37.64306044943742,
+    "group_b_watch_radial_dist_m": 16.401219466856727,
+    "group_b_z_ned_m": -20.8
+  },
+  "milestone_order": [
+    "initial_watch_and_staging",
+    "relief_arrived",
+    "overlap_handover_hold",
+    "outgoing_forward_departure",
+    "relief_steady_watch_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          -35.01544424657266,
+          -0.7519305308215831,
+          -20.8
+        ],
+        "ue_cm": [
+          -3501.544,
+          -75.193,
+          2080.0
+        ],
+        "yaw_deg": 97.1250163489018
+      },
+      "watch": {
+        "world_ned_m": [
+          -35.01544424657266,
+          -0.7519305308215831,
+          -20.8
+        ],
+        "ue_cm": [
+          -3501.544,
+          -75.193,
+          2080.0
+        ],
+        "yaw_deg": 97.1250163489018
+      },
+      "goal": {
+        "world_ned_m": [
+          -49.95544424657266,
+          -24.751930530821582,
+          -38.0
+        ],
+        "ue_cm": [
+          -4995.544,
+          -2475.193,
+          3800.0
+        ],
+        "yaw_deg": -121.90226380624011
+      }
+    },
+    "Drone2": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          -38.98455575342734,
+          -1.2480694691784169,
+          -20.8
+        ],
+        "ue_cm": [
+          -3898.456,
+          -124.807,
+          2080.0
+        ],
+        "yaw_deg": 97.1250163489018
+      },
+      "watch": {
+        "world_ned_m": [
+          -38.98455575342734,
+          -1.2480694691784169,
+          -20.8
+        ],
+        "ue_cm": [
+          -3898.456,
+          -124.807,
+          2080.0
+        ],
+        "yaw_deg": 97.1250163489018
+      },
+      "goal": {
+        "world_ned_m": [
+          -53.924555753427335,
+          -25.248069469178418,
+          -38.0
+        ],
+        "ue_cm": [
+          -5392.456,
+          -2524.807,
+          3800.0
+        ],
+        "yaw_deg": -121.90226380624011
+      }
+    },
+    "Drone3": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        -1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          -11.097479369529447,
+          40.42672318038828,
+          -20.8
+        ],
+        "ue_cm": [
+          -1109.748,
+          4042.672,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      },
+      "watch": {
+        "world_ned_m": [
+          -27.097479369529445,
+          26.42672318038828,
+          -20.8
+        ],
+        "ue_cm": [
+          -2709.748,
+          2642.672,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      },
+      "goal": {
+        "world_ned_m": [
+          -27.097479369529445,
+          26.42672318038828,
+          -20.8
+        ],
+        "ue_cm": [
+          -2709.748,
+          2642.672,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      }
+    },
+    "Drone4": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          -8.902520630470553,
+          37.57327681961172,
+          -20.8
+        ],
+        "ue_cm": [
+          -890.252,
+          3757.328,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      },
+      "watch": {
+        "world_ned_m": [
+          -24.902520630470555,
+          23.57327681961172,
+          -20.8
+        ],
+        "ue_cm": [
+          -2490.252,
+          2357.328,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      },
+      "goal": {
+        "world_ned_m": [
+          -24.902520630470555,
+          23.57327681961172,
+          -20.8
+        ],
+        "ue_cm": [
+          -2490.252,
+          2357.328,
+          2080.0
+        ],
+        "yaw_deg": -142.43140797117252
+      }
+    }
+  },
+  "criteria": {
+    "initial_watch_speed_mps": 0.3,
+    "initial_b_outside_watch_min_dist_m": 8.0,
+    "initial_b_min_radial_dist_m": 22.0,
+    "watch_min_radial_dist_m": 10.0,
+    "watch_max_radial_dist_m": 20.0,
+    "watch_min_agl_m": 5.0,
+    "watch_max_agl_m": 22.0,
+    "max_relief_pair_span_m": 8.0,
+    "watch_station_tol_m": 0.75,
+    "watch_speed_mps": 0.4,
+    "watch_heading_tol_deg": 14.0,
+    "min_overlap_hold_s": 1.0,
+    "retreat_departure_tol_m": 0.75,
+    "min_retreat_increment_m": 8.0,
+    "max_inward_reversal_m": 0.5,
+    "max_cross_track_error_m": 0.6,
+    "max_alt_error_m": 0.6,
+    "max_axis_deviation_3d_m": 0.75,
+    "max_formation_slot_error_m": 0.65,
+    "max_formation_spacing_error_m": 0.65,
+    "heading_error_deg": 14.0,
+    "min_target_in_frame_fraction": 0.92,
+    "min_final_hold_s": 1.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.15,
+    "departure_goal_tolerance_m": 1.1
+  },
+  "departure": {
+    "label_zh": "蓝色货轮上方",
+    "hover_center_ned_m": [
+      -51.94,
+      -25,
+      -38.0
+    ]
+  }
+}

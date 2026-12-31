@@ -1,0 +1,134 @@
+{
+  "id": "L1-2__s2_ridge_ruins",
+  "parent_task_id": "L1-2",
+  "variant_id": "s2_ridge_ruins",
+  "scene_slot": "S2",
+  "task_id": "L1-2__s2_ridge_ruins",
+  "task_slug": "cofly_l1_2_retreat__s2_ridge_ruins",
+  "task_version": "cofly-s-l1-2-retreat-ridge-ruins-v1",
+  "level": "L1",
+  "primary_dimension": "radial_formation_retreat",
+  "scenario_family_id": "ridge_ruins_stone_arch_retreat",
+  "title": "L1-2 远离 (S2) — 云岭遗迹山顶石拱门前横队直线后撤悬停",
+  "scene_id": "ridge_ruins",
+  "backend": "unrealzoo",
+  "map": "AncientRuins",
+  "instruction": "Maintain your 3-drone line-abreast formation facing the hilltop stone arch ahead in AncientRuins, retreat straight backward along the radial line by about 15 m, then hover steadily.",
+  "prompt_zh": "三机保持横队，让正前方山顶石拱门持续入镜，直线后撤约15米后共同悬停2秒。",
+  "public_rubric_zh": [
+    "起始横队距目标4–25米，离地≥1.5米，初始机位与高度误差均≤0.8米，初速≤0.35米/秒。",
+    "沿初始轴后撤，经过7.5米，径向增距与轴向位移均为13–17米，径向不超17米，回退≤0.8米。",
+    "横偏和高度偏差各≤1米，三维偏轴≤1.25米，机位和间距误差各≤0.8米，航向误差≤15°。",
+    "三机同时拍到目标的帧占比≥90%，到位后共同悬停≥2秒，速度≤0.35米/秒。",
+    "同步采样间隔≤0.2秒，机距≥2米，空中无碰撞。高差不足0.8米时水平间距≥2米，高差在0.8米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "三架无人机在山顶石拱门前保持初始横队并面向石拱门稳定就位。",
+    "全队保持横队队形与朝向沿直线向后平稳撤离，横向偏离与队形误差均不超限。",
+    "编队中心相对初始位置向后撤离约十五米到达目标后撤区间。",
+    "到达后撤位置后连续稳定悬停达到规定时长，全程间距安全且无空中碰撞。"
+  ],
+  "milestone_order": [
+    "initial_formation",
+    "radial_retreat_progress",
+    "retreat_distance_reached",
+    "terminal_retreat_hold"
+  ],
+  "scene_cues": {
+    "scene_id": "ridge_ruins",
+    "map": "AncientRuins",
+    "landmarks": [
+      "山顶石拱门 (HilltopStoneArch, UE [-5012, 1036, -21259] cm)"
+    ],
+    "ground_z_ue_cm": -21900.0
+  },
+  "scene": {
+    "scene_id": "ridge_ruins",
+    "map": "AncientRuins",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "ue_unit": "cm",
+    "world_axes": ["east", "north", "down"],
+    "ue_origin_cm": [0.0, 0.0, 0.0],
+    "world_unit": "m",
+    "yaw": "degrees from +X(east) toward +Y(north)"
+  },
+  "names": ["Drone1", "Drone2", "Drone3"],
+  "site": {
+    "site_id": "RIDGE_RUINS_STONE_ARCH_RETREAT_V1",
+    "ground_z_ned_m": 219.0,
+    "heading_deg": 0.0,
+    "retreat_unit_xy": [-1.0, 0.0],
+    "cruise_agl_m": 9.0
+  },
+  "target": {
+    "label": "HilltopStoneArch",
+    "actor_label": "arch_middle__polySurface499_25",
+    "target_2d_ned_m": [-50.12, 10.36],
+    "look_at_world_ned_m": [-50.12, 10.36, 213.8],
+    "ground_z_ned_m": 218.7
+  },
+  "formation": {
+    "template_id": "line_abreast",
+    "spacing_m": 2.6,
+    "slots_body_m": {
+      "Drone1": [0.0, -2.6, 0.0],
+      "Drone2": [0.0, 0.0, 0.0],
+      "Drone3": [0.0, 2.6, 0.0]
+    }
+  },
+  "parameters": {
+    "initial_radial_dist_m": 10.0,
+    "retreat_increment_m": 15.0,
+    "terminal_radial_dist_m": 25.0,
+    "cruise_agl_m": 9.0,
+    "formation_spacing_m": 2.6
+  },
+  "agents": {
+    "Drone1": {"start": {"world_ned_m": [-60.12, 7.76, 210.0], "yaw_deg": 0.0}},
+    "Drone2": {"start": {"world_ned_m": [-60.12, 10.36, 210.0], "yaw_deg": 0.0}},
+    "Drone3": {"start": {"world_ned_m": [-60.12, 12.96, 210.0], "yaw_deg": 0.0}}
+  },
+  "camera_mount": {
+    "pitch_deg": -8.0,
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [-138.0, 48.0, 183.0],
+    "look_ned_m": [-64.0, 10.36, 212.0],
+    "hfov_deg": 80.0,
+    "size_px": [1280, 720]
+  },
+  "criteria": {
+    "min_initial_radial_dist_m": 4.0,
+    "max_initial_radial_dist_m": 25.0,
+    "initial_slot_error_m": 0.80,
+    "initial_agl_error_m": 0.80,
+    "min_initial_agl_m": 1.50,
+    "initial_speed_mps": 0.35,
+    "retreat_dist_error_m": 2.00,
+    "min_retreat_increment_m": 13.00,
+    "max_retreat_increment_m": 17.00,
+    "progress_halfway_m": 7.50,
+    "max_inward_reversal_m": 0.80,
+    "max_cross_track_error_m": 1.00,
+    "max_alt_error_m": 1.00,
+    "max_axis_deviation_3d_m": 1.25,
+    "max_slot_error_m": 0.80,
+    "max_spacing_error_m": 0.80,
+    "heading_error_deg": 15.0,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 2.0,
+    "max_sample_gap_s": 0.20,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.80,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "ground_contact_margin_m": 0.50,
+    "min_target_in_frame_fraction": 0.90
+  }
+}

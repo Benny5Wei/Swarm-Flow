@@ -45,14 +45,28 @@
     latest.clear();
     const active = new Map(tasks.map(task => [task.id, task]));
     for (const task of tasks) task.status = "未审";
+    const originals = new Map();
     for (const entry of reviews) {
       const task = active.get(entry.task_id);
-      if (!task || task.version !== entry.version) continue;
+      if (!task) continue;
+      if (task.original_version === entry.version) {
+        if (!originals.has(task)) originals.set(task, new Map());
+        const records = originals.get(task);
+        if (!records.has(entry.reviewer)) records.set(entry.reviewer, entry.verdict);
+        continue;
+      }
+      if (task.version !== entry.version) continue;
       const id = key(task, entry.reviewer);
       if (latest.has(id)) continue;
       latest.set(id, entry);
       if (verdicts.indexOf(entry.verdict) > verdicts.indexOf(task.status)) {
         task.status = entry.verdict;
+      }
+    }
+    for (const [task, records] of originals) {
+      if (task.status !== "未审") continue;
+      for (const verdict of records.values()) {
+        if (verdicts.indexOf(verdict) > verdicts.indexOf(task.status)) task.status = verdict;
       }
     }
     const count = tasks.filter(task => task.status !== "未审").length;
@@ -64,7 +78,8 @@
 
   function badge(node, verdict) {
     node.textContent = verdict;
-    node.dataset.verdict = verdict;
+    const tone = { "通过": "passed", "待讨论": "blocked", "需修改": "failed" };
+    node.className = "badge pill " + (tone[verdict] || "");
   }
 
   function drawList() {
@@ -78,7 +93,11 @@
       row.onclick = () => select(task);
       list.append(row);
     }
-    list.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const active = list.querySelector("[aria-current]");
+    if (active) {
+      list.scrollTop = active.offsetTop - (list.clientHeight - active.offsetHeight) / 2;
+      list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+    }
     const index = filtered.indexOf(selected);
     byId("prev").disabled = index < 1;
     byId("next").disabled = index >= filtered.length - 1;
@@ -105,9 +124,10 @@
       row.querySelector("strong").textContent = entry.reviewer;
       badge(row.querySelector(".badge"), entry.verdict);
       row.querySelector("p").textContent = entry.comment;
-      const version = entry.version === selected.version ? "当前版本" : "历史版本";
+      const version = entry.version === selected.version ? "当前版本" :
+        entry.version === selected.original_version ? "原片评审 · 仅调整版式" : "历史版本";
       const date = entry.updated_at && new Date(entry.updated_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
-      row.querySelector("small").textContent = date ? `${version} · ${date}` : "历史版本 · 不计入本轮进度";
+      row.querySelector("small").textContent = date ? `${version} · ${date}` : version;
       history.append(row);
     }
     if (!history.children.length) {

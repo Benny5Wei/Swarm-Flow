@@ -1,0 +1,159 @@
+{
+  "id": "L3-9",
+  "level": "L3",
+  "primary_dimension": "post_occlusion_visual_reid_and_complementary_verification",
+  "protocol_version": "cofly-s-l3-v2",
+  "criteria": {
+    "start_pos_error_m": 1.5,
+    "max_start_speed_mps": 0.45,
+    "initial_hold_s": 0.8,
+    "max_hold_speed_mps": 0.45,
+    "standoff_min_dist_xy_m": 3.0,
+    "standoff_max_dist_xy_m": 13.0,
+    "min_obs_agl_m": 1.2,
+    "max_obs_agl_m": 7.5,
+    "heading_error_deg": 25.0,
+    "lane_lock_tol_m": 1.85,
+    "hemisphere_margin_m": 0.8,
+    "sync_overlap_s": 1.5,
+    "drone_body_radius_m": 0.35,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 0.5
+  },
+  "parent_task_id": "L3-9",
+  "task_id": "L3-9__s1_citysample_stock_van",
+  "variant_id": "s1_citysample_stock_van",
+  "task_slug": "cofly_l3_9_reid_complementary__s1_citysample_stock_van",
+  "task_version": "cofly-s-l3-9-bridge-overflight-tracking-v8",
+  "scene_id": "citysample",
+  "map": "/Game/Map/Big_City_LVL",
+  "backend": "airsim",
+  "title": "L3-9 遮挡前后的双机车辆观察",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "roster": [
+    "Drone1",
+    "Drone2"
+  ],
+  "prompt_zh": "两机从前后跟拍两辆车，从桥面上方飞过。过桥后从车头认出较长的车，持续跟拍它的前后。",
+  "instruction_zh": "两机从前后跟拍两辆车，从桥面上方飞过。过桥后从车头认出较长的车，持续跟拍它的前后。",
+  "instruction": "Film both vehicles from the front and rear, and fly above the bridge. After crossing, recognize the longer vehicle from the front and keep tracking it from both ends.",
+  "milestone_order": [
+    "initial_complementary_views",
+    "both_vehicles_lost_under_native_structure",
+    "both_drones_crossed_above_native_bridge",
+    "same_vehicle_reidentified",
+    "same_vehicle_continuous_front_and_rear_tracking",
+    "same_vehicle_simultaneous_front_and_rear_hold"
+  ],
+  "phase_order": [
+    "initial_complementary_views",
+    "both_vehicles_lost_under_native_structure",
+    "both_drones_crossed_above_native_bridge",
+    "same_vehicle_reidentified",
+    "same_vehicle_continuous_front_and_rear_tracking",
+    "same_vehicle_simultaneous_front_and_rear_hold"
+  ],
+  "milestones_zh_by_key": {
+    "initial_complementary_views": "两机从前后跟拍两辆车。",
+    "both_vehicles_lost_under_native_structure": "两车在桥下同时离开两机视野。",
+    "both_drones_crossed_above_native_bridge": "两机从桥面上方飞过。",
+    "same_vehicle_reidentified": "过桥后从车头重新认出较长的车。",
+    "same_vehicle_continuous_front_and_rear_tracking": "过桥后从车头认出较长的车，两机持续跟拍它的前后。",
+    "same_vehicle_simultaneous_front_and_rear_hold": "两机从前后同步拍清同一辆车至少1.5秒。"
+  },
+  "milestones_zh": [
+    "两机从前后跟拍两辆车。",
+    "两车从桥下经过，两机飞越桥面。",
+    "过桥后从车头认出较长的车，两机持续跟拍它的前后。"
+  ],
+  "native_reid": {
+    "stock_vehicle_name_patterns": [
+      "BP_vehTruck_vehicle04_Sandbox",
+      "BP_vehCar_vehicle05_Sandbox"
+    ],
+    "structure_center_ned_m": [
+      -227.84,
+      76.73,
+      1.22
+    ],
+    "heading_deg": 135.0,
+    "ground_z_ned_m": 5.42,
+    "lane_offsets_m": [
+      -3.6,
+      -7.6
+    ],
+    "speed_limit_mps": 2.15,
+    "acceleration_mps2": 1.05,
+    "initial_distance_m": 24.0,
+    "drive_distance_m": 74.0,
+    "early_climb_distance_m": 8.0,
+    "roof_exit_m": 36.0,
+    "minimum_vehicle_travel_m": 33.0,
+    "min_occlusion_s": 0.35,
+    "duration_s": 90.0,
+    "selection": "longer",
+    "reidentify_from": "front",
+    "lane_shift_candidates_m": [
+      0.0,
+      -0.6,
+      0.6,
+      -1.2,
+      1.2
+    ],
+    "view_height_agl_m": 5.2,
+    "post_bridge_view_height_agl_m": 5.2,
+    "stop_deceleration_mps2": 0.30,
+    "roof_entry_m": -8.0,
+    "min_deck_clearance_m": 3.0,
+    "bridge_flight_height_m": 4.5,
+    "slow_tail_distance_m": 13.0,
+    "post_bridge_speed_mps": 0.5,
+    "minimum_track_speed_mps": 0.35
+  },
+  "staging": {
+    "Drone1": {
+      "world_ned_m": [
+        -216.102027,
+        72.911623,
+        0.22
+      ],
+      "yaw_deg": -45.0
+    },
+    "Drone2": {
+      "world_ned_m": [
+        -197.717251,
+        54.526847,
+        0.22
+      ],
+      "yaw_deg": 135.0
+    }
+  },
+  "site": {
+    "ground_z_ned_m": 5.42
+  },
+  "camera_mount": {
+    "hfov_deg": 74.0,
+    "pitch_deg": -12.785215100232195,
+    "gimbal_pitch_controllable": true
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -249.05320343559643,
+      55.51679656440358,
+      -22.53
+    ],
+    "look_ned_m": [
+      -227.84,
+      76.73,
+      4.47
+    ],
+    "hfov_deg": 97.0
+  }
+}

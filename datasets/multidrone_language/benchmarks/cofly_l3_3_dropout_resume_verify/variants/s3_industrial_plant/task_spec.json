@@ -1,0 +1,75 @@
+{
+  "id": "L3-3__s3_industrial_plant",
+  "parent_task_id": "L3-3",
+  "variant_id": "s3_industrial_plant",
+  "scene_slot": "S3",
+  "task_id": "L3-3__s3_industrial_plant",
+  "task_slug": "cofly_l3_3_dropout_resume_verify__s3_industrial_plant",
+  "level": "L3",
+  "task_version": "cofly-s-l3-3-s3-industrial-plant-v1-native-rgb",
+  "scene_id": "industrial_plant",
+  "map": "Map_ChemicalPlant_1",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "留一机待命，其余绕红白条纹烟囱合拍一圈，最后靠近拍清条纹并悬停。",
+  "instruction_zh": "留一机待命，其余绕红白条纹烟囱合拍一圈，最后靠近拍清条纹并悬停。",
+  "instruction": "Keep one drone on standby. Together cover the full circumference of the red-and-white chimney, then hover for a close-up of its stripes.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "primary_dimension": "native_rgb_orbit",
+  "mission": {
+    "mode": "orbit",
+    "center": [
+      25.6,
+      -51.2,
+      89
+    ],
+    "radius": 10,
+    "orbit_z": 88,
+    "start_angle": 190,
+    "loss_arc_deg": 80,
+    "feature": [
+      25.6,
+      -51.2,
+      89
+    ],
+    "verify_radius": 5.0,
+    "verify_distance": 8,
+    "actor_check": [
+      "SM_Chimney_01_1986"
+    ],
+    "overview": [
+      [
+        -22,
+        -91,
+        66
+      ],
+      [
+        25.6,
+        -51.2,
+        103
+      ]
+    ]
+  },
+  "phase_order": [
+    "mid_orbit_loss",
+    "360_coverage",
+    "overlap_within_40deg",
+    "close_same_feature_after_clear"
+  ],
+  "milestones_zh_by_key": {
+    "mid_orbit_loss": "巡检过程中在役设备失去动力且画面中断",
+    "360_coverage": "覆盖目标全周",
+    "overlap_within_40deg": "接续巡检避免长段重复",
+    "close_same_feature_after_clear": "在覆盖完成后抵近复拍目标特征并悬停"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "L3-10",
+  "task_id": "L3-10",
+  "task_slug": "cofly_l3_10_cross_memory_verify",
+  "level": "L3",
+  "task_version": "cofly-s-l3-10-cross-memory-verify-v2-native-rgb",
+  "scene_id": "cargo_port",
+  "map": "ContainerYard_Night",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "cargo_port",
+    "map": "ContainerYard_Night",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "首机沿前方箱垛逐垛数红箱。两机飞离，另一架听令回去复拍。",
+  "instruction_zh": "首机沿前方箱垛逐垛数红箱。两机飞离，另一架听令回去复拍。",
+  "instruction": "One drone counts the red containers in each stack ahead. Both fly out of sight, then the other waits for the recall instruction before filming the requested stack.",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "primary_dimension": "native_rgb_memory",
+  "mission": {
+    "mode": "memory",
+    "query": "three",
+    "recall_prompt_zh": "由另一架直接回到有三个红色集装箱的那垛，悬停复拍。",
+    "stations": [
+      {
+        "eye": [
+          31.5,
+          -36.5,
+          -24
+        ],
+        "look": [
+          8.5,
+          -23.5,
+          -6
+        ],
+        "actor_region": [
+          "^SM_Container12m",
+          [
+            [
+              0.5,
+              15.5
+            ],
+            [
+              -24.5,
+              -22.5
+            ],
+            [
+              -13,
+              0
+            ]
+          ]
+        ],
+        "counter": "red"
+      },
+      {
+        "eye": [
+          24,
+          -5,
+          -29
+        ],
+        "look": [
+          6.6,
+          22.5,
+          -7.5
+        ],
+        "actor_region": [
+          "^SM_Container12m",
+          [
+            [
+              -1,
+              14
+            ],
+            [
+              21.5,
+              23.5
+            ],
+            [
+              -13,
+              0
+            ]
+          ]
+        ],
+        "counter": "red"
+      },
+      {
+        "eye": [
+          29,
+          43.8,
+          -24
+        ],
+        "look": [
+          6,
+          56.8,
+          -6
+        ],
+        "actor_region": [
+          "^SM_Container12m",
+          [
+            [
+              -2,
+              13
+            ],
+            [
+              55.8,
+              57.8
+            ],
+            [
+              -13,
+              0
+            ]
+          ]
+        ],
+        "counter": "red"
+      }
+    ],
+    "overview": [
+      [
+        42,
+        -65,
+        -60
+      ],
+      [
+        8,
+        3,
+        -5
+      ]
+    ],
+    "start_cue": [
+      8,
+      -23.5,
+      -7
+    ],
+    "starts": [
+      [
+        43,
+        -41,
+        -26
+      ],
+      [
+        48,
+        -44,
+        -29
+      ]
+    ],
+    "away": [
+      [
+        40,
+        77,
+        -34
+      ],
+      [
+        46,
+        79,
+        -39
+      ]
+    ],
+    "away_look": [
+      85,
+      79,
+      -34
+    ],
+    "cruise_z": -37,
+    "recall_via": [
+      [
+        43,
+        13,
+        -37
+      ]
+    ],
+    "separation": 2.5,
+    "recall_prompt": "Other drone: fly straight to the stack with three red containers. Hover and film."
+  },
+  "phase_order": [
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "answer_unique_and_prior_scene_hidden",
+    "first_revisit_and_verify"
+  ],
+  "milestones_zh_by_key": {
+    "in_order_without_recounts": "依次完成各段清点且无重复",
+    "rgb_counts_match_native_census": "机载观测计数与原生资产记录一致",
+    "answer_unique_and_prior_scene_hidden": "离开原场景视野后接收回查指令",
+    "first_revisit_and_verify": "第一次到达正确目标并完成复查"
+  }
+}

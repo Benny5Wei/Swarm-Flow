@@ -46,13 +46,17 @@ def review(host):
     require(tasks, "复审清单为空，请核对 --root 和 work_dirs/cofly-review/tasks.json")
     versions = {task["id"]: task["version"] for task in tasks}
     current = {row["task_id"] for row in data["reviews"] if versions.get(row["task_id"]) == row["version"]}
+    originals = {task["id"]: task["original_version"] for task in tasks if "original_version" in task}
+    inherited = {row["task_id"] for row in data["reviews"]
+                 if originals.get(row["task_id"]) == row["version"]} - current
     video = tasks[0]["video_url"]
     require(video.startswith("/media/review/"), "缺少评审视频地址")
     with http.open(Request(base + video, headers={"Range": "bytes=0-15"}), timeout=15) as response:
         require(response.status == 206 and response.read(16)[4:8] == b"ftyp", "首条 MP4 分段读取失败")
     sync = read_json(base + "/api/sync")
-    print(f"{base}/review/ 本轮已审 {len(current)}/{len(tasks)}，首条视频分段正常")
-    for channel, label in [("tasks", "题目"), ("reviews", "评审意见")]:
+    print(f"{base}/review/ 已审 {len(current | inherited)}/{len(tasks)}，"
+          f"其中沿用原片评审 {len(inherited)}，首条视频分段正常")
+    for channel, label in [("tasks", "题目"), ("reviews", "评审意见"), ("evals", "零特权评测")]:
         print(f"{label}同步状态 {sync[channel]['state']}，上次检查 {sync[channel]['checked_at'] or '未检查'}")
 
 

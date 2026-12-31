@@ -1,0 +1,391 @@
+{
+  "id": "L1-1",
+  "task_id": "L1-1",
+  "task_slug": "cofly_l1_1_arrive",
+  "level": "L1",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "scene_slot": "S1",
+  "task_version": "cofly-s-l1-1-arrive-citysample-advert-column-v3",
+  "primary_dimension": "single_landmark_approach_and_hover",
+  "scenario_family_id": "citysample_fleet_landmark_arrival",
+  "title": "L1-1 飞抵 S1 · 路口圆柱广告牌",
+  "instruction": "Fly together to the nearest cylindrical advertising column by the crosswalk and hover in front of it for two seconds.",
+  "prompt_zh": "整队飞到斑马线旁最近的圆柱广告牌前，悬停两秒。",
+  "milestones_zh": [
+    "朝斑马线旁最近的圆柱广告牌飞近",
+    "全队到达广告牌前方",
+    "保持安全间距，同步悬停两秒"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "fleet_approaches_landmark",
+    "fleet_arrives_at_landmark",
+    "joint_hover_hold"
+  ],
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "scene": {
+    "scene_id": "citysample",
+    "map": "/Game/Map/Big_City_LVL",
+    "backend": "airsim",
+    "ue_version": "5.8.3"
+  },
+  "frame": {
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "camera_mount": {
+    "pitch_deg": -3.0,
+    "hfov_deg": 66.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -86.0,
+      35.0,
+      -11.0
+    ],
+    "look_ned_m": [
+      -70.0,
+      44.0,
+      2.2
+    ],
+    "hfov_deg": 87.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "record_hz": 20
+  },
+  "target": {
+    "label": "Cylindrical advertising column by the crosswalk",
+    "coordinate_source": "config/landmarks/citysample.json and system/landmark_3d_20261110/live-geometry-v3.json",
+    "center_2d_ned_m": [
+      -66.14971784939044,
+      53.06174250546901
+    ],
+    "look_at_world_ned_m": [
+      -66.14971784939044,
+      53.06174250546901,
+      3.090821739983171
+    ],
+    "approach_normal_xy": [
+      -0.3722239884041275,
+      -0.9281429321265793
+    ],
+    "anchor_samples_ned_m": [
+      [
+        -65.981144,
+        53.079099,
+        1.2
+      ],
+      [
+        -66.005606,
+        53.018103,
+        3.1
+      ],
+      [
+        -66.005606,
+        53.018103,
+        4.9
+      ],
+      [
+        -66.125657,
+        53.121739,
+        1.2
+      ],
+      [
+        -66.149718,
+        53.061743,
+        3.1
+      ],
+      [
+        -66.149718,
+        53.061743,
+        4.9
+      ],
+      [
+        -66.259636,
+        53.190645,
+        1.2
+      ],
+      [
+        -66.284094,
+        53.129658,
+        3.1
+      ],
+      [
+        -66.284094,
+        53.129658,
+        4.9
+      ]
+    ],
+    "staging_outline_ned_m": [
+      [
+        -65.981144,
+        53.079099,
+        1.2
+      ],
+      [
+        -66.005606,
+        53.018103,
+        3.1
+      ],
+      [
+        -66.005606,
+        53.018103,
+        4.9
+      ],
+      [
+        -66.125657,
+        53.121739,
+        1.2
+      ],
+      [
+        -66.149718,
+        53.061743,
+        3.1
+      ],
+      [
+        -66.149718,
+        53.061743,
+        4.9
+      ],
+      [
+        -66.259636,
+        53.190645,
+        1.2
+      ],
+      [
+        -66.284094,
+        53.129658,
+        3.1
+      ],
+      [
+        -66.284094,
+        53.129658,
+        4.9
+      ]
+    ],
+    "native_surface_registration": {
+      "trace_start_world_ned_m": [
+        -76,
+        28.5,
+        1.078177
+      ],
+      "trace_end_world_ned_m": [
+        -35.89583333333333,
+        128.5,
+        9.411510333333332
+      ],
+      "impact_world_ned_m": [
+        -66.14971784939044,
+        53.06174250546901,
+        3.1249888715810323
+      ],
+      "component_path": "/Game/Map/Big_City_LVL/952XRPOTG1ZKQYM9AVVZFS054.Big_City_LVL:PersistentLevel.FastGeoSurrogateActor_0.FastGeoSurrogateComponent_0",
+      "hit_item": 1073742169
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -80.30619640463834,
+          30.657932172850632,
+          1.078177
+        ],
+        "yaw_deg": 57.712102005599775
+      },
+      "hover": {
+        "world_ned_m": [
+          -75.183159,
+          43.43226,
+          1.078177
+        ],
+        "yaw_deg": 46.82924448154178
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -74.8127501907233,
+          27.161927654298736,
+          1.078177
+        ],
+        "yaw_deg": 71.50581839392562
+      },
+      "hover": {
+        "world_ned_m": [
+          -69.243044,
+          41.050026,
+          1.078177
+        ],
+        "yaw_deg": 75.55865194074495
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          -71.39602440463835,
+          27.084582172850634,
+          1.078177
+        ],
+        "yaw_deg": 78.58221417845479
+      },
+      "hover": {
+        "world_ned_m": [
+          -66.272987,
+          39.858909,
+          1.078177
+        ],
+        "yaw_deg": 89.46506961124038
+      }
+    }
+  },
+  "staging": {
+    "ground_z_ned_m": 5.42,
+    "slots": [
+      {
+        "world_ned_m": [
+          -80.30619640463834,
+          30.657932172850632,
+          1.078177
+        ],
+        "yaw_deg": 57.712102005599775
+      },
+      {
+        "world_ned_m": [
+          -74.8127501907233,
+          27.161927654298736,
+          1.078177
+        ],
+        "yaw_deg": 71.50581839392562
+      },
+      {
+        "world_ned_m": [
+          -71.39602440463835,
+          27.084582172850634,
+          1.078177
+        ],
+        "yaw_deg": 78.58221417845479
+      }
+    ],
+    "surveyed_agents": {
+      "Drone1": {
+        "start": {
+          "world_ned_m": [
+            -80.455086,
+            30.286675,
+            1.078177
+          ],
+          "yaw_deg": 57.86644193751831
+        },
+        "hover": {
+          "world_ned_m": [
+            -75.183159,
+            43.43226,
+            1.078177
+          ],
+          "yaw_deg": 46.82924448154178
+        }
+      },
+      "Drone2": {
+        "start": {
+          "world_ned_m": [
+            -77.485029,
+            29.095558,
+            1.078177
+          ],
+          "yaw_deg": 64.68720681990112
+        },
+        "hover": {
+          "world_ned_m": [
+            -72.213102,
+            42.241143,
+            1.078177
+          ],
+          "yaw_deg": 60.73566316942806
+        }
+      },
+      "Drone3": {
+        "start": {
+          "world_ned_m": [
+            -74.514971,
+            27.904442,
+            1.078177
+          ],
+          "yaw_deg": 71.60710940318387
+        },
+        "hover": {
+          "world_ned_m": [
+            -69.243044,
+            41.050026,
+            1.078177
+          ],
+          "yaw_deg": 75.55865194074495
+        }
+      },
+      "Drone4": {
+        "start": {
+          "world_ned_m": [
+            -71.544914,
+            26.713325,
+            1.078177
+          ],
+          "yaw_deg": 78.4278742441171
+        },
+        "hover": {
+          "world_ned_m": [
+            -66.272987,
+            39.858909,
+            1.078177
+          ],
+          "yaw_deg": 89.46506961124038
+        }
+      }
+    },
+    "formation": "staggered"
+  },
+  "criteria": {
+    "start_pos_error_m": 0.6,
+    "max_start_speed_mps": 0.35,
+    "transit_min_progress_m": 5.0,
+    "standoff_min_m": 10.0,
+    "standoff_max_m": 25.0,
+    "min_observe_agl_m": 3.0,
+    "max_observe_agl_m": 22.0,
+    "heading_error_deg": 15.0,
+    "max_arrival_speed_mps": 0.45,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 2.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 2.0,
+    "frame_margin_fraction": 0.03,
+    "min_start_landmark_span_fraction": 0.1
+  }
+}

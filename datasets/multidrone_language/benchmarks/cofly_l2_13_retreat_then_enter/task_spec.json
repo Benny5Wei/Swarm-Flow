@@ -1,0 +1,101 @@
+{
+  "id": "L2-13",
+  "task_id": "L2-13",
+  "task_slug": "cofly_l2_13_retreat_then_enter",
+  "task_version": "cofly-s-l2-13-retreat-then-enter-v2",
+  "level": "L2",
+  "primary_dimension": "exclusive_retreat_then_enter",
+  "scenario_family_id": "forest_lookout_tower_retreat_then_enter",
+  "title": "L2-13 先撤后进 — 林间瞭望塔航拍机位轮换",
+  "map": "/Game/SwarmFlow/Field/Forest",
+  "scene_id": "forest",
+  "backend": "airsim",
+  "instruction": "Two two-drone aerial filming teams rotate positions around the forest lookout tower: the team initially holding inside the tower filming zone must preserve its formation and retreat radially outward beyond the outer exclusion perimeter before the waiting incoming team enters the filming zone, with zero temporal zone overlap; once inside, the incoming team takes filming stations facing the tower and holds steadily while the retreated team remains stably outside.",
+  "prompt_zh": "两支双机航拍小队围绕林间瞭望塔开展机位轮换：当前在塔周航拍作业区内机位执勤的小队先保持编队沿径向撤出外围隔离边界，待其全员彻底撤出后，外围待命的接替小队方可进入该塔周作业区，确保轮换全程作业区零重叠。接替小队进入作业区后抵达塔周拍摄机位并面向瞭望塔稳定悬停，同时已撤离小队在隔离边界外保持安全悬停。",
+  "milestones_zh": [
+    "原执勤双机小队在林间瞭望塔作业区内面向塔体就位，接替双机小队在隔离边界外待命。",
+    "原执勤小队保持双机编队与朝向沿径向全员撤出隔离边界外，期间接替小队全程在边界外等待无任何重叠。",
+    "确认原执勤小队全员撤出隔离边界后，接替小队飞入同一塔周作业区并向拍摄机位抵近。",
+    "接替小队抵达塔周拍摄机位面向瞭望塔稳定悬停，同时已撤离小队在边界外保持稳定且全程零碰撞。"
+  ],
+  "milestone_order": [
+    "initial_positions_verified",
+    "outgoing_cleared_exclusion",
+    "incoming_entered_work_zone",
+    "incoming_station_hold"
+  ],
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "target": {
+    "label": "ForestLookoutTower",
+    "actor_prefix": "Roof",
+    "target_2d_ned_m": [46.0, 14.0],
+    "look_at_world_ned_m": [46.0, 14.0, -9.5]
+  },
+  "site": {
+    "site_id": "FOREST_LOOKOUT_TOWER_RETREAT_THEN_ENTER_V1",
+    "ground_z_ned_m": -0.8328663119703248,
+    "work_z_ned_m": -10.5,
+    "station_radius_m": 8.0,
+    "r_station_min_m": 5.5,
+    "r_work_m": 9.5,
+    "r_excl_m": 12.5
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "position_world_ned_m": [23.5, 1.5, -18.5],
+    "look_at_world_ned_m": [41.5, 11.5, -9.2],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "criteria": {
+    "max_start_speed_mps": 0.40,
+    "heading_error_deg": 15.0,
+    "retreat_min_increment_m": 4.5,
+    "retreat_cross_track_tol_m": 1.00,
+    "retreat_alt_tol_m": 0.60,
+    "retreat_spacing_tol_m": 0.85,
+    "retreat_heading_tol_deg": 18.0,
+    "station_alt_tol_m": 0.60,
+    "station_hold_s": 1.50,
+    "max_hold_speed_mps": 0.40,
+    "max_sample_gap_s": 0.10,
+    "min_separation_m": 2.50,
+    "downwash_z_same_layer_m": 0.80,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "min_agl_m": 0.50
+  },
+  "reference_plan": {
+    "outgoing_drones": ["Drone1", "Drone2"],
+    "incoming_drones": ["Drone3", "Drone4"],
+    "phases": {
+      "staging": {
+        "Drone1": {"world_ned_m": [38.3944, 16.3362, -10.5], "yaw_deg": -17.076},
+        "Drone2": {"world_ned_m": [38.1433, 12.745, -10.5], "yaw_deg": 9.076},
+        "Drone3": {"world_ned_m": [31.6766, 7.8088, -10.5], "yaw_deg": 23.376},
+        "Drone4": {"world_ned_m": [33.4766, 4.6912, -10.5], "yaw_deg": 36.624}
+      },
+      "retreated": {
+        "Drone1": {"world_ned_m": [31.6609, 16.8071, -10.5], "yaw_deg": -11.076},
+        "Drone2": {"world_ned_m": [31.4098, 13.2159, -10.5], "yaw_deg": 3.076},
+        "Drone3": {"world_ned_m": [31.6766, 7.8088, -10.5], "yaw_deg": 23.376},
+        "Drone4": {"world_ned_m": [33.4766, 4.6912, -10.5], "yaw_deg": 36.624}
+      },
+      "relief_station": {
+        "Drone1": {"world_ned_m": [31.6609, 16.8071, -10.5], "yaw_deg": -11.076},
+        "Drone2": {"world_ned_m": [31.4098, 13.2159, -10.5], "yaw_deg": 3.076},
+        "Drone3": {"world_ned_m": [38.3944, 16.3362, -10.5], "yaw_deg": -17.076},
+        "Drone4": {"world_ned_m": [38.1433, 12.745, -10.5], "yaw_deg": 9.076}
+      }
+    }
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "id": "L1-6",
+  "parent_task_id": "L1-6",
+  "variant_id": "s2_citysample",
+  "scene_slot": "S2",
+  "task_id": "L1-6__s2_citysample",
+  "task_version": "cofly-s-l1-6-s2-citysample-stone-tower-v3",
+  "level": "L1",
+  "primary_dimension": "split_and_rejoin_subgroup_coordination",
+  "scenario_family_id": "citysample_stone_tower_split_merge",
+  "split": "dev",
+  "title": "L1-6 分离聚合（S2）— 石塔两侧",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "instruction": "Split into two groups and fly around opposite sides of the stone tower. Keep at least 10 meters between the groups, then reform line abreast behind the tower and hover for two seconds.",
+  "prompt_zh": "分两组从石塔两侧绕过，组间至少10米。到塔后排成横队，悬停2秒。",
+  "instruction_zh": "分两组从石塔两侧绕过，组间至少10米。到塔后排成横队，悬停2秒。",
+  "public_rubric_zh": [
+    "起始队心前向−2至4米、横偏≤3米，内侧间距≤7.5米，初速≤0.35米/秒。起终横队前后差≤1.2米，高差≤0.8米，邻距2–5.5米，间距极差≤1.2米，航向误差≤20°。",
+    "左右各一组，离中线各≥4米，组内距≤6.5米，组间横向净距≥10米。同一分组连续保持≥4秒并前进≥6米，期间队心越过地标中心至少1米。",
+    "通过石塔范围时，两组各在石塔一侧，离中线至少9.5米。起始队心和集合时各机离地8–16米。",
+    "各机在石塔后重组横队，以≤0.35米/秒共同悬停至结束，持续≥2秒。",
+    "同步采样间隔≤0.15秒，机距≥2米，全程无碰撞。高差不足1米时水平间距≥2米，高差在1米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "全队在石塔前排成横队。",
+    "两组分别进入石塔两侧。",
+    "组间保持至少10米，从石塔两侧通过。",
+    "全队在塔后重组横队。",
+    "共同悬停至少2秒。"
+  ],
+  "scene_cues": {
+    "primary_landmark": "浅色石塔",
+    "tower_center_ned_m": [
+      555.5,
+      362.0,
+      -10.0
+    ],
+    "tower_front_ned_m": [
+      563.137,
+      362.0,
+      -10.0
+    ],
+    "tower_forward_range_m": [
+      26.863,
+      42.0
+    ],
+    "tower_right_range_m": [
+      -8.0,
+      8.0
+    ]
+  },
+  "roster": {
+    "GroupA": [
+      "Drone1",
+      "Drone2",
+      "Drone3"
+    ],
+    "GroupB": [
+      "Drone4",
+      "Drone5"
+    ]
+  },
+  "camera_config": {
+    "type": "fixed_forward_rgb",
+    "pitch_deg": -8.0,
+    "hfov_deg": 89.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_control": false
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      579.0,
+      385.0,
+      -20.0
+    ],
+    "look_ned_m": [
+      567.0,
+      362.0,
+      -10.0
+    ],
+    "hfov_deg": 125.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "frame": {
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "site": {
+    "site_id": "AIRSIM_CITYSAMPLE_STONE_TOWER_L1_6_S2",
+    "home_xy_ned_m": [
+      590.0,
+      362.0
+    ],
+    "ground_z_ned_m": 5.27,
+    "heading_deg": 180.0,
+    "local_axes": [
+      "forward_to_tower",
+      "right_perpendicular",
+      "agl_up"
+    ]
+  },
+  "track_corridor": {
+    "track_start_forward_m": 0.0,
+    "flank_entry_forward_m": 24.0,
+    "center_circle_forward_m": 34.5,
+    "flank_end_forward_m": 43.0,
+    "rally_zone_min_forward_m": 53.0,
+    "rally_zone_max_forward_m": 60.0,
+    "rally_zone_half_width_m": 6.5,
+    "rally_zone_min_agl_m": 8.0,
+    "rally_zone_max_agl_m": 16.0,
+    "left_corridor_right_m": -12.0,
+    "right_corridor_right_m": 12.0
+  },
+  "parameters": {
+    "drone_count": 5,
+    "united_wingspan_m": 12.0,
+    "united_spacing_m": 3.0,
+    "cruise_altitude_agl_m": 15.27,
+    "target_inter_group_sep_m": 24.0,
+    "min_inter_group_sep_m": 10.0,
+    "min_flank_hold_s": 4.0,
+    "min_flank_advance_m": 6.0,
+    "nominal_hz": 20
+  },
+  "initial_milestone": "initial_united_formation",
+  "phase_order": [
+    "split_flank_entry",
+    "split_flank_cruise_end",
+    "rally_zone_rejoin",
+    "rally_hold"
+  ],
+  "all_milestones": [
+    "initial_united_formation",
+    "split_flank_entry",
+    "split_flank_cruise_end",
+    "rally_zone_rejoin",
+    "rally_hold"
+  ],
+  "formations": {
+    "initial_united_formation": {
+      "Drone1": {
+        "local_m": [
+          0.0,
+          -6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          368.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "local_m": [
+          0.0,
+          -3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          365.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "local_m": [
+          0.0,
+          0.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          362.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone4": {
+        "local_m": [
+          0.0,
+          3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          359.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone5": {
+        "local_m": [
+          0.0,
+          6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          356.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "split_flank_entry": {
+      "Drone1": {
+        "local_m": [
+          21.0,
+          -13.25,
+          15.27
+        ],
+        "world_ned_m": [
+          569.0,
+          375.25,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "local_m": [
+          19.0,
+          -12.0,
+          15.27
+        ],
+        "world_ned_m": [
+          571.0,
+          374.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "local_m": [
+          17.0,
+          -10.75,
+          15.27
+        ],
+        "world_ned_m": [
+          573.0,
+          372.75,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone4": {
+        "local_m": [
+          21.0,
+          10.75,
+          15.27
+        ],
+        "world_ned_m": [
+          569.0,
+          351.25,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone5": {
+        "local_m": [
+          17.0,
+          13.25,
+          15.27
+        ],
+        "world_ned_m": [
+          573.0,
+          348.75,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "split_flank_cruise_end": {
+      "Drone1": {
+        "local_m": [
+          48.0,
+          -13.25,
+          15.27
+        ],
+        "world_ned_m": [
+          542.0,
+          375.25,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "local_m": [
+          46.0,
+          -12.0,
+          15.27
+        ],
+        "world_ned_m": [
+          544.0,
+          374.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "local_m": [
+          44.0,
+          -10.75,
+          15.27
+        ],
+        "world_ned_m": [
+          546.0,
+          372.75,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone4": {
+        "local_m": [
+          48.0,
+          10.75,
+          15.27
+        ],
+        "world_ned_m": [
+          542.0,
+          351.25,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone5": {
+        "local_m": [
+          44.0,
+          13.25,
+          15.27
+        ],
+        "world_ned_m": [
+          546.0,
+          348.75,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "rally_zone_rejoin": {
+      "Drone1": {
+        "local_m": [
+          54.0,
+          -6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          536.0,
+          368.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "local_m": [
+          54.0,
+          -3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          536.0,
+          365.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "local_m": [
+          54.0,
+          0.0,
+          15.27
+        ],
+        "world_ned_m": [
+          536.0,
+          362.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone4": {
+        "local_m": [
+          54.0,
+          3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          536.0,
+          359.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone5": {
+        "local_m": [
+          54.0,
+          6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          536.0,
+          356.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "rally_hold": {
+      "Drone1": {
+        "local_m": [
+          57.0,
+          -6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          533.0,
+          368.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "local_m": [
+          57.0,
+          -3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          533.0,
+          365.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "local_m": [
+          57.0,
+          0.0,
+          15.27
+        ],
+        "world_ned_m": [
+          533.0,
+          362.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone4": {
+        "local_m": [
+          57.0,
+          3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          533.0,
+          359.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone5": {
+        "local_m": [
+          57.0,
+          6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          533.0,
+          356.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "group": "GroupA",
+      "side": "left",
+      "slot_index": 0,
+      "start": {
+        "local_m": [
+          0.0,
+          -6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          368.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "Drone2": {
+      "group": "GroupA",
+      "side": "left",
+      "slot_index": 1,
+      "start": {
+        "local_m": [
+          0.0,
+          -3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          365.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "Drone3": {
+      "group": "GroupA",
+      "side": "left",
+      "slot_index": 2,
+      "start": {
+        "local_m": [
+          0.0,
+          0.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          362.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "Drone4": {
+      "group": "GroupB",
+      "side": "right",
+      "slot_index": 3,
+      "start": {
+        "local_m": [
+          0.0,
+          3.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          359.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "Drone5": {
+      "group": "GroupB",
+      "side": "right",
+      "slot_index": 4,
+      "start": {
+        "local_m": [
+          0.0,
+          6.0,
+          15.27
+        ],
+        "world_ned_m": [
+          590.0,
+          356.0,
+          -10.0
+        ],
+        "yaw_deg": 180.0
+      }
+    }
+  },
+  "criteria": {
+    "start_error_m": 1.2,
+    "waypoint_error_m": 2.0,
+    "goal_error_m": 1.2,
+    "heading_error_deg": 20.0,
+    "max_start_speed_mps": 0.35,
+    "max_hold_speed_mps": 0.35,
+    "min_inter_group_lateral_sep_m": 10.0,
+    "min_flank_hold_s": 4.0,
+    "min_flank_advance_m": 6.0,
+    "max_intra_group_dist_m": 6.5,
+    "max_united_inter_group_gap_m": 7.5,
+    "max_abreast_longitudinal_spread_m": 1.2,
+    "max_abreast_vertical_spread_m": 0.8,
+    "min_abreast_adj_spacing_m": 2.0,
+    "max_abreast_adj_spacing_m": 5.5,
+    "max_abreast_spacing_diff_m": 1.2,
+    "group_side_deadband_m": 9.5,
+    "joint_hold_s": 2.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "z_same_layer_m": 1.0,
+    "downwash_r_m": 1.5,
+    "downwash_h_m": 2.5
+  }
+}

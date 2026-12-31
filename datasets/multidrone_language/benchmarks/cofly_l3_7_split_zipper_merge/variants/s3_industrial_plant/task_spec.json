@@ -1,0 +1,376 @@
+{
+  "id": "s3_industrial_plant",
+  "task_id": "s3_industrial_plant",
+  "parent_task_id": "L3-7",
+  "variant_id": "s3_industrial_plant",
+  "scene_slot": "S3",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "task_version": "cofly-s-l3-7-s3-native-v2",
+  "level": "L3",
+  "title": "L3-7 S3",
+  "primary_dimension": "split_inspection_visual_anomaly_dynamic_leader_zipper_merge",
+  "maneuver": "zipper",
+  "prompt_zh": "两组从白色球罐两侧绕行，在罐后交替并成单列，再飞至少12米后悬停。",
+  "instruction_zh": "两组从白色球罐两侧绕行，在罐后交替并成单列，再飞至少12米后悬停。",
+  "milestones_zh": [
+    "两组从独立白色球罐两侧绕行。",
+    "先到组领头，保持安全间距交替并为单列。",
+    "保持单列再飞至少12米，再悬停。"
+  ],
+  "public_rubric_zh": [
+    "两组从独立白色球罐两侧绕行。",
+    "先到组领头，保持安全间距交替并为单列。",
+    "保持单列再飞至少12米，再悬停。"
+  ],
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "camera_pitch_deg": -6.0,
+  "criteria": {
+    "start_slot_error_m": 0.55,
+    "start_agl_error_m": 0.75,
+    "start_speed_mps": 0.35,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 3.0,
+    "max_agl_m": 18.5,
+    "min_left_channel_clearance_m": 2.2,
+    "min_right_channel_clearance_m": 2.2,
+    "pier_zone_pad_m": 0.5,
+    "max_intra_group_dist_m": 6.5,
+    "min_internal_order_gap_m": 1.5,
+    "min_anomaly_hover_s": 1.5,
+    "anomaly_hover_max_speed_mps": 0.45,
+    "anomaly_max_obs_range_m": 20.0,
+    "max_clear_branch_hover_s": 1.0,
+    "min_arrival_lead_s": 0.5,
+    "max_merge_duration_s": 12.0,
+    "max_mission_duration_s": 50.0,
+    "min_merge_forward_speed_mps": 0.55,
+    "min_continuation_forward_speed_mps": 0.75,
+    "min_adjacent_spacing_m": 2.5,
+    "max_adjacent_spacing_m": 6.0,
+    "max_spacing_spread_m": 1.5,
+    "column_collinear_tol_m": 0.8,
+    "column_hold_collinear_tol_m": 0.6,
+    "column_vertical_tol_m": 0.8,
+    "gate_clearance_margin_m": 0.6,
+    "post_gate_margin_m": 0.5,
+    "continuation_min_distance_m": 12.0,
+    "heading_error_deg": 15.0,
+    "hold_heading_error_deg": 12.0,
+    "max_hold_speed_mps": 0.3,
+    "joint_hold_s": 1.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 1.8,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        262.24969,
+        -77.77965,
+        111.05
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        55.8
+      ],
+      "heading_deg": 7.0,
+      "landmark": {
+        "target_ned_m": [
+          260.7898335608581,
+          -78.71212689120256,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_7"
+      },
+      "branch_r_m": [
+        -17.5,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 29.4,
+      "leader_group": 0,
+      "speed_mps": 2.64,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    },
+    {
+      "origin_ned_m": [
+        262.24969,
+        7.1999700000000075,
+        112.3
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        56.7
+      ],
+      "heading_deg": -6.0,
+      "landmark": {
+        "target_ned_m": [
+          260.79209506928566,
+          6.2690975035524374,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_5"
+      },
+      "branch_r_m": [
+        -17.45,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 30.4,
+      "leader_group": 0,
+      "speed_mps": 2.67,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    },
+    {
+      "origin_ned_m": [
+        262.24969,
+        7.1999700000000075,
+        112.3
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        56.7
+      ],
+      "heading_deg": 6.0,
+      "landmark": {
+        "target_ned_m": [
+          260.79209506928566,
+          6.2690975035524374,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_5"
+      },
+      "branch_r_m": [
+        -17.45,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 30.4,
+      "leader_group": 0,
+      "speed_mps": 2.67,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    },
+    {
+      "origin_ned_m": [
+        262.24969,
+        7.1999700000000075,
+        111.1
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        56.7
+      ],
+      "heading_deg": 0.0,
+      "landmark": {
+        "target_ned_m": [
+          260.79209506928566,
+          6.2690975035524374,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_5"
+      },
+      "branch_r_m": [
+        -17.45,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 30.4,
+      "leader_group": 0,
+      "speed_mps": 2.67,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    },
+    {
+      "origin_ned_m": [
+        262.24969,
+        -77.77965,
+        112.4
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        55.8
+      ],
+      "heading_deg": 12.0,
+      "landmark": {
+        "target_ned_m": [
+          260.7898335608581,
+          -78.71212689120256,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_7"
+      },
+      "branch_r_m": [
+        -17.5,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 29.4,
+      "leader_group": 0,
+      "speed_mps": 2.64,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    },
+    {
+      "origin_ned_m": [
+        262.24969,
+        -77.77965,
+        111.8
+      ],
+      "ground_z_ned_m": 128.32,
+      "range_s_m": [
+        -54.0,
+        55.8
+      ],
+      "heading_deg": 16.0,
+      "landmark": {
+        "target_ned_m": [
+          260.7898335608581,
+          -78.71212689120256,
+          113.66874767578125
+        ],
+        "surface_extent_m": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ],
+        "actor_name": "SM_SphericalTank_7"
+      },
+      "branch_r_m": [
+        -17.5,
+        17.45
+      ],
+      "branch_clearance_m": 17.0,
+      "split_s_m": [
+        -12.5,
+        12.5
+      ],
+      "merge_s_m": 29.4,
+      "leader_group": 0,
+      "speed_mps": 2.64,
+      "merge_finish_margin_m": 2.3,
+      "terminal_stabilize_s": 3.25
+    }
+  ],
+  "center_initial_vertical_bounds": true,
+  "flight_tracking": {
+    "cruise_feedforward_gain": 0.85,
+    "velocity_error_gain": 1.65
+  }
+}

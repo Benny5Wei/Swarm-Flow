@@ -1,0 +1,176 @@
+{
+  "id": "L2-3",
+  "task_id": "L2-3",
+  "task_version": "cofly-s-l2-3-segmented-orbit-v1",
+  "level": "L2",
+  "primary_dimension": "segmented_cooperative_orbit",
+  "scenario_family_id": "forest_lookout_tower_segmented_orbit",
+  "title": "L2-3 分段协同绕飞 — 林间瞭望塔外壁分段巡检",
+  "map": "/Game/SwarmFlow/Field/Forest",
+  "scene_id": "forest",
+  "instruction": "Three drones take off from a staging formation outside the Forest lookout tower ring, fly simultaneously to three distinct assigned start azimuths (0, 120, and 240 deg) at radius 8.0 m facing the tower and stabilize, then cooperatively sweep clockwise 128-deg arcs each at constant radius and altitude to achieve full 360-deg coverage with zero gap before holding stably at their arc endpoints for at least 1.0 s.",
+  "prompt_zh": "三架无人机在林间瞭望塔西侧空地就位后，同步飞抵塔周零度、一百二十度和二百四十度三个不同起点并保持八米半径、朝向塔心稳定悬停，随后各自沿顺时针方向以恒定半径和高度绕飞一百二十八度完成塔体外壁全周无缺口分段巡检，并在终点保持稳定悬停至少一秒。",
+  "milestones_zh_simple": [
+    "三架无人机在塔外西侧空地就位后同步飞抵零度、一百二十度与二百四十度起点并朝向塔心稳定悬停。",
+    "各机从各自指定起点出发沿顺时针方向以恒定半径和高度绕飞不少于一百二十度。",
+    "三机绕飞轨迹合并后完整覆盖塔周三百六十度范围且无任何角度缺口。",
+    "各机全程保持安全间距并无碰撞，全部到达各自弧段终点后共同稳定悬停至少一秒。"
+  ],
+  "frame": {
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth"
+  },
+  "target": {
+    "label": "ForestLookoutTower",
+    "actor_prefix": "Roof",
+    "target_2d_ned_m": [
+      46.0,
+      14.0
+    ],
+    "look_at_world_ned_m": [
+      46.0,
+      14.0,
+      -9.5
+    ]
+  },
+  "site": {
+    "site_id": "FOREST_LOOKOUT_TOWER_SEGMENTED_ORBIT_V1",
+    "ground_z_ned_m": -0.8328663119703248,
+    "orbit_z_ned_m": -10.5,
+    "orbit_radius_m": 8.0
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 82.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "position_world_ned_m": [
+      23.5,
+      1.5,
+      -18.5
+    ],
+    "look_at_world_ned_m": [
+      46.0,
+      14.0,
+      -7.8
+    ],
+    "hfov_deg": 72.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "drone_count": 3,
+    "orbit_radius_m": 8.0,
+    "orbit_z_ned_m": -10.5,
+    "orbit_direction": "clockwise",
+    "target_arc_deg": 128.0,
+    "min_arc_deg": 120.0,
+    "max_arc_deg": 145.0,
+    "full_coverage_deg": 360.0,
+    "seam_overlap_deg": 8.0
+  },
+  "phase_order": [
+    "initial_staging",
+    "sector_start_arrival",
+    "arc_mid_sweep",
+    "full_coverage_and_hold"
+  ],
+  "sectors": {
+    "Drone1": {
+      "role": "sector_north_east",
+      "start_az_deg": 0.0,
+      "end_az_deg": 128.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        11.5,
+        -180.0
+      ],
+      "r_pull_frac": 0.35,
+      "color_rgb": [
+        87,
+        222,
+        255
+      ]
+    },
+    "Drone2": {
+      "role": "sector_south",
+      "start_az_deg": 120.0,
+      "end_az_deg": 248.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        14.5,
+        172.0
+      ],
+      "r_pull_frac": 0.35,
+      "color_rgb": [
+        52,
+        211,
+        153
+      ]
+    },
+    "Drone3": {
+      "role": "sector_west_north",
+      "start_az_deg": 240.0,
+      "end_az_deg": 368.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [
+        15.5,
+        208.0
+      ],
+      "r_pull_frac": 0.75,
+      "color_rgb": [
+        255,
+        209,
+        102
+      ]
+    }
+  },
+  "criteria": {
+    "start_pos_error_m": 0.45,
+    "start_speed_mps": 0.25,
+    "min_staging_radius_m": 10.5,
+    "entry_radius_error_m": 0.45,
+    "entry_az_error_deg": 5.0,
+    "entry_speed_mps": 0.2,
+    "entry_hold_s": 0.6,
+    "orbit_radius_error_m": 0.6,
+    "altitude_error_m": 0.5,
+    "heading_error_deg": 15.0,
+    "min_arc_deg": 120.0,
+    "max_arc_deg": 145.0,
+    "endpoint_az_error_deg": 6.0,
+    "max_reverse_angle_deg": 4.0,
+    "max_uncovered_gap_deg": 0.05,
+    "max_hold_speed_mps": 0.25,
+    "joint_hold_s": 1.0,
+    "max_sample_gap_s": 0.1,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "min_target_in_frame_fraction": 0.85
+  },
+  "milestones_zh": [
+    "三架无人机在林间瞭望塔外围安全空域稳定就位。",
+    "三机分别进入瞭望塔周向互异方位并面向塔身进入绕飞环带。",
+    "各机面向瞭望塔顺时针保持稳定半径与高度分段绕飞。",
+    "三机合力实现瞭望塔360度无缺口覆盖并联合稳停。"
+  ]
+}

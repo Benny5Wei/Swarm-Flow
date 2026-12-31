@@ -1,0 +1,358 @@
+{
+  "id": "L1-1__s2_cargo_port",
+  "task_id": "L1-1__s2_cargo_port",
+  "task_slug": "cofly_l1_1_arrive__s2_cargo_port",
+  "level": "L1",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "parent_task_id": "L1-1",
+  "variant_id": "s2_cargo_port",
+  "scene_slot": "S2",
+  "task_version": "cofly-s-l1-1-arrive-cargo_port-four-v-v4",
+  "primary_dimension": "single_landmark_approach_and_hover",
+  "scenario_family_id": "cargo_port_fleet_landmark_arrival",
+  "title": "L1-1 飞抵 S2 · 红色岸桥",
+  "instruction": "Keep four drones in a V, fly toward the right-hand red gantry crane of the two, and hover in front of it for two seconds.",
+  "prompt_zh": "四机保持V字队形飞向右边那座红色岸桥，在岸桥前悬停两秒。",
+  "milestones_zh": [
+    "四机保持V字队形飞近右边那座红色岸桥",
+    "全队飞抵岸桥前方",
+    "保持队形同步悬停两秒"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "fleet_approaches_landmark",
+    "fleet_arrives_at_landmark",
+    "joint_hover_hold"
+  ],
+  "scene_id": "cargo_port",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "scene": {
+    "scene_id": "cargo_port",
+    "map": "ContainerYard_Night",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "ue_unit": "cm",
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X(east) toward +Y(north)"
+  },
+  "camera_mount": {
+    "pitch_deg": 1.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      55.0,
+      -23.0,
+      -48.0
+    ],
+    "look_ned_m": [
+      -8.0,
+      14.0,
+      -19.0
+    ],
+    "hfov_deg": 87.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "record_hz": 10
+  },
+  "target": {
+    "label": "Red gantry crane",
+    "actor_label": "RedGantryCrane",
+    "coordinate_source": "L1-1 S2 historical red gantry landmark coordinates",
+    "center_2d_ned_m": [
+      -39.0,
+      15.0
+    ],
+    "look_at_world_ned_m": [
+      -39.0,
+      15.0,
+      -18.0
+    ],
+    "approach_normal_xy": [
+      1.0,
+      0.0
+    ],
+    "anchor_samples_ned_m": [
+      [
+        -39.0,
+        9.5,
+        -11.0
+      ],
+      [
+        -39.0,
+        9.5,
+        -25.0
+      ],
+      [
+        -39.0,
+        20.5,
+        -11.0
+      ],
+      [
+        -39.0,
+        20.5,
+        -25.0
+      ]
+    ],
+    "staging_outline_ned_m": [
+      [
+        -26.0,
+        5.0,
+        -0.8
+      ],
+      [
+        -26.0,
+        5.0,
+        -41.0
+      ],
+      [
+        -26.0,
+        25.0,
+        -0.8
+      ],
+      [
+        -26.0,
+        25.0,
+        -41.0
+      ]
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          34.0,
+          10.0,
+          -26.0
+        ],
+        "yaw_deg": 176.08175
+      },
+      "hover": {
+        "world_ned_m": [
+          -16.5,
+          10.0,
+          -18.0
+        ],
+        "yaw_deg": 167.47119
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          31.0,
+          13.3,
+          -26.0
+        ],
+        "yaw_deg": 178.6088
+      },
+      "hover": {
+        "world_ned_m": [
+          -19.5,
+          13.3,
+          -18.0
+        ],
+        "yaw_deg": 175.01758
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          31.0,
+          16.7,
+          -26.0
+        ],
+        "yaw_deg": -178.6088
+      },
+      "hover": {
+        "world_ned_m": [
+          -19.5,
+          16.7,
+          -18.0
+        ],
+        "yaw_deg": -175.01758
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          34.0,
+          20.0,
+          -26.0
+        ],
+        "yaw_deg": -176.08175
+      },
+      "hover": {
+        "world_ned_m": [
+          -16.5,
+          20.0,
+          -18.0
+        ],
+        "yaw_deg": -167.47119
+      }
+    }
+  },
+  "staging": {
+    "ground_z_ned_m": -0.58,
+    "slots": [
+      {
+        "world_ned_m": [
+          34.0,
+          10.0,
+          -26.0
+        ],
+        "yaw_deg": 176.08175
+      },
+      {
+        "world_ned_m": [
+          31.0,
+          13.3,
+          -26.0
+        ],
+        "yaw_deg": 178.6088
+      },
+      {
+        "world_ned_m": [
+          31.0,
+          16.7,
+          -26.0
+        ],
+        "yaw_deg": -178.6088
+      },
+      {
+        "world_ned_m": [
+          34.0,
+          20.0,
+          -26.0
+        ],
+        "yaw_deg": -176.08175
+      }
+    ],
+    "surveyed_agents": {
+      "Drone1": {
+        "start": {
+          "world_ned_m": [
+            34.0,
+            10.0,
+            -26.0
+          ],
+          "yaw_deg": 176.08175
+        },
+        "hover": {
+          "world_ned_m": [
+            -16.5,
+            10.0,
+            -18.0
+          ],
+          "yaw_deg": 167.47119
+        }
+      },
+      "Drone2": {
+        "start": {
+          "world_ned_m": [
+            31.0,
+            13.3,
+            -26.0
+          ],
+          "yaw_deg": 178.6088
+        },
+        "hover": {
+          "world_ned_m": [
+            -19.5,
+            13.3,
+            -18.0
+          ],
+          "yaw_deg": 175.01758
+        }
+      },
+      "Drone3": {
+        "start": {
+          "world_ned_m": [
+            31.0,
+            16.7,
+            -26.0
+          ],
+          "yaw_deg": -178.6088
+        },
+        "hover": {
+          "world_ned_m": [
+            -19.5,
+            16.7,
+            -18.0
+          ],
+          "yaw_deg": -175.01758
+        }
+      },
+      "Drone4": {
+        "start": {
+          "world_ned_m": [
+            34.0,
+            20.0,
+            -26.0
+          ],
+          "yaw_deg": -176.08175
+        },
+        "hover": {
+          "world_ned_m": [
+            -16.5,
+            20.0,
+            -18.0
+          ],
+          "yaw_deg": -167.47119
+        }
+      }
+    },
+    "formation": "surveyed"
+  },
+  "criteria": {
+    "start_pos_error_m": 0.6,
+    "max_start_speed_mps": 0.35,
+    "transit_min_progress_m": 5.0,
+    "standoff_min_m": 10.0,
+    "standoff_max_m": 25.0,
+    "min_observe_agl_m": 3.0,
+    "max_observe_agl_m": 26.0,
+    "heading_error_deg": 15.0,
+    "max_arrival_speed_mps": 0.45,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 2.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 2.0,
+    "frame_margin_fraction": 0.03,
+    "min_start_landmark_span_fraction": 0.1
+  }
+}

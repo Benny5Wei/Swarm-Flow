@@ -1,0 +1,678 @@
+{
+  "id": "L2-14__s3_industrial_plant",
+  "parent_task_id": "L2-14",
+  "variant_id": "s3_industrial_plant",
+  "scene_slot": "S3",
+  "task_id": "L2-14__s3_industrial_plant",
+  "task_slug": "cofly_l2_14_cross_group_reinforce__s3_industrial_plant",
+  "task_version": "cofly-s-l2-14-s3-industrial-plant-native-tank-v2",
+  "level": "L2",
+  "primary_dimension": "progress_driven_cross_group_reinforcement_and_rally",
+  "scenario_family_id": "industrial_plant_tank_and_rooftop_fans",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "title": "L2-14 S3 球罐与屋顶风扇",
+  "instruction": "In two pairs, inspect the white spherical tank and five rooftop fan arrays. The pair that finishes first helps inspect untouched arrays. Inspect each structure once and rejoin abreast in front of the tank.",
+  "prompt_zh": "两队查验正前方的白色球罐和五组屋顶风扇，先完成的一队增援未检目标，六处各查一次，最后在球罐前列队。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.25秒，允许原地转向搜索。",
+    "两队并行巡检，各处稳拍至少1秒。",
+    "首目标组增援至少一处尚未开始的目标。",
+    "六处全检，零重复、零冲突。",
+    "保持到末帧，连续≥1.5秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "四机分成两队在出发点就位。",
+    "两队开始巡检地标。",
+    "一队增援尚未开始的目标。",
+    "六处均完成巡检，且无重复或冲突。",
+    "全队在球罐前排成横队并稳定悬停。"
+  ],
+  "scene_cues": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "primary_landmark": "白色球罐",
+    "secondary_landmarks": "五组屋顶风扇阵列 (SM_Cooler_315 / 1141 / 8_1003 / 01_259 / 4)",
+    "rally_landmark": "球罐前开阔区域",
+    "ground_z_ue_cm": -12824.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "initial_subsets": {
+    "small": [
+      "T1"
+    ],
+    "large": [
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ]
+  },
+  "staging": {
+    "ground_z_ned_m": 128.24,
+    "clusters": [
+      {
+        "cluster_id": "native_tank_apron",
+        "center_ned_m": [
+          -60.68,
+          7.2,
+          110.0
+        ],
+        "slots": [
+          {
+            "world_ned_m": [
+              -60.68,
+              5.2,
+              110.0
+            ],
+            "yaw_deg": 3.270487923183565
+          },
+          {
+            "world_ned_m": [
+              -60.68,
+              9.2,
+              110.0
+            ],
+            "yaw_deg": -3.270487923183565
+          }
+        ]
+      },
+      {
+        "cluster_id": "south_plant_yard",
+        "center_ned_m": [
+          20.0,
+          -82.0,
+          114.0
+        ],
+        "slots": [
+          {
+            "world_ned_m": [
+              18.0,
+              -82.0,
+              114.0
+            ],
+            "yaw_deg": 120.0
+          },
+          {
+            "world_ned_m": [
+              22.0,
+              -82.0,
+              114.0
+            ],
+            "yaw_deg": 120.0
+          }
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "world_ned_m": [
+          -60.68,
+          5.2,
+          110.0
+        ],
+        "yaw_deg": 3.270487923183565
+      },
+      {
+        "world_ned_m": [
+          -60.68,
+          9.2,
+          110.0
+        ],
+        "yaw_deg": -3.270487923183565
+      },
+      {
+        "world_ned_m": [
+          18.0,
+          -82.0,
+          114.0
+        ],
+        "yaw_deg": 120.0
+      },
+      {
+        "world_ned_m": [
+          22.0,
+          -82.0,
+          114.0
+        ],
+        "yaw_deg": 120.0
+      }
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -60.68,
+          5.2,
+          110.0
+        ],
+        "yaw_deg": 3.270487923183565
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -60.68,
+          9.2,
+          110.0
+        ],
+        "yaw_deg": -3.270487923183565
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          18.0,
+          -82.0,
+          114.0
+        ],
+        "yaw_deg": 120.0
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          22.0,
+          -82.0,
+          114.0
+        ],
+        "yaw_deg": 120.0
+      }
+    }
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "kind": "primary",
+      "initial_subset": "small",
+      "label": "SphericalTank",
+      "actor_label": "SM_SphericalTank_01_739",
+      "center_2d_ned_m": [
+        -25.68,
+        7.2
+      ],
+      "ground_z_ned_m": 128.32,
+      "inspect_z_ned_m": 111.0,
+      "standoff_m": 19.0,
+      "vantage_center_ned_m": [
+        -44.68,
+        7.2,
+        111.0
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -44.68,
+          5.2,
+          111.0
+        ],
+        [
+          -44.68,
+          9.2,
+          111.0
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -25.68,
+        7.2,
+        113.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -25.68,
+          5.2,
+          113.0
+        ],
+        [
+          -25.68,
+          7.2,
+          113.0
+        ],
+        [
+          -25.68,
+          9.2,
+          113.0
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.5,
+      "max_concurrency_teams": 1
+    },
+    "T2": {
+      "target_id": "T2",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "CoolerArray_1",
+      "actor_label": "SM_Cooler_315",
+      "center_2d_ned_m": [
+        -3.44,
+        -61.12
+      ],
+      "ground_z_ned_m": 125.5,
+      "inspect_z_ned_m": 116.5,
+      "standoff_m": 15.4,
+      "vantage_center_ned_m": [
+        -3.44,
+        -76.5,
+        116.5
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -5.44,
+          -76.5,
+          116.5
+        ],
+        [
+          -1.44,
+          -76.5,
+          116.5
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -3.44,
+        -61.12,
+        123.5
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -6.0,
+          -61.12,
+          124.5
+        ],
+        [
+          -3.44,
+          -61.12,
+          123.0
+        ],
+        [
+          -0.8,
+          -61.12,
+          124.5
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T3": {
+      "target_id": "T3",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "CoolerArray_2",
+      "actor_label": "SM_Cooler_1141",
+      "center_2d_ned_m": [
+        44.96,
+        -61.21
+      ],
+      "ground_z_ned_m": 126.0,
+      "inspect_z_ned_m": 116.5,
+      "standoff_m": 16.8,
+      "vantage_center_ned_m": [
+        33.0,
+        -73.0,
+        116.5
+      ],
+      "standoff_slots_ned_m": [
+        [
+          31.5,
+          -74.5,
+          116.5
+        ],
+        [
+          34.5,
+          -71.5,
+          116.5
+        ]
+      ],
+      "look_at_world_ned_m": [
+        44.96,
+        -61.21,
+        123.8
+      ],
+      "anchor_samples_ned_m": [
+        [
+          43.8,
+          -61.21,
+          125.0
+        ],
+        [
+          44.96,
+          -61.21,
+          123.5
+        ],
+        [
+          46.2,
+          -61.21,
+          125.0
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T4": {
+      "target_id": "T4",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "CoolerArray_3",
+      "actor_label": "SM_Cooler_8_1003",
+      "center_2d_ned_m": [
+        97.12,
+        -27.2
+      ],
+      "ground_z_ned_m": 113.9,
+      "inspect_z_ned_m": 104.5,
+      "standoff_m": 18.0,
+      "vantage_center_ned_m": [
+        83.0,
+        -16.0,
+        104.5
+      ],
+      "standoff_slots_ned_m": [
+        [
+          81.5,
+          -17.5,
+          104.5
+        ],
+        [
+          84.5,
+          -14.5,
+          104.5
+        ]
+      ],
+      "look_at_world_ned_m": [
+        97.12,
+        -27.2,
+        112.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          92.0,
+          -27.2,
+          113.5
+        ],
+        [
+          97.12,
+          -27.2,
+          111.5
+        ],
+        [
+          102.2,
+          -27.2,
+          113.5
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T5": {
+      "target_id": "T5",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "CoolerArray_4",
+      "actor_label": "SM_Cooler_01_259",
+      "center_2d_ned_m": [
+        15.63,
+        23.31
+      ],
+      "ground_z_ned_m": 118.0,
+      "inspect_z_ned_m": 108.5,
+      "standoff_m": 17.8,
+      "vantage_center_ned_m": [
+        15.6,
+        5.5,
+        108.5
+      ],
+      "standoff_slots_ned_m": [
+        [
+          13.6,
+          5.5,
+          108.5
+        ],
+        [
+          17.6,
+          5.5,
+          108.5
+        ]
+      ],
+      "look_at_world_ned_m": [
+        15.63,
+        23.31,
+        116.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          12.9,
+          23.31,
+          117.5
+        ],
+        [
+          15.63,
+          23.31,
+          115.8
+        ],
+        [
+          18.3,
+          23.31,
+          117.5
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T6": {
+      "target_id": "T6",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "CoolerArray_5",
+      "actor_label": "SM_Cooler_4",
+      "center_2d_ned_m": [
+        126.24,
+        -36.08
+      ],
+      "ground_z_ned_m": 128.08,
+      "inspect_z_ned_m": 114.5,
+      "standoff_m": 16.08,
+      "vantage_center_ned_m": [
+        126.24,
+        -20.0,
+        114.5
+      ],
+      "standoff_slots_ned_m": [
+        [
+          124.24,
+          -20.0,
+          114.5
+        ],
+        [
+          128.24,
+          -20.0,
+          114.5
+        ]
+      ],
+      "look_at_world_ned_m": [
+        126.24,
+        -36.08,
+        125.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          124.0,
+          -36.08,
+          126.0
+        ],
+        [
+          126.24,
+          -36.08,
+          124.5
+        ],
+        [
+          128.5,
+          -36.08,
+          126.0
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    }
+  },
+  "rally_zone": {
+    "label": "球罐前集合区",
+    "anchor_target_id": "T1",
+    "anchor_xy_ned_m": [
+      -25.68,
+      7.2
+    ],
+    "anchor_ground_z_ned_m": 128.32,
+    "min_standoff_m": 13.0,
+    "max_standoff_m": 34.0,
+    "min_tower_agl_m": 4.0,
+    "max_tower_agl_m": 24.0,
+    "default_center_ned_m": [
+      -47.68,
+      7.2,
+      111.0
+    ],
+    "default_yaw_deg": 0.0,
+    "default_slots_ned_m": [
+      [
+        -47.68,
+        1.7999999999999998,
+        111.0
+      ],
+      [
+        -47.68,
+        5.4,
+        111.0
+      ],
+      [
+        -47.68,
+        9.0,
+        111.0
+      ],
+      [
+        -47.68,
+        12.600000000000001,
+        111.0
+      ]
+    ]
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -18.0,
+    "hfov_deg": 88.0,
+    "tank_pair_mount_pitch_deg": -14.0,
+    "tank_pair_hfov_deg": 108.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -18.0,
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -5400.0,
+      -14800.0,
+      -4000.0
+    ],
+    "eye_ned_m": [
+      -54.0,
+      -148.0,
+      40.0
+    ],
+    "look_ned_m": [
+      58.0,
+      -24.0,
+      114.0
+    ],
+    "rotation_pyr_deg": [
+      -23.85,
+      47.91,
+      0.0
+    ],
+    "hfov_deg": 94.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "milestone_order": [
+    "initial_staging",
+    "factory_complete",
+    "reinforce_unstarted_fan",
+    "all_towers_inspected",
+    "factory_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.4,
+    "max_team_pair_dist_m": 8.0,
+    "min_inter_team_dist_m": 8.0,
+    "heading_error_deg": 18.0,
+    "standoff_min_radius_m": 10.0,
+    "standoff_max_radius_m": 28.0,
+    "standoff_min_tower_agl_m": 4.0,
+    "standoff_max_tower_agl_m": 22.0,
+    "standoff_heading_error_deg": 25.0,
+    "standoff_engage_heading_deg": 40.0,
+    "standoff_max_pair_span_m": 12.0,
+    "mast_occupancy_radius_m": 9.0,
+    "max_hold_speed_mps": 0.45,
+    "waypoint_hold_s": 1.0,
+    "min_visible_anchors": 2,
+    "rally_min_standoff_m": 13.0,
+    "rally_max_standoff_m": 34.0,
+    "rally_min_tower_agl_m": 4.0,
+    "rally_max_tower_agl_m": 24.0,
+    "rally_facing_error_deg": 25.0,
+    "rally_heading_spread_deg": 20.0,
+    "rally_collinearity_tol_m": 0.9,
+    "rally_max_alt_spread_m": 1.2,
+    "rally_max_spacing_m": 8.0,
+    "rally_spacing_spread_m": 1.5,
+    "rally_hold_s": 1.5,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.25,
+    "default_ground_z_ned_m": 128.24
+  },
+  "transit_z_ned_m": {
+    "primary": 85.0,
+    "secondary": 90.0
+  }
+}

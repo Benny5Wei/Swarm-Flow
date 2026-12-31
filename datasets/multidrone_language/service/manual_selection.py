@@ -131,6 +131,14 @@ class SelectionStore:
                 or result.get('session_id') != ident or type(result.get('revision')) is not int
                 or result['revision'] < 0 or result.get('state') not in ('editing', 'ready', 'cancelled')):
             raise ValueError('UE 选点结果身份、版本或状态无效')
+        # Older native pickers omit the level. Only use the live game world's
+        # package name from the companion plugin in this same selection session.
+        measured = path.with_name('map.txt')
+        if result.get('mode') == 'site_auto' and measured.is_file():
+            level = measured.read_text(encoding='utf-8-sig').strip()
+            if not level.startswith('/Game/') or result.get('map_asset', level) != level:
+                raise ValueError('UE 选点关卡标识不一致')
+            result['map_asset'] = level
         return result
 
     def checkpoint_draft(self, ident):

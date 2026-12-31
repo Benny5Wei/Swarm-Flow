@@ -1,0 +1,331 @@
+{
+  "id": "L1-1__s3_pyramid",
+  "task_id": "L1-1__s3_pyramid",
+  "task_slug": "cofly_l1_1_arrive__s3_pyramid",
+  "level": "L1",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "parent_task_id": "L1-1",
+  "variant_id": "s3_pyramid",
+  "scene_slot": "S3",
+  "task_version": "cofly-s-l1-1-arrive-pyramid-single-landmark-v3",
+  "primary_dimension": "single_landmark_approach_and_hover",
+  "scenario_family_id": "pyramid_fleet_landmark_arrival",
+  "title": "L1-1 飞抵 S3 · 石砌庙门",
+  "instruction": "Fly as a fleet toward the gate between the two stone statues and hover in front of it for two seconds.",
+  "prompt_zh": "整队飞到两尊石像之间的庙门前，悬停两秒。",
+  "milestones_zh": [
+    "朝两尊石像之间的庙门飞近",
+    "全队到达庙门前方",
+    "保持安全间距，同步悬停两秒"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "fleet_approaches_landmark",
+    "fleet_arrives_at_landmark",
+    "joint_hover_hold"
+  ],
+  "scene_id": "pyramid",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "scene": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "ue_unit": "cm",
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X(east) toward +Y(north)"
+  },
+  "camera_mount": {
+    "pitch_deg": -3.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      45.0,
+      -35.0,
+      -31.0
+    ],
+    "look_ned_m": [
+      72.0,
+      4.0,
+      -8.0
+    ],
+    "hfov_deg": 87.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "record_hz": 10
+  },
+  "target": {
+    "label": "Stone temple gate",
+    "actor_label": "TempleGate",
+    "coordinate_source": "L1-1 S3 historical temple entrance coordinates",
+    "center_2d_ned_m": [
+      71.7,
+      25.0
+    ],
+    "look_at_world_ned_m": [
+      71.7,
+      25.0,
+      -9.5
+    ],
+    "approach_normal_xy": [
+      0.0,
+      -1.0
+    ],
+    "anchor_samples_ned_m": [
+      [
+        66.0,
+        25.0,
+        -3.0
+      ],
+      [
+        66.0,
+        25.0,
+        -16.0
+      ],
+      [
+        77.4,
+        25.0,
+        -3.0
+      ],
+      [
+        77.4,
+        25.0,
+        -16.0
+      ]
+    ],
+    "staging_outline_ned_m": [
+      [
+        66.0,
+        25.0,
+        -0.5
+      ],
+      [
+        66.0,
+        25.0,
+        -17.0
+      ],
+      [
+        77.4,
+        25.0,
+        -0.5
+      ],
+      [
+        77.4,
+        25.0,
+        -17.0
+      ]
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          66.0,
+          -20.6,
+          -12.5
+        ],
+        "yaw_deg": 82.8749836510982
+      },
+      "hover": {
+        "world_ned_m": [
+          66.0,
+          6.0,
+          -10.0
+        ],
+        "yaw_deg": 73.30076
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          73.6,
+          -21.8,
+          -12.5
+        ],
+        "yaw_deg": 92.32483398741982
+      },
+      "hover": {
+        "world_ned_m": [
+          73.6,
+          6.0,
+          -10.0
+        ],
+        "yaw_deg": 95.71059
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          77.4,
+          -20.6,
+          -12.5
+        ],
+        "yaw_deg": 97.1250163489018
+      },
+      "hover": {
+        "world_ned_m": [
+          77.4,
+          6.0,
+          -10.0
+        ],
+        "yaw_deg": 106.69924
+      }
+    }
+  },
+  "staging": {
+    "ground_z_ned_m": 0.58,
+    "slots": [
+      {
+        "world_ned_m": [
+          66.0,
+          -20.6,
+          -12.5
+        ],
+        "yaw_deg": 82.8749836510982
+      },
+      {
+        "world_ned_m": [
+          73.6,
+          -21.8,
+          -12.5
+        ],
+        "yaw_deg": 92.32483398741982
+      },
+      {
+        "world_ned_m": [
+          77.4,
+          -20.6,
+          -12.5
+        ],
+        "yaw_deg": 97.1250163489018
+      }
+    ],
+    "surveyed_agents": {
+      "Drone1": {
+        "start": {
+          "world_ned_m": [
+            66.0,
+            -21.0,
+            -12.5
+          ],
+          "yaw_deg": 82.93631
+        },
+        "hover": {
+          "world_ned_m": [
+            66.0,
+            6.0,
+            -10.0
+          ],
+          "yaw_deg": 73.30076
+        }
+      },
+      "Drone2": {
+        "start": {
+          "world_ned_m": [
+            69.8,
+            -21.0,
+            -12.5
+          ],
+          "yaw_deg": 87.63478
+        },
+        "hover": {
+          "world_ned_m": [
+            69.8,
+            6.0,
+            -10.0
+          ],
+          "yaw_deg": 84.28941
+        }
+      },
+      "Drone3": {
+        "start": {
+          "world_ned_m": [
+            73.6,
+            -21.0,
+            -12.5
+          ],
+          "yaw_deg": 92.36522
+        },
+        "hover": {
+          "world_ned_m": [
+            73.6,
+            6.0,
+            -10.0
+          ],
+          "yaw_deg": 95.71059
+        }
+      },
+      "Drone4": {
+        "start": {
+          "world_ned_m": [
+            77.4,
+            -21.0,
+            -12.5
+          ],
+          "yaw_deg": 97.06369
+        },
+        "hover": {
+          "world_ned_m": [
+            77.4,
+            6.0,
+            -10.0
+          ],
+          "yaw_deg": 106.69924
+        }
+      }
+    },
+    "formation": "staggered"
+  },
+  "criteria": {
+    "start_pos_error_m": 0.6,
+    "max_start_speed_mps": 0.35,
+    "transit_min_progress_m": 5.0,
+    "standoff_min_m": 10.0,
+    "standoff_max_m": 25.0,
+    "min_observe_agl_m": 3.0,
+    "max_observe_agl_m": 26.0,
+    "heading_error_deg": 15.0,
+    "max_arrival_speed_mps": 0.45,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 2.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 2.0,
+    "frame_margin_fraction": 0.03,
+    "min_start_landmark_span_fraction": 0.1
+  }
+}

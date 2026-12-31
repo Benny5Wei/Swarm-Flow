@@ -1,0 +1,413 @@
+{
+  "id": "L2-7__s2_ridge_ruins",
+  "parent_task_id": "L2-7",
+  "variant_id": "s2_ridge_ruins",
+  "scene_slot": "S2",
+  "task_id": "L2-7__s2_ridge_ruins",
+  "task_slug": "cofly_l2_7_dropout_takeover",
+  "task_version": "cofly-s-l2-7-ridge-ruins-power-loss-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "dropout_formation_switch_and_takeover",
+  "scenario_family_id": "ridge_ruins_beacons_arch_dropout_takeover",
+  "split": "dev",
+  "title": "L2-7 S2 矮石墙与石拱门",
+  "scene_id": "ridge_ruins",
+  "backend": "unrealzoo",
+  "map": "AncientRuins",
+  "prompt_zh": "四机排菱形查看石阶两侧的矮石墙，三机排三角穿过石拱门后悬停。",
+  "scene_cues": [
+    "石阶两侧矮石墙",
+    "山顶石拱门",
+    "遗迹石板步道"
+  ],
+  "instruction": "Inspect the low walls beside the stairs in a diamond of four. Fly through the arch as a triangle of three and hover.",
+  "public_rubric_zh": [
+    "程序控制单机退出，余下三机须在7秒内组成三角，穿门后稳定悬停。"
+  ],
+  "milestones_zh": [
+    "四机在遗迹石道上游组成初始菱形编队就位。",
+    "退出前编队依次查验通道两侧矮石墙，且石拱门尚未被查验。",
+    "一架无人机中途失去动力坠落，同步中断机载画面。",
+    "其余三架在役无人机在规定时限内重构为对称三机三角形编队。",
+    "在役三机接替飞抵未查验的山顶石拱门前方，完成稳定悬停查验。",
+    "三机安全穿过石拱门并在东侧平地恢复三角编队联合稳定悬停。"
+  ],
+  "semantic_plan": {
+    "task_id": "L2-7__s2_ridge_ruins",
+    "parent_task_id": "L2-7",
+    "composition": "L1-7 + L1-1",
+    "initial_formation": "diamond_4",
+    "reconfig_formation": "triangle_3",
+    "departure_heading_deg": 0.0,
+    "arch_label": "HilltopStoneArch",
+    "arch_actor": "arch_middle__polySurface499_25",
+    "flanking_landmarks": [
+      "Beacon_Left",
+      "Beacon_Right"
+    ],
+    "takeover_landmark": "StoneArch"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "site": {
+    "site_id": "RIDGE_RUINS_STONE_ARCH_L2_7_S2_V1",
+    "ground_z_ned_m": 218.5,
+    "ground_z_upstream_ned_m": 219.14,
+    "ground_z_arch_ned_m": 216.6,
+    "ground_z_downstream_ned_m": 215.6,
+    "heading_deg": 0.0,
+    "start_center_ned_m": [
+      -72.5,
+      10.5,
+      213.6
+    ],
+    "pre_fault_center_ned_m": [
+      -63.0,
+      10.5,
+      213.6
+    ],
+    "reconfig_center_ned_m": [
+      -59.0,
+      10.5,
+      213.6
+    ],
+    "arch_inspect_center_ned_m": [
+      -56.8,
+      10.5,
+      213.6
+    ],
+    "goal_center_ned_m": [
+      -36.5,
+      10.5,
+      211.0
+    ],
+    "corridor": {
+      "y_range_ned_m": [
+        7.5,
+        13.5
+      ],
+      "x_start_ned_m": -76.0,
+      "x_end_ned_m": -32.0
+    },
+    "downstream_zone": {
+      "min_progress_m": 4.0,
+      "x_min_ned_m": -44.0,
+      "y_range_ned_m": [
+        4.0,
+        17.0
+      ]
+    },
+    "arch": {
+      "label": "HilltopStoneArch",
+      "actor_name": "arch_middle__polySurface499_25",
+      "center_ned_m": [
+        -50.12,
+        10.5,
+        213.8
+      ],
+      "throat_x_range_ned_m": [
+        -50.7,
+        -49.48
+      ],
+      "open_y_range_ned_m": [
+        9.39,
+        11.63
+      ],
+      "ceiling_z_ned_m": 212.62,
+      "anchor_samples_ned_m": [
+        [
+          -50.12,
+          10.5,
+          213.8
+        ],
+        [
+          -50.12,
+          9.6,
+          213.8
+        ],
+        [
+          -50.12,
+          11.4,
+          213.8
+        ],
+        [
+          -50.12,
+          10.5,
+          212.9
+        ]
+      ]
+    }
+  },
+  "landmarks": {
+    "Beacon_Left": {
+      "id": "Beacon_Left",
+      "label": "Low stone wall",
+      "side": "left",
+      "spawned": false,
+      "world_ned_m": [
+        -65.7,
+        3.0,
+        216.5
+      ],
+      "ground_z_ned_m": 219.1,
+      "anchor_samples_ned_m": [
+        [
+          -65.7,
+          3.0,
+          216.1
+        ],
+        [
+          -65.7,
+          3.0,
+          216.5
+        ],
+        [
+          -65.7,
+          3.0,
+          216.9
+        ]
+      ]
+    },
+    "Beacon_Right": {
+      "id": "Beacon_Right",
+      "label": "Low stone wall",
+      "side": "right",
+      "spawned": false,
+      "world_ned_m": [
+        -67.5,
+        16.9,
+        216.5
+      ],
+      "ground_z_ned_m": 219.1,
+      "anchor_samples_ned_m": [
+        [
+          -67.5,
+          16.9,
+          216.1
+        ],
+        [
+          -67.5,
+          16.9,
+          216.5
+        ],
+        [
+          -67.5,
+          16.9,
+          216.9
+        ]
+      ]
+    },
+    "StoneArch": {
+      "id": "StoneArch",
+      "label": "HilltopStoneArch",
+      "side": "center",
+      "spawned": false,
+      "world_ned_m": [
+        -50.12,
+        10.5,
+        213.8
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -50.12,
+          10.5,
+          213.8
+        ],
+        [
+          -50.12,
+          9.6,
+          213.8
+        ],
+        [
+          -50.12,
+          11.4,
+          213.8
+        ],
+        [
+          -50.12,
+          10.5,
+          212.9
+        ]
+      ]
+    }
+  },
+  "formations": {
+    "diamond_4": {
+      "template_id": "diamond_4",
+      "slots_body_m": {
+        "Drone1": [
+          2.2,
+          0.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "Drone3": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "Drone4": [
+          -2.2,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "triangle_3": {
+      "template_id": "triangle_3",
+      "slots_body_m": {
+        "Drone1": [
+          2.1,
+          0.0,
+          0.0
+        ],
+        "Drone2": [
+          -1.2,
+          -2.0,
+          0.0
+        ],
+        "Drone3": [
+          -1.2,
+          2.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "dropout": {
+    "nominal_agent": "Drone4",
+    "t_drop_s": 5.8,
+    "reconfig_deadline_s": 7.0
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -12.0,
+    "hfov_deg": 108.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -12.0,
+    "hfov_deg": 108.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -9400.0,
+      1250.0,
+      -19300.0
+    ],
+    "eye_ned_m": [
+      -94.0,
+      12.5,
+      193.0
+    ],
+    "look_ned_m": [
+      -55.0,
+      11.5,
+      213.8
+    ],
+    "rotation_pyr_deg": [
+      -28.0,
+      -1.5,
+      0.0
+    ],
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "flight_z_ned_m": 213.6,
+    "goal_z_ned_m": 211.0,
+    "nominal_agl_m": 5.54,
+    "nominal_hz": 10
+  },
+  "phase_order": [
+    "initial_diamond_formation",
+    "pre_fault_beacons_inspected",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "arch_takeover_hold",
+    "downstream_triangle_hold"
+  ],
+  "milestone_order": [
+    "initial_diamond_formation",
+    "pre_fault_beacons_inspected",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "arch_takeover_hold",
+    "downstream_triangle_hold"
+  ],
+  "criteria": {
+    "start_max_x_ned_m": -69.5,
+    "start_slot_error_m": 0.6,
+    "start_agl_error_m": 1.0,
+    "start_speed_mps": 0.4,
+    "start_heading_error_deg": 14.0,
+    "beacon_inspect_radius_m": 7.5,
+    "beacon_min_clearance_m": 1.2,
+    "arch_min_unvisited_dist_before_drop_m": 7.0,
+    "arch_inspect_min_dist_m": 2.5,
+    "arch_inspect_max_dist_m": 11.0,
+    "arch_hold_s": 1.0,
+    "arch_hold_max_speed_mps": 0.45,
+    "arch_zone_pad_m": 0.5,
+    "arch_ceiling_margin_m": 0.6,
+    "arch_wall_margin_m": 0.45,
+    "reconfig_deadline_s": 7.0,
+    "triangle_max_z_spread_m": 1.0,
+    "triangle_max_edge_m": 8.5,
+    "triangle_max_edge_ratio": 1.35,
+    "triangle_min_altitude_m": 1.6,
+    "triangle_max_sym_diff_ratio": 0.22,
+    "triangle_reconfig_hold_s": 0.25,
+    "triangle_heading_error_deg": 16.0,
+    "triangle_reconfig_max_speed_mps": 0.75,
+    "dropout_settle_grace_s": 8.5,
+    "dropout_exit_corridor_margin_m": 2.5,
+    "dropout_exit_vertical_margin_m": 3.5,
+    "dropout_min_active_clearance_m": 3.5,
+    "dropout_park_max_speed_mps": 0.45,
+    "downstream_min_x_ned_m": -44.0,
+    "downstream_y_range_ned_m": [
+      4.0,
+      17.0
+    ],
+    "goal_heading_error_deg": 16.0,
+    "goal_hold_max_speed_mps": 0.4,
+    "joint_hold_s": 1.0,
+    "min_agl_m": 2.0,
+    "max_agl_m": 14.0,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  }
+}

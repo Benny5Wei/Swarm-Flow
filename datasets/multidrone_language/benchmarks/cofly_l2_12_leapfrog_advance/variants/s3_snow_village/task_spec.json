@@ -1,0 +1,198 @@
+{
+  "parent_task_id": "L2-12",
+  "variant_id": "L2-12_S3_snow_village",
+  "scene_slot": "S3",
+  "task_id": "L2-12",
+  "scene_id": "snow_village",
+  "backend": "unrealzoo",
+  "map": "PostSoviet_Village",
+  "prompt_zh": "朝正前方松树后的亮窗木屋交替超越两次，一组停稳另一组再超，最后横排悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.5秒，速度≤10.0米/秒，单步位移误差≤0.3米。",
+    "初停≥0.6秒，领先≥7.0米并警戒≥1.0秒。",
+    "首次超越保持≥1.0秒，留守组速度≤0.9米/秒，漂移≤1.2米。",
+    "交换职责后按同一条件再超越一次。",
+    "保持到末帧，连续≥2.0秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "四机在木桥前分两组就位，桥和松树后的亮窗木屋同时入镜。",
+    "一组先飞，另一组悬停。",
+    "前组停稳后，后组超越。",
+    "两组交换职责，再超越一次。",
+    "在亮窗木屋前排成横队悬停。"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "step1_overwatch_established",
+    "swap1_lead_changed",
+    "swap2_lead_changed",
+    "dest_abreast_rally_hold"
+  ],
+  "scene_cues": {
+    "corridor_start": "Wooden Bridge (SM_Bridge01_2)",
+    "corridor_dest": "Chimney Loghouse (SM_Chimney5)",
+    "ground_z_ue_cm": 4840.0,
+    "ground_z_ned_m": -48.4,
+    "lake_surface_z_ned_m": -45.1,
+    "cruise_alt_up_m": 78.2
+  },
+  "drones": {
+    "count": 4,
+    "names": [
+      "Drone1",
+      "Drone2",
+      "Drone3",
+      "Drone4"
+    ],
+    "west_lane_offsets_m": [
+      -4.8,
+      -1.8
+    ],
+    "east_lane_offsets_m": [
+      1.8,
+      4.8
+    ]
+  },
+  "landmarks": {
+    "start_landmark": {
+      "target_id": "SM_Bridge01_2",
+      "label": "Wooden Bridge",
+      "center_ue_cm": [
+        -157195.0,
+        -119266.0,
+        4709.0
+      ],
+      "center_world_ned_m": [
+        -1571.95,
+        -1192.66,
+        -47.09
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -1574.0,
+          -1192.66,
+          -47.5
+        ],
+        [
+          -1571.95,
+          -1192.66,
+          -47.1
+        ],
+        [
+          -1569.9,
+          -1192.66,
+          -47.5
+        ]
+      ]
+    },
+    "dest_landmark": {
+      "target_id": "SM_Chimney5",
+      "label": "Chimney Loghouse",
+      "center_ue_cm": [
+        -152604.0,
+        -116470.0,
+        5300.0
+      ],
+      "center_world_ned_m": [
+        -1526.04,
+        -1164.7,
+        -53.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -1526.04,
+          -1167.8,
+          -53.0
+        ],
+        [
+          -1529.99,
+          -1165.43,
+          -55.5
+        ],
+        [
+          -1526.04,
+          -1161.6,
+          -53.0
+        ]
+      ]
+    }
+  },
+  "corridor": {
+    "heading_deg": 31.34,
+    "origin_ned_m": [
+      -1571.95,
+      -1192.66,
+      -78.2
+    ],
+    "ground_z_ned_m": -48.4,
+    "cruise_alt_up_m": 78.2,
+    "cruise_z_ned_m": -78.2,
+    "staging_s_m": -12.0,
+    "step1_s_m": 3.0,
+    "swap1_s_m": 18.0,
+    "swap2_s_m": 33.0,
+    "rally_s_m": 34.0,
+    "rally_lane_offsets_m": [
+      -4.5,
+      -1.5,
+      1.5,
+      4.5
+    ]
+  },
+  "camera": {
+    "hfov_deg": 106.0,
+    "pitch_deg": -42.5,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ue_cm": [
+      -160700.0,
+      -124700.0,
+      10800.0
+    ],
+    "look_ue_cm": [
+      -155000.0,
+      -118300.0,
+      6200.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "criteria": {
+    "start_max_dist_xy_m": 15.0,
+    "initial_staging_max_lead_diff_m": 2.0,
+    "initial_staging_hold_s": 0.6,
+    "min_lead_gap_m": 7.0,
+    "overwatch_hold_s": 1.0,
+    "swap_hold_s": 1.0,
+    "min_role_swaps": 2,
+    "min_lane_gap_m": 2.5,
+    "hover_speed_mps": 0.45,
+    "rally_max_collinearity_error_m": 1.2,
+    "rally_min_adj_spacing_m": 2.2,
+    "rally_max_adj_spacing_m": 6.0,
+    "standoff_min_dist_xy_m": 10.0,
+    "standoff_max_dist_xy_m": 30.0,
+    "standoff_min_alt_up_m": 65.0,
+    "standoff_max_alt_up_m": 82.0,
+    "max_yaw_err_deg": 20.0,
+    "min_visible_anchors": 2,
+    "rally_hold_s": 2.0,
+    "min_separation_m": 2.0,
+    "downwash_xy_m": 1.5,
+    "downwash_dz_m": 0.35,
+    "downwash_vertical_window_m": 4.0,
+    "min_agl_m": 6.0,
+    "max_sample_gap_s": 0.5,
+    "max_transit_speed_mps": 10.0,
+    "max_step_error_m": 0.3,
+    "anchor_drift_tol_m": 1.2,
+    "max_overwatch_speed_mps": 0.9
+  }
+}

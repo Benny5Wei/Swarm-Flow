@@ -1,0 +1,588 @@
+{
+  "id": "L3-5__s2_arctic",
+  "parent_task_id": "L3-5",
+  "variant_id": "s2_fishing_village",
+  "scene_slot": "S2",
+  "task_id": "L3-5__s2_fishing_village",
+  "task_slug": "cofly_l3_5_dynamic_join",
+  "task_version": "cofly-s-l3-5-native-landmark-dynamic-join-v3",
+  "level": "L3",
+  "composition": "L2-8 + L2-14",
+  "primary_dimension": "dynamic_reinforcement_join_and_workload_rebalance",
+  "scenario_family_id": "arctic_reef_icemounds_dynamic_join_orbit",
+  "title": "L3-5 中途增援分检",
+  "scene_id": "fishing_village",
+  "backend": "unrealzoo",
+  "map": "Cabin_Lake",
+  "instruction": "Split up to film the rocks at the end of the pier and the four cabins along it. Have exactly one drone cover at least a third of a circle around each site, then hover.",
+  "prompt_zh": "分头绕拍栈桥尽头的礁石堆和沿桥的四座木屋。每处只由一机绕拍至少三分之一圈，最后悬停。",
+  "milestones_zh": [
+    "首帧看清各自准备观察的地标。",
+    "两机开始各自绕拍。",
+    "增援机中途接手一处尚未巡查的地标。",
+    "增援机接着支援剩余目标较多的一边。",
+    "五处均由一机各绕拍至少三分之一圈。",
+    "全队稳停。"
+  ],
+  "phase_order": [
+    "initial_staging_ready",
+    "phase1_active_orbits",
+    "join_and_handoff_1_logged",
+    "handoff_2_assist_most_remaining",
+    "all_towers_orbited",
+    "full_rally_hold"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging_ready": "首帧看清各自准备观察的地标。",
+    "phase1_active_orbits": "两机开始各自绕拍。",
+    "join_and_handoff_1_logged": "增援机中途接手一处尚未巡查的地标。",
+    "handoff_2_assist_most_remaining": "增援机接着支援剩余目标较多的一边。",
+    "all_towers_orbited": "五处均由一机各绕拍至少三分之一圈。",
+    "full_rally_hold": "全队稳停。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging_ready": "首帧看清各自准备观察的地标。",
+      "phase1_active_orbits": "两机开始各自绕拍。",
+      "join_and_handoff_1_logged": "增援机中途接手一处尚未巡查的地标。",
+      "handoff_2_assist_most_remaining": "增援机接着支援剩余目标较多的一边。",
+      "all_towers_orbited": "五处均由一机各绕拍至少三分之一圈。",
+      "full_rally_hold": "全队稳停。"
+    },
+    "safety": "全程无碰撞，机间距离至少2米，满足下洗安全和采样要求。",
+    "criteria_keys": [
+      "start_pos_error_m",
+      "start_speed_mps",
+      "start_arrival_tol_m",
+      "start_arrival_speed_mps",
+      "orbit_min_radius_m",
+      "orbit_max_radius_m",
+      "orbit_session_radial_tol_m",
+      "orbit_session_alt_tol_m",
+      "max_radial_error_m",
+      "max_altitude_error_m",
+      "max_heading_error_deg",
+      "min_orbit_angle_deg",
+      "max_reverse_backtrack_deg",
+      "rally_pos_error_m",
+      "rally_heading_error_deg",
+      "rally_line_perp_tol_m",
+      "rally_line_z_tol_m",
+      "rally_line_gap_min_m",
+      "rally_line_gap_max_m",
+      "rally_line_gap_spread_m",
+      "rally_heading_align_deg",
+      "rally_heading_perp_tol_deg",
+      "max_hold_speed_mps",
+      "min_rally_hold_s",
+      "min_separation_m",
+      "downwash_z_same_layer_m",
+      "downwash_r_dw_m",
+      "downwash_h_dw_m",
+      "ground_contact_margin_m",
+      "max_sample_gap_s",
+      "default_ground_z_ned_m"
+    ]
+  },
+  "scene_cues": {
+    "landmarks": [
+      {
+        "id": "T1",
+        "actors": [
+          "SM_Rock_116",
+          "SM_Rock_95"
+        ],
+        "name_zh": "栈桥尽头的礁石堆"
+      },
+      {
+        "id": "T2",
+        "actors": [
+          "SM_Houses_Cube_620"
+        ],
+        "name_zh": "栈桥木屋"
+      },
+      {
+        "id": "T3",
+        "actors": [
+          "SM_Houses_Cube_619"
+        ],
+        "name_zh": "栈桥木屋"
+      },
+      {
+        "id": "T4",
+        "actors": [
+          "BP_cabin2_7",
+          "SM_House_modules_Cube_472"
+        ],
+        "name_zh": "栈桥木屋"
+      },
+      {
+        "id": "T5",
+        "actors": [
+          "SM_Houses_Cube_618"
+        ],
+        "name_zh": "栈桥木屋"
+      }
+    ]
+  },
+  "scene": {
+    "scene_id": "fishing_village",
+    "map": "Cabin_Lake",
+    "ue_version": "5.7",
+    "backend": "unrealzoo",
+    "graphics_adapter": 3,
+    "port": 9301,
+    "saveddirsuffix": "cofly_l3_5_s2"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "groups": {
+    "GroupA": [
+      "Drone1"
+    ],
+    "GroupB": [
+      "Drone2"
+    ]
+  },
+  "reinforcement_drone": "Drone3",
+  "initial_assignments": {
+    "GroupA": [
+      "T1"
+    ],
+    "GroupB": [
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "role": "group_a_orbiter",
+      "group": "GroupA",
+      "start": {
+        "world_ned_m": [
+          71,
+          -4,
+          -14
+        ],
+        "yaw_deg": 135.0
+      }
+    },
+    "Drone2": {
+      "role": "group_b_orbiter",
+      "group": "GroupB",
+      "start": {
+        "world_ned_m": [
+          -47.0,
+          0.0,
+          -15.0
+        ],
+        "yaw_deg": 81.45816060211224,
+        "camera_pitch_deg": -26.0
+      }
+    },
+    "Drone3": {
+      "role": "late_joining_reinforcement",
+      "group": "Reinforce",
+      "start": {
+        "world_ned_m": [
+          -14,
+          -13,
+          -14
+        ],
+        "yaw_deg": 37.697872068352126,
+        "camera_pitch_deg": -16.0
+      }
+    }
+  },
+  "inbound_corridor": {
+    "start_world_ned_m": [
+      -14,
+      -13,
+      -14
+    ],
+    "join_checkpoint_ned_m": [
+      8,
+      -13,
+      -14
+    ],
+    "outside_x_max_m": -9,
+    "corridor_y_range_m": [
+      -18,
+      -8
+    ]
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "initial_group": "GroupA",
+      "label": "栈桥尽头的礁石堆",
+      "actor_label": "SM_Rock_116",
+      "center_2d_ned_m": [
+        57.0,
+        10.0
+      ],
+      "look_at_world_ned_m": [
+        57.0,
+        10.0,
+        -2.3
+      ],
+      "ground_z_ned_m": -0.7,
+      "orbit_radius_m": 8.8,
+      "orbit_z_ned_m": -14,
+      "direction": "clockwise",
+      "start_az_ned_deg": 315,
+      "target_arc_deg": 137.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 10.15,
+      "start_point_ned_m": [
+        63.22253967444162,
+        3.77746032555838,
+        -14
+      ],
+      "native_actors": [
+        "SM_Rock_116",
+        "SM_Rock_95"
+      ]
+    },
+    "T2": {
+      "target_id": "T2",
+      "initial_group": "GroupB",
+      "label": "栈桥木屋",
+      "actor_label": "SM_Houses_Cube_620",
+      "center_2d_ned_m": [
+        -43.2,
+        25.3
+      ],
+      "look_at_world_ned_m": [
+        -43.2,
+        25.3,
+        -2.8
+      ],
+      "ground_z_ned_m": -0.7,
+      "orbit_radius_m": 8.8,
+      "orbit_z_ned_m": -14,
+      "direction": "clockwise",
+      "start_az_ned_deg": 270,
+      "target_arc_deg": 137.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 10.15,
+      "start_point_ned_m": [
+        -43.2,
+        16.5,
+        -14
+      ],
+      "native_actors": [
+        "SM_Houses_Cube_620"
+      ]
+    },
+    "T3": {
+      "target_id": "T3",
+      "initial_group": "GroupB",
+      "label": "栈桥木屋",
+      "actor_label": "SM_Houses_Cube_619",
+      "center_2d_ned_m": [
+        -22.9,
+        23.5
+      ],
+      "look_at_world_ned_m": [
+        -22.9,
+        23.5,
+        -3.2
+      ],
+      "ground_z_ned_m": -0.7,
+      "orbit_radius_m": 8.8,
+      "orbit_z_ned_m": -14,
+      "direction": "clockwise",
+      "start_az_ned_deg": 330,
+      "target_arc_deg": 137.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 10.15,
+      "start_point_ned_m": [
+        -15.27897644669694,
+        19.099999999999994,
+        -14
+      ],
+      "native_actors": [
+        "SM_Houses_Cube_619"
+      ]
+    },
+    "T4": {
+      "target_id": "T4",
+      "initial_group": "GroupB",
+      "label": "栈桥木屋",
+      "actor_label": "BP_cabin2_7",
+      "center_2d_ned_m": [
+        1.8,
+        10.8
+      ],
+      "look_at_world_ned_m": [
+        1.8,
+        10.8,
+        -2.0
+      ],
+      "ground_z_ned_m": -0.7,
+      "orbit_radius_m": 8.8,
+      "orbit_z_ned_m": -14,
+      "direction": "clockwise",
+      "start_az_ned_deg": 270,
+      "target_arc_deg": 137.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 10.15,
+      "start_point_ned_m": [
+        1.7999999999999985,
+        2.0,
+        -14
+      ],
+      "native_actors": [
+        "BP_cabin2_7",
+        "SM_House_modules_Cube_472"
+      ]
+    },
+    "T5": {
+      "target_id": "T5",
+      "initial_group": "GroupB",
+      "label": "栈桥木屋",
+      "actor_label": "SM_Houses_Cube_618",
+      "center_2d_ned_m": [
+        30.9,
+        21.7
+      ],
+      "look_at_world_ned_m": [
+        30.9,
+        21.7,
+        -3.4
+      ],
+      "ground_z_ned_m": -0.7,
+      "orbit_radius_m": 8.8,
+      "orbit_z_ned_m": -14,
+      "direction": "clockwise",
+      "start_az_ned_deg": 300,
+      "target_arc_deg": 137.0,
+      "min_orbit_angle_deg": 120.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 10.15,
+      "start_point_ned_m": [
+        35.3,
+        14.078976446696938,
+        -14
+      ],
+      "native_actors": [
+        "SM_Houses_Cube_618"
+      ]
+    }
+  },
+  "schedule_hints": {
+    "handoff_1_target": "T4",
+    "handoff_2_target": "T5",
+    "t_corridor_hold_s": 1.6,
+    "t_inbound_approach_s": 7.0,
+    "t_orbit_t1_s": 16.0,
+    "t_orbit_t2_s": 14.0,
+    "t_orbit_t3_s": 23.0,
+    "t_orbit_reinf_s": 13.0,
+    "d1_via": [
+      [
+        63,
+        -5,
+        -14
+      ],
+      [
+        45,
+        -12,
+        -14
+      ]
+    ],
+    "d1_pre_rally": [
+      72,
+      -16,
+      -14
+    ],
+    "d2_via_t3": [
+      [
+        -28,
+        11,
+        -14
+      ]
+    ],
+    "d2_via_pre": [
+      [
+        -20,
+        -13,
+        -14
+      ],
+      [
+        35,
+        -13,
+        -14
+      ]
+    ],
+    "d2_pre_rally": [
+      60,
+      -19,
+      -14
+    ],
+    "d3_via_h1": [
+      [
+        13,
+        0,
+        -14
+      ]
+    ],
+    "d3_via_h2": [
+      [
+        17,
+        5,
+        -14
+      ]
+    ],
+    "d3_via_rally": [
+      [
+        41,
+        -9,
+        -14
+      ],
+      [
+        64,
+        -9,
+        -14
+      ]
+    ]
+  },
+  "rally_zone": {
+    "label": "终点集结空地",
+    "x_ned_m_range": [
+      72,
+      78
+    ],
+    "y_ned_m_range": [
+      -16,
+      0
+    ],
+    "z_ned_m_range": [
+      -15.1,
+      -12.9
+    ],
+    "slots": {
+      "Drone1": {
+        "world_ned_m": [
+          75,
+          -12,
+          -14
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone2": {
+        "world_ned_m": [
+          75,
+          -8,
+          -14
+        ],
+        "yaw_deg": 180.0
+      },
+      "Drone3": {
+        "world_ned_m": [
+          75,
+          -4,
+          -14
+        ],
+        "yaw_deg": 180.0
+      }
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -41.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      12,
+      -67,
+      -145
+    ],
+    "look_ned_m": [
+      8,
+      19,
+      -2
+    ],
+    "hfov_deg": 94.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "milestone_order": [
+    "initial_staging_ready",
+    "phase1_active_orbits",
+    "join_and_handoff_1_logged",
+    "handoff_2_assist_most_remaining",
+    "all_towers_orbited",
+    "full_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.6,
+    "start_speed_mps": 0.45,
+    "start_arrival_tol_m": 0.65,
+    "start_arrival_speed_mps": 0.4,
+    "orbit_min_radius_m": 7.0,
+    "orbit_max_radius_m": 15.0,
+    "orbit_session_radial_tol_m": 2.0,
+    "orbit_session_alt_tol_m": 2.5,
+    "max_radial_error_m": 2.0,
+    "max_altitude_error_m": 2.5,
+    "max_heading_error_deg": 28.0,
+    "min_orbit_angle_deg": 120.0,
+    "max_reverse_backtrack_deg": 8.0,
+    "rally_pos_error_m": 0.65,
+    "rally_heading_error_deg": 15.0,
+    "rally_line_perp_tol_m": 0.85,
+    "rally_line_z_tol_m": 1.2,
+    "rally_line_gap_min_m": 2.0,
+    "rally_line_gap_max_m": 8.0,
+    "rally_line_gap_spread_m": 1.5,
+    "rally_heading_align_deg": 25.0,
+    "rally_heading_perp_tol_deg": 30.0,
+    "max_hold_speed_mps": 0.45,
+    "min_rally_hold_s": 1.5,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.15,
+    "default_ground_z_ned_m": -0.7
+  },
+  "native_landmarks": true,
+  "first_reference_by_vehicle": {
+    "Drone1": "T1",
+    "Drone2": "T2",
+    "Drone3": "T5"
+  }
+}

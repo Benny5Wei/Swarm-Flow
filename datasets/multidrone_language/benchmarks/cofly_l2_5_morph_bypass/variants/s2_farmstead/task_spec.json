@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "parent_task_id": "L2-5",
+  "variant_id": "L2-5__s2_farmstead",
+  "scene_slot": "S2",
+  "task_id": "L2-5",
+  "scene_id": "cargo_port",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "task_version": "cofly-s-l2-5-s2-container-exit-v3",
+  "prompt_zh": "收成纵队穿过两排集装箱之间，沿箱尾转出。等尾机绕过箱尾，再展开成横队悬停。",
+  "public_rubric_zh": [
+    "飞行机距至少2.4米，全程无碰撞。",
+    "纵队逐机穿过箱道，离两侧各至少2.5米。",
+    "尾机出窄道并转过箱尾后，才展开成横队悬停。"
+  ],
+  "milestones_zh": [
+    "到达箱道入口前收成纵队。",
+    "逐机通过箱道并绕过集装箱端头。",
+    "尾机绕过端头后展开横队并悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name": "两排集装箱间的窄道",
+    "landmark_actor": null,
+    "landmark_center_ned_m": [
+      6.6,
+      11.0,
+      -6.0
+    ],
+    "landmark_center_ue_cm": [
+      660.0,
+      1100.0,
+      600.0
+    ],
+    "ground_z_ned_m": 0.0,
+    "flight_z_ned_m": -6.0,
+    "heading_deg": 180.0,
+    "overview_cam_ue_cm": [
+      3100.0,
+      3400.0,
+      2300.0
+    ],
+    "overview_target_ue_cm": [
+      660.0,
+      1100.0,
+      600.0
+    ]
+  },
+  "site": {
+    "map": "ContainerYard_Night",
+    "ground_z_ned_m": 0.0,
+    "flight_z_ned_m": -6.0,
+    "heading_deg": 180.0,
+    "start_center_ned_m": [
+      38.1,
+      11.0,
+      -6.0
+    ],
+    "goal_center_ned_m": [
+      -24.9,
+      11.0,
+      -6.0
+    ],
+    "landmark": {
+      "name": "Native container-row passage",
+      "label_zh": "两排集装箱间的窄道",
+      "center_ned_m": [
+        6.6,
+        11.0,
+        -6.0
+      ],
+      "half_along_m": 7.5,
+      "half_lateral_m": 0.0,
+      "height_m": 12.5
+    },
+    "corridor_walls_m": [
+      -5.4,
+      5.4
+    ]
+  },
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "initial_state": {
+    "mode": "airborne_formation",
+    "heading_deg": 180.0,
+    "lateral_offsets_m": [
+      -3.0,
+      0.0,
+      3.0
+    ],
+    "spawn_positions_ned_m": {
+      "Drone1": [
+        38.1,
+        14.0,
+        -6.0
+      ],
+      "Drone2": [
+        38.1,
+        11.0,
+        -6.0
+      ],
+      "Drone3": [
+        38.1,
+        8.0,
+        -6.0
+      ]
+    }
+  },
+  "parameters": {
+    "record_hz": 20.0,
+    "duration_s": 26.0,
+    "cruise_speed_mps": 2.8,
+    "left_pass_lateral_m": 0.0,
+    "column_along_offsets_m": [
+      3.85,
+      0.0,
+      -3.85
+    ],
+    "abreast_lateral_offsets_m": [
+      -3.35,
+      0.0,
+      3.35
+    ]
+  },
+  "criteria": {
+    "min_sample_count": 60,
+    "start_along_max_m": -15.0,
+    "finish_along_min_m": 15.0,
+    "min_abreast_lateral_span_m": 5.0,
+    "max_abreast_along_spread_m": 1.2,
+    "max_column_lateral_span_m": 1.6,
+    "min_column_along_spread_m": 5.0,
+    "min_morph_fwd_speed_mps": 1.2,
+    "min_restore_fwd_speed_mps": 1.2,
+    "min_bypass_clearance_m": 2.5,
+    "min_inter_drone_distance_m": 2.4,
+    "max_altitude_deviation_m": 2.0,
+    "max_final_speed_mps": 0.65,
+    "hover_window_s": 1.2,
+    "max_hover_displacement_m": 0.9
+  },
+  "native_survey_required": true,
+  "native_survey": {
+    "actor_pattern": "SM_Container12m[A-Za-z0-9_]*",
+    "row_x_bounds_ned_m": [
+      -1.0,
+      14.3
+    ],
+    "row_y_centers_ned_m": [
+      -42.5,
+      -23.5
+    ],
+    "row_center_tolerance_m": 0.65,
+    "minimum_row_actors": 9,
+    "heading_step_deg": 5,
+    "minimum_along_overlap_m": 5.0,
+    "preferred_heading_deg": 180.0,
+    "flight_levels_ned_m": [
+      -6.0,
+      -5.5,
+      -6.5,
+      -5.0
+    ],
+    "approach_and_exit_m": [
+      15.0,
+      19.5
+    ],
+    "candidate_headings_deg": [
+      180,
+      0
+    ],
+    "exit_detour": {
+      "heading_deg": 180,
+      "centerline_y_ned_m": -32.1,
+      "after_passage_m": [0.9, 4.3, 9.0, 12.5],
+      "restore_distance_m": 5.7
+    }
+  }
+}

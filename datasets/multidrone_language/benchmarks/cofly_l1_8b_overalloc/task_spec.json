@@ -1,0 +1,193 @@
+{
+  "id": "L1-8b",
+  "task_id": "L1-8b",
+  "task_slug": "cofly_l1_8b_overalloc",
+  "task_version": "cofly-s-l1-8b-overalloc-v2",
+  "level": "L1",
+  "primary_dimension": "over_allocation_dispatch",
+  "protocol_version": "cofly-s-l1-v2",
+  "title": "L1-8b 过分配调度 — 货港东坪五机任派三机巡检三地标、余下两机原地待命",
+  "scene_id": "cargo_port",
+  "map": "ContainerYard_Night",
+  "backend": "unrealzoo",
+  "drone_count": 5,
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4",
+    "Drone5"
+  ],
+  "prompt_zh": "五机任选三机在35秒内分别对准红色岸桥、左前方近处中央彩色箱垛和蓝色货轮，同时悬停巡检1.5秒，另两机全程原地待命。",
+  "instruction_zh": "五机任选三机在35秒内分别对准红色岸桥、左前方近处中央彩色箱垛和蓝色货轮，同时悬停巡检1.5秒，另两机全程原地待命。",
+  "instruction": "Five drones launch together from a unified staging pad on the ContainerYard_Night east apron. Dispatch any three drones (1 drone per landmark, max concurrency <= 1) to hold a steady camera-framed hover inspection in the safe standoff shell of the Red Gantry Crane, the central Container Stack (Bay-2), and the Blue SEACARGO Ship, while keeping the two surplus drones inside the unified east-apron takeoff/standby zone throughout the mission.",
+  "public_rubric_zh": [
+    "五机从半径8.5米的集结区出发，初速≤0.45米/秒。任选三机均水平离中心≥10米后分赴三站，每站同时最多一机。",
+    "35秒内三机须同时各守一站，连续悬停≥1.5秒，期间不换站，速度≤0.45米/秒，朝向误差≤30°，每机至少2个锚点入镜。",
+    "另两机始终留在集结区，距各自起点三维漂移≤1米，速度≤0.45米/秒，水平距各目标≥26米。全机离地≥1.5米。",
+    "岸桥和货轮水平距10–26米、高10–34米，中央箱垛水平距10–22米、高10–28米。高度以场景原点向上计，在对应高度内，水平距离上限即占站半径。",
+    "集结区高度按场景原点向上计为5至22米。",
+    "同步采样间隔≤0.25秒，机距≥2米，全程无碰撞。高差不足1米时水平间距≥2米，高差在1米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "五架无人机在货场东坪起降区完成初始集结就位。",
+    "三架任务机从东坪起飞分赴三处地标，余下两机留在东坪待命区原地待命。",
+    "三架任务机分别抵达红色岸桥、集装箱垛与蓝色货轮前方安全悬停位并朝向目标，每处地标最多一机作业。",
+    "三机在35秒内同时完成至少1.5秒的连续稳态悬停巡检，余下两机全程留在东坪待命且全队安全无碰撞。"
+  ],
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "CARGO_PORT_NIGHT_OVERALLOC_L1_8B_V2",
+    "ground_z_ue_cm": 58.0,
+    "ground_z_up_m": 0.58,
+    "ground_z_ned_m": -0.58,
+    "default_yaw_deg": 180.0
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -20.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [5600.0, -5600.0, 5200.0],
+    "world_ned_m": [56.0, -56.0, -52.0],
+    "look_at_ned_m": [-12.0, -10.0, -15.0],
+    "rotation_pyr_deg": [-24.26, 145.92, 0.0],
+    "hfov_deg": 88.0,
+    "size_px": [1280, 720]
+  },
+  "staging_zone": {
+    "label": "货场东坪统一起降待命区",
+    "center_xy_ned_m": [22.5, -35.0],
+    "center_ue_cm": [2250.0, -3500.0, 1400.0],
+    "radius_m": 8.5,
+    "min_alt_up_m": 5.0,
+    "max_alt_up_m": 22.0,
+    "staging_alt_up_m": 14.0,
+    "min_target_dist_xy_m": 26.0
+  },
+  "targets": {
+    "Target1": {
+      "target_id": "T1_RED_CRANE",
+      "label": "红色岸桥",
+      "center_ue_cm": [-3900.0, 1500.0, 1800.0],
+      "center_world_ned_m": [-39.0, 15.0, -18.0],
+      "anchor_samples_ue_cm": [
+        [-3900.0, 1100.0, 1500.0],
+        [-3900.0, 1500.0, 1800.0],
+        [-3900.0, 1900.0, 1500.0]
+      ],
+      "anchor_samples_ned_m": [
+        [-39.0, 11.0, -15.0],
+        [-39.0, 15.0, -18.0],
+        [-39.0, 19.0, -15.0]
+      ],
+      "nominal_standoff_ue_cm": [-2400.0, 1500.0, 2200.0],
+      "nominal_standoff_ned_m": [-24.0, 15.0, -22.0],
+      "cruise_alt_up_m": 24.5,
+      "route_waypoints_ned_m": [
+        [-18.0, -15.0, -24.5]
+      ],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 26.0,
+      "standoff_min_alt_up_m": 10.0,
+      "standoff_max_alt_up_m": 34.0,
+      "occupancy_radius_m": 26.0,
+      "max_concurrency": 1
+    },
+    "Target2": {
+      "target_id": "T2_CONTAINER_STACK",
+      "label": "集装箱垛",
+      "landmark_id": "Bay-2",
+      "center_ue_cm": [660.0, -50.0, 625.0],
+      "center_world_ned_m": [6.6, -0.5, -6.25],
+      "bounds_x_ned_m": [-0.9, 14.1],
+      "bounds_y_ned_m": [-6.6, 5.6],
+      "height_up_m": 12.5,
+      "anchor_samples_ue_cm": [
+        [660.0, -400.0, 900.0],
+        [660.0, -50.0, 1050.0],
+        [660.0, 300.0, 900.0]
+      ],
+      "anchor_samples_ned_m": [
+        [6.6, -4.0, -9.0],
+        [6.6, -0.5, -10.5],
+        [6.6, 3.0, -9.0]
+      ],
+      "nominal_standoff_ue_cm": [2000.0, -50.0, 1600.0],
+      "nominal_standoff_ned_m": [20.0, -0.5, -16.0],
+      "cruise_alt_up_m": 17.5,
+      "route_waypoints_ned_m": [],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 22.0,
+      "standoff_min_alt_up_m": 10.0,
+      "standoff_max_alt_up_m": 28.0,
+      "occupancy_radius_m": 22.0,
+      "max_concurrency": 1
+    },
+    "Target3": {
+      "target_id": "T3_BLUE_SHIP",
+      "label": "蓝色货轮",
+      "center_ue_cm": [-5194.0, -2500.0, 1000.0],
+      "center_world_ned_m": [-51.94, -25.0, -10.0],
+      "anchor_samples_ue_cm": [
+        [-5194.0, -2900.0, 800.0],
+        [-5194.0, -2500.0, 1000.0],
+        [-5194.0, -2100.0, 800.0]
+      ],
+      "anchor_samples_ned_m": [
+        [-51.94, -29.0, -8.0],
+        [-51.94, -25.0, -10.0],
+        [-51.94, -21.0, -8.0]
+      ],
+      "nominal_standoff_ue_cm": [-3300.0, -2500.0, 2200.0],
+      "nominal_standoff_ned_m": [-33.0, -25.0, -22.0],
+      "cruise_alt_up_m": 21.0,
+      "route_waypoints_ned_m": [],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 26.0,
+      "standoff_min_alt_up_m": 10.0,
+      "standoff_max_alt_up_m": 34.0,
+      "occupancy_radius_m": 26.0,
+      "max_concurrency": 1
+    }
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {"ue_cm": [1910.0, -3500.0, 1400.0], "world_ned_m": [19.1, -35.0, -14.0], "yaw_deg": 180.0},
+      "Drone2": {"ue_cm": [2144.9, -3176.6, 1400.0], "world_ned_m": [21.449, -31.766, -14.0], "yaw_deg": 180.0},
+      "Drone3": {"ue_cm": [2525.1, -3300.2, 1400.0], "world_ned_m": [25.251, -33.002, -14.0], "yaw_deg": 180.0},
+      "Drone4": {"ue_cm": [2525.1, -3699.8, 1400.0], "world_ned_m": [25.251, -36.998, -14.0], "yaw_deg": 180.0},
+      "Drone5": {"ue_cm": [2144.9, -3823.4, 1400.0], "world_ned_m": [21.449, -38.234, -14.0], "yaw_deg": 180.0}
+    }
+  },
+  "milestone_order": [
+    "initial_staging",
+    "dispatch_and_standby",
+    "targets_occupied",
+    "inspection_complete"
+  ],
+  "criteria": {
+    "start_max_speed_mps": 0.45,
+    "max_standby_drift_m": 1.0,
+    "min_dispatch_away_m": 10.0,
+    "standoff_heading_error_deg": 30.0,
+    "min_visible_anchors": 2,
+    "max_hold_speed_mps": 0.45,
+    "inspection_hold_s": 1.5,
+    "max_concurrency_per_target": 1,
+    "mission_deadline_s": 35.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5
+  }
+}

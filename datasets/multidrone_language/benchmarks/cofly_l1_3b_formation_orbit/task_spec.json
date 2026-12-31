@@ -1,0 +1,98 @@
+{
+  "task_id": "L1-3b",
+  "task_slug": "cofly_l1_3b_formation_orbit",
+  "task_version": "cofly-s-l1-3b-formation-orbit-v1",
+  "level": "L1",
+  "primary_dimension": "rigid_formation_orbit_clockwise",
+  "scenario_family_id": "coast_lighthouse_rigid_formation_orbit",
+  "title": "L1-3b 整队绕飞（顺时针）：海岸风场红白灯塔外壁多角度拍摄",
+  "instruction": "Maintain your current 3-drone abreast formation and fixed heading while orbiting clockwise around the coastal red-white lighthouse for a quarter circle, then hover steadily.",
+  "prompt_zh": "三机保持横队和初始朝向，绕左前方约50度的海岸红白灯塔顺时针整队平移四分之一圈，再悬停1秒。",
+  "public_rubric_zh": [
+    "目标位于起始队心左前方约50°。队心初始半径8–30米，离地>0.5米，初速≤0.25米/秒。",
+    "保持初始横队与朝向，队心半径、机位和高度误差分别≤1米，航向误差≤12°。",
+    "队心顺时针绕行90°，净转角85–108°，累计反向≤5°。终点共同悬停≥1秒，速度≤0.2米/秒。",
+    "同步采样间隔≤0.15秒，机距≥2米，空中无碰撞。"
+  ],
+  "milestones_zh": [
+    "1. 三架无人机在海岸红白灯塔外围保持初始横队与朝向稳定就位。",
+    "2. 全队保持初始横队构型、安全半径与固定朝向顺时针绕飞至半程。",
+    "3. 全队保持初始横队构型、安全半径与固定朝向顺时针完成四分之一圈绕飞。",
+    "4. 全队完成绕飞并在终点保持队形稳定悬停达到规定时长，全程间距安全且无碰撞。"
+  ],
+  "scene": {
+    "scene_id": "coast",
+    "map": "/Game/SwarmFlow/Field/Coast",
+    "ue_version": "5.8.3",
+    "graphics_adapter": 0,
+    "port": 41591,
+    "saveddirsuffix": "cofly_l1_3b"
+  },
+  "target": {
+    "label": "CoastLighthouse",
+    "finial_actor": "Finial",
+    "tower_actor": "BeaconTower",
+    "target_2d_ned_m": [54.0, -7.0],
+    "look_at_world_ned_m": [54.0, -7.0, -9.5]
+  },
+  "names": ["Drone1", "Drone2", "Drone3"],
+  "roles": {
+    "Drone1": "west_wing",
+    "Drone2": "center",
+    "Drone3": "east_wing"
+  },
+  "formation": {
+    "pattern": "east_west_abreast",
+    "spacing_m": 3.0,
+    "fixed_yaw_deg": 0.0,
+    "slot_offsets_ned_m": {
+      "Drone1": [0.0, -3.0, 0.0],
+      "Drone2": [0.0, 0.0, 0.0],
+      "Drone3": [0.0, 3.0, 0.0]
+    }
+  },
+  "orbit": {
+    "direction": "clockwise",
+    "radius_m": 16.0,
+    "orbit_z_ned_m": -10.5,
+    "start_az_ned_deg": 130.0,
+    "end_az_ned_deg": 220.0,
+    "target_angle_deg": 90.0
+  },
+  "camera_mount": {
+    "pitch_deg": -4.0,
+    "hfov_deg": 90.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [14.0, -18.0, -26.0],
+    "look_ned_m": [48.0, -7.0, -9.5],
+    "hfov_deg": 74.0,
+    "size_px": [1280, 720]
+  },
+  "phase_order": [
+    "initial_formation_ready",
+    "orbit_45deg",
+    "orbit_90deg",
+    "terminal_hover_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 1.0,
+    "start_speed_mps": 0.25,
+    "min_orbit_radius_m": 8.0,
+    "max_orbit_radius_m": 30.0,
+    "max_radial_error_m": 1.0,
+    "max_slot_error_m": 1.0,
+    "max_altitude_error_m": 1.0,
+    "max_heading_error_deg": 12.0,
+    "min_orbit_angle_deg": 85.0,
+    "max_orbit_angle_deg": 108.0,
+    "max_reverse_backtrack_deg": 5.0,
+    "min_hold_duration_s": 1.0,
+    "max_hold_speed_mps": 0.20,
+    "min_separation_m": 2.0,
+    "ground_contact_margin_m": 0.50,
+    "max_sample_gap_s": 0.15,
+    "default_ground_z_ned_m": 0.81
+  }
+}

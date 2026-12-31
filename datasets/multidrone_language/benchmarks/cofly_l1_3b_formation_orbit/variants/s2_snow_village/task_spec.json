@@ -1,0 +1,115 @@
+{
+  "parent_task_id": "L1-3b",
+  "variant_id": "s2_snow_village",
+  "scene_slot": "S2",
+  "task_id": "L1-3b__s2_snow_village",
+  "task_slug": "cofly_l1_3b_formation_orbit__s2_snow_village",
+  "task_version": "cofly-s-l1-3b-snow-village-v1",
+  "level": "L1",
+  "primary_dimension": "rigid_formation_orbit_clockwise",
+  "scenario_family_id": "snow_village_barn_rigid_formation_orbit",
+  "title": "L1-3b 整队绕飞（顺时针）：冰湖雪村路旁谷仓多角度拍摄",
+  "scene_id": "snow_village",
+  "backend": "unrealzoo",
+  "map": "PostSoviet_Village",
+  "drone_count": 3,
+  "instruction": "Maintain your current 3-drone abreast formation and fixed heading while orbiting clockwise around the roadside barn in PostSoviet_Village for a quarter circle, then hover steadily.",
+  "prompt_zh": "三机保持横队和初始朝向，绕左前方约50度的雪村湖边路旁谷仓顺时针整队平移四分之一圈，再悬停1秒。",
+  "public_rubric_zh": [
+    "目标位于起始队心左前方约50°。队心初始半径8–30米，离地>0.5米，初速≤0.35米/秒。",
+    "保持初始横队与朝向，队心半径、机位和高度误差分别≤1米，航向误差≤12°。",
+    "队心顺时针绕行90°，净转角85–108°，累计反向≤5°。终点共同悬停≥1秒，速度≤0.35米/秒。",
+    "同步采样间隔≤0.2秒，机距≥2米，空中无碰撞。"
+  ],
+  "milestones_zh": [
+    "三架无人机在雪村路旁谷仓近侧开阔区保持初始横队与朝向稳定就位。",
+    "全队保持初始横队构型、安全半径与固定朝向顺时针绕飞至半程。",
+    "全队保持初始横队构型、安全半径与固定朝向顺时针完成四分之一圈绕飞。",
+    "全队完成绕飞并在终点保持队形稳定悬停达到规定时长，全程间距安全且无碰撞。"
+  ],
+  "scene_cues": {
+    "landmark_name_zh": "路旁谷仓",
+    "landmark_type": "wooden_roadside_barn",
+    "visual_features_zh": "雪村沿湖道路旁木质谷仓与农舍建筑群，另一侧为开阔冰封湖面与雪地通道",
+    "safe_corridor_side": "lakefront_open_space"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x", "y", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "target": {
+    "label": "RoadsideBarn",
+    "landmark_name_zh": "路旁谷仓",
+    "target_2d_ned_m": [-1533.0, -1192.0],
+    "look_at_world_ned_m": [-1533.0, -1192.0, -52.0]
+  },
+  "names": ["Drone1", "Drone2", "Drone3"],
+  "roles": {
+    "Drone1": "right_wing",
+    "Drone2": "center",
+    "Drone3": "left_wing"
+  },
+  "formation": {
+    "pattern": "line_abreast",
+    "spacing_m": 3.0,
+    "fixed_yaw_deg": 180.0,
+    "slot_offsets_ned_m": {
+      "Drone1": [0.0, -3.0, 0.0],
+      "Drone2": [0.0, 0.0, 0.0],
+      "Drone3": [0.0, 3.0, 0.0]
+    }
+  },
+  "orbit": {
+    "direction": "clockwise",
+    "radius_m": 14.0,
+    "orbit_z_ned_m": -59.5,
+    "start_az_ned_deg": -50.0,
+    "end_az_ned_deg": 40.0,
+    "target_angle_deg": 90.0
+  },
+  "camera_mount": {
+    "pitch_deg": -18.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [-149600.0, -119200.0, 7600.0],
+    "eye_ned_m": [-1496.0, -1192.0, -76.0],
+    "look_ned_m": [-1526.0, -1192.0, -53.0],
+    "hfov_deg": 82.0,
+    "size_px": [1280, 720]
+  },
+  "phase_order": [
+    "initial_formation_ready",
+    "orbit_45deg",
+    "orbit_90deg",
+    "terminal_hover_hold"
+  ],
+  "agents": {
+    "Drone1": {"role": "right_wing"},
+    "Drone2": {"role": "center"},
+    "Drone3": {"role": "left_wing"}
+  },
+  "criteria": {
+    "start_pos_error_m": 1.0,
+    "start_speed_mps": 0.35,
+    "min_orbit_radius_m": 8.0,
+    "max_orbit_radius_m": 30.0,
+    "max_radial_error_m": 1.0,
+    "max_slot_error_m": 1.0,
+    "max_altitude_error_m": 1.0,
+    "max_heading_error_deg": 12.0,
+    "min_orbit_angle_deg": 85.0,
+    "max_orbit_angle_deg": 108.0,
+    "max_reverse_backtrack_deg": 5.0,
+    "min_hold_duration_s": 1.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "ground_contact_margin_m": 0.50,
+    "max_sample_gap_s": 0.20,
+    "default_ground_z_ned_m": -48.35
+  }
+}

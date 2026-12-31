@@ -1,0 +1,282 @@
+{
+  "id": "L3-10__s3_coast",
+  "parent_task_id": "L3-10",
+  "variant_id": "s3_coast",
+  "scene_slot": "S3",
+  "task_id": "L3-10__s3_coast",
+  "task_slug": "cofly_l3_10_cross_memory_verify__s3_coast",
+  "task_version": "cofly-s-l3-10-s3-coast-v1",
+  "level": "L3",
+  "primary_dimension": "cross_memory_delayed_recall_and_targeted_verify",
+  "protocol_version": "cofly-s-l3-v2",
+  "title": "L3-10 (S3 海岸风场) 跨机记忆与延迟复核 — 三座风机西侧色标记忆、灯塔亮灯召回与首跳直飞绕飞复核",
+  "scene_id": "coast",
+  "map": "/Game/SwarmFlow/Field/Coast",
+  "backend": "airsim",
+  "prompt_zh": "先看清风机西侧三块色标，各拍0.3秒，首轮完成前全队不得东移越界。撤标后看灯塔顶灯色0.3秒，凭记忆直飞对应风机绕至少300°，近摄复核1.5秒。",
+  "instruction_zh": "先看清风机西侧三块色标，各拍0.3秒，首轮完成前全队不得东移越界。撤标后看灯塔顶灯色0.3秒，凭记忆直飞对应风机绕至少300°，近摄复核1.5秒。",
+  "instruction": "Two drones fly along the west (-East / -Y) faces of three coastal wind turbines (Turbine-1, Turbine-2, Turbine-3) in Coast to visually memorize the Red, Blue, and Yellow 3D color marker boards mounted beside each mast. After all three west color boards are physically removed and a colored 3D dispatch beacon lights up atop CoastLighthouse, the drones fly to the lighthouse vantage, observe the beacon color, recall the matching wind turbine from memory, fly first-shot directly to that turbine without visiting any wrong turbine first, orbit-survey 360 deg safely below its rotor blades (>= 300 deg), and perform a close-up steady verification hold (>= 1.5 s) facing the turbine.",
+  "milestones_zh": [
+    "两架无人机在海岸风场西南侧起降空域完成初始集结就位。",
+    "两机依次飞抵三座风机西侧巡查并视觉记下红蓝黄三色标板配对。",
+    "西侧色标全部撤除后，两机飞至海岸灯塔观察塔顶亮起的彩色调度信标。",
+    "凭首轮记忆首跳直飞唯一对应的目标风机，未误入其他风机并安全绕飞巡查。",
+    "抵达目标风机近距正对位置稳定悬停复核，全程安全无碰撞。"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "round1_west_boards_observed",
+    "east_beacon_observed",
+    "first_shot_target_and_orbit",
+    "closeup_verify_hold_complete"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "两架无人机在海岸风场西南侧起降空域完成初始集结就位。",
+    "round1_west_boards_observed": "两机依次飞抵三座风机西侧巡查并视觉记下红蓝黄三色标板配对。",
+    "east_beacon_observed": "西侧色标全部撤除后，两机飞至海岸灯塔观察塔顶亮起的彩色调度信标。",
+    "first_shot_target_and_orbit": "凭首轮记忆首跳直飞唯一对应的目标风机，未误入其他风机并安全绕飞巡查。",
+    "closeup_verify_hold_complete": "抵达目标风机近距正对位置稳定悬停复核，全程安全无碰撞。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging": "西侧就位",
+      "round1_west_boards_observed": "三处色标各看清0.3秒，全队不得提前越界去东侧",
+      "east_beacon_observed": "撤标后看清灯色0.3秒",
+      "first_shot_target_and_orbit": "首跳直达对应地标，绕飞至少300°",
+      "closeup_verify_hold_complete": "正对目标近摄1.5秒"
+    },
+    "safety": "全程无碰撞，机间距离至少2米，满足下洗安全和采样要求。",
+    "criteria_keys": [
+      "start_pos_error_m", "max_start_speed_mps", "beacon_premature_max_dist_xy_m",
+      "west_obs_max_dist_xy_m", "west_obs_heading_error_deg", "west_obs_min_hold_s",
+      "beacon_obs_max_dist_xy_m", "beacon_obs_heading_error_deg", "beacon_obs_min_hold_s",
+      "stack_visit_perimeter_xy_m", "stack_visit_wall_clearance_m", "stack_aabb_margin_m",
+      "orbit_min_radius_m", "orbit_max_radius_m", "orbit_min_alt_up_m", "orbit_max_alt_up_m",
+      "orbit_heading_error_deg", "min_orbit_arc_deg", "max_reverse_angle_deg",
+      "min_orbit_in_frame_fraction", "closeup_max_dist_xy_m", "closeup_min_wall_clearance_m",
+      "closeup_min_alt_up_m", "closeup_max_alt_up_m", "closeup_heading_error_deg", "max_hold_speed_mps",
+      "verify_hold_s", "max_sample_gap_s", "min_separation_m", "downwash_z_same_layer_m",
+      "downwash_r_dw_m", "downwash_h_dw_m", "min_agl_m"
+    ]
+  },
+  "milestone_order": [
+    "initial_staging",
+    "round1_west_boards_observed",
+    "east_beacon_observed",
+    "first_shot_target_and_orbit",
+    "closeup_verify_hold_complete"
+  ],
+  "scene_cues": {
+    "primary_landmarks": [
+      "1号风机 (WindTurbine_1 @ [47, 34])",
+      "2号风机 (WindTurbine_2 @ [85, 73])",
+      "3号风机 (WindTurbine_3 @ [88, 14])",
+      "海岸灯塔 (CoastLighthouse @ [54, -7])"
+    ],
+    "color_board_cues": "三座风机西侧(-Y)物理红/蓝/黄3D色标板，首轮结束后真实撤除",
+    "dispatch_beacon_cue": "海岸灯塔塔顶物理3D彩色调度信标灯"
+  },
+  "roster": [
+    "Drone1",
+    "Drone2"
+  ],
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +North (+X) toward +East (+Y)",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth."
+  },
+  "site": {
+    "site_id": "COAST_WIND_MEMORY_L3_10_S3",
+    "ground_z_ned_m": 1.0,
+    "graphics_adapter": 7,
+    "port": 41812
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -8.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [8.0, -36.0, -56.0],
+    "look_ned_m": [66.0, 26.0, -14.0],
+    "hfov_deg": 88.0,
+    "size_px": [1280, 720]
+  },
+  "staging_zone": {
+    "label": "海岸风场西南起降空域",
+    "x_min_ned_m": -25.0,
+    "x_max_ned_m": 5.0,
+    "y_min_ned_m": -5.0,
+    "y_max_ned_m": 25.0,
+    "staging": {
+      "Drone1": {
+        "world_ned_m": [-18.0, 16.0, -10.5],
+        "yaw_deg": 20.0
+      },
+      "Drone2": {
+        "world_ned_m": [-18.0, 4.0, -10.5],
+        "yaw_deg": 20.0
+      }
+    }
+  },
+  "color_palette": {
+    "red": {
+      "label": "红色",
+      "rgb": [235, 45, 45],
+      "rgb_01": [0.92, 0.08, 0.08],
+      "materials": ["/Game/SwarmFlow/Field/Materials/M_SignalRed", "/Game/SceneDressing/SpawnJunctionPair/M_JunctionRed"]
+    },
+    "blue": {
+      "label": "蓝色",
+      "rgb": [45, 130, 245],
+      "rgb_01": [0.08, 0.42, 0.96],
+      "materials": []
+    },
+    "yellow": {
+      "label": "黄色",
+      "rgb": [245, 205, 35],
+      "rgb_01": [0.96, 0.78, 0.06],
+      "materials": []
+    }
+  },
+  "stack_colors": {
+    "Stack-1": "red",
+    "Stack-2": "blue",
+    "Stack-3": "yellow"
+  },
+  "target_color": "blue",
+  "expected_stack": "Stack-2",
+  "stacks": {
+    "Stack-1": {
+      "label": "1号风机 (WindTurbine_1)",
+      "center_ned_m": [47.0, 34.0, -10.0],
+      "ground_z_ned_m": 1.34,
+      "look_at_ned_m": [47.0, 34.0, -10.0],
+      "anchor_samples_ned_m": [
+        [47.0, 34.0, -4.5],
+        [47.0, 34.0, -10.0],
+        [47.0, 34.0, -16.5]
+      ],
+      "bounds_x_ned_m": [44.8, 49.2],
+      "bounds_y_ned_m": [31.8, 36.2],
+      "height_up_m": 32.0,
+      "marker_actor": "WestColorBoard_Turbine1",
+      "marker_center_ned_m": [47.0, 31.0, -9.5],
+      "marker_size_m": [3.6, 0.5, 3.2],
+      "west_obs_slots_ned_m": [
+        [47.0, 19.0, -10.5],
+        [43.5, 16.0, -12.0]
+      ]
+    },
+    "Stack-2": {
+      "label": "2号风机 (WindTurbine_2)",
+      "center_ned_m": [85.0, 73.0, -10.0],
+      "ground_z_ned_m": -3.10,
+      "look_at_ned_m": [85.0, 73.0, -10.0],
+      "anchor_samples_ned_m": [
+        [85.0, 73.0, -5.0],
+        [85.0, 73.0, -10.0],
+        [85.0, 73.0, -16.5]
+      ],
+      "bounds_x_ned_m": [82.8, 87.2],
+      "bounds_y_ned_m": [70.8, 75.2],
+      "height_up_m": 37.0,
+      "marker_actor": "WestColorBoard_Turbine2",
+      "marker_center_ned_m": [85.0, 70.0, -9.5],
+      "marker_size_m": [3.6, 0.5, 3.2],
+      "west_obs_slots_ned_m": [
+        [85.0, 58.0, -10.5],
+        [81.5, 55.0, -12.0]
+      ]
+    },
+    "Stack-3": {
+      "label": "3号风机 (WindTurbine_3)",
+      "center_ned_m": [88.0, 14.0, -10.0],
+      "ground_z_ned_m": 2.70,
+      "look_at_ned_m": [88.0, 14.0, -10.0],
+      "anchor_samples_ned_m": [
+        [88.0, 14.0, -4.5],
+        [88.0, 14.0, -10.0],
+        [88.0, 14.0, -16.5]
+      ],
+      "bounds_x_ned_m": [85.8, 90.2],
+      "bounds_y_ned_m": [11.8, 16.2],
+      "height_up_m": 31.0,
+      "marker_actor": "WestColorBoard_Turbine3",
+      "marker_center_ned_m": [88.0, 11.0, -9.5],
+      "marker_size_m": [3.6, 0.5, 3.2],
+      "west_obs_slots_ned_m": [
+        [84.0, -1.0, -10.5],
+        [81.0, -4.0, -12.0]
+      ]
+    }
+  },
+  "stack_order": ["Stack-1", "Stack-2", "Stack-3"],
+  "east_gantry": {
+    "label": "海岸灯塔顶调度信标灯",
+    "landmark_xy_ned_m": [54.0, -7.0],
+    "beacon_actor": "LighthouseDispatchBeacon",
+    "beacon_center_ned_m": [54.0, -7.0, -25.8],
+    "beacon_size_m": [2.6, 2.6, 2.6],
+    "hidden_ned_m": [54.0, -7.0, 40.0],
+    "east_obs_slots_ned_m": [
+      [54.0, 9.0, -28.0],
+      [49.5, 9.0, -29.5]
+    ]
+  },
+  "flight_plan": {
+    "transit_z_ned_m": -12.5,
+    "orbit_radius_m": 11.0,
+    "orbit_z_ned_m": -16.2,
+    "orbit_direction": "clockwise",
+    "orbit_start_az_deg": 270.0,
+    "orbit_target_arc_deg": 360.0,
+    "standby_offset_xy_m": [0.0, -18.5],
+    "standby_z_ned_m": -14.5,
+    "orbiter_hold_offset_xy_m": [0.0, -16.0],
+    "orbiter_hold_z_ned_m": -15.0,
+    "closeup_verify_offset_xy_m": [-10.0, 0.0],
+    "closeup_verify_z_ned_m": -9.5
+  },
+  "criteria": {
+    "start_pos_error_m": 1.0,
+    "max_start_speed_mps": 0.45,
+    "beacon_premature_max_dist_xy_m": 18.0,
+    "west_obs_max_dist_xy_m": 20.0,
+    "west_obs_heading_error_deg": 35.0,
+    "west_obs_min_hold_s": 0.30,
+    "beacon_obs_max_dist_xy_m": 22.0,
+    "beacon_obs_heading_error_deg": 35.0,
+    "beacon_obs_min_hold_s": 0.30,
+    "stack_visit_perimeter_xy_m": 13.0,
+    "stack_visit_wall_clearance_m": 4.2,
+    "stack_aabb_margin_m": 1.0,
+    "orbit_min_radius_m": 8.5,
+    "orbit_max_radius_m": 17.5,
+    "orbit_min_alt_up_m": 5.0,
+    "orbit_max_alt_up_m": 17.0,
+    "orbit_heading_error_deg": 30.0,
+    "min_orbit_arc_deg": 300.0,
+    "max_reverse_angle_deg": 15.0,
+    "min_orbit_in_frame_fraction": 0.80,
+    "closeup_max_dist_xy_m": 13.5,
+    "closeup_min_wall_clearance_m": 1.2,
+    "closeup_min_alt_up_m": 4.0,
+    "closeup_max_alt_up_m": 15.0,
+    "closeup_heading_error_deg": 25.0,
+    "max_hold_speed_mps": 0.45,
+    "verify_hold_s": 1.50,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.00,
+    "downwash_z_same_layer_m": 1.00,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "min_agl_m": 2.00
+  }
+}

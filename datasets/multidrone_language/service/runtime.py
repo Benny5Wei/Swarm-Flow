@@ -307,13 +307,20 @@ def launch_args_for(scene, settings_path, log_path, *, selection_request=None, c
     # Keep the interactive picker readable; offscreen collection follows the chosen quality.
     width, height = ((1920, 1080) if selection_request is not None
                      else capture_dimensions({'capture': capture or {}}, 'Drone1'))
+    browser_plugin = os.environ.get('SWARM_FLOW_PICKER_PLUGIN') if selection_request is not None else None
     args = [str(ENGINE), scene['project'],
             scene['map']+'?game=/Script/AirSim.AirSimGameMode',
-            '-game', '-windowed' if selection_request is not None else '-RenderOffscreen',
+            '-game', '-windowed' if selection_request is not None and not browser_plugin else '-RenderOffscreen',
             f'-ResX={width}', f'-ResY={height}', '-nosound',
             f'-dpcvars={CAPTURE_ANTIALIASING_DPCVARS}']
     if selection_request is not None:
         args.append(f'-ManualSelectionRequest={Path(selection_request).resolve()}')
+        if browser_plugin:
+            plugin = Path(browser_plugin).resolve(strict=True)
+            args.extend([f'-PLUGIN={plugin}', '-EnablePlugins=BrowserPicker', '-ForceRes',
+                         '-ExecCmds=DisableAllScreenMessages,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,'
+                         'r.LensFlareQuality 0,r.AntiAliasingMethod 1',
+                         f'-BrowserPickerDir={Path(selection_request).resolve().parent}'])
     if streaming_request is not None:
         if selection_request is not None:
             raise ValueError('选点与采集区域加载必须分别启动')

@@ -1,0 +1,280 @@
+{
+  "parent_task_id": "L2-13",
+  "variant_id": "s2_fishing_village",
+  "scene_slot": "S2",
+  "id": "L2-13__s2_fishing_village",
+  "task_id": "L2-13__s2_fishing_village",
+  "task_slug": "cofly_l2_13_retreat_then_enter__s2_fishing_village",
+  "task_version": "cofly-s-l2-13-s2-jetty-rock-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "exclusive_retreat_then_enter",
+  "scenario_family_id": "jetty_rock_retreat_then_enter",
+  "title": "L2-13 栈桥尽头的礁石 · 先撤后进",
+  "scene_id": "fishing_village",
+  "backend": "unrealzoo",
+  "map": "Cabin_Lake",
+  "instruction": "The nearer pair retreats in formation. Leave the area within 18 metres of the rocks at the end of the jetty empty for five seconds before the outer pair enters to film and hover.",
+  "prompt_zh": "近处两机并排退到栈桥尽头的礁石堆18米外，留空5秒后，外围两机再进去拍摄并悬停。",
+  "public_rubric_zh": [
+    "从近组末机撤出到外组首机进入，拍摄区必须空出至少5秒。撤出的飞机不得返回。"
+  ],
+  "milestones_zh": [
+    "两组各两机，近组对准礁石，外组等候。",
+    "近组保持队形退出拍摄区。",
+    "近组全员离开后，礁石18米内连续留空5秒，等待组才可进入。",
+    "接替组面向礁石悬停，原组留在区外。"
+  ],
+  "milestone_order": [
+    "initial_positions_verified",
+    "outgoing_cleared_exclusion",
+    "incoming_entered_work_zone",
+    "incoming_station_hold"
+  ],
+  "scene_cues": {
+    "landmark_label": "栈桥尽头的礁石堆",
+    "target_2d_ned_m": [
+      59.8,
+      10.0
+    ],
+    "ground_z_ned_m": 0.7
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y"
+  },
+  "target": {
+    "label": "Jetty end rocks",
+    "target_2d_ned_m": [
+      59.8,
+      10.0
+    ],
+    "look_at_world_ned_m": [
+      59.8,
+      10.0,
+      -3.6
+    ],
+    "anchor_samples_ned_m": [
+      [
+        59.8,
+        10.0,
+        -6.0
+      ],
+      [
+        59.8,
+        10.0,
+        0.0
+      ],
+      [
+        55.8,
+        12.0,
+        -1.2
+      ],
+      [
+        61.8,
+        8.0,
+        -1.2
+      ]
+    ]
+  },
+  "site": {
+    "site_id": "FISHING_VILLAGE_JETTY_ROCKS_S2",
+    "ground_z_ned_m": 0.7,
+    "work_z_ned_m": -13.5,
+    "work_z_min_ned_m": -17.0,
+    "work_z_max_ned_m": -9.5,
+    "station_radius_m": 12.0,
+    "r_station_min_m": 8.0,
+    "r_clear_m": 18.0,
+    "r_work_m": 18.0,
+    "r_excl_m": 18.0
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -32.0,
+    "hfov_deg": 94.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -32.0,
+    "hfov_deg": 94.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      9000,
+      4900,
+      4300
+    ],
+    "look_at_ue_cm": [
+      6900,
+      1300,
+      800
+    ],
+    "position_world_ned_m": [
+      90,
+      49,
+      -43
+    ],
+    "look_at_world_ned_m": [
+      69,
+      13,
+      -8
+    ],
+    "hfov_deg": 88.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "criteria": {
+    "max_start_speed_mps": 0.45,
+    "heading_error_deg": 15.0,
+    "retreat_min_increment_m": 8.0,
+    "retreat_cross_track_tol_m": 2.0,
+    "retreat_alt_tol_m": 1.5,
+    "retreat_spacing_tol_m": 1.5,
+    "retreat_heading_tol_deg": 20.0,
+    "station_alt_tol_m": 3.5,
+    "station_hold_s": 1.5,
+    "max_hold_speed_mps": 0.45,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.5,
+    "downwash_z_same_layer_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 3.0,
+    "min_vacancy_s": 5
+  },
+  "reference_plan": {
+    "outgoing_drones": [
+      "Drone1",
+      "Drone2"
+    ],
+    "incoming_drones": [
+      "Drone3",
+      "Drone4"
+    ],
+    "phases": {
+      "staging": {
+        "Drone1": {
+          "world_ned_m": [
+            71.8,
+            12.0,
+            -13.5
+          ],
+          "yaw_deg": -170.538
+        },
+        "Drone2": {
+          "world_ned_m": [
+            71.8,
+            8.0,
+            -13.5
+          ],
+          "yaw_deg": 170.538
+        },
+        "Drone3": {
+          "world_ned_m": [
+            79.9634,
+            29.5302,
+            -13.5
+          ],
+          "yaw_deg": -135.915
+        },
+        "Drone4": {
+          "world_ned_m": [
+            82.5346,
+            26.4661,
+            -13.5
+          ],
+          "yaw_deg": -144.085
+        }
+      },
+      "retreated": {
+        "Drone1": {
+          "world_ned_m": [
+            83.8,
+            12.0,
+            -13.5
+          ],
+          "yaw_deg": -175.236
+        },
+        "Drone2": {
+          "world_ned_m": [
+            83.8,
+            8.0,
+            -13.5
+          ],
+          "yaw_deg": 175.236
+        },
+        "Drone3": {
+          "world_ned_m": [
+            79.9634,
+            29.5302,
+            -13.5
+          ],
+          "yaw_deg": -135.915
+        },
+        "Drone4": {
+          "world_ned_m": [
+            82.5346,
+            26.4661,
+            -13.5
+          ],
+          "yaw_deg": -144.085
+        }
+      },
+      "relief_station": {
+        "Drone1": {
+          "world_ned_m": [
+            83.8,
+            12.0,
+            -13.5
+          ],
+          "yaw_deg": -175.236
+        },
+        "Drone2": {
+          "world_ned_m": [
+            83.8,
+            8.0,
+            -13.5
+          ],
+          "yaw_deg": 175.236
+        },
+        "Drone3": {
+          "world_ned_m": [
+            67.707,
+            19.2454,
+            -13.5
+          ],
+          "yaw_deg": -130.538
+        },
+        "Drone4": {
+          "world_ned_m": [
+            70.2782,
+            16.1812,
+            -13.5
+          ],
+          "yaw_deg": -149.462
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "parent_task_id": "L2-10",
+  "variant_id": "L2-10_S3_snow_village",
+  "scene_slot": "S3",
+  "task_id": "L2-10",
+  "scene_id": "snow_village",
+  "backend": "unrealzoo",
+  "map": "PostSoviet_Village",
+  "prompt_zh": "四机分两批沿木桥右侧飞到对岸。前两机全部出桥后，后两机再进，最后横排悬停。",
+  "public_rubric_zh": [
+    "以起飞朝向区分左右。两批占用桥侧通道的时间不能重叠。"
+  ],
+  "milestones_zh": [
+    "四机在木桥前悬停。",
+    "前批双机从木桥右侧绕过。",
+    "前批尾机离开后，后批进入同一侧通道。",
+    "后批两机通过通道。",
+    "四机在对岸排横队悬停。"
+  ],
+  "milestone_order": [
+    "initial_staging_hover",
+    "batch1_channel_bypass_complete",
+    "batch2_gated_entry_verified",
+    "batch2_channel_bypass_complete",
+    "downstream_abreast_rejoin_hold"
+  ],
+  "scene_cues": {
+    "obstacle": "WoodenBridge (SM_Bridge01_2)",
+    "bypass_side": "lake edge on the right of departure heading",
+    "ground_z_ned_m": -48.4,
+    "lake_surface_z_ned_m": -45.1,
+    "flight_z_ned_m": -58.0,
+    "agl_m": 9.6
+  },
+  "drones": {
+    "count": 4,
+    "names": [
+      "Drone1",
+      "Drone2",
+      "Drone3",
+      "Drone4"
+    ]
+  },
+  "corridor": {
+    "heading_deg": 0.0,
+    "origin_ned_m": [
+      -1572.0,
+      -1192.66,
+      -58.0
+    ],
+    "forward_unit_xy": [
+      1.0,
+      0.0
+    ],
+    "channel_side_unit_xy": [
+      0.0,
+      1.0
+    ],
+    "ground_z_ned_m": -48.4,
+    "flight_z_ned_m": -58.0,
+    "obstacle_center_ned_m": [
+      -1571.95,
+      -1192.66,
+      -47.09
+    ],
+    "obstacle_label": "WoodenBridge",
+    "along_entry_m": -11.0,
+    "along_exit_m": 11.0,
+    "channel_edge_side_coord_m": 2.36,
+    "upstream_s_m": -20.0,
+    "downstream_s_m": 22.0,
+    "staging_side_offsets_m": [
+      14.0,
+      11.0,
+      8.0,
+      5.0
+    ],
+    "batch1_transit_side_offsets_m": [
+      14.0,
+      11.0
+    ],
+    "batch2_transit_side_offsets_m": [
+      8.5,
+      5.5
+    ],
+    "rejoin_side_offsets_m": [
+      14.0,
+      11.0,
+      8.0,
+      5.0
+    ]
+  },
+  "camera": {
+    "hfov_deg": 86.0,
+    "pitch_deg": -17.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ue_cm": [
+      -160800.0,
+      -123000.0,
+      10800.0
+    ],
+    "look_ue_cm": [
+      -157000.0,
+      -118800.0,
+      5200.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "criteria": {
+    "initial_staging_max_s_err_m": 2.0,
+    "initial_staging_hold_s": 0.6,
+    "entry_buffer_m": 2.0,
+    "min_channel_clearance_m": 2.5,
+    "max_intra_batch_spread_m": 6.0,
+    "hover_speed_mps": 0.45,
+    "downstream_min_s_m": 15.0,
+    "rejoin_max_collinearity_error_m": 1.2,
+    "rejoin_min_adj_spacing_m": 2.2,
+    "rejoin_max_adj_spacing_m": 6.0,
+    "rejoin_hold_s": 2.0,
+    "min_separation_m": 2.0,
+    "downwash_xy_m": 1.5,
+    "downwash_dz_m": 0.35,
+    "downwash_vertical_window_m": 4.0,
+    "min_agl_m": 6.0,
+    "max_sample_gap_s": 0.5,
+    "max_transit_speed_mps": 10.0,
+    "max_step_error_m": 0.3
+  },
+  "task_version": "l2-10-s3-r1230",
+  "instruction": "Fly to the far bank on the right of the wooden bridge in two pairs. Wait until both leaders have cleared the bridge before entering, then hover abreast."
+}

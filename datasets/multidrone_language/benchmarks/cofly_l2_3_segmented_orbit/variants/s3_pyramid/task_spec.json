@@ -1,0 +1,150 @@
+{
+  "id": "L2-3__s3_pyramid",
+  "parent_task_id": "L2-3",
+  "variant_id": "s3_pyramid",
+  "scene_slot": "S3",
+  "task_id": "L2-3__s3_pyramid",
+  "task_slug": "cofly_l2_3_segmented_orbit__s3_pyramid",
+  "task_version": "cofly-s-l2-3-s3-pyramid-v1",
+  "level": "L2",
+  "primary_dimension": "segmented_cooperative_orbit",
+  "scenario_family_id": "pyramid_obelisk_segmented_orbit",
+  "title": "L2-3 (S3) 分段协同绕飞 — 沙海方尖碑分段巡检",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "scene_id": "pyramid",
+  "instruction": "Three drones autonomously divide sectors around the Pyramid West Obelisk, sweep clockwise facing inward at self-consistent constant radius and altitude for full 360-deg zero-gap coverage, then hover steadily.",
+  "prompt_zh": "三机自主分工，面向沙海方尖碑顺时针分段绕飞，合力完成全周无缺口巡检后悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.5米，采样间隔≤0.15秒。",
+    "各机入轨方位间隔≥70.0°，半径8.0至16.0米。",
+    "每机顺时针90.0至360.0°，反向累计≤4.0°。",
+    "最大缺口≤0.05°，保持到末帧，连续≥1.0秒，速度≤0.25米/秒。"
+  ],
+  "controller_only_criteria": ["entry_radius_error_m", "entry_speed_mps"],
+  "milestones_zh": [
+    "三架无人机在沙海方尖碑西南外围空域完成初始就位。",
+    "三机自主分工进入方尖碑周向互异方位并面向碑体进入绕飞环带。",
+    "各机面向方尖碑沿顺时针方向保持稳定半径和高度分段绕飞。",
+    "三机合力完成全周无缺口覆盖并联合稳定悬停。"
+  ],
+  "scene_cues": {
+    "landmark_label": "沙海西方尖碑",
+    "landmark_actor": "WestObelisk",
+    "ground_z_ue_cm": 0.0,
+    "target_2d_ned_m": [41.94195, -1.9],
+    "look_at_world_ned_m": [41.94195, -1.9, -13.0]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_north", "y_east", "z_up"],
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "azimuth_convention": "NED azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases NED azimuth"
+  },
+  "target": {
+    "label": "WestObelisk",
+    "description": "Isolated Pyramid West Obelisk centered at (41.94195, -1.9) m rising 43.48 m above desert floor",
+    "target_2d_ned_m": [41.94195, -1.9],
+    "look_at_world_ned_m": [41.94195, -1.9, -13.0]
+  },
+  "site": {
+    "site_id": "PYRAMID_OBELISK_SEGMENTED_ORBIT_S3",
+    "ground_z_ned_m": 0.0,
+    "orbit_z_ned_m": -13.0,
+    "orbit_radius_m": 10.0
+  },
+  "camera_mount": {
+    "pitch_deg": -4.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [1800.0, -3200.0, 3200.0],
+    "look_at_ue_cm": [4194.195, -190.0, 1200.0],
+    "position_world_ned_m": [18.0, -32.0, -32.0],
+    "look_at_world_ned_m": [41.94195, -1.9, -12.0],
+    "rotation_pyr_deg": [-27.4749, 51.5008, 0.0],
+    "hfov_deg": 84.0,
+    "size_px": [1280, 720]
+  },
+  "parameters": {
+    "drone_count": 3,
+    "orbit_radius_m": 10.0,
+    "orbit_z_ned_m": -13.0,
+    "orbit_direction": "clockwise",
+    "target_arc_deg": 128.0,
+    "min_arc_deg": 90.0,
+    "full_coverage_deg": 360.0,
+    "seam_overlap_deg": 8.0
+  },
+  "phase_order": [
+    "initial_staging",
+    "sector_start_arrival",
+    "arc_mid_sweep",
+    "full_coverage_and_hold"
+  ],
+  "sectors": {
+    "Drone1": {
+      "role": "sector_north_east",
+      "start_az_deg": 0.0,
+      "end_az_deg": 128.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [18.5, -180.0],
+      "r_pull_frac": 0.30,
+      "color_rgb": [87, 222, 255]
+    },
+    "Drone2": {
+      "role": "sector_south",
+      "start_az_deg": 120.0,
+      "end_az_deg": 248.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [22.5, 174.0],
+      "r_pull_frac": 0.60,
+      "color_rgb": [52, 211, 153]
+    },
+    "Drone3": {
+      "role": "sector_west_north",
+      "start_az_deg": 240.0,
+      "end_az_deg": 368.0,
+      "target_arc_deg": 128.0,
+      "direction": "clockwise",
+      "staging_polar": [22.5, 210.0],
+      "r_pull_frac": 0.75,
+      "color_rgb": [255, 209, 102]
+    }
+  },
+  "criteria": {
+    "start_speed_mps": 0.25,
+    "min_staging_radius_m": 17.5,
+    "orbit_min_radius_m": 8.0,
+    "orbit_max_radius_m": 16.0,
+    "orbit_min_agl_m": 5.0,
+    "orbit_max_agl_m": 22.0,
+    "min_start_sector_spacing_deg": 70.0,
+    "entry_max_radial_rate_mps": 0.60,
+    "entry_max_vertical_rate_mps": 0.50,
+    "entry_radius_error_m": 0.50,
+    "entry_speed_mps": 0.25,
+    "orbit_radius_error_m": 0.65,
+    "altitude_error_m": 0.55,
+    "heading_error_deg": 15.0,
+    "min_arc_deg": 90.0,
+    "max_arc_deg": 360.0,
+    "max_reverse_angle_deg": 4.0,
+    "max_uncovered_gap_deg": 0.05,
+    "max_hold_speed_mps": 0.25,
+    "joint_hold_s": 1.0,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.80,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "ground_contact_margin_m": 0.50,
+    "min_target_in_frame_fraction": 0.85
+  }
+}

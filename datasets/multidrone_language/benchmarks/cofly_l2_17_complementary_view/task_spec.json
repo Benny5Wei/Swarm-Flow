@@ -1,0 +1,216 @@
+{
+  "id": "L2-17",
+  "task_id": "L2-17",
+  "scene_slot": "S1",
+  "task_slug": "cofly_l2_17_complementary_view",
+  "task_version": "cofly-s-l2-17-s1-v3",
+  "level": "L2",
+  "primary_dimension": "complementary_front_rear_fusion_and_target_convergence",
+  "scenario_family_id": "three_trucks_complementary_view",
+  "scene_id": "cargo_port_day",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Day",
+  "title": "L2-17 昼间货港三车前后互补观察",
+  "instruction": "Inspect three parked container trucks from opposite ends of the ContainerYard_Day loading apron. Combine the two views to identify the truck with a red cab and open rear doors, then hover together above it.",
+  "prompt_zh": "两机分赴昼间货港三辆并排集装箱货车前后两端，互补观察，确认红色车头且后门敞开的货车后，在其上方合拢悬停。",
+  "milestones_zh": [
+    "两机分别在三车前后安全就位。",
+    "一机辨别三车的红色或黄色车头，另一机确认各集装箱后门敞开或关闭。",
+    "合并线索，飞到唯一红色车头且后门敞开的货车上方。",
+    "两机保持安全间距，在目标上方稳定悬停至结束。"
+  ],
+  "public_rubric_zh": [
+    "起点误差≤0.65米，初速≤0.25米/秒。全程无碰撞，机距≥2.5米，离地≥1.5米，采样间隔≤0.1秒。水平间距不足1.6米时垂直间距须≥2.5米。",
+    "两机分别留在距车列中心纵向≥7.5米的前后两端，观察红黄车头和集装箱后门开合，每处在7.5米内连续入镜≥0.5秒，双机同时稳拍三车≥1秒，稳拍速度≤0.35米/秒。",
+    "穿越车列时离地≥5.5米。观察完成后合拢到红色车头且后门敞开的货车上方，水平偏差≤2.3米，离地5.5至8.5米。显式目标报告单独核对。",
+    "两机以≤0.35米/秒在目标上方连续悬停≥2秒，保持至末帧。"
+  ],
+  "scene_cues": {
+    "scene_id": "cargo_port_day",
+    "map": "ContainerYard_Day",
+    "primary_landmark": "昼间货港三辆并排集装箱货车",
+    "ground_z_ue_cm": 0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "hz": 10,
+  "site": {
+    "ground_z_ned_m": 0,
+    "heading_deg": 90
+  },
+  "yard": {
+    "center_xy_ned_m": [
+      17,
+      108.5
+    ],
+    "lights": {
+      "directional": 10,
+      "skylight": 0.55
+    },
+    "hover_agl_m": 6.4,
+    "half_length_m": 7.5,
+    "stored_props": [],
+    "wide_distance_m": 16.65,
+    "scan_distance_m": 13.45,
+    "scan_offset_m": 2.85
+  },
+  "bays": [
+    {
+      "bay_id": "Truck_1",
+      "center_ned_m": [
+        11.5,
+        108.5,
+        0
+      ],
+      "cab_color": "Red",
+      "rear_door_state": "Closed",
+      "front_anchor_ned_m": [
+        11.5,
+        116.0,
+        -1.8
+      ],
+      "rear_anchor_ned_m": [
+        11.5,
+        101.2,
+        -2.7
+      ]
+    },
+    {
+      "bay_id": "Truck_2",
+      "center_ned_m": [
+        17.0,
+        108.5,
+        0
+      ],
+      "cab_color": "Red",
+      "rear_door_state": "Open",
+      "front_anchor_ned_m": [
+        17.0,
+        116.0,
+        -1.8
+      ],
+      "rear_anchor_ned_m": [
+        17.0,
+        101.2,
+        -2.7
+      ]
+    },
+    {
+      "bay_id": "Truck_3",
+      "center_ned_m": [
+        22.5,
+        108.5,
+        0
+      ],
+      "cab_color": "Yellow",
+      "rear_door_state": "Open",
+      "front_anchor_ned_m": [
+        22.5,
+        116.0,
+        -1.8
+      ],
+      "rear_anchor_ned_m": [
+        22.5,
+        101.2,
+        -2.7
+      ]
+    }
+  ],
+  "target_predicate": {
+    "cab_color": "Red",
+    "rear_door_state": "Open"
+  },
+  "camera_mount": {
+    "pitch_deg": -6,
+    "hfov_deg": 101,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": true
+  },
+  "phase_order": [
+    "initial_staging",
+    "complementary_scan_complete",
+    "target_identified_converge",
+    "overhead_joint_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          17,
+          124.7,
+          -3
+        ],
+        "yaw_deg": -90
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          17,
+          92.3,
+          -3
+        ],
+        "yaw_deg": 90
+      }
+    }
+  },
+  "criteria": {
+    "start_speed_mps": 0.25,
+    "min_anchor_dwell_s": 0.5,
+    "scan_fov_range_m": 7.5,
+    "overhead_xy_tol_m": 2.3,
+    "overhead_min_agl_m": 5.5,
+    "overhead_max_agl_m": 8.5,
+    "joint_hold_s": 2.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.5,
+    "downwash_h_sep_m": 1.6,
+    "downwash_v_sep_m": 2.5,
+    "min_agl_m": 1.5,
+    "max_sample_gap_s": 0.1,
+    "start_pos_error_m": 0.65,
+    "obs_settle_s": 1.0
+  },
+  "overview_camera": {
+    "ue_cm": [
+      3400,
+      11850.0,
+      2000
+    ],
+    "rotation_pyr_deg": [
+      -41.26,
+      -149.53,
+      0
+    ],
+    "hfov_deg": 80,
+    "size_px": [
+      1280,
+      720
+    ]
+  }
+}

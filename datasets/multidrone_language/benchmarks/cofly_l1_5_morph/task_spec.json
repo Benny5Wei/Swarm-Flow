@@ -1,0 +1,245 @@
+{
+  "id": "L1-5",
+  "task_id": "L1-5",
+  "task_version": "cofly-s-l1-5-citysample-alley-v9",
+  "level": "L1",
+  "primary_dimension": "in_flight_column_to_line_morphing",
+  "scenario_family_id": "citysample_alley_column_to_abreast",
+  "split": "dev",
+  "title": "L1-5 行进间队形变换 · 出窄巷展开",
+  "map": "/Game/Map/Big_City_LVL",
+  "scene_id": "citysample",
+  "instruction": "Fly single file through the narrow alley. Once the last drone is out, spread into a line abreast without stopping and keep flying forward.",
+  "prompt_zh": "三机排成纵队穿过前方窄巷。尾机出巷后，不停顿地展开成横队继续前飞。",
+  "instruction_zh": "三机排成纵队穿过前方窄巷。尾机出巷后，不停顿地展开成横队继续前飞。",
+  "milestones_zh": [
+    "三机在窄巷前排成纵队。",
+    "保持纵队连续穿过窄巷。",
+    "尾机完全出巷后开始展开。",
+    "前飞中展开成横队，途中不停顿。",
+    "保持横队继续向前飞，全程无碰撞。"
+  ],
+  "semantic_plan": {
+    "task_id": "L1-5",
+    "initial_formation": "single_file_column_3",
+    "final_formation": "wide_line_abreast_3",
+    "morph_trigger": "last_drone_exits_alley",
+    "heading_reference": "initial_departure_heading",
+    "departure_heading_deg": 270.0,
+    "passage_label": "窄巷"
+  },
+  "frame": {
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east"
+  },
+  "site": {
+    "site_id": "citysample_glass_alley_to_open_road",
+    "ground_z_ned_m": 5.28999755859375,
+    "heading_deg": 270.0,
+    "origin_ned_m": [
+      552.75,
+      348.25,
+      1.6
+    ],
+    "morph_start_forward_m": 41.25,
+    "morph_done_forward_m": 61.25,
+    "end_forward_m": 72.25,
+    "passage": {
+      "label": "玻璃楼之间的窄巷",
+      "forward_range_m": [
+        6.0,
+        34.25
+      ],
+      "right_range_m": [
+        -0.78,
+        0.78
+      ],
+      "survey_forward_m": [
+        8.0,
+        16.25,
+        21.75,
+        26.25,
+        31.75
+      ],
+      "first_fpv_native_anchors_ned_m": {
+        "Drone1": [
+          [
+            546.5251743655514,
+            337.75000008882716,
+            1.6
+          ],
+          [
+            554.0302043633786,
+            337.75,
+            1.6
+          ]
+        ],
+        "Drone2": [
+          [
+            549.3908071107985,
+            336.2500000084972,
+            1.6
+          ],
+          [
+            559.0552620506287,
+            340.25,
+            1.6
+          ]
+        ],
+        "Drone3": [
+          [
+            549.3908071107985,
+            336.2500000084972,
+            1.6
+          ],
+          [
+            559.0552620506287,
+            340.25,
+            1.6
+          ]
+        ]
+      }
+    }
+  },
+  "formations": {
+    "column": {
+      "template_id": "single_file_column_3",
+      "slots_body_m": {
+        "Drone1": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Drone3": [
+          -3.0,
+          0.0,
+          0.0
+        ]
+      },
+      "adjacent_spacing_m": 3.0,
+      "longitudinal_span_m": 6.0
+    },
+    "abreast": {
+      "template_id": "wide_line_abreast_3",
+      "slots_body_m": {
+        "Drone1": [
+          0.0,
+          -4.5,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Drone3": [
+          0.0,
+          4.5,
+          0.0
+        ]
+      },
+      "adjacent_spacing_m": 4.5,
+      "lateral_span_m": 9.0
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": 0.0,
+    "hfov_deg": 89.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      552.75,
+      314.0,
+      -39.0
+    ],
+    "look_ned_m": [
+      553.25,
+      314.0,
+      1.6
+    ],
+    "hfov_deg": 105.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "drone_names": [
+      "Drone1",
+      "Drone2",
+      "Drone3"
+    ],
+    "flight_z_ned_m": 1.6,
+    "nominal_agl_m": 3.6899975585937503,
+    "nominal_cruise_speed_mps": 3.6,
+    "nominal_hz": 20,
+    "launch_ramp_s": 5.5
+  },
+  "phase_order": [
+    "initial_column_formation",
+    "column_through_passage",
+    "post_passage_morph_started",
+    "abreast_line_formed",
+    "continued_abreast_forward_cruise"
+  ],
+  "criteria": {
+    "start_speed_mps": 0.3,
+    "start_agl_error_m": 0.85,
+    "start_heading_error_deg": 12.0,
+    "start_max_lateral_span_m": 0.9,
+    "heading_error_deg": 18.0,
+    "formation_max_z_spread_m": 1.0,
+    "column_max_lateral_span_m": 1.25,
+    "column_min_order_gap_m": 2.0,
+    "column_max_order_gap_m": 6.5,
+    "column_max_order_gap_spread_m": 1.8,
+    "passage_zone_pad_m": 0.5,
+    "morph_trigger_lateral_span_m": 1.6,
+    "min_morph_center_speed_mps": 1.8,
+    "min_morph_agent_speed_mps": 1.2,
+    "abreast_min_lateral_span_m": 8.5,
+    "abreast_max_lateral_span_m": 16.0,
+    "abreast_max_longitudinal_span_m": 1.25,
+    "abreast_max_spacing_m": 6.0,
+    "abreast_max_spacing_spread_m": 1.2,
+    "min_cruise_center_speed_mps": 1.8,
+    "min_cruise_agent_speed_mps": 1.2,
+    "min_post_morph_cruise_dist_m": 8.0,
+    "min_agl_m": 3.0,
+    "max_agl_m": 11.5,
+    "max_sample_gap_s": 0.15,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "stall_speed_mps": 0.1,
+    "max_stall_s": 0.5
+  },
+  "scene_slot": "S1",
+  "backend": "airsim",
+  "public_rubric_zh": [
+    "横队宽度至少8.5米，成队后至少再飞8米。",
+    "全程机距至少2米，离地3至11.5米，无碰撞及下洗冲突。"
+  ]
+}

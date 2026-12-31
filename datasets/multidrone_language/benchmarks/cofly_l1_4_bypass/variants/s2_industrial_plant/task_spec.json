@@ -1,0 +1,132 @@
+{
+  "parent_task_id": "L1-4",
+  "variant_id": "s2_industrial_plant",
+  "scene_slot": "S2",
+  "task_id": "L1-4__s2_industrial_plant",
+  "task_slug": "cofly_l1_4_bypass__s2_industrial_plant",
+  "task_version": "cofly-s-l1-4-industrial-plant-v1",
+  "level": "L1",
+  "primary_dimension": "landmark_side_bypass",
+  "scenario_family_id": "industrial_plant_pipe_bridge_left_bypass",
+  "title": "L1-4 左侧绕经：管廊厂区沿主通道前飞从跨路管廊立柱左侧绕过",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "drone_count": 3,
+  "instruction": "Fly forward along the Map_ChemicalPlant_1 paved avenue in a 3-drone V-formation maintaining your initial heading, bypass the elevated pipe-bridge support pillars cleanly on their left side, and hover steadily once clear.",
+  "prompt_zh": "三机保持V形和原航向，从厂区跨路管廊立柱左侧留足1.5米绕过，尾机越过后缘2.5米后悬停1.5秒。",
+  "public_rubric_zh": [
+    "从障碍前以V形出发，起始平均航向与通道方向偏差≤25°，初始机位误差≤0.9米，航向误差≤12°，初速≤0.35米/秒。",
+    "按出发航向从左侧通过，侧向净空≥1.5米，离地2.5–16米。航向误差≤15°，机位误差≤0.95米，邻机间距误差≤0.9米。",
+    "全机越过障碍后缘至少2.5米，保持V形共同悬停≥1.5秒，速度≤0.35米/秒。",
+    "同步采样间隔≤0.2秒，机距≥2米，全程无碰撞。高差不足0.8米时水平间距≥2米，高差在0.8米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "三架无人机在跨路管廊立柱近侧通道保持V形编队和原航向稳定就位。",
+    "全队保持V形编队与原航向沿厂区通道前飞并接近跨路管廊立柱。",
+    "全队保持队形与航向从跨路管廊立柱左侧安全绕过，全程保持侧向净空。",
+    "三架无人机全部飞离跨路管廊立柱后端并保持队形与安全净空。",
+    "全队越过跨路管廊立柱后保持V形编队稳定悬停达到规定时长，全程间距安全且无碰撞。"
+  ],
+  "scene_cues": {
+    "landmark_name_zh": "跨路管廊立柱",
+    "landmark_type": "elevated_pipe_bridge_pillars",
+    "visual_features_zh": "管廊厂区高架钢结构跨路管廊与多根立柱（SM_Column_05_13等），按出发航向看左侧为宽阔平坦的厂区主道",
+    "bypass_side": "left"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x", "y", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "site": {
+    "site_id": "INDUSTRIAL_PLANT_PIPE_PILLARS_LEFT_BYPASS_V1",
+    "ground_z_ned_m": 128.1,
+    "heading_deg": -90.0,
+    "bypass_side": "left",
+    "start_center_ned_m": [14.0, 51.0, 116.0],
+    "approach_center_ned_m": [2.0, 50.0, 116.0],
+    "abreast_center_ned_m": [2.0, 24.5, 116.0],
+    "clear_landmark_center_ned_m": [2.0, 8.0, 116.0],
+    "goal_center_ned_m": [2.0, -5.0, 116.0],
+    "landmark": {
+      "label": "PipeBridgePillars",
+      "landmark_name_zh": "跨路管廊立柱",
+      "center_ned_m": [14.0, 24.5],
+      "bounds_x_ned_m": [10.0, 18.0],
+      "bounds_y_ned_m": [15.0, 34.0],
+      "left_edge_x_ned_m": 10.0
+    }
+  },
+  "formation": {
+    "template_id": "v_wedge",
+    "slots_body_m": {
+      "Drone1": [2.6, 0.0, 0.0],
+      "Drone2": [-1.3, -1.15, 0.0],
+      "Drone3": [-1.3, 1.15, 0.0]
+    },
+    "roles": {
+      "Drone1": "lead",
+      "Drone2": "left_wing",
+      "Drone3": "right_wing"
+    },
+    "nominal_edges_m": {
+      "Drone1-Drone2": 4.066017707782395,
+      "Drone1-Drone3": 4.066017707782395,
+      "Drone2-Drone3": 2.3
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -14.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [-24.0, 16.0, 92.0],
+    "look_ned_m": [6.0, 18.0, 116.0],
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "parameters": {
+    "bypass_side": "left",
+    "flight_z_ned_m": 116.0,
+    "nominal_agl_m": 12.1
+  },
+  "phase_order": [
+    "initial_formation",
+    "approach_landmark",
+    "pass_landmark_left",
+    "clear_landmark_corridor",
+    "cross_finish_line_hold"
+  ],
+  "agents": {
+    "Drone1": {"role": "lead"},
+    "Drone2": {"role": "left_wing"},
+    "Drone3": {"role": "right_wing"}
+  },
+  "criteria": {
+    "start_slot_error_m": 0.90,
+    "start_agl_error_m": 1.2,
+    "start_speed_mps": 0.35,
+    "max_slot_error_m": 0.95,
+    "hold_slot_error_m": 0.95,
+    "neighbor_spacing_error_m": 0.90,
+    "heading_error_deg": 15.0,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 2.5,
+    "max_agl_m": 16.0,
+    "min_lateral_clearance_m": 1.5,
+    "landmark_zone_pad_m": 1.5,
+    "post_landmark_exit_margin_m": 2.5,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.20,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  }
+}

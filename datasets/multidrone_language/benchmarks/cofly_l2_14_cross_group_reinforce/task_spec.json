@@ -1,0 +1,684 @@
+{
+  "id": "L2-14__s1_cargo_port",
+  "parent_task_id": "L2-14",
+  "variant_id": "s1_cargo_port",
+  "scene_slot": "S1",
+  "task_id": "L2-14__s1_cargo_port",
+  "task_slug": "cofly_l2_14_cross_group_reinforce__s1_cargo_port",
+  "task_version": "cofly-s-l2-14-cargo-native-v2",
+  "level": "L2",
+  "primary_dimension": "progress_driven_cross_group_reinforcement_and_rally",
+  "scenario_family_id": "port_gantry_and_five_container_stacks",
+  "scene_id": "cargo_port",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "title": "L2-14 S1 红色岸桥与五垛集装箱",
+  "instruction": "Inspect the nearer red gantry crane and the five stacks along the row in two pairs. The first pair to finish helps cover untouched targets. Inspect each place once and rejoin abreast by the crane.",
+  "prompt_zh": "两队查验近处红色岸桥和同排五垛集装箱，先完成的一队增援未检目标，各查一次，最后在岸桥前列队。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.25秒，允许原地转向搜索。",
+    "两队并行巡检，各处稳拍至少1秒。",
+    "首目标组增援至少一处尚未开始的目标。",
+    "六处全检，零重复、零冲突。",
+    "保持到末帧，连续≥1.5秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "两队在出发区就位。",
+    "两队开始巡检。",
+    "一队增援未查目标。",
+    "六处完整巡检且无重复和冲突。",
+    "全队在岸桥前组成横队并悬停。"
+  ],
+  "scene_cues": {
+    "scene_id": "cargo_port",
+    "map": "ContainerYard_Night",
+    "primary_landmark": "近处红色岸桥",
+    "secondary_landmarks": "岸桥前同排五处彩色集装箱垛",
+    "rally_landmark": "岸桥前集合区",
+    "ground_z_ue_cm": 0.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "east",
+      "north",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "initial_subsets": {
+    "small": [
+      "T1"
+    ],
+    "large": [
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ]
+  },
+  "staging": {
+    "ground_z_ned_m": 0.0,
+    "clusters": [
+      {
+        "cluster_id": "cargo_start_0",
+        "center_ned_m": [
+          42.0,
+          15.0,
+          -34.0
+        ],
+        "slots": [
+          {
+            "world_ned_m": [
+              42.0,
+              13.0,
+              -34.0
+            ],
+            "yaw_deg": 178.58557678859785
+          },
+          {
+            "world_ned_m": [
+              42.0,
+              17.0,
+              -34.0
+            ],
+            "yaw_deg": -178.58557678859785
+          }
+        ]
+      },
+      {
+        "cluster_id": "cargo_start_1",
+        "center_ned_m": [
+          42.0,
+          44.0,
+          -37.0
+        ],
+        "slots": [
+          {
+            "world_ned_m": [
+              42.0,
+              42.0,
+              -37.0
+            ],
+            "yaw_deg": 180.0
+          },
+          {
+            "world_ned_m": [
+              42.0,
+              46.0,
+              -37.0
+            ],
+            "yaw_deg": 180.0
+          }
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "world_ned_m": [
+          42.0,
+          13.0,
+          -34.0
+        ],
+        "yaw_deg": 178.58557678859785
+      },
+      {
+        "world_ned_m": [
+          42.0,
+          17.0,
+          -34.0
+        ],
+        "yaw_deg": -178.58557678859785
+      },
+      {
+        "world_ned_m": [
+          42.0,
+          42.0,
+          -37.0
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "world_ned_m": [
+          42.0,
+          46.0,
+          -37.0
+        ],
+        "yaw_deg": 180.0
+      }
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          42.0,
+          13.0,
+          -34.0
+        ],
+        "yaw_deg": 178.58557678859785
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          42.0,
+          17.0,
+          -34.0
+        ],
+        "yaw_deg": -178.58557678859785
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          42.0,
+          42.0,
+          -37.0
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          42.0,
+          46.0,
+          -37.0
+        ],
+        "yaw_deg": 180.0
+      }
+    }
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "kind": "primary",
+      "initial_subset": "small",
+      "label": "RedGantry",
+      "actor_label": "SM_CraneBase2",
+      "center_2d_ned_m": [
+        -39.0,
+        15.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -21.0,
+      "standoff_m": 19.4,
+      "vantage_center_ned_m": [
+        -20.0,
+        11.0,
+        -21.0
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -20.0,
+          9.0,
+          -21.0
+        ],
+        [
+          -20.0,
+          13.0,
+          -21.0
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -39.0,
+        15.0,
+        -18.0
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -39.0,
+          13.0,
+          -18.0
+        ],
+        [
+          -39.0,
+          15.0,
+          -18.8
+        ],
+        [
+          -39.0,
+          17.0,
+          -18.0
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.5,
+      "max_concurrency_teams": 1,
+      "assembly_actor_labels": [
+        "SM_CraneBase2",
+        "SM_CraneBase6",
+        "SM_CraneWalkway2",
+        "SM_CraneWalkway3",
+        "SM_CraneWalkway4"
+      ]
+    },
+    "T2": {
+      "target_id": "T2",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "ContainerStack1",
+      "actor_label": "SM_Container12m461",
+      "center_2d_ned_m": [
+        -14.758610000000001,
+        -6.78354
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -14.92737,
+      "standoff_m": 17.0,
+      "vantage_center_ned_m": [
+        2.241389999999999,
+        -6.78354,
+        -14.92737
+      ],
+      "standoff_slots_ned_m": [
+        [
+          2.241389999999999,
+          -8.78354,
+          -14.92737
+        ],
+        [
+          2.241389999999999,
+          -4.78354,
+          -14.92737
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -14.758610000000001,
+        -6.78354,
+        -7.92737
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -14.758610000000001,
+          -8.78354,
+          -7.92737
+        ],
+        [
+          -14.758610000000001,
+          -6.78354,
+          -8.72737
+        ],
+        [
+          -14.758610000000001,
+          -4.78354,
+          -7.92737
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T3": {
+      "target_id": "T3",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "ContainerStack2",
+      "actor_label": "SM_Container12m473",
+      "center_2d_ned_m": [
+        -21.0214,
+        22.683560000000003
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -13.7,
+      "standoff_m": 17.0,
+      "vantage_center_ned_m": [
+        -4.0214,
+        22.683560000000003,
+        -13.7
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -4.0214,
+          20.683560000000003,
+          -13.7
+        ],
+        [
+          -4.0214,
+          24.683560000000003,
+          -13.7
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -21.0214,
+        22.683560000000003,
+        -6.7
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -21.0214,
+          20.683560000000003,
+          -6.7
+        ],
+        [
+          -21.0214,
+          22.683560000000003,
+          -7.5
+        ],
+        [
+          -21.0214,
+          24.683560000000003,
+          -6.7
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T4": {
+      "target_id": "T4",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "ContainerStack3",
+      "actor_label": "SM_Container12m284",
+      "center_2d_ned_m": [
+        -19.14474,
+        42.92002
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -13.7,
+      "standoff_m": 17.0,
+      "vantage_center_ned_m": [
+        -2.1447399999999988,
+        42.92002,
+        -13.7
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -2.1447399999999988,
+          40.92002,
+          -13.7
+        ],
+        [
+          -2.1447399999999988,
+          44.92002,
+          -13.7
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -19.14474,
+        42.92002,
+        -6.7
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -19.14474,
+          40.92002,
+          -6.7
+        ],
+        [
+          -19.14474,
+          42.92002,
+          -7.5
+        ],
+        [
+          -19.14474,
+          44.92002,
+          -6.7
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T5": {
+      "target_id": "T5",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "ContainerStack4",
+      "actor_label": "SM_Container12m289",
+      "center_2d_ned_m": [
+        -20.166150000000002,
+        70.92002000000001
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -13.7,
+      "standoff_m": 17.0,
+      "vantage_center_ned_m": [
+        -3.166150000000002,
+        70.92002000000001,
+        -13.7
+      ],
+      "standoff_slots_ned_m": [
+        [
+          -3.166150000000002,
+          68.92002000000001,
+          -13.7
+        ],
+        [
+          -3.166150000000002,
+          72.92002000000001,
+          -13.7
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -20.166150000000002,
+        70.92002000000001,
+        -6.7
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -20.166150000000002,
+          68.92002000000001,
+          -6.7
+        ],
+        [
+          -20.166150000000002,
+          70.92002000000001,
+          -7.5
+        ],
+        [
+          -20.166150000000002,
+          72.92002000000001,
+          -6.7
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    },
+    "T6": {
+      "target_id": "T6",
+      "kind": "secondary",
+      "initial_subset": "large",
+      "label": "ContainerStack5",
+      "actor_label": "SM_Container12m505",
+      "center_2d_ned_m": [
+        -15.99982,
+        91.04209999999999
+      ],
+      "ground_z_ned_m": 0.0,
+      "inspect_z_ned_m": -21.2,
+      "standoff_m": 17.0,
+      "vantage_center_ned_m": [
+        1.0001800000000003,
+        91.04209999999999,
+        -21.2
+      ],
+      "standoff_slots_ned_m": [
+        [
+          1.0001800000000003,
+          89.04209999999999,
+          -21.2
+        ],
+        [
+          1.0001800000000003,
+          93.04209999999999,
+          -21.2
+        ]
+      ],
+      "look_at_world_ned_m": [
+        -15.99982,
+        91.04209999999999,
+        -14.2
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -15.99982,
+          89.04209999999999,
+          -14.2
+        ],
+        [
+          -15.99982,
+          91.04209999999999,
+          -15.0
+        ],
+        [
+          -15.99982,
+          93.04209999999999,
+          -14.2
+        ]
+      ],
+      "mast_occupancy_radius_m": 9.0,
+      "max_concurrency_teams": 1
+    }
+  },
+  "rally_zone": {
+    "label": "岸桥前集合区",
+    "anchor_target_id": "T1",
+    "anchor_xy_ned_m": [
+      -39.0,
+      15.0
+    ],
+    "anchor_ground_z_ned_m": 0.0,
+    "min_standoff_m": 13.0,
+    "max_standoff_m": 34.0,
+    "min_tower_agl_m": 4.0,
+    "max_tower_agl_m": 24.0,
+    "default_center_ned_m": [
+      -18.0,
+      15.0,
+      -22.0
+    ],
+    "default_yaw_deg": 180.0,
+    "default_slots_ned_m": [
+      [
+        -18.0,
+        9.6,
+        -22.0
+      ],
+      [
+        -18.0,
+        13.2,
+        -22.0
+      ],
+      [
+        -18.0,
+        16.8,
+        -22.0
+      ],
+      [
+        -18.0,
+        20.4,
+        -22.0
+      ]
+    ]
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -19.0,
+    "hfov_deg": 96.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -19.0,
+    "hfov_deg": 96.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      6700.0,
+      -4800.0,
+      7900.0
+    ],
+    "eye_ned_m": [
+      67.0,
+      -48.0,
+      -79.0
+    ],
+    "look_ned_m": [
+      -13.0,
+      43.0,
+      -11.0
+    ],
+    "rotation_pyr_deg": [
+      -29.301896647474326,
+      131.31937782696957,
+      0.0
+    ],
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "milestone_order": [
+    "initial_staging",
+    "factory_complete",
+    "reinforce_unstarted_fan",
+    "all_towers_inspected",
+    "factory_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.4,
+    "max_team_pair_dist_m": 8.0,
+    "min_inter_team_dist_m": 8.0,
+    "heading_error_deg": 18.0,
+    "standoff_min_radius_m": 10.0,
+    "standoff_max_radius_m": 28.0,
+    "standoff_min_tower_agl_m": 4.0,
+    "standoff_max_tower_agl_m": 22.0,
+    "standoff_heading_error_deg": 25.0,
+    "standoff_engage_heading_deg": 40.0,
+    "standoff_max_pair_span_m": 12.0,
+    "mast_occupancy_radius_m": 9.0,
+    "max_hold_speed_mps": 0.45,
+    "waypoint_hold_s": 1.0,
+    "min_visible_anchors": 2,
+    "rally_min_standoff_m": 13.0,
+    "rally_max_standoff_m": 34.0,
+    "rally_min_tower_agl_m": 4.0,
+    "rally_max_tower_agl_m": 24.0,
+    "rally_facing_error_deg": 25.0,
+    "rally_heading_spread_deg": 20.0,
+    "rally_collinearity_tol_m": 0.9,
+    "rally_max_alt_spread_m": 1.2,
+    "rally_max_spacing_m": 8.0,
+    "rally_spacing_spread_m": 1.5,
+    "rally_hold_s": 1.5,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.25,
+    "default_ground_z_ned_m": 0.0
+  },
+  "transit_z_ned_m": {
+    "primary": -42.0,
+    "secondary": -47.0
+  },
+  "transit_corridor_x_m": 27.0
+}

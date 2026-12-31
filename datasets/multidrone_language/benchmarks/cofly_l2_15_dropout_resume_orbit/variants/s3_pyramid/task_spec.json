@@ -1,0 +1,260 @@
+{
+  "id": "L2-15__s3_pyramid",
+  "parent_task_id": "L2-15",
+  "variant_id": "s3_pyramid",
+  "scene_slot": "S3",
+  "task_id": "L2-15__s3_pyramid",
+  "task_slug": "cofly_l2_15_dropout_resume_orbit__s3_pyramid",
+  "task_version": "cofly-s-l2-15-s3-pyramid-power-loss-v2",
+  "level": "L2",
+  "primary_dimension": "mid_flight_dropout_and_breakpoint_resume_orbit",
+  "scenario_family_id": "pyramid_west_obelisk_dropout_resume_orbit",
+  "scene_id": "pyramid",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "title": "L2-15 S3 方尖碑全周巡检",
+  "instruction": "Together inspect all sides of the pointed stone obelisk in a clockwise sweep, then hover.",
+  "prompt_zh": "协同顺时针绕前方尖顶石碑巡检一周，完成后悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.12秒。",
+    "三机同步入轨，失效前各绕≥35.0°。",
+    "仿真注入单机失去动力，故障机向下跌落并中断画面。",
+    "断点两端各重叠≥2.0°，总缺口≤4.0°，余机各绕≥100.0°。",
+    "保持到末帧，连续≥2.0秒，速度≤0.4米/秒。"
+  ],
+  "milestones_zh": [
+    "三架无人机在沙海方尖碑外围空域完成初始悬停集结。",
+    "三机分占互异方位切入绕碑圆环并面向碑体同步顺时针巡检。",
+    "仿真触发单机失去动力，故障机跌落且画面中断。",
+    "其余两机保持顺时针方向从断点区间接续补盲，按容差完成全周巡检。",
+    "覆盖完整后在役成员稳定悬停，与故障机保持安全间隔。"
+  ],
+  "scene_cues": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "primary_landmark": "沙海西侧方尖碑 (WestObelisk)",
+    "ground_z_ue_cm": 0.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_north",
+      "y_east",
+      "z_up"
+    ],
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +North (+X) toward +East (+Y)",
+    "azimuth_convention": "compass azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases azimuth"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "target": {
+    "label": "WestObelisk",
+    "target_2d_ned_m": [
+      41.94195,
+      -1.9
+    ],
+    "look_at_world_ned_m": [
+      41.94195,
+      -1.9,
+      -10.0
+    ],
+    "anchor_samples_ned_m": [
+      [
+        41.94195,
+        -1.9,
+        -8.5
+      ],
+      [
+        41.94195,
+        -1.9,
+        -10.5
+      ],
+      [
+        41.94195,
+        -1.9,
+        -12.5
+      ]
+    ],
+    "actor_label": "StaticMeshActor_304"
+  },
+  "site": {
+    "site_id": "PYRAMID_WEST_OBELISK_DROPOUT_RESUME_V1",
+    "ground_z_ned_m": 0.0,
+    "orbit_z_ned_m": -13.0,
+    "orbit_radius_m": 10.0
+  },
+  "camera": {
+    "mount_pitch_deg": -8.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -8.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      1600.0,
+      -2400.0,
+      2200.0
+    ],
+    "eye_ned_m": [
+      16.0,
+      -24.0,
+      -22.0
+    ],
+    "look_at_world_ned_m": [
+      41.94195,
+      -1.9,
+      -10.5
+    ],
+    "rotation_pyr_deg": [
+      -18.6469,
+      40.4277,
+      0.0
+    ],
+    "hfov_deg": 78.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "drone_count": 3,
+    "orbit_radius_m": 10.0,
+    "orbit_z_ned_m": -13.0,
+    "orbit_direction": "clockwise",
+    "nominal_dropout_drone": "Drone3",
+    "dropout_pre_sweep_deg": 65.0,
+    "seam_overlap_deg": 8.0,
+    "full_coverage_deg": 360.0
+  },
+  "phase_order": [
+    "initial_staging",
+    "joint_orbit_entry",
+    "dropout_triggered",
+    "safe_park_and_handoff",
+    "full_coverage_and_hold"
+  ],
+  "sectors": {
+    "Drone1": {
+      "staging_polar": [
+        14.0,
+        345.0
+      ],
+      "deploy_z_offset_m": -2.0,
+      "deploy_dir": 1.0,
+      "start_az_deg": 0.0,
+      "color_rgb": [
+        87,
+        222,
+        255
+      ]
+    },
+    "Drone2": {
+      "staging_polar": [
+        14.5,
+        225.0
+      ],
+      "deploy_z_offset_m": 1.2,
+      "deploy_dir": 1.0,
+      "start_az_deg": 240.0,
+      "color_rgb": [
+        52,
+        211,
+        153
+      ]
+    },
+    "Drone3": {
+      "staging_polar": [
+        14.5,
+        135.0
+      ],
+      "deploy_z_offset_m": 0.0,
+      "deploy_dir": -1.0,
+      "start_az_deg": 120.0,
+      "color_rgb": [
+        255,
+        209,
+        102
+      ]
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          55.46491,
+          -5.52347,
+          -13.0
+        ],
+        "yaw_deg": 165.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          31.6889,
+          -12.15305,
+          -13.0
+        ],
+        "yaw_deg": 45.0
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          31.6889,
+          8.35305,
+          -13.0
+        ],
+        "yaw_deg": -45.0
+      }
+    }
+  },
+  "criteria": {
+    "start_pos_error_m": 0.5,
+    "start_speed_mps": 0.3,
+    "min_staging_radius_m": 12.5,
+    "entry_radius_error_m": 0.65,
+    "orbit_radius_error_m": 0.85,
+    "altitude_error_m": 0.85,
+    "entry_yaw_error_deg": 14.0,
+    "orbit_yaw_error_deg": 18.0,
+    "min_pre_drop_arc_deg": 35.0,
+    "min_survivor_total_arc_deg": 100.0,
+    "max_uncovered_gap_deg": 4.0,
+    "min_breakpoint_overlap_deg": 2.0,
+    "safe_park_hold_s": 2.0,
+    "joint_hold_s": 2.0,
+    "max_hold_speed_mps": 0.4,
+    "min_target_in_fpv_fraction": 0.85,
+    "min_separation_m": 2.0,
+    "downwash_h_sep_m": 1.6,
+    "downwash_v_sep_m": 2.5,
+    "min_agl_m": 2.5,
+    "max_sample_gap_s": 0.12
+  }
+}

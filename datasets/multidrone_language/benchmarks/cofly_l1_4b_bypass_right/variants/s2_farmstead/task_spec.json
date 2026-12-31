@@ -1,0 +1,327 @@
+{
+  "parent_task_id": "L1-4b",
+  "variant_id": "s2_farmstead",
+  "scene_slot": "S2",
+  "task_id": "L1-4b__s2_farmstead",
+  "task_slug": "cofly_l1_4b_bypass_right__s2_farmstead",
+  "task_version": "cofly-s-l1-4b-farmstead-v3",
+  "level": "L1",
+  "primary_dimension": "landmark_side_bypass_right",
+  "scenario_family_id": "farmstead_red_roof_right_bypass",
+  "title": "L1-4b 从红顶农舍右侧绕行",
+  "scene_id": "farmstead",
+  "backend": "unrealzoo",
+  "map": "StonePineForest",
+  "drone_count": 4,
+  "instruction": "Keep four drones in a two-by-two formation and maintain the initial heading. Pass the red-roof farmhouse on its right. After the last drone clears it, hover together.",
+  "prompt_zh": "四机保持矩形队形和原航向，从红顶农舍右侧绕过，过后在农舍后方悬停。",
+  "public_rubric_zh": [
+    "从障碍前以矩形队形出发，起始平均航向与通道方向偏差≤25°，初始机位误差≤0.9米，航向误差≤12°，初速≤0.35米/秒。",
+    "按出发航向从右侧通过，侧向净空≥1.5米，离地2.5–16米。航向误差≤15°，机位误差≤0.95米，邻机间距误差≤0.9米。",
+    "全机越过障碍后缘至少2.5米，保持矩形队形共同悬停≥1.5秒，速度≤0.35米/秒。",
+    "同步采样间隔≤0.2秒，机距≥2米，全程无碰撞。高差不足0.8米时水平间距≥2米，高差在0.8米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "四机保持矩形队形与原航向。",
+    "从红顶农舍右侧绕过。",
+    "全队越过后缘，在农舍后方悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name_zh": "红顶农舍",
+    "landmark_type": "red_roof_farmhouse",
+    "visual_features_zh": "独立红顶、屋顶与墙身轮廓清晰，右侧是开阔地面",
+    "bypass_side": "right"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x",
+      "y",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "site": {
+    "site_id": "FARMSTEAD_RED_ROOF_RIGHT_BYPASS_V2",
+    "ground_z_ned_m": -15.8,
+    "heading_deg": 0.0,
+    "bypass_side": "right",
+    "start_center_ned_m": [
+      493.5,
+      459.0,
+      -23.5
+    ],
+    "approach_center_ned_m": [
+      506.0,
+      468.5,
+      -23.5
+    ],
+    "abreast_center_ned_m": [
+      518.5,
+      468.5,
+      -23.5
+    ],
+    "clear_pier_center_ned_m": [
+      531.0,
+      468.5,
+      -23.5
+    ],
+    "goal_center_ned_m": [
+      539.0,
+      468.5,
+      -23.5
+    ],
+    "channel_curve": {
+      "x_curve_start_ned_m": 531.0,
+      "x_curve_end_ned_m": 539.0,
+      "y_upstream_ned_m": 468.5,
+      "y_downstream_ned_m": 468.5
+    },
+    "landmark": {
+      "label": "RedRoofFarmhouse",
+      "actor_name": "SM_House_211",
+      "landmark_name_zh": "红顶农舍",
+      "center_ned_m": [
+        518.5,
+        457.8
+      ],
+      "bounds_x_ned_m": [
+        511.5,
+        525.5
+      ],
+      "bounds_y_ned_m": [
+        451.5,
+        464.0
+      ],
+      "right_edge_y_ned_m": 464.0,
+      "bounds_z_ned_m": [
+        -23.8,
+        -15.8
+      ]
+    }
+  },
+  "formation": {
+    "template_id": "two_by_two",
+    "slots_body_m": {
+      "Drone1": [
+        1.8,
+        -1.225,
+        0.0
+      ],
+      "Drone2": [
+        1.8,
+        1.225,
+        0.0
+      ],
+      "Drone3": [
+        -1.8,
+        -1.225,
+        0.0
+      ],
+      "Drone4": [
+        -1.8,
+        1.225,
+        0.0
+      ]
+    },
+    "roles": {
+      "Drone1": "front_left",
+      "Drone2": "front_right",
+      "Drone3": "rear_left",
+      "Drone4": "rear_right"
+    },
+    "nominal_edges_m": {
+      "Drone1-Drone2": 2.45,
+      "Drone1-Drone3": 3.6,
+      "Drone1-Drone4": 4.354595273960601,
+      "Drone2-Drone3": 4.354595273960601,
+      "Drone2-Drone4": 3.6,
+      "Drone3-Drone4": 2.45
+    },
+    "verify_initial_template": true
+  },
+  "camera_mount": {
+    "pitch_deg": -4.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      497.0,
+      493.0,
+      -47.0
+    ],
+    "look_ned_m": [
+      518.5,
+      463.0,
+      -21.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "bypass_side": "right",
+    "flight_z_ned_m": -23.5,
+    "nominal_agl_m": 7.7
+  },
+  "phase_order": [
+    "initial_formation",
+    "approach_landmark",
+    "pass_landmark_right",
+    "clear_landmark_corridor",
+    "cross_finish_line_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "role": "front_left",
+      "start": {
+        "body_m": [
+          1.8,
+          -1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          495.3,
+          457.775,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          1.8,
+          -1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          540.8,
+          467.275,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone2": {
+      "role": "front_right",
+      "start": {
+        "body_m": [
+          1.8,
+          1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          495.3,
+          460.225,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          1.8,
+          1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          540.8,
+          469.725,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone3": {
+      "role": "rear_left",
+      "start": {
+        "body_m": [
+          -1.8,
+          -1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          491.7,
+          457.775,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          -1.8,
+          -1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          537.2,
+          467.275,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone4": {
+      "role": "rear_right",
+      "start": {
+        "body_m": [
+          -1.8,
+          1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          491.7,
+          460.225,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          -1.8,
+          1.225,
+          0.0
+        ],
+        "world_ned_m": [
+          537.2,
+          469.725,
+          -23.5
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "criteria": {
+    "start_slot_error_m": 0.9,
+    "start_agl_error_m": 1.2,
+    "start_speed_mps": 0.35,
+    "max_slot_error_m": 0.95,
+    "hold_slot_error_m": 0.95,
+    "neighbor_spacing_error_m": 0.9,
+    "heading_error_deg": 15.0,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 2.5,
+    "max_agl_m": 16.0,
+    "min_lateral_clearance_m": 1.5,
+    "landmark_zone_pad_m": 1.5,
+    "post_landmark_exit_margin_m": 2.5,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  }
+}

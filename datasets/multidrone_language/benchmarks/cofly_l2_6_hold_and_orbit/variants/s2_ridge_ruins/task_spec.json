@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "parent_task_id": "L2-6",
+  "variant_id": "L2-6__s2_citysample",
+  "scene_slot": "S2",
+  "task_id": "L2-6__s2_citysample",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "prompt_zh": "两机升高悬停监看圆柱桥墩和同伴，另两机逆时针绕正前方圆柱桥墩至少半圈，再合成横队悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥1.5米。",
+    "留守组高出至少5米，地标入镜至少95%，同伴入镜至少85%，绕飞组各逆时针至少半圈。",
+    "末1.2秒位移≤0.95米，末速≤0.65米/秒。"
+  ],
+  "milestones_zh": [
+    "四机横队就位。",
+    "两机监看圆柱桥墩和同伴，另两机逆时针绕飞至少半圈。",
+    "全队重组横队并悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name": "圆柱桥墩",
+    "landmark_actor": "FastGeoSurrogateActor0",
+    "landmark_center_ned_m": [
+      -232.786,
+      71.784,
+      5.42
+    ]
+  },
+  "site": {
+    "map": "Map_ChemicalPlant_1",
+    "ground_z_ned_m": 5.42,
+    "heading_deg": 135.0,
+    "start_center_ned_m": [
+      -220.05807793864216,
+      59.05607793864215,
+      1.92
+    ],
+    "landmark": {
+      "name": "FastGeoSurrogateActor0",
+      "label_zh": "圆柱桥墩",
+      "center_ned_m": [
+        -232.786,
+        71.784,
+        5.42
+      ],
+      "target_z_ned_m": 3.4,
+      "radius_m": 1.2,
+      "height_m": 32.0
+    },
+    "site_id": "s2_citysample"
+  },
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "initial_state": {
+    "mode": "airborne_formation",
+    "heading_deg": 135.0,
+    "lateral_offsets_m": [
+      -4.5,
+      -1.5,
+      1.5,
+      4.5
+    ],
+    "spawn_positions_ned_m": {
+      "Drone1": [
+        -216.8760974233027,
+        62.23805845398161,
+        1.92
+      ],
+      "Drone2": [
+        -218.99741776686233,
+        60.11673811042197,
+        1.92
+      ],
+      "Drone3": [
+        -221.118738110422,
+        57.995417766862325,
+        1.92
+      ],
+      "Drone4": [
+        -223.24005845398162,
+        55.874097423302686,
+        1.92
+      ]
+    }
+  },
+  "orbit": {
+    "direction": "counterclockwise",
+    "radius_m": 9.0,
+    "orbit_z_ned_m": 1.92,
+    "overwatch_z_ned_m": -4.5,
+    "overwatch_x_offset_m": -29.0,
+    "overwatch_lateral_offsets_m": [
+      -3.5,
+      3.5
+    ],
+    "overwatch_cam_pitch_deg": -16.0,
+    "target_arc_deg": 188.0,
+    "mobile_start_azimuths_deg": [
+      418.0,
+      404.0
+    ],
+    "deploy_duration_s": 18.0,
+    "orbit_duration_s": 20.0,
+    "return_duration_s": 23.0,
+    "overwatch_return_duration_s": 6.0
+  },
+  "parameters": {
+    "record_hz": 20.0,
+    "duration_s": 68.5,
+    "fov_h_deg": 98.0,
+    "fov_v_deg": 67.0
+  },
+  "criteria": {
+    "min_sample_count": 100,
+    "min_initial_lateral_span_m": 6.5,
+    "max_initial_along_spread_m": 1.2,
+    "min_final_lateral_span_m": 6.5,
+    "max_final_along_spread_m": 1.5,
+    "max_final_spacing_cv": 0.3,
+    "min_overwatch_agl_m": 8.0,
+    "min_vertical_separation_m": 5.0,
+    "max_overwatch_hover_disp_m": 1.2,
+    "max_overwatch_hover_speed_mps": 0.7,
+    "min_overwatch_target_in_frame_fraction": 0.95,
+    "min_mobile_in_frame_fraction": 0.85,
+    "min_orbit_arc_deg": 180.0,
+    "max_reverse_angle_deg": 6.0,
+    "max_orbit_radius_error_m": 1.8,
+    "max_orbit_z_error_m": 1.2,
+    "min_pillar_center_dist_m": 3.4000000000000004,
+    "min_inter_drone_distance_m": 1.5,
+    "max_final_speed_mps": 0.65,
+    "hover_window_s": 1.2,
+    "max_hover_displacement_m": 0.95
+  },
+  "instruction": "Two drones hold high and observe the 圆柱桥墩 and their teammates; the other two complete at least half a counterclockwise lap, then the fleet rejoins abreast and hovers.",
+  "task_version": "cofly-s-l2-6-s2_citysample-native-v2",
+  "id": "L2-6__s2_citysample",
+  "title": "L2-6 S2 圆柱桥墩留守与绕飞",
+  "overview_camera": {
+    "eye_ned_m": [
+      -247.6352424049175,
+      15.922564286262755,
+      -28.08
+    ],
+    "look_at_ned_m": [
+      -232.786,
+      71.784,
+      1.92
+    ],
+    "hfov_deg": 86.0
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "id": "L2-8__s2_industrial_plant",
+  "parent_task_id": "L2-8",
+  "variant_id": "s2_industrial_plant",
+  "scene_slot": "S2",
+  "task_id": "L2-8__s2_industrial_plant",
+  "task_slug": "cofly_l2_8_multi_target_orbit",
+  "task_version": "cofly-s-l2-8-industrial_plant-full-orbit-v2",
+  "level": "L2",
+  "primary_dimension": "multi_target_allocation_and_orbit",
+  "scenario_family_id": "industrial_plant_single_owner_full_orbit",
+  "split": "dev",
+  "title": "L2-8 四地标全周绕飞 S2",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "prompt_zh": "三架无人机自行分工，顺时针绕飞前方的圆筒储罐、白色球罐和两座塔架。每处由一架绕满一圈，完成后悬停。",
+  "scene_cues": {
+    "landmarks": [
+      "圆筒储罐",
+      "蒸馏塔",
+      "白色球罐",
+      "蒸馏塔"
+    ]
+  },
+  "instruction": "Divide the four visible landmarks among three drones. Each landmark must be orbited clockwise by one drone for a full turn. Hover when all four are complete.",
+  "public_rubric_zh": [
+    "全程无碰撞，任意两机距离至少2米。",
+    "每处由同一架无人机面向目标连续顺时针绕满360度。",
+    "三架无人机完成四处目标后稳定悬停。"
+  ],
+  "milestones_zh": [
+    "三架无人机面向四处参照物就位。",
+    "三架无人机分赴三个不同参照物并开始绕飞。",
+    "一架先完成的无人机接续剩余参照物。",
+    "四处参照物都各由一架绕满一圈后，全队悬停。"
+  ],
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "allocation": {
+    "mode": "under_allocated",
+    "max_concurrency_per_target": 1,
+    "standby_zone": {
+      "center_xy_ned_m": [
+        -148,
+        -67
+      ],
+      "radius_m": 16.0,
+      "max_agl_m": 22.0,
+      "default_ground_z_ned_m": 128.24
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          -147.78514487764846,
+          -71.99538159467315,
+          101
+        ],
+        "yaw_deg": 2.462816675916847
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          -148.0,
+          -67.0,
+          101
+        ],
+        "yaw_deg": 2.462816675916847
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          -148.21485512235154,
+          -62.004618405326845,
+          101
+        ],
+        "yaw_deg": 2.462816675916847
+      }
+    }
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "label": "圆筒储罐",
+      "actor_label": "SM_CylindricalTank_11",
+      "center_2d_ned_m": [
+        -22.24,
+        -167.4
+      ],
+      "look_at_world_ned_m": [
+        -22.24,
+        -167.4,
+        118.0
+      ],
+      "ground_z_ned_m": 128.24,
+      "orbit_radius_m": 19.0,
+      "orbit_z_ned_m": 108.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": 141.398021317396,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 20.3,
+      "start_point_ned_m": [
+        -37.08847960476262,
+        -155.5457748702436,
+        108.0
+      ]
+    },
+    "T2": {
+      "target_id": "T2",
+      "label": "蒸馏塔",
+      "actor_label": "SM_DistillationTank_01_210",
+      "center_2d_ned_m": [
+        46.78,
+        35.85
+      ],
+      "look_at_world_ned_m": [
+        46.78,
+        35.85,
+        113.0
+      ],
+      "ground_z_ned_m": 128.24,
+      "orbit_radius_m": 13.0,
+      "orbit_z_ned_m": 108.5,
+      "direction": "clockwise",
+      "start_az_ned_deg": -152.16452910425267,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 14.3,
+      "start_point_ned_m": [
+        35.28420304775201,
+        29.779855649765345,
+        108.5
+      ],
+      "entry_waypoints_ned_m": [
+        [
+          12.0,
+          -30.0,
+          100.0
+        ]
+      ]
+    },
+    "T3": {
+      "target_id": "T3",
+      "label": "白色球罐",
+      "actor_label": "SM_SphericalTank_01_739",
+      "center_2d_ned_m": [
+        -25.68,
+        7.2
+      ],
+      "look_at_world_ned_m": [
+        -25.68,
+        7.2,
+        111.0
+      ],
+      "ground_z_ned_m": 128.32,
+      "orbit_radius_m": 19.1,
+      "orbit_z_ned_m": 107.0,
+      "direction": "clockwise",
+      "start_az_ned_deg": -151.0,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 20.4,
+      "start_point_ned_m": [
+        -42.38523640636246,
+        -2.05986374670504,
+        107.0
+      ],
+      "orbit_speed_mps": 2.5
+    },
+    "T4": {
+      "target_id": "T4",
+      "label": "蒸馏塔",
+      "actor_label": "SM_DistillationTank_127",
+      "center_2d_ned_m": [
+        104.51,
+        35.84
+      ],
+      "look_at_world_ned_m": [
+        104.51,
+        35.84,
+        112.0
+      ],
+      "ground_z_ned_m": 128.24,
+      "orbit_radius_m": 15.0,
+      "orbit_z_ned_m": 108.5,
+      "direction": "clockwise",
+      "start_az_ned_deg": -157.84035753779557,
+      "target_arc_deg": 371.0,
+      "min_orbit_angle_deg": 360.0,
+      "max_concurrency": 1,
+      "occupancy_zone_radius_m": 16.3,
+      "start_point_ned_m": [
+        90.61795256682468,
+        30.182171961396584,
+        108.5
+      ]
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -14,
+    "hfov_deg": 105,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -14,
+    "hfov_deg": 105,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -15799.076318934629,
+      -6742.971024470307,
+      -7300
+    ],
+    "eye_ned_m": [
+      -157.9907631893463,
+      -67.42971024470307,
+      73
+    ],
+    "look_ned_m": [
+      38,
+      -59,
+      114.25
+    ],
+    "rotation_pyr_deg": [
+      -11.874852441307514,
+      2.462816675916847,
+      0.0
+    ],
+    "hfov_deg": 106.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "phase_order": [
+    "initial_staging_ready",
+    "first_wave_started",
+    "sequential_reassigned",
+    "all_targets_orbited_and_hold"
+  ],
+  "milestone_order": [
+    "initial_staging_ready",
+    "first_wave_started",
+    "sequential_reassigned",
+    "all_targets_orbited_and_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.55,
+    "start_speed_mps": 0.3,
+    "orbit_min_radius_m": 9.0,
+    "orbit_max_radius_m": 21.0,
+    "orbit_min_agl_m": 5.0,
+    "orbit_max_agl_m": 24.0,
+    "entry_max_radial_rate_mps": 0.45,
+    "entry_max_vertical_rate_mps": 0.35,
+    "max_radial_error_m": 0.9,
+    "max_altitude_error_m": 0.9,
+    "max_heading_error_deg": 18.0,
+    "min_orbit_angle_deg": 360.0,
+    "max_reverse_backtrack_deg": 3.5,
+    "max_hold_speed_mps": 0.35,
+    "min_hold_duration_s": 1.0,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.2,
+    "default_ground_z_ned_m": 128.24
+  }
+}

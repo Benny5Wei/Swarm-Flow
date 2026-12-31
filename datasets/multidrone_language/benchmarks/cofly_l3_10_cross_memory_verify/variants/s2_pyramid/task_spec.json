@@ -1,0 +1,336 @@
+{
+  "id": "L3-10__s2_pyramid",
+  "parent_task_id": "L3-10",
+  "variant_id": "s2_pyramid",
+  "scene_slot": "S2",
+  "task_id": "L3-10__s2_pyramid",
+  "task_slug": "cofly_l3_10_cross_memory_verify__s2_pyramid",
+  "level": "L3",
+  "task_version": "cofly-s-l3-10-s2-pyramid-v1-native-rgb",
+  "scene_id": "pyramid",
+  "map": "Pyramid",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "首机沿前方柱廊逐段数石柱。两机飞离，另一架听令回去复拍。",
+  "instruction_zh": "首机沿前方柱廊逐段数石柱。两机飞离，另一架听令回去复拍。",
+  "instruction": "One drone counts the stone columns in each section ahead. Both fly out of sight, then the other waits for the recall instruction before filming the requested section.",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "primary_dimension": "native_rgb_memory",
+  "mission": {
+    "mode": "memory",
+    "query": "least",
+    "recall_prompt_zh": "由另一架直接回到石柱最少的那段柱廊，悬停复拍。",
+    "stations": [
+      {
+        "eye": [
+          69.5,
+          57,
+          -8.5
+        ],
+        "look": [
+          101.5,
+          57,
+          -4.3
+        ],
+        "actors": [
+          "StaticMeshActor_1577",
+          "StaticMeshActor_1578",
+          "StaticMeshActor_1579",
+          "StaticMeshActor_1580",
+          "StaticMeshActor_1581",
+          "StaticMeshActor_1582"
+        ],
+        "min_projected_width_px": 28,
+        "survey_angles": [
+          [
+            0,
+            1,
+            -8.5
+          ],
+          [
+            0,
+            1,
+            -7
+          ],
+          [
+            0,
+            0.87,
+            -8.5
+          ],
+          [
+            0,
+            1.12,
+            -8.5
+          ],
+          [
+            10,
+            1,
+            -8.5
+          ],
+          [
+            -10,
+            1,
+            -8.5
+          ],
+          [
+            15,
+            1.1,
+            -6.5
+          ],
+          [
+            -15,
+            1.1,
+            -6.5
+          ],
+          [
+            0,
+            1.22,
+            -11
+          ],
+          [
+            25,
+            1,
+            -9
+          ],
+          [
+            -25,
+            1,
+            -9
+          ],
+          [
+            180,
+            1.2,
+            -7
+          ]
+        ]
+      },
+      {
+        "eye": [
+          73.6,
+          57,
+          -8.5
+        ],
+        "look": [
+          41.6,
+          57,
+          -4.3
+        ],
+        "actors": [
+          "StaticMeshActor_1595",
+          "StaticMeshActor_1596",
+          "StaticMeshActor_1597",
+          "StaticMeshActor_1598",
+          "StaticMeshActor_1599",
+          "StaticMeshActor_1600"
+        ],
+        "survey_angles": [
+          [
+            0,
+            1,
+            -8.5
+          ],
+          [
+            0,
+            1,
+            -7
+          ],
+          [
+            0,
+            0.87,
+            -8.5
+          ],
+          [
+            0,
+            1.12,
+            -8.5
+          ],
+          [
+            10,
+            1,
+            -8.5
+          ],
+          [
+            -10,
+            1,
+            -8.5
+          ],
+          [
+            15,
+            1.1,
+            -6.5
+          ],
+          [
+            -15,
+            1.1,
+            -6.5
+          ],
+          [
+            0,
+            1.22,
+            -11
+          ],
+          [
+            25,
+            1,
+            -9
+          ],
+          [
+            -25,
+            1,
+            -9
+          ],
+          [
+            180,
+            1.2,
+            -7
+          ]
+        ],
+        "under_roof_approach": true
+      },
+      {
+        "eye": [
+          91,
+          27.6,
+          -7.4
+        ],
+        "look": [
+          71.71,
+          27.6,
+          -4.3
+        ],
+        "actors": [
+          "StaticMeshActor_1613",
+          "StaticMeshActor_1614",
+          "StaticMeshActor_1615",
+          "StaticMeshActor_1616"
+        ],
+        "survey_angles": [
+          [
+            0,
+            1,
+            -7.4
+          ],
+          [
+            0,
+            0.88,
+            -7
+          ],
+          [
+            20,
+            1,
+            -7.4
+          ],
+          [
+            -20,
+            1,
+            -7.4
+          ],
+          [
+            0,
+            1.25,
+            -10
+          ],
+          [
+            50,
+            0.95,
+            -7
+          ],
+          [
+            -50,
+            0.95,
+            -7
+          ],
+          [
+            180,
+            1,
+            -7
+          ],
+          [
+            110,
+            1,
+            -9
+          ],
+          [
+            -110,
+            1,
+            -9
+          ],
+          [
+            0,
+            1,
+            -13
+          ]
+        ]
+      }
+    ],
+    "overview": [
+      [
+        -29,
+        -52,
+        -60
+      ],
+      [
+        30,
+        53,
+        -10
+      ]
+    ],
+    "start_cue": [
+      101.5,
+      57,
+      -4.3
+    ],
+    "starts": [
+      [
+        69.5,
+        57,
+        -8.5
+      ],
+      [
+        64.5,
+        62.5,
+        -8.5
+      ]
+    ],
+    "away": [
+      [
+        -13,
+        -37,
+        -32
+      ],
+      [
+        -18,
+        -40,
+        -34
+      ]
+    ],
+    "away_look": [
+      -42,
+      -54,
+      -33
+    ],
+    "cruise_z": -46,
+    "separation": 2.5,
+    "recall_prompt": "Other drone: fly straight to the section with the fewest stone columns. Hover and film."
+  },
+  "phase_order": [
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "answer_unique_and_prior_scene_hidden",
+    "first_revisit_and_verify"
+  ],
+  "milestones_zh_by_key": {
+    "in_order_without_recounts": "依次完成各段清点且无重复",
+    "rgb_counts_match_native_census": "机载观测计数与原生资产记录一致",
+    "answer_unique_and_prior_scene_hidden": "离开原场景视野后接收回查指令",
+    "first_revisit_and_verify": "第一次到达正确目标并完成复查"
+  }
+}

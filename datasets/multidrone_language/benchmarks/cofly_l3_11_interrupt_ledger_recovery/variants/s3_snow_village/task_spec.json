@@ -1,0 +1,232 @@
+{
+  "id": "L3-11__s3_snow_village",
+  "parent_task_id": "L3-11",
+  "variant_id": "s3_snow_village",
+  "scene_slot": "S3",
+  "task_id": "L3-11__s3_snow_village",
+  "task_slug": "cofly_l3_11_interrupt_ledger_recovery__s3_snow_village",
+  "level": "L3",
+  "task_version": "cofly-s-l3-11-s3-snow-village-v1-native-rgb",
+  "scene_id": "snow_village",
+  "map": "PostSoviet_Village",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "snow_village",
+    "map": "PostSoviet_Village",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "从木桥起飞，沿岸清点木屋。",
+  "instruction_zh": "从木桥起飞，沿岸清点木屋。",
+  "instruction": "Take off from the wooden bridge and count the cabins along the shore.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "primary_dimension": "native_rgb_recovery",
+  "mission": {
+    "overview": [
+      [
+        -1595,
+        -1256,
+        -79
+      ],
+      [
+        -1549,
+        -1194,
+        -49
+      ]
+    ],
+    "start_cue": [
+      -1571.95,
+      -1192.66,
+      -47.08
+    ],
+    "starts": [
+      [
+        -1583,
+        -1206,
+        -59
+      ],
+      [
+        -1588,
+        -1213,
+        -61
+      ],
+      [
+        -1592,
+        -1219,
+        -59
+      ]
+    ],
+    "stations": [
+      {
+        "eye": [
+          -1544,
+          -1207,
+          -64
+        ],
+        "look": [
+          -1524,
+          -1207,
+          -53
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1533,
+              -1515
+            ],
+            [
+              -1213,
+              -1201
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1545,
+          -1187,
+          -63
+        ],
+        "look": [
+          -1525,
+          -1188,
+          -52
+        ],
+        "counter": "one_house",
+        "relay_eye": [
+          -1550,
+          -1187,
+          -66
+        ],
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1534,
+              -1516
+            ],
+            [
+              -1194,
+              -1182
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1545,
+          -1165,
+          -63
+        ],
+        "look": [
+          -1526,
+          -1165,
+          -53
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1535,
+              -1517
+            ],
+            [
+              -1171,
+              -1159
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1548,
+          -1143,
+          -66
+        ],
+        "look": [
+          -1531.86,
+          -1142.59,
+          -52
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1540.86,
+              -1522.86
+            ],
+            [
+              -1148.59,
+              -1136.59
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      }
+    ],
+    "cruise_z": -75,
+    "handoff_after": 1,
+    "away_look": [
+      -1594,
+      -1133,
+      -61
+    ],
+    "separation": 2.5,
+    "mode": "recovery",
+    "fault_eye": [
+      -1563,
+      -1182,
+      -62
+    ],
+    "rally": [
+      [
+        -1558,
+        -1131,
+        -63
+      ],
+      [
+        -1564,
+        -1131,
+        -63
+      ]
+    ],
+    "start_actor": "SM_Bridge01_2"
+  },
+  "phase_order": [
+    "system_failure_then_next_station",
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "correct_census_total",
+    "survivors_rally"
+  ],
+  "milestones_zh_by_key": {
+    "system_failure_then_next_station": "系统触发失效和断画面，余机从下一处继续",
+    "in_order_without_recounts": "依次完成各段清点且无重复",
+    "rgb_counts_match_native_census": "机载观测计数与原生资产记录一致",
+    "survivors_rally": "余机安全集结悬停",
+    "correct_census_total": "报告清点总数"
+  }
+}

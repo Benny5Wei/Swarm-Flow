@@ -1,0 +1,233 @@
+{
+  "id": "L1-8a__s2_industrial_plant",
+  "task_id": "L1-8a__s2_industrial_plant",
+  "parent_task_id": "L1-8a",
+  "variant_id": "s2_industrial_plant",
+  "scene_slot": "S2",
+  "task_slug": "cofly_l1_8a_underalloc",
+  "task_version": "cofly-s-l1-8a-underalloc-v2-s2-industrial-plant",
+  "level": "L1",
+  "primary_dimension": "under_allocation_scheduling",
+  "protocol_version": "cofly-s-l1-v2",
+  "title": "L1-8a 欠分配调度 (S2 · 管廊厂区) — 两机分批巡检前方四组屋顶风扇阵列",
+  "scene_id": "industrial_plant",
+  "map": "Map_ChemicalPlant_1",
+  "backend": "unrealzoo",
+  "drone_count": 2,
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "required_station_count": 4,
+  "prompt_zh": "两机65秒内从近处两组、管廊和主楼各一组、远坪两组屋顶风扇中任选四组，分两轮，每机每轮检一新站，独占悬停2秒。",
+  "instruction_zh": "两机65秒内从近处两组、管廊和主楼各一组、远坪两组屋顶风扇中任选四组，分两轮，每机每轮检一新站，独占悬停2秒。",
+  "instruction": "Inspect any 4 distinct rooftop fan arrays ahead in UnrealZoo Map_ChemicalPlant_1 in batches using 2 drones, holding steady camera-framed hover observation for at least 2.0 s per fan array with at most 1 drone occupying any array at a time.",
+  "public_rubric_zh": [
+    "限时65秒，每轮两机各检一处不同目标，首轮均完成后再计第二轮，两轮共四处。每站连续悬停≥2秒，同轮无需同步，单站同时最多一机。",
+    "起始在半径8米的集结区内，速度≤0.45米/秒，未占站。全程离地≥1.5米。观测时朝向误差≤25°，至少2个锚点入镜，速度≤0.45米/秒。",
+    "近处两组和远坪两组水平距10–22米，管廊和主楼10–23米。占站半径远坪22米，其余23米。",
+    "相对场地基准地面，近处和远坪观测高度3.2–24.2米，管廊10.2–32.2米，主楼8.2–30.2米。只在相应高度带内计占站。",
+    "集结区高度按场景原点向上计为-126至-110米。",
+    "同步采样间隔≤0.25秒，机距≥2米，全程无碰撞。高差不足1米时水平间距≥2米，高差在1米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "两架无人机在厂区南侧起降区完成初始集结就位，所有屋顶风扇阵列处于未巡检状态。",
+    "两架无人机分赴两组不同屋顶风扇阵列完成首轮连续悬停观测，单组同时仅限一机作业。",
+    "完成首轮观测后两机安全转场至另外两组未检屋顶风扇阵列并完成第二轮连续悬停观测。",
+    "累计完成任意四组不同屋顶风扇阵列的规定时长连续悬停观测，全程机间安全净空达标且无碰撞。"
+  ],
+  "scene_cues": {
+    "staging_landmark": "厂区南侧管廊旁集结区 (South Plant Yard)",
+    "landmarks": [
+      {"id": "S1", "name_zh": "西南侧屋顶风扇组", "actor": "SM_Cooler_315", "ue_cm": [-344.0, -6112.0, -12550.0]},
+      {"id": "S2", "name_zh": "南中侧屋顶风扇组", "actor": "SM_Cooler_1141", "ue_cm": [4496.0, -6121.0, -12600.0]},
+      {"id": "S3", "name_zh": "东侧管廊屋顶风扇组", "actor": "SM_Cooler_8_1003", "ue_cm": [9712.0, -2720.0, -11390.0]},
+      {"id": "S4", "name_zh": "中区主楼屋顶风扇阵列", "actor": "SM_Cooler_01_259_2_3", "ue_cm": [1563.0, 2331.0, -11800.0]}
+    ]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "INDUSTRIAL_PLANT_UNDERALLOC_L1_8A_S2",
+    "ground_z_ue_cm": -12820.0,
+    "ground_z_up_m": -128.2,
+    "ground_z_ned_m": 128.2,
+    "requested_yaw_deg": 75.0,
+    "default_yaw_deg": 103.063
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -20.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [-4000.0, -12800.0, -6400.0],
+    "world_ned_m": [-40.0, -128.0, 64.0],
+    "look_at_ned_m": [45.0, -28.0, 118.0],
+    "rotation_pyr_deg": [-22.39, 49.64, 0.0],
+    "hfov_deg": 92.0,
+    "size_px": [1280, 720]
+  },
+  "staging_zone": {
+    "label": "厂区南侧起降区",
+    "center_xy_ned_m": [-4.5, -87.0],
+    "center_ue_cm": [-450.0, -8700.0, -11200.0],
+    "radius_m": 8.0,
+    "min_alt_up_m": -126.0,
+    "max_alt_up_m": -110.0,
+    "staging_alt_up_m": -112.0
+  },
+  "stations": {
+    "S1": {
+      "station_id": "S1",
+      "label": "西南侧屋顶风扇组",
+      "center_ue_cm": [-344.0, -6112.0, -12550.0],
+      "center_world_ned_m": [-3.44, -61.12, 125.5],
+      "anchor_samples_ned_m": [
+        [-6.0, -61.12, 125.5],
+        [-3.44, -61.12, 123.5],
+        [-0.8, -61.12, 125.5]
+      ],
+      "nominal_standoff_ned_m": [-3.44, -76.5, 118.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 22.0,
+      "standoff_min_alt_up_m": -125.0,
+      "standoff_max_alt_up_m": -104.0,
+      "occupancy_radius_m": 23.0,
+      "concurrency_cap": 1
+    },
+    "S2": {
+      "station_id": "S2",
+      "label": "南中侧屋顶风扇组",
+      "center_ue_cm": [4496.0, -6121.0, -12600.0],
+      "center_world_ned_m": [44.96, -61.21, 126.0],
+      "anchor_samples_ned_m": [
+        [43.8, -61.21, 126.0],
+        [44.96, -61.21, 124.2],
+        [46.2, -61.21, 126.0]
+      ],
+      "nominal_standoff_ned_m": [48.0, -77.0, 118.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 22.0,
+      "standoff_min_alt_up_m": -125.0,
+      "standoff_max_alt_up_m": -104.0,
+      "occupancy_radius_m": 23.0,
+      "concurrency_cap": 1
+    },
+    "S3": {
+      "station_id": "S3",
+      "label": "东侧管廊屋顶风扇组",
+      "center_ue_cm": [9712.0, -2720.0, -11390.0],
+      "center_world_ned_m": [97.12, -27.2, 113.9],
+      "anchor_samples_ned_m": [
+        [91.8, -27.2, 113.9],
+        [97.12, -27.2, 112.0],
+        [102.4, -27.2, 113.9]
+      ],
+      "nominal_standoff_ned_m": [83.0, -16.0, 106.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 23.0,
+      "standoff_min_alt_up_m": -118.0,
+      "standoff_max_alt_up_m": -96.0,
+      "occupancy_radius_m": 23.0,
+      "concurrency_cap": 1
+    },
+    "S4": {
+      "station_id": "S4",
+      "label": "中区主楼屋顶风扇阵列",
+      "center_ue_cm": [1563.0, 2331.0, -11800.0],
+      "center_world_ned_m": [15.63, 23.31, 118.0],
+      "anchor_samples_ned_m": [
+        [12.9, 23.31, 118.0],
+        [15.63, 23.31, 116.2],
+        [18.3, 23.31, 118.0]
+      ],
+      "nominal_standoff_ned_m": [15.6, 5.5, 109.5],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 23.0,
+      "standoff_min_alt_up_m": -120.0,
+      "standoff_max_alt_up_m": -98.0,
+      "occupancy_radius_m": 23.0,
+      "concurrency_cap": 1
+    }
+  },
+  "extra_stations": {
+    "S5": {
+      "station_id": "S5",
+      "label": "东坪南端屋顶风扇组",
+      "center_ue_cm": [20264.0, -3416.0, -12550.0],
+      "center_world_ned_m": [202.64, -34.16, 125.5],
+      "anchor_samples_ned_m": [
+        [202.64, -36.5, 125.5],
+        [202.64, -34.16, 123.5],
+        [202.64, -31.8, 125.5]
+      ],
+      "nominal_standoff_ned_m": [186.0, -34.16, 118.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 22.0,
+      "standoff_min_alt_up_m": -125.0,
+      "standoff_max_alt_up_m": -104.0,
+      "occupancy_radius_m": 22.0,
+      "concurrency_cap": 1
+    },
+    "S6": {
+      "station_id": "S6",
+      "label": "东坪北端屋顶风扇组",
+      "center_ue_cm": [19680.0, 1024.0, -12550.0],
+      "center_world_ned_m": [196.8, 10.24, 125.5],
+      "anchor_samples_ned_m": [
+        [194.0, 10.24, 125.5],
+        [196.8, 10.24, 123.5],
+        [199.6, 10.24, 125.5]
+      ],
+      "nominal_standoff_ned_m": [180.0, 10.24, 118.0],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 22.0,
+      "standoff_min_alt_up_m": -125.0,
+      "standoff_max_alt_up_m": -104.0,
+      "occupancy_radius_m": 22.0,
+      "concurrency_cap": 1
+    }
+  },
+  "batch_assignments": {
+    "batch1": {"Drone1": "S1", "Drone2": "S2"},
+    "batch2": {"Drone1": "S4", "Drone2": "S3"}
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {"ue_cm": [-800.0, -8700.0, -11200.0], "world_ned_m": [-8.0, -87.0, 112.0], "yaw_deg": 80.007},
+      "Drone2": {"ue_cm": [-100.0, -8700.0, -11200.0], "world_ned_m": [-1.0, -87.0, 112.0], "yaw_deg": 95.386}
+    }
+  },
+  "agents": {
+    "Drone1": {"start": {"ue_cm": [-800.0, -8700.0, -11200.0], "world_ned_m": [-8.0, -87.0, 112.0], "yaw_deg": 80.007}, "batch_plan": ["S1", "S4"]},
+    "Drone2": {"start": {"ue_cm": [-100.0, -8700.0, -11200.0], "world_ned_m": [-1.0, -87.0, 112.0], "yaw_deg": 95.386}, "batch_plan": ["S2", "S3"]}
+  },
+  "milestone_order": [
+    "initial_ready",
+    "batch1_dispatched_and_inspected",
+    "batch2_reassigned_and_inspected",
+    "all_stations_verified_within_deadline"
+  ],
+  "criteria": {
+    "start_max_speed_mps": 0.45,
+    "standoff_heading_error_deg": 25.0,
+    "min_visible_anchors": 2,
+    "max_hold_speed_mps": 0.45,
+    "required_hold_s": 2.0,
+    "required_station_count": 4,
+    "max_concurrency_per_site": 1,
+    "deadline_s": 65.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5
+  }
+}

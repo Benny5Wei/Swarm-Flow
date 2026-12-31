@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "parent_task_id": "L2-4",
+  "variant_id": "L2-4__s3_snow_village",
+  "scene_slot": "S3",
+  "task_id": "L2-4",
+  "scene_id": "snow_village",
+  "backend": "unrealzoo",
+  "map": "PostSoviet_Village",
+  "prompt_zh": "四机分走木谷仓两侧，左右各两机，在1秒内先后越过后墙，再合成横队悬停。",
+  "public_rubric_zh": [
+    "以首机和末机越过谷仓后墙的时间差核对两队配合。"
+  ],
+  "milestones_zh": [
+    "四机在村道南侧横队起飞悬停，正前方为路旁谷仓。",
+    "四机拆分为左右两支二机小队，分别沿村道与雪地院落从谷仓两侧安全绕过。",
+    "四机越过后墙的时间差不超过1秒，在谷仓后汇成横队悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name": "路旁谷仓",
+    "landmark_actor": "SM_Barn01_2",
+    "landmark_center_ned_m": [
+      -1516.68,
+      -1197.58,
+      -48.91
+    ],
+    "landmark_center_ue_cm": [
+      -151667.953,
+      -119757.719,
+      4890.535
+    ],
+    "ground_z_ned_m": -48.91,
+    "flight_z_ned_m": -58.5,
+    "heading_deg": 90.0,
+    "overview_cam_ue_cm": [
+      -152600,
+      -122700,
+      7700
+    ],
+    "overview_target_ue_cm": [
+      -151668,
+      -119900,
+      5300
+    ]
+  },
+  "site": {
+    "map": "PostSoviet_Village",
+    "ground_z_ned_m": -48.91,
+    "flight_z_ned_m": -58.5,
+    "heading_deg": 90.0,
+    "start_center_ned_m": [
+      -1516.68,
+      -1223,
+      -58.5
+    ],
+    "goal_center_ned_m": [
+      -1516.68,
+      -1184.0,
+      -58.5
+    ],
+    "landmark": {
+      "name": "SM_Barn01_2",
+      "label_zh": "路旁谷仓",
+      "center_ned_m": [
+        -1516.68,
+        -1197.58,
+        -48.91
+      ],
+      "half_along_m": 4.0,
+      "half_lateral_m": 3.5,
+      "height_m": 7.5
+    }
+  },
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "initial_state": {
+    "mode": "airborne_formation",
+    "heading_deg": 90.0,
+    "lateral_offsets_m": [
+      -5.25,
+      -1.75,
+      1.75,
+      5.25
+    ],
+    "spawn_positions_ned_m": {
+      "Drone1": [
+        -1511.43,
+        -1223,
+        -58.5
+      ],
+      "Drone2": [
+        -1514.93,
+        -1223,
+        -58.5
+      ],
+      "Drone3": [
+        -1518.43,
+        -1223,
+        -58.5
+      ],
+      "Drone4": [
+        -1521.93,
+        -1223,
+        -58.5
+      ]
+    }
+  },
+  "parameters": {
+    "record_hz": 20.0,
+    "duration_s": 24.0,
+    "cruise_speed_mps": 3.2,
+    "team_left_laterals_m": [
+      -8.2,
+      -5.7
+    ],
+    "team_right_laterals_m": [
+      6.4,
+      9.2
+    ],
+    "rejoin_laterals_m": [
+      -5.25,
+      -1.75,
+      1.75,
+      5.25
+    ]
+  },
+  "criteria": {
+    "min_sample_count": 60,
+    "start_along_max_m": -6.0,
+    "finish_along_min_m": 6.0,
+    "min_initial_lateral_span_m": 6.5,
+    "max_initial_along_spread_m": 2.0,
+    "min_final_lateral_span_m": 6.5,
+    "max_final_along_spread_m": 2.0,
+    "max_final_spacing_cv": 0.3,
+    "min_split_team_separation_m": 10.0,
+    "min_bypass_clearance_m": 2.0,
+    "min_inter_drone_distance_m": 1.2,
+    "max_altitude_deviation_m": 2.0,
+    "max_final_speed_mps": 0.65,
+    "hover_window_s": 1.2,
+    "max_hover_displacement_m": 0.9,
+    "max_exit_gap_s": 1
+  },
+  "task_version": "cofly-s-l2-4-snow-village-barn-visibility-v2-r1230",
+  "instruction": "Fly two drones around each side of the wooden barn. All four must clear the rear wall within one second of each other, then hover in a line abreast.",
+  "camera_mount": {
+    "pitch_deg": -19.0,
+    "hfov_deg": 92.0
+  }
+}

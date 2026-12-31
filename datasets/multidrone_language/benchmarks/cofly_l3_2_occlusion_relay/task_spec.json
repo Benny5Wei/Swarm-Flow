@@ -1,0 +1,286 @@
+{
+  "id": "L3-2",
+  "task_id": "L3-2",
+  "task_slug": "cofly_l3_2_occlusion_relay",
+  "task_version": "cofly-s-l3-2-native-occlusion-relay-v3",
+  "level": "L3",
+  "primary_dimension": "occlusion_window_clearance_and_zero_gap_relay",
+  "protocol_version": "cofly-s-l3-v2",
+  "title": "L3-2 遮挡下的接力观察",
+  "scene_id": "cargo_port",
+  "map": "ContainerYard_Night",
+  "backend": "unrealzoo",
+  "instruction": "Keep a continuous view of the landmark as one drone hands the observation to another. Hold both views for a second before the handoff.",
+  "prompt_zh": "接力观察货轮甲板，保持画面连续。交接时两机一起拍够一秒。",
+  "instruction_zh": "接力观察货轮甲板，保持画面连续。交接时两机一起拍够一秒。",
+  "milestones_zh": [
+    "首帧拍清地标。",
+    "交接两机保持共同拍摄至少一秒。",
+    "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "overlap_hold",
+    "native_occlusion"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "首帧拍清地标。",
+    "overlap_hold": "交接两机保持共同拍摄至少一秒。",
+    "native_occlusion": "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging": "首帧拍清地标。",
+      "overlap_hold": "交接两机保持共同拍摄至少一秒。",
+      "native_occlusion": "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+    },
+    "safety": "全程无碰撞并保持飞行安全间距。"
+  },
+  "roster": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "CARGO_PORT_NIGHT_OCCLUSION_RELAY_L3_2_V2",
+    "ground_z_ue_cm": 58.0,
+    "ground_z_up_m": 0.58,
+    "ground_z_ned_m": -0.58
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -25.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -400.0,
+      -2200.0,
+      4500.0
+    ],
+    "world_ned_m": [
+      -4.0,
+      -22.0,
+      -45.0
+    ],
+    "rotation_pyr_deg": [
+      -26.0,
+      134.0,
+      0.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "target": {
+    "target_id": "T_SHIP_DECK",
+    "label": "货轮甲板",
+    "center_ue_cm": [
+      -5900.0,
+      1500.0,
+      1100.0
+    ],
+    "center_ned_m": [
+      -59.0,
+      15.0,
+      -11.0
+    ],
+    "anchor_samples_ue_cm": [
+      [
+        -5900.0,
+        1500.0,
+        1100.0
+      ]
+    ],
+    "anchor_samples_ned_m": [
+      [
+        -59.0,
+        15.0,
+        -11.0
+      ]
+    ]
+  },
+  "slots": {
+    "Slot_Primary": {
+      "label": "南侧主观测位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        -4800.0,
+        -200.0,
+        2300.0
+      ],
+      "world_ned_m": [
+        -48.0,
+        -2.0,
+        -23.0
+      ],
+      "yaw_deg": 122.91
+    },
+    "Slot_Backup": {
+      "label": "东北侧窄窗备用位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        -4500.0,
+        3000.0,
+        2600.0
+      ],
+      "world_ned_m": [
+        -45.0,
+        30.0,
+        -26.0
+      ],
+      "yaw_deg": -133.03,
+      "is_occluded": false
+    },
+    "Slot_Occluded": {
+      "label": "岸桥桁架遮挡候选位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        -2800.0,
+        1500.0,
+        2500.0
+      ],
+      "world_ned_m": [
+        -28.0,
+        15.0,
+        -25.0
+      ],
+      "yaw_deg": 180.0,
+      "is_occluded": true
+    }
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {
+        "world_ned_m": [
+          -48,
+          0,
+          -35
+        ],
+        "ue_cm": [
+          -4800,
+          0,
+          3500
+        ],
+        "yaw_deg": 126.2538377374448
+      },
+      "Drone2": {
+        "world_ned_m": [
+          -52,
+          27,
+          -35
+        ],
+        "ue_cm": [
+          -5200,
+          2700,
+          3500
+        ],
+        "yaw_deg": -120.25643716352927
+      },
+      "Drone3": {
+        "world_ned_m": [
+          -42,
+          -4,
+          -36
+        ],
+        "ue_cm": [
+          -4200,
+          -400,
+          3600
+        ],
+        "yaw_deg": 131.82016988013575
+      }
+    }
+  },
+  "milestone_order": [
+    "initial_staging",
+    "overlap_hold",
+    "native_occlusion"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.75,
+    "max_start_speed_mps": 0.45,
+    "slot_pos_tol_m": 0.85,
+    "slot_alt_tol_m": 0.65,
+    "heading_error_deg": 18.0,
+    "max_hold_speed_mps": 0.45,
+    "slot_radius_m": 4.5,
+    "min_visible_anchors": 2,
+    "max_observation_range_m": 30.0,
+    "min_occluder_travel_m": 3.0,
+    "min_overlap_hold_s": 1.0,
+    "min_final_hold_s": 1.5,
+    "retreat_departure_tol_m": 0.8,
+    "min_retreat_distance_m": 8.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5,
+    "drone_body_radius_m": 0.35
+  },
+  "native_relay": {
+    "start_ned_m": {
+      "Drone1": [
+        -48,
+        0,
+        -35
+      ],
+      "Drone2": [
+        -52,
+        27,
+        -35
+      ],
+      "Drone3": [
+        -42,
+        -4,
+        -36
+      ]
+    },
+    "outgoing_path_ned_m": [
+      [
+        -43.35,
+        21.35,
+        -35
+      ]
+    ],
+    "overview_eye_ned_m": [
+      -16,
+      4,
+      -63
+    ],
+    "duration_s": 30.0,
+    "target_actors": [
+      "SM_ShipCargo8",
+      "SM_ShipCargo13"
+    ],
+    "blocker_prefixes": [
+      "SM_CraneBase",
+      "SM_CraneWalkway"
+    ]
+  }
+}

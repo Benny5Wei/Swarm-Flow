@@ -1,0 +1,425 @@
+{
+  "id": "L2-7__s3_industrial_plant",
+  "parent_task_id": "L2-7",
+  "variant_id": "s3_industrial_plant",
+  "scene_slot": "S3",
+  "task_id": "L2-7__s3_industrial_plant",
+  "task_slug": "cofly_l2_7_dropout_takeover",
+  "task_version": "cofly-s-l2-7-s3-native-supports-v2",
+  "level": "L2",
+  "primary_dimension": "dropout_formation_switch_and_takeover",
+  "scenario_family_id": "industrial_plant_beacons_pipebridge_dropout_takeover",
+  "split": "dev",
+  "title": "L2-7 S3 跨路管廊两侧支柱",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "prompt_zh": "四机菱形查看跨路管廊两侧支柱，穿过管廊后悬停。",
+  "scene_cues": [
+    "跨路管廊左右两侧支柱",
+    "跨路管廊下方通道"
+  ],
+  "instruction": "Inspect both supports of the overhead pipe bridge in diamond formation, pass beneath it and hover.",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.2秒。",
+    "退出前查完两处支柱，距支柱≤8.0米。",
+    "环境记录单机退出，失效机跌落并中断画面。",
+    "退出后7.0秒内恢复三角并稳定≥0.25秒。",
+    "余三机补检通道入口，悬停≥1.0秒。",
+    "保持到末帧，连续≥1.0秒，速度≤0.4米/秒。"
+  ],
+  "milestones_zh": [
+    "四机菱形就位。",
+    "编队接近跨路管廊。",
+    "仿真注入单机失去动力，故障机跌落并中断画面。",
+    "在役三机重组成三角。",
+    "在役飞机补查尚未查到的支柱并经过管廊入口。",
+    "在役三机穿过管廊并共同悬停。"
+  ],
+  "semantic_plan": {
+    "task_id": "L2-7__s3_industrial_plant",
+    "parent_task_id": "L2-7",
+    "composition": "L1-7 + L1-1",
+    "initial_formation": "diamond_4",
+    "reconfig_formation": "triangle_3",
+    "departure_heading_deg": 90.0,
+    "gate_label": "OverheadPipeBridge",
+    "gate_actor": "SM_Pipe_360",
+    "flanking_landmarks": [
+      "Beacon_Left",
+      "Beacon_Right"
+    ],
+    "takeover_landmark": "OverheadPipeBridge"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +East (+X) toward +North (+Y)"
+  },
+  "site": {
+    "site_id": "INDUSTRIAL_PLANT_PIPE_BRIDGE_L2_7_S3_V1",
+    "ground_z_ned_m": 128.24,
+    "heading_deg": 90.0,
+    "start_center_ned_m": [
+      -9.5,
+      -54.0,
+      123.3
+    ],
+    "pre_fault_center_ned_m": [
+      -9.5,
+      -42.0,
+      123.3
+    ],
+    "reconfig_center_ned_m": [
+      -9.5,
+      -38.0,
+      123.3
+    ],
+    "gate_inspect_center_ned_m": [
+      -7.4,
+      -33.4,
+      123.3
+    ],
+    "goal_center_ned_m": [
+      -9.5,
+      -16.5,
+      122.4
+    ],
+    "corridor": {
+      "x_range_ned_m": [
+        -13.8,
+        -5.2
+      ],
+      "y_start_ned_m": -58.0,
+      "y_end_m": -12.0
+    },
+    "downstream_zone": {
+      "y_min_ned_m": -23.5,
+      "x_range_ned_m": [
+        -15.0,
+        -4.0
+      ]
+    },
+    "gate": {
+      "label": "OverheadPipeBridge",
+      "actor_name": "SM_Pipe_360",
+      "center_ned_m": [
+        -9.5,
+        -29.44,
+        123.3
+      ],
+      "throat_y_range_ned_m": [
+        -30.0,
+        -28.8
+      ],
+      "open_x_range_ned_m": [
+        -14.0,
+        -4.5
+      ],
+      "ceiling_z_ned_m": 119.8,
+      "anchor_samples_ned_m": [
+        [
+          -9.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -12.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -6.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -9.5,
+          -29.44,
+          122.0
+        ]
+      ]
+    }
+  },
+  "landmarks": {
+    "Beacon_Left": {
+      "id": "Beacon_Left",
+      "label": "Native pipe bridge support",
+      "side": "left",
+      "spawned": false,
+      "world_ned_m": [
+        -14.87787,
+        -29.88398,
+        124.33288
+      ],
+      "ground_z_ned_m": 128.24,
+      "anchor_samples_ned_m": [
+        [
+          -14.87787,
+          -29.88398,
+          123.33288
+        ],
+        [
+          -14.87787,
+          -29.88398,
+          124.33288
+        ],
+        [
+          -14.87787,
+          -29.88398,
+          125.33288
+        ]
+      ],
+      "actor_label": "SM_Wall_02_Door1425",
+      "actor_origin_ned_m": [
+        -14.87787,
+        -29.88398,
+        124.33288
+      ]
+    },
+    "Beacon_Right": {
+      "id": "Beacon_Right",
+      "label": "Native pipe bridge support",
+      "side": "right",
+      "spawned": false,
+      "world_ned_m": [
+        1.6821300000000001,
+        -29.88422,
+        124.30219
+      ],
+      "ground_z_ned_m": 128.24,
+      "anchor_samples_ned_m": [
+        [
+          1.6821300000000001,
+          -29.88422,
+          123.30219
+        ],
+        [
+          1.6821300000000001,
+          -29.88422,
+          124.30219
+        ],
+        [
+          1.6821300000000001,
+          -29.88422,
+          125.30219
+        ]
+      ],
+      "actor_label": "SM_Wall_02_Door1407",
+      "actor_origin_ned_m": [
+        2.48213,
+        -29.88422,
+        124.30219
+      ]
+    },
+    "OverheadPipeBridge": {
+      "id": "OverheadPipeBridge",
+      "label": "OverheadPipeBridge",
+      "side": "center",
+      "spawned": false,
+      "world_ned_m": [
+        -9.5,
+        -29.44,
+        118.4
+      ],
+      "anchor_samples_ned_m": [
+        [
+          -9.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -12.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -6.5,
+          -29.44,
+          118.4
+        ],
+        [
+          -9.5,
+          -29.44,
+          122.0
+        ]
+      ]
+    }
+  },
+  "formations": {
+    "diamond_4": {
+      "template_id": "diamond_4",
+      "slots_body_m": {
+        "Drone1": [
+          2.4,
+          0.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          -2.5,
+          0.0
+        ],
+        "Drone3": [
+          0.0,
+          2.5,
+          0.0
+        ],
+        "Drone4": [
+          -2.4,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "triangle_3": {
+      "template_id": "triangle_3",
+      "slots_body_m": {
+        "Drone1": [
+          2.2,
+          0.0,
+          0.0
+        ],
+        "Drone2": [
+          -1.3,
+          -2.2,
+          0.0
+        ],
+        "Drone3": [
+          -1.3,
+          2.2,
+          0.0
+        ]
+      }
+    }
+  },
+  "dropout": {
+    "nominal_agent": "Drone4",
+    "t_drop_s": 5.8,
+    "reconfig_deadline_s": 7.0
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -8.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "aim_at_supports": true
+  },
+  "camera_mount": {
+    "pitch_deg": -8.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -950.0,
+      -7200.0,
+      -10900.0
+    ],
+    "eye_ned_m": [
+      -9.5,
+      -72.0,
+      109.0
+    ],
+    "look_ned_m": [
+      -8.5,
+      -32.0,
+      122.0
+    ],
+    "rotation_pyr_deg": [
+      -23.0,
+      88.0,
+      0.0
+    ],
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "flight_z_ned_m": 123.3,
+    "nominal_agl_m": 4.94,
+    "nominal_hz": 10
+  },
+  "phase_order": [
+    "initial_diamond_formation",
+    "pre_fault_beacons_inspected",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "gate_takeover_hold",
+    "downstream_triangle_hold"
+  ],
+  "milestone_order": [
+    "initial_diamond_formation",
+    "pre_fault_beacons_inspected",
+    "dropout_triggered",
+    "triangle_reconfig_converged",
+    "gate_takeover_hold",
+    "downstream_triangle_hold"
+  ],
+  "criteria": {
+    "start_max_y_ned_m": -50.0,
+    "start_slot_error_m": 0.6,
+    "start_agl_error_m": 1.0,
+    "start_speed_mps": 0.4,
+    "start_heading_error_deg": 14.0,
+    "beacon_inspect_radius_m": 8.0,
+    "beacon_min_clearance_m": 1.2,
+    "gate_min_unvisited_dist_before_drop_m": 6.5,
+    "gate_inspect_min_dist_m": 2.5,
+    "gate_inspect_max_dist_m": 11.5,
+    "gate_hold_s": 1.0,
+    "gate_hold_max_speed_mps": 0.45,
+    "gate_zone_pad_m": 0.5,
+    "gate_ceiling_margin_m": 1.0,
+    "gate_wall_margin_m": 0.4,
+    "reconfig_deadline_s": 7.0,
+    "triangle_max_z_spread_m": 1.0,
+    "triangle_max_edge_m": 8.5,
+    "triangle_max_edge_ratio": 1.35,
+    "triangle_min_altitude_m": 1.6,
+    "triangle_max_sym_diff_ratio": 0.22,
+    "triangle_reconfig_hold_s": 0.25,
+    "triangle_heading_error_deg": 16.0,
+    "triangle_reconfig_max_speed_mps": 0.75,
+    "dropout_settle_grace_s": 8.5,
+    "dropout_exit_corridor_margin_m": 2.5,
+    "dropout_exit_vertical_margin_m": 3.5,
+    "dropout_min_active_clearance_m": 3.5,
+    "dropout_park_max_speed_mps": 0.45,
+    "downstream_min_y_ned_m": -23.5,
+    "downstream_x_range_ned_m": [
+      -15.0,
+      -4.0
+    ],
+    "goal_heading_error_deg": 16.0,
+    "goal_hold_max_speed_mps": 0.4,
+    "joint_hold_s": 1.0,
+    "min_agl_m": 2.5,
+    "max_agl_m": 15.0,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.4,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  }
+}

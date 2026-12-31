@@ -3,116 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>视频评审 · CoFly-S</title>
+  <title>Swarm-Flow · 视频评审</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
   <link rel="stylesheet" href="/static/review.css">
   <script src="/static/review.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav aria-label="看板导航">
-      <a class="wordmark" href="/">CoFly-S</a>
+  <nav class="dashboard-nav" aria-label="看板导航">
+    <a class="dashboard-brand" href="/progress/">SWARM-FLOW</a>
+    <div class="nav-links">
       <a href="/">主看板</a>
-      <a class="active" href="/review/" aria-current="page">视频评审</a>
+      <a href="/review/" aria-current="page">视频评审</a>
       <a href="/progress/">构题进度</a>
-    </nav>
-    <div class="tools">
-      <label for="reviewer">评审人</label>
-      <input id="reviewer" type="text" placeholder="输入姓名" maxlength="64" autocomplete="off">
-      <button id="export" disabled>导出意见 CSV</button>
+      <a href="/evals/">零特权评测</a>
+      <a href="/tasks/">任务列表</a>
+      <a href="/scenes/">场景资产</a>
+      <a href="/runs/">实机录制</a>
     </div>
-  </header>
-  <div id="notice" role="status">正在加载评审清单…</div>
-  <div id="workspace" hidden>
-    <aside aria-label="评审清单">
-      <div class="row">
-        <h2>评审清单</h2>
-        <span class="muted" id="counts"></span>
+  </nav>
+  <div class="dash-page">
+    <header class="dash-header">
+      <div class="brand">
+        <h1 class="brand-mark">SWARM-FLOW<span class="dim">·</span>视频评审</h1>
+        <span class="brand-sub">COFLY-S · SIMULATION VIDEO REVIEW</span>
       </div>
-      <progress id="progress" aria-label="当前版本已评审题目比例"></progress>
-      <div class="filters">
-        <select id="level" aria-label="任务层级">
-          <option value="">全部层级</option>
-          <option>L1</option><option>L2</option><option>L3</option>
-        </select>
-        <select id="status" aria-label="评审状态">
-          <option value="">全部状态</option>
-          <option>未审</option><option>通过</option><option>需修改</option><option>待讨论</option>
-        </select>
+      <div class="connection">
+        <label for="reviewer">评审人</label>
+        <input id="reviewer" type="text" placeholder="输入姓名" maxlength="64" autocomplete="off">
+        <button class="mini-btn" id="export" disabled>导出意见 CSV</button>
       </div>
-      <input id="search" type="search" aria-label="搜索题目" placeholder="搜索编号、任务或场景">
-      <div id="task-list"></div>
-    </aside>
-    <main>
-      <p id="empty" class="muted" hidden>没有符合条件的题目，请调整筛选条件。</p>
-      <article id="review" hidden>
-        <div class="row heading">
-          <div>
-            <div id="identity"></div>
-            <h1 id="title"></h1>
-          </div>
-          <div class="controls">
-            <button id="prev">上一项</button>
-            <button id="next">下一项</button>
-          </div>
+    </header>
+    <div id="notice" class="notice" role="status">正在加载评审清单…</div>
+    <div id="workspace" hidden>
+      <aside class="surface" aria-label="评审清单">
+        <div class="row">
+          <h2>评审清单</h2>
+          <span class="muted" id="counts"></span>
         </div>
-        <div class="details">
-          <div>
-            <video id="video" aria-label="仿真演示视频" controls playsinline preload="metadata"></video>
-            <div id="video-info" role="status" class="muted"></div>
-          </div>
-          <div class="brief">
-            <section>
-              <h2>任务指令</h2>
-              <p id="instruction"></p>
-            </section>
-            <section>
-              <h2>逐项核对</h2>
-              <ol id="milestones"></ol>
-            </section>
-            <section id="description-section">
-              <h2>仿真说明</h2>
-              <p id="description"></p>
-            </section>
-          </div>
+        <progress id="progress" aria-label="当前版本已评审题目比例"></progress>
+        <div class="filters">
+          <select id="level" aria-label="任务层级">
+            <option value="">全部层级</option>
+            <option>L1</option><option>L2</option><option>L3</option>
+          </select>
+          <select id="status" aria-label="评审状态">
+            <option value="">全部状态</option>
+            <option>未审</option><option>通过</option><option>需修改</option><option>待讨论</option>
+          </select>
         </div>
-        <form id="editor">
-          <fieldset id="fields">
-            <div class="row">
-              <h2>我的评审意见</h2>
-              <button id="time" type="button" class="link" disabled>插入当前时间点</button>
+        <input class="dash-search" id="search" type="search" aria-label="搜索题目" placeholder="搜索编号、任务或场景">
+        <div id="task-list"></div>
+      </aside>
+      <main>
+        <p id="empty" class="muted" hidden>没有符合条件的题目，请调整筛选条件。</p>
+        <article id="review" hidden>
+          <div class="row heading">
+            <div>
+              <div class="eyebrow" id="identity"></div>
+              <h2 class="detail-title" id="title"></h2>
             </div>
-            <div class="choices" role="radiogroup" aria-label="评审结论">
-              <label><input type="radio" name="verdict" value="通过" required>通过</label>
-              <label><input type="radio" name="verdict" value="需修改">需修改</label>
-              <label><input type="radio" name="verdict" value="待讨论">待讨论</label>
+            <div class="controls">
+              <button class="mini-btn" id="prev">上一项</button>
+              <button class="mini-btn" id="next">下一项</button>
             </div>
-            <textarea id="comment" maxlength="4000" aria-label="评审意见" aria-describedby="privacy" rows="3" placeholder="请描述画面中的问题和建议。例如 00:12 左侧桥墩尚未拍全。"></textarea>
-            <small id="privacy">评语正文同步后公开，请勿填写敏感信息。姓名仅保留在内网。</small>
-            <div class="row actions">
-              <div id="save-info" role="status"></div>
-              <div class="controls">
-                <button type="submit" id="save">保存</button>
-                <button type="submit" id="advance" class="primary">保存并下一项</button>
+          </div>
+          <div class="details">
+            <div>
+              <video id="video" aria-label="仿真演示视频" controls playsinline preload="metadata"></video>
+              <div id="video-info" role="status" class="muted"></div>
+            </div>
+            <div class="brief surface">
+              <section>
+                <h2>任务指令</h2>
+                <p id="instruction"></p>
+              </section>
+              <section>
+                <h2>逐项核对</h2>
+                <ol id="milestones"></ol>
+              </section>
+              <section id="description-section">
+                <h2>仿真说明</h2>
+                <p id="description"></p>
+              </section>
+            </div>
+          </div>
+          <form class="surface panel" id="editor">
+            <fieldset id="fields">
+              <div class="row">
+                <h2>我的评审意见</h2>
+                <button id="time" type="button" class="mini-btn" disabled>插入当前时间点</button>
               </div>
-            </div>
-          </fieldset>
-        </form>
-        <section class="history">
-          <h2>评审记录</h2>
-          <div id="history"></div>
-        </section>
-      </article>
-    </main>
+              <div class="choices" role="radiogroup" aria-label="评审结论">
+                <label><input type="radio" name="verdict" value="通过" required>通过</label>
+                <label><input type="radio" name="verdict" value="需修改">需修改</label>
+                <label><input type="radio" name="verdict" value="待讨论">待讨论</label>
+              </div>
+              <textarea id="comment" maxlength="4000" aria-label="评审意见" aria-describedby="privacy" rows="3" placeholder="请描述画面中的问题和建议。例如 00:12 左侧桥墩尚未拍全。"></textarea>
+              <small id="privacy">评语正文同步后公开，请勿填写敏感信息。姓名仅保留在内网。</small>
+              <div class="row actions">
+                <div id="save-info" role="status"></div>
+                <div class="controls">
+                  <button type="submit" class="mini-btn" id="save">保存</button>
+                  <button type="submit" id="advance" class="mini-btn primary">保存并下一项</button>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+          <section class="history surface panel">
+            <h2>评审记录</h2>
+            <div id="history"></div>
+          </section>
+        </article>
+      </main>
+    </div>
   </div>
   <template id="task-template">
     <button class="entry">
-      <span class="row"><strong></strong><span class="badge"></span></span>
+      <span class="row"><strong></strong><span class="badge pill"></span></span>
       <span class="summary"></span>
     </button>
   </template>
   <template id="record-template">
     <div class="record">
-      <div class="row"><strong></strong><span class="badge"></span></div>
+      <div class="row"><strong></strong><span class="badge pill"></span></div>
       <p></p>
       <small class="muted"></small>
     </div>

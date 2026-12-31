@@ -1,0 +1,1526 @@
+{
+  "id": "L3-12",
+  "task_id": "L3-12",
+  "parent_task_id": "L3-12",
+  "variant_id": "L3-12",
+  "scene_slot": "S1",
+  "scene_id": "cargo_port",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "task_version": "cofly-s-l3-12-s1-native-v2",
+  "level": "L3",
+  "title": "L3-12 S1",
+  "primary_dimension": "per_channel_reroute_memory_and_batched_bypass",
+  "maneuver": "reroute",
+  "prompt_zh": "两批依次穿过两排箱垛。自左数，近排走第一口，远排走第二口。按途中指令改道。",
+  "instruction_zh": "两批依次穿过两排箱垛。自左数，近排走第一口，远排走第二口。按途中指令改道。",
+  "milestones_zh": [
+    "看清两排箱垛的通口，分别记住原定通口。",
+    "收到改道指令后，只更改点名的一排。",
+    "两批依次通过两排通口，出箱垛后会合悬停。"
+  ],
+  "public_rubric_zh": [
+    "看清两排箱垛的通口，分别记住原定通口。",
+    "收到改道指令后，只更改点名的一排。",
+    "两批依次通过两排通口，出箱垛后会合悬停。"
+  ],
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          20.83,
+          -29.25,
+          -6.0
+        ],
+        "yaw_deg": 144.560521758801
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          23.630000000000003,
+          -29.25,
+          -6.0
+        ],
+        "yaw_deg": 152.13991697247786
+      }
+    },
+    "Drone3": {
+      "start": {
+        "world_ned_m": [
+          26.43,
+          -29.250000000000004,
+          -6.0
+        ],
+        "yaw_deg": 157.197619173988
+      }
+    },
+    "Drone4": {
+      "start": {
+        "world_ned_m": [
+          29.229999999999997,
+          -29.250000000000004,
+          -6.0
+        ],
+        "yaw_deg": 160.76145916389163
+      }
+    }
+  },
+  "camera_pitch_deg": -6.0,
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "start_agl_error_m": 0.7,
+    "start_speed_mps": 0.4,
+    "start_heading_error_deg": 15.0,
+    "staging_hold_radius_m": 0.75,
+    "staging_hold_max_speed_mps": 0.45,
+    "max_los_range_m": 65.0,
+    "min_obs_hold_s": 0.4,
+    "stack_clearance_margin_m": 0.4,
+    "barrier_clearance_margin_m": 0.4,
+    "aisle_lateral_margin_m": 0.6,
+    "gate_overhead_ceiling_up_m": 13.0,
+    "min_agl_m": 4.0,
+    "max_agl_m": 22.0,
+    "max_intra_batch_dist_m": 6.5,
+    "heading_error_deg": 15.0,
+    "hold_heading_error_deg": 15.0,
+    "max_hold_speed_mps": 0.45,
+    "rally_max_radius_m": 8.0,
+    "rally_max_dz_m": 1.2,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        10.33,
+        -21.75,
+        -6.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "range_s_m": [
+        -10.5,
+        44.5
+      ],
+      "heading_deg": 180.0,
+      "landmark": {
+        "target_ned_m": [
+          12.834,
+          -23.498,
+          -11.25
+        ],
+        "actor_name": "SM_Container12m587",
+        "surface_extent_m": [
+          [
+            -1.25,
+            1.25
+          ],
+          [
+            -6.0,
+            6.0
+          ],
+          [
+            -1.25,
+            1.25
+          ]
+        ],
+        "bottom_from_actor": true
+      },
+      "memory_view_ned_m": [
+        12.834,
+        -23.498,
+        -11.25
+      ],
+      "scan_from_aisle_mouths": true,
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                0.0,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                0.0,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                28.85,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                28.85,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        }
+      ],
+      "staging_gap_m": 2.8,
+      "reroute_start_r_m": 7.5,
+      "reroute_end_r_m": 10.55,
+      "reroute_terminal_gap_m": 3.9,
+      "reroute_settle_s": 4.0
+    },
+    {
+      "origin_ned_m": [
+        11.3,
+        -21.75,
+        -6.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "range_s_m": [
+        -9.7,
+        44.5
+      ],
+      "heading_deg": 180.0,
+      "landmark": {
+        "target_ned_m": [
+          12.834,
+          -23.498,
+          -11.25
+        ],
+        "actor_name": "SM_Container12m587",
+        "surface_extent_m": [
+          [
+            -1.25,
+            1.25
+          ],
+          [
+            -6.0,
+            6.0
+          ],
+          [
+            -1.25,
+            1.25
+          ]
+        ],
+        "bottom_from_actor": true
+      },
+      "memory_view_ned_m": [
+        12.834,
+        -23.498,
+        -11.25
+      ],
+      "scan_from_aisle_mouths": true,
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                0.0,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                0.0,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                30.8,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                30.8,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        }
+      ],
+      "staging_gap_m": 2.8,
+      "reroute_start_r_m": 7.5,
+      "reroute_end_r_m": 10.55,
+      "reroute_terminal_gap_m": 3.9,
+      "reroute_settle_s": 4.0
+    },
+    {
+      "origin_ned_m": [
+        10.33,
+        -21.75,
+        -6.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "range_s_m": [
+        -9.7,
+        44.5
+      ],
+      "heading_deg": 180.0,
+      "landmark": {
+        "target_ned_m": [
+          12.834,
+          -23.498,
+          -11.25
+        ],
+        "actor_name": "SM_Container12m587",
+        "surface_extent_m": [
+          [
+            -1.25,
+            1.25
+          ],
+          [
+            -6.0,
+            6.0
+          ],
+          [
+            -1.25,
+            1.25
+          ]
+        ],
+        "bottom_from_actor": true
+      },
+      "memory_view_ned_m": [
+        12.834,
+        -23.498,
+        -11.25
+      ],
+      "scan_from_aisle_mouths": true,
+      "rows": [
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                0.0,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                0.0,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        },
+        {
+          "openings": [
+            {
+              "ordinal": 1,
+              "center": [
+                30.2,
+                -11.25
+              ],
+              "half_width_m": 2.8,
+              "side_probe_m": 9.0
+            },
+            {
+              "ordinal": 2,
+              "center": [
+                30.2,
+                10.55
+              ],
+              "half_width_m": 2.5
+            }
+          ]
+        }
+      ],
+      "staging_gap_m": 2.8,
+      "reroute_start_r_m": 7.5,
+      "reroute_end_r_m": 10.55,
+      "reroute_terminal_gap_m": 3.9,
+      "reroute_settle_s": 4.0
+    }
+  ],
+  "initial_route": [
+    1,
+    2
+  ],
+  "route_update": {
+    "segment": 1,
+    "ordinal": 2
+  },
+  "update_t_s": 8.5,
+  "update_prompt_zh": "靠近起点的那排改走左起第二个通口。",
+  "update_prompt_en": "Near row: take the second gap from the left.",
+  "center_initial_vertical_bounds": true,
+  "site": {
+    "origin_ned_m": [
+      10.33,
+      -21.75,
+      -6.0
+    ],
+    "ground_z_ned_m": 0.0,
+    "range_s_m": [
+      -10.5,
+      44.5
+    ],
+    "heading_deg": 180.0,
+    "landmark": {
+      "target_ned_m": [
+        12.747696051408358,
+        -23.49782,
+        -11.2524658203125
+      ],
+      "actor_name": "SM_Container12m587",
+      "surface_extent_m": [
+        [
+          -1.25,
+          1.25
+        ],
+        [
+          -6.0,
+          6.0
+        ],
+        [
+          -1.25,
+          1.25
+        ]
+      ],
+      "bottom_from_actor": true,
+      "bounds_ned_m": [
+        [
+          11.29128729842467,
+          14.204104804392044
+        ],
+        [
+          -29.69427049310236,
+          -17.301369506897643
+        ],
+        [
+          -12.504931640625,
+          -10.0
+        ]
+      ],
+      "native_surface_area_m2": 29.556060557215112
+    },
+    "memory_view_ned_m": [
+      12.747696051408358,
+      -23.49782,
+      -11.2524658203125
+    ],
+    "scan_from_aisle_mouths": true,
+    "rows": [
+      {
+        "openings": [
+          {
+            "ordinal": 1,
+            "center": [
+              0.0,
+              -11.25
+            ],
+            "half_width_m": 2.8,
+            "side_probe_m": 9.0
+          },
+          {
+            "ordinal": 2,
+            "center": [
+              0.0,
+              10.55
+            ],
+            "half_width_m": 2.4585910034179688
+          }
+        ]
+      },
+      {
+        "openings": [
+          {
+            "ordinal": 1,
+            "center": [
+              28.85,
+              -11.25
+            ],
+            "half_width_m": 2.8,
+            "side_probe_m": 9.0
+          },
+          {
+            "ordinal": 2,
+            "center": [
+              28.85,
+              10.55
+            ],
+            "half_width_m": 2.4616104125976563
+          }
+        ]
+      }
+    ],
+    "staging_gap_m": 2.8,
+    "reroute_start_r_m": 7.5,
+    "reroute_end_r_m": 10.55,
+    "reroute_terminal_gap_m": 3.9,
+    "reroute_settle_s": 4.0
+  },
+  "scene_proof": {
+    "geometry": {
+      "open": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sides": [
+        {
+          "distance_m": 4.057099609375
+        },
+        {
+          "distance_m": 7.054927368164062
+        },
+        {
+          "distance_m": 2.8585910034179687
+        },
+        {
+          "distance_m": 4.2565771484375
+        },
+        {
+          "distance_m": 4.05965087890625
+        },
+        {
+          "distance_m": 7.054884643554687
+        },
+        {
+          "distance_m": 2.8616104125976562
+        },
+        {
+          "distance_m": 4.235612182617188
+        }
+      ],
+      "scout_seen": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "floor": []
+    },
+    "route": {
+      "open": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "floor": [
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.999956665039062
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.999956665039062
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978148193359375
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978147583007813
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978147583007813
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978147583007813
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978147583007813
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.978147583007813
+        },
+        {
+          "distance_m": 5.9999560546875
+        },
+        {
+          "distance_m": 5.9999560546875
+        }
+      ],
+      "hull": {
+        "samples": 484,
+        "hits_ned_m": []
+      }
+    }
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -6.6699999999999955,
+      16.250000000000004,
+      -44.0
+    ],
+    "look_ned_m": [
+      -6.67,
+      -21.749999999999996,
+      -6.0
+    ],
+    "hfov_deg": 95.0
+  },
+  "camera_mount": {
+    "pitch_deg": -6.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  }
+}

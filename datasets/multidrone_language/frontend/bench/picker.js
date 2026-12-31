@@ -14,6 +14,98 @@ export function initPicker(auth) {
   const canOperate = auth && (!auth.enabled || ['admin', 'operator'].includes(auth.identity?.role));
   try { remembered = sessionStorage.getItem(sessionKey); } catch {}
 
+  const frame = $('pickerFrame');
+  let frameTimer, currentSession, sending = false;
+  const pendingInput = [];
+
+  function showPicker(id) {
+    if (id === currentSession) return;
+    currentSession = id;
+    pendingInput.length = 0;
+    clearTimeout(frameTimer);
+    $('pickerViewport').hidden = !id;
+    frame.removeAttribute('src');
+    $('pickerError').textContent = '';
+    if (!id) {
+      if (document.fullscreenElement === frame) void document.exitFullscreen();
+      return;
+    }
+    const refresh = () => {
+      if (id !== currentSession) return;
+      if (document.hidden) frameTimer = setTimeout(refresh, 800);
+      else frame.src = '/api/selection-sessions/' + id + '/frame?t=' + Date.now();
+    };
+    let first = true;
+    frame.onload = () => {
+      if (first && canOperate && id === currentSession) frame.focus({preventScroll:true});
+      first = false;
+      frameTimer = setTimeout(refresh, 390);
+    };
+    frame.onerror = () => { frameTimer = setTimeout(refresh, 600); };
+    refresh();
+  }
+
+  async function sendInput(data) {
+    if (!currentSession || !canOperate || pendingInput.length >= 24) return;
+    pendingInput.push(data);
+    if (sending) return;
+    sending = true;
+    try {
+      while (currentSession && pendingInput.length) {
+        await api('/api/selection-sessions/' + currentSession + '/input', pendingInput.shift());
+      }
+      $('pickerError').textContent = '';
+    } catch (error) {
+      pendingInput.length = 0;
+      $('pickerError').textContent = error.message;
+    } finally {
+      sending = false;
+    }
+  }
+
+  $('pickerFullscreen').onclick = async () => {
+    await frame.requestFullscreen();
+    frame.focus();
+  };
+  // The image may have zero intrinsic dimensions while a new JPEG is loading.
+  // Use the fixed UE viewport for both fullscreen letterboxing and inline clicks.
+  frame.draggable = false;
+  function frameGeometry() {
+    const box = frame.getBoundingClientRect();
+    const scale = Math.min(box.width / 1920, box.height / 1080);
+    return {scale, cx:box.left + box.width / 2, cy:box.top + box.height / 2};
+  }
+  let drag;
+  frame.oncontextmenu = event => event.preventDefault();
+  frame.onpointerdown = event => {
+    if (event.button === 2) {
+      frame.setPointerCapture(event.pointerId);
+      drag = {x:event.clientX, y:event.clientY};
+    }
+  };
+  frame.onpointerup = event => {
+    if (!drag || event.button !== 2) return;
+    const scale = 1 / frameGeometry().scale;
+    void sendInput({dx:(event.clientX - drag.x) * scale, dy:(event.clientY - drag.y) * scale});
+    drag = null;
+  };
+  frame.onclick = event => {
+    frame.focus();
+    const {cx, cy, scale} = frameGeometry();
+    const x = (event.clientX - cx) / (1920 * scale) + 0.5;
+    const y = (event.clientY - cy) / (1080 * scale) + 0.5;
+    if (x >= 0 && x < 1 && y >= 0 && y < 1) void sendInput({x, y});
+  };
+  frame.onkeydown = event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const keys = {Enter:'Return', Backspace:'BackSpace', ' ':'space', F2:'F2',
+      ArrowUp:'Up', ArrowDown:'Down', ArrowLeft:'Left', ArrowRight:'Right'};
+    const key = keys[event.key] || (/^[a-z0-9]$/i.test(event.key) && event.key.toLowerCase());
+    if (!key) return;
+    event.preventDefault();
+    if (!event.repeat || !sending) void sendInput({key});
+  };
+
   function updateScenes(catalog) {
     const key = JSON.stringify(catalog);
     if (key === catalogKey && !requestedScene) return;
@@ -118,6 +210,8 @@ export function initPicker(auth) {
     else if (busy) message = '本机控制台已被其他任务占用';
     else if (session?.message) message = session.message;
     else if (!scene.site_batch_supported) message = '可交互选点并保存，暂不支持点位自动批次。';
+    showPicker(visible && !writing && health?.browser_picker && ['selecting', 'ready'].includes(session?.status)
+      && health.selection_id === session.id ? session.id : null);
     const status = $('pickerStatus');
     status.textContent = connectionError || feedback || message;
     if (landmark && !connectionError && !feedback) {
@@ -211,11 +305,13 @@ export function initPicker(auth) {
     }));
   });
   $('cancelSelection').addEventListener('click', () => {
-    if (!$('cancelSelection').disabled)
-      void write(() => api('/api/selection-sessions/' + encodeURIComponent(session.id) + '/cancel', {}));
+    if ($('cancelSelection').disabled) return;
+    showPicker(null);
+    void write(() => api('/api/selection-sessions/' + encodeURIComponent(session.id) + '/cancel', {}));
   });
   return (show, sceneId) => {
     visible = show;
+    if (!visible) showPicker(null);
     if (show && sceneId) {
       requestedScene = sceneId;
       if (!activeStates.has(session?.status)) session = null;

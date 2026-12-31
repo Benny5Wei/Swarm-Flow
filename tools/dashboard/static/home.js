@@ -8,6 +8,7 @@ if (embedded) {
   document.body.classList.add("embedded");
   byId("start").target = "_top";
   const detailsLink = document.createElement("a");
+  detailsLink.className = "mini-btn";
   detailsLink.textContent = "查看明细";
   detailsLink.href = "/";
   detailsLink.target = "_top";
@@ -20,16 +21,18 @@ if (embedded) {
   });
 }
 const verdicts = new Map([
-  ["需修改", "problem"], ["待讨论", "attention"], ["通过", "good"], ["未审", "neutral"],
+  ["需修改", "failed"], ["待讨论", "blocked"], ["通过", "passed"], ["未审", ""],
 ]);
 const states = {
-  unknown: ["未检查", "neutral"], checking: ["检查中", "busy"], uploading: ["上传中", "busy"],
-  synced: ["已同步", "good"], pending: ["待同步", "attention"],
-  conflict: ["存在冲突", "problem"], error: ["同步异常", "problem"],
+  unknown: ["未检查", ""], checking: ["检查中", "running"], uploading: ["上传中", "running"],
+  downloading: ["下载中", "running"],
+  synced: ["已同步", "passed"], pending: ["待同步", "blocked"],
+  conflict: ["存在冲突", "failed"], error: ["同步异常", "failed"],
 };
 let entries = [];
 let pollTimer;
 let syncing = false;
+let downloading = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -60,15 +63,16 @@ async function request(path, payload) {
 }
 
 function reviewEntries(tasks, reviews) {
-  const grouped = new Map(tasks.map((task) => [task.id, { task, byReviewer: new Map() }]));
+  const grouped = new Map(tasks.map((task) => [task.id, { task, byReviewer: new Map(), original: new Map() }]));
   for (const review of reviews.slice().reverse()) {
     const entry = grouped.get(review.task_id);
-    if (entry && entry.task.version === review.version && !entry.byReviewer.has(review.reviewer)) {
-      entry.byReviewer.set(review.reviewer, review);
-    }
+    if (!entry) continue;
+    const records = entry.task.version === review.version ? entry.byReviewer : entry.original;
+    if (records === entry.original && entry.task.original_version !== review.version) continue;
+    if (!records.has(review.reviewer)) records.set(review.reviewer, review);
   }
-  return Array.from(grouped.values(), ({ task, byReviewer }) => {
-    const current = [...byReviewer.values()];
+  return Array.from(grouped.values(), ({ task, byReviewer, original }) => {
+    const current = [...(byReviewer.size ? byReviewer : original).values()];
     const status = [...verdicts.keys()].find((key) => current.some((r) => r.verdict === key)) || "未审";
     const code = `${task.parent_task_id} ${task.scene_slot}`;
     const scene = task.scene_name || task.scene_id;
@@ -92,11 +96,14 @@ function progress() {
   const first = entries.find((entry) => !entry.count && entry.task.video_url);
   byId("start").href = first?.url || "/review/";
   byId("start").textContent = first ? "评审下一项" : "进入评审";
-  byId("counts").replaceChildren(...["未审", "需修改", "待讨论", "通过"].map((status) => {
+  const summaries = [["未审", ""], ["待讨论", "run"], ["需修改", "warn"], ["通过", "ok"]];
+  byId("counts").replaceChildren(...summaries.map(([status, style]) => {
+    const summary = element("div", null, "progress-total " + style);
+    const label = element("dt");
     const button = element("button");
-    const label = element("span");
-    label.append(element("i", null, "dot " + verdicts.get(status)), status);
-    button.append(label, element("strong", entries.filter((entry) => entry.status === status).length));
+    button.append(element("i", null, "dot"), status);
+    label.append(button);
+    summary.append(label, element("dd", entries.filter((entry) => entry.status === status).length));
     button.onclick = () => {
       if (embedded) {
         window.top.location.href = location.origin + "/?status=" + encodeURIComponent(status);
@@ -107,7 +114,7 @@ function progress() {
       renderTable();
       byId("detail-title").scrollIntoView({ block: "center" });
     };
-    return button;
+    return summary;
   }));
   byId("levels").replaceChildren(...["L1", "L2", "L3"].map((level) => {
     const group = entries.filter((entry) => entry.level === level);
@@ -123,21 +130,24 @@ function progress() {
 
 function renderRow({ task, code, scene, status, latest, count, url }) {
   const row = element("tr");
-  const taskLink = element("a", code);
+  const taskLink = element("a", code, "task-link");
   taskLink.href = url;
   const id = element("td");
   id.append(taskLink);
   const title = element("td", task.title);
-  title.append(element("span", scene, "sub"));
+  title.append(element("span", scene, "task-id-sub"));
   const result = element("td");
-  result.append(element("span", status, "badge " + verdicts.get(status)));
-  if (count > 1) result.append(element("span", `${count} 条记录`, "sub"));
+  result.append(element("span", status, "badge pill " + verdicts.get(status)));
+  if (task.original_version) {
+    result.append(element("span", latest?.version === task.original_version ? "原片评审 · 仅调整版式" : "仅调整版式", "task-id-sub"));
+  }
+  if (count > 1) result.append(element("span", `${count} 条记录`, "task-id-sub"));
   const opinion = element("td");
   opinion.append(element("div", latest?.comment || "—", "comment"));
   const author = element("td", latest ? `${latest.reviewer} · ${latest.verdict}` : "—");
-  if (latest) author.append(element("span", timestamp(latest.updated_at), "sub"));
+  if (latest) author.append(element("span", timestamp(latest.updated_at), "task-id-sub"));
   const action = element("td");
-  const link = element("a", count ? "复审" : "评审");
+  const link = element("a", count ? "复审" : "评审", "mini-btn");
   link.href = url;
   action.append(link);
   row.append(id, title, result, opinion, author, action);
@@ -184,9 +194,11 @@ async function loadReviews() {
 function addChannel(kind, label) {
   const card = byId("channel").content.firstElementChild.cloneNode(true);
   card.id = kind;
-  card.querySelector("h3").textContent = label;
-  for (const button of card.querySelectorAll("button")) button.dataset.kind = kind;
-  card.querySelector('[data-action="upload"]').textContent = "一键同步" + label;
+  card.querySelector("strong").textContent = label;
+  for (const button of card.querySelectorAll("button")) {
+    button.dataset.kind = kind;
+    button.setAttribute("aria-label", label + "：" + button.textContent);
+  }
   byId("channels").append(card);
 }
 
@@ -194,16 +206,16 @@ function renderChannel(card, channel) {
   const [label, tone] = states[channel.state];
   const badge = card.querySelector(".badge");
   badge.textContent = label;
-  badge.className = "badge " + tone;
+  badge.className = "badge pill " + tone;
   card.querySelector(".path").textContent = channel.path;
-  card.querySelector(".checked").textContent = "上次检查 " + timestamp(channel.checked_at);
-  card.querySelector(".synced").textContent = "上次同步 " + timestamp(channel.synced_at);
+  card.querySelector(".checked").textContent = timestamp(channel.checked_at);
+  card.querySelector(".synced").textContent = timestamp(channel.synced_at);
   const message = card.querySelector(".message");
   message.textContent = channel.message;
-  message.classList.toggle("error", tone === "problem");
+  message.classList.toggle("error", tone === "failed");
 }
 
-async function sync(payload) {
+async function sync(payload, delay = 200) {
   if (syncing) return;
   syncing = true;
   clearTimeout(pollTimer);
@@ -212,14 +224,16 @@ async function sync(payload) {
   buttons.forEach((button) => { button.disabled = true; });
   try {
     const result = await request("/api/sync", payload);
-    const channels = ["tasks", "reviews"];
-    const busy = channels.some((kind) => ["checking", "uploading"].includes(result[kind].state));
+    const channels = ["tasks", "reviews", "evals"];
     for (const kind of channels) renderChannel(byId(kind), result[kind]);
-    buttons.forEach((button) => {
-      const { action, kind } = button.dataset;
-      button.disabled = busy || (action === "upload" && result[kind].state === "conflict");
-    });
-    if (busy) pollTimer = setTimeout(() => sync(), 2000);
+    buttons.forEach((button) => { button.disabled = result.busy; });
+    if (result.busy) {
+      downloading ||= channels.some((kind) => result[kind].state === "downloading");
+      pollTimer = setTimeout(() => sync(undefined, Math.min(delay * 2, 1000)), delay);
+    } else if (downloading) {
+      downloading = false;
+      loadReviews();
+    }
     error.hidden = true;
   } catch (err) {
     error.textContent = "同步状态未刷新，请重新检查。" + err.message;
@@ -238,6 +252,7 @@ function refresh() {
 byId("bench").href = `${location.protocol}//${location.hostname}:8415/`;
 addChannel("tasks", "题目");
 addChannel("reviews", "评审意见");
+addChannel("evals", "零特权评测");
 document.querySelectorAll("[data-action]").forEach((button) => {
   button.onclick = () => sync({ kind: button.dataset.kind, action: button.dataset.action });
 });

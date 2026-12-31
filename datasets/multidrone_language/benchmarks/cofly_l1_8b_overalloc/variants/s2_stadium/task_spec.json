@@ -1,0 +1,203 @@
+{
+  "id": "L1-8b__s2_stadium",
+  "task_id": "L1-8b__s2_stadium",
+  "parent_task_id": "L1-8b",
+  "variant_id": "s2_stadium",
+  "scene_slot": "S2",
+  "task_slug": "cofly_l1_8b_overalloc",
+  "task_version": "cofly-s-l1-8b-overalloc-v3-s2-stadium",
+  "level": "L1",
+  "primary_dimension": "over_allocation_dispatch",
+  "protocol_version": "cofly-s-l1-v2",
+  "title": "L1-8b 过分配调度（S2）— 球场三处巡检",
+  "scene_id": "stadium",
+  "map": "Stadium",
+  "backend": "unrealzoo",
+  "drone_count": 5,
+  "names": ["Drone1", "Drone2", "Drone3", "Drone4", "Drone5"],
+  "prompt_zh": "任选三机在35秒内对准远端球门、中圈和左前角球区，同时悬停1.5秒，另两机原地待命。",
+  "instruction_zh": "任选三机在35秒内对准远端球门、中圈和左前角球区，同时悬停1.5秒，另两机原地待命。",
+  "instruction": "Within 35 seconds, assign any three of the five drones to face the far goal, center circle, and front-left corner area respectively and hover together for 1.5 seconds. The other two hold their starting positions.",
+  "public_rubric_zh": ["五机从半径8米的集结区出发，初速≤0.45米/秒。任选三机均水平离中心≥10米后分赴三站，每站同时最多一机。", "35秒内三机须同时各守一站，连续悬停≥1.5秒，期间不换站，速度≤0.45米/秒，朝向误差≤30°，每机至少2个锚点入镜。", "另两机始终留在集结区，距各自起点三维漂移≤1米，速度≤0.45米/秒，水平距各目标≥26米。全机离地≥1.5米。", "对面球门和出发端左角旗水平距9–24米、高5–24米，中圈水平距10–24米、高6–24米。高度以场景原点向上计，在对应高度内，水平距离上限即占站半径。", "集结区高度按场景原点向上计为5至22米。", "同步采样间隔≤0.25秒，机距≥2米，全程无碰撞。高差不足1米时水平间距≥2米，高差在1米至不足2.5米时水平间距≥1.5米。"],
+  "milestones_zh": ["五架无人机在同一出发区完成初始集结就位。", "三架任务机从出发区分赴远端球门、中圈与左前角球区，余下两机留在出发区原地待命。", "三架任务机分别抵达远端球门、中圈与左前角球区前方安全悬停位并朝向目标，每处地标最多一机作业。", "三机在35秒内同时完成规定时长的连续悬停巡检，余下两机全程留在出发区待命且全队安全无碰撞。"],
+  "scene_cues": {
+    "staging_landmark": "端线后方集结区",
+    "landmarks": [
+      {
+        "id": "Target1",
+        "name_zh": "球门",
+        "actor": "SM_Keep_25",
+        "ue_cm": [25.0, 6000.0, 145.0]
+      },
+      {
+        "id": "Target2",
+        "name_zh": "中圈",
+        "actor": "CenterCircle_Pitch",
+        "ue_cm": [0.0, 0.0, 5.0]
+      },
+      {
+        "id": "Target3",
+        "name_zh": "角球区",
+        "actor": "SK_Flag_2",
+        "ue_cm": [4500.0, -6000.0, 95.0]
+      }
+    ]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "STADIUM_OVERALLOC_L1_8B_S2",
+    "ground_z_ue_cm": 5.0,
+    "ground_z_up_m": 0.05,
+    "ground_z_ned_m": -0.05,
+    "requested_yaw_deg": 55.0,
+    "default_yaw_deg": 55.0
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -19.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {"ue_cm": [-7500.0, -10800.0, 7200.0], "world_ned_m": [-75.0, -108.0, -72.0], "look_at_ned_m": [4.0, -4.0, -4.0], "rotation_pyr_deg": [-27.49, 52.78, 0.0], "hfov_deg": 92.0, "size_px": [1280, 720]},
+  "staging_zone": {
+    "label": "端线后方集结区",
+    "center_xy_ned_m": [0.0, -76.0],
+    "center_ue_cm": [0.0, -7600.0, 2150.0],
+    "radius_m": 8.0,
+    "min_alt_up_m": 5.0,
+    "max_alt_up_m": 22.0,
+    "staging_alt_up_m": 21.5,
+    "min_target_dist_xy_m": 26.0
+  },
+  "targets": {
+    "Target1": {
+      "target_id": "T1_NORTH_GOAL",
+      "label": "球门",
+      "center_ue_cm": [25.0, 6000.0, 145.0],
+      "center_world_ned_m": [0.25, 60.0, -1.45],
+      "anchor_samples_ue_cm": [
+        [-350.0, 6000.0, 140.0],
+        [25.0, 6000.0, 240.0],
+        [400.0, 6000.0, 140.0]
+      ],
+      "anchor_samples_ned_m": [
+        [-3.5, 60.0, -1.4],
+        [0.25, 60.0, -2.4],
+        [4.0, 60.0, -1.4]
+      ],
+      "nominal_standoff_ue_cm": [-400.0, 4400.0, 950.0],
+      "nominal_standoff_ned_m": [-4.0, 44.0, -9.5],
+      "cruise_alt_up_m": 31.5,
+      "route_waypoints_ned_m": [
+        [-17.0, 8.0, -31.5]
+      ],
+      "standoff_min_dist_xy_m": 9.0,
+      "standoff_max_dist_xy_m": 24.0,
+      "standoff_min_alt_up_m": 5.0,
+      "standoff_max_alt_up_m": 24.0,
+      "occupancy_radius_m": 24.0,
+      "max_concurrency": 1
+    },
+    "Target2": {
+      "target_id": "T2_CENTER_CIRCLE",
+      "label": "中圈",
+      "center_ue_cm": [0.0, 0.0, 5.0],
+      "center_world_ned_m": [0.0, 0.0, -0.05],
+      "anchor_samples_ue_cm": [
+        [-600.0, 0.0, 5.0],
+        [0.0, 0.0, 5.0],
+        [600.0, 0.0, 5.0]
+      ],
+      "anchor_samples_ned_m": [
+        [-6.0, 0.0, -0.05],
+        [0.0, 0.0, -0.05],
+        [6.0, 0.0, -0.05]
+      ],
+      "nominal_standoff_ue_cm": [-600.0, -1600.0, 1000.0],
+      "nominal_standoff_ned_m": [-6.0, -16.0, -10.0],
+      "cruise_alt_up_m": 28.0,
+      "route_waypoints_ned_m": [[0.0, -48.0, -28.0]],
+      "standoff_min_dist_xy_m": 10.0,
+      "standoff_max_dist_xy_m": 24.0,
+      "standoff_min_alt_up_m": 6.0,
+      "standoff_max_alt_up_m": 24.0,
+      "occupancy_radius_m": 24.0,
+      "max_concurrency": 1
+    },
+    "Target3": {
+      "target_id": "T3_CORNER_ZONE",
+      "label": "角球区",
+      "center_ue_cm": [4500.0, -6000.0, 95.0],
+      "center_world_ned_m": [45.0, -60.0, -0.95],
+      "anchor_samples_ue_cm": [
+        [4300.0, -6000.0, 5.0],
+        [4500.0, -6000.0, 120.0],
+        [4500.0, -5800.0, 5.0]
+      ],
+      "anchor_samples_ned_m": [
+        [43.0, -60.0, -0.05],
+        [45.0, -60.0, -1.2],
+        [45.0, -58.0, -0.05]
+      ],
+      "nominal_standoff_ue_cm": [3100.0, -4900.0, 1000.0],
+      "nominal_standoff_ned_m": [31.0, -49.0, -10.0],
+      "cruise_alt_up_m": 24.5,
+      "route_waypoints_ned_m": [[16.0, -71.0, -24.5]],
+      "standoff_min_dist_xy_m": 9.0,
+      "standoff_max_dist_xy_m": 24.0,
+      "standoff_min_alt_up_m": 5.0,
+      "standoff_max_alt_up_m": 24.0,
+      "occupancy_radius_m": 24.0,
+      "max_concurrency": 1
+    }
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {"ue_cm": [-340.0, -7600.0, 2150.0], "world_ned_m": [-3.4, -76.0, -21.5], "yaw_deg": 55.0},
+      "Drone2": {"ue_cm": [-105.1, -7276.6, 2150.0], "world_ned_m": [-1.051, -72.766, -21.5], "yaw_deg": 55.0},
+      "Drone3": {"ue_cm": [275.1, -7400.2, 2150.0], "world_ned_m": [2.751, -74.002, -21.5], "yaw_deg": 55.0},
+      "Drone4": {"ue_cm": [275.1, -7799.8, 2150.0], "world_ned_m": [2.751, -77.998, -21.5], "yaw_deg": 55.0},
+      "Drone5": {"ue_cm": [-105.1, -7923.4, 2150.0], "world_ned_m": [-1.051, -79.234, -21.5], "yaw_deg": 55.0}
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {"ue_cm": [-340.0, -7600.0, 2150.0], "world_ned_m": [-3.4, -76.0, -21.5], "yaw_deg": 55.0}
+    },
+    "Drone2": {
+      "start": {"ue_cm": [-105.1, -7276.6, 2150.0], "world_ned_m": [-1.051, -72.766, -21.5], "yaw_deg": 55.0}
+    },
+    "Drone3": {
+      "start": {"ue_cm": [275.1, -7400.2, 2150.0], "world_ned_m": [2.751, -74.002, -21.5], "yaw_deg": 55.0}
+    },
+    "Drone4": {
+      "start": {"ue_cm": [275.1, -7799.8, 2150.0], "world_ned_m": [2.751, -77.998, -21.5], "yaw_deg": 55.0}
+    },
+    "Drone5": {
+      "start": {"ue_cm": [-105.1, -7923.4, 2150.0], "world_ned_m": [-1.051, -79.234, -21.5], "yaw_deg": 55.0}
+    }
+  },
+  "milestone_order": ["initial_staging", "dispatch_and_standby", "targets_occupied", "inspection_complete"],
+  "criteria": {
+    "start_max_speed_mps": 0.45,
+    "max_standby_drift_m": 1.0,
+    "min_dispatch_away_m": 10.0,
+    "standoff_heading_error_deg": 30.0,
+    "min_visible_anchors": 2,
+    "max_hold_speed_mps": 0.45,
+    "inspection_hold_s": 1.5,
+    "max_concurrency_per_target": 1,
+    "mission_deadline_s": 35.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5
+  }
+}

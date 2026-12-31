@@ -1,0 +1,100 @@
+{
+  "id": "L3-8",
+  "task_id": "L3-8",
+  "task_slug": "cofly_l3_8_swap_dropout_takeover",
+  "level": "L3",
+  "task_version": "cofly-s-l3-8-swap-dropout-takeover-v2-native-rgb",
+  "scene_id": "cargo_port",
+  "map": "ContainerYard_Night",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "cargo_port",
+    "map": "ContainerYard_Night",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "两组分别稳拍红色岸桥和蓝色货轮1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction_zh": "两组分别稳拍红色岸桥和蓝色货轮1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction": "In two groups, hold a one-second shot of the red quay crane and the blue cargo ship respectively. Swap targets and repeat from at least 18 degrees away from the first view. Regroup at equal spacing and hover for 1.5 seconds.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "primary_dimension": "native_rgb_swap",
+  "mission": {
+    "mode": "swap",
+    "targets": [
+      {
+        "center": [
+          -39,
+          15,
+          -18
+        ],
+        "eyes": [
+          [
+            -20,
+            12,
+            -31
+          ],
+          [
+            -28,
+            27,
+            -33
+          ]
+        ]
+      },
+      {
+        "center": [
+          -51.94,
+          -25,
+          -10
+        ],
+        "eyes": [
+          [
+            -30,
+            -27,
+            -24
+          ],
+          [
+            -36,
+            -39,
+            -24
+          ]
+        ]
+      }
+    ],
+    "rally": [
+      -5,
+      -10,
+      -31
+    ],
+    "cruise_z": -43,
+    "actor_check": [
+      "SM_CraneBase2"
+    ],
+    "overview": [
+      [
+        36,
+        -65,
+        -61
+      ],
+      [
+        -40,
+        -5,
+        -12
+      ]
+    ]
+  },
+  "phase_order": [
+    "visible_two_rounds_1",
+    "visible_two_rounds_2",
+    "survivor_triangle_1_5s"
+  ],
+  "milestones_zh_by_key": {
+    "visible_two_rounds_1": "红色岸桥两轮各稳拍1秒，视角差至少18°",
+    "visible_two_rounds_2": "蓝色货轮两轮各稳拍1秒，视角差至少18°",
+    "survivor_triangle_1_5s": "在役三机成三角并稳定悬停"
+  }
+}

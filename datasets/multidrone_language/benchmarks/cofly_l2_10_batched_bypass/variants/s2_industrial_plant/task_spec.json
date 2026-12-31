@@ -1,0 +1,93 @@
+{
+  "parent_task_id": "L2-10",
+  "variant_id": "L2-10_S2_industrial_plant",
+  "scene_slot": "S2",
+  "task_id": "L2-10",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "prompt_zh": "四机分两批依次从厂区跨路管廊左侧通道绕过，前批绕出后后批再进，下游合拢成横队悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.5秒，速度≤10.0米/秒，单步位移误差≤0.3米。",
+    "就位≥0.6秒后前批进入，每机须连续采到入口、通道内及出口。",
+    "前批全出时后批仍在入口上游≥2.0米，严禁重叠。",
+    "后批同样连续通过，两批净距均≥2.5米，批内间距≤6.0米。",
+    "保持到末帧，连续≥2.0秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "跨路管廊上游四机成横队悬停待命",
+    "前批双机沿左侧通道绕过管廊区",
+    "前批彻底绕出后后批再入左侧通道",
+    "后批双机沿同侧左侧通道完成绕飞",
+    "四机于管廊下游合拢成横队悬停"
+  ],
+  "milestone_order": [
+    "initial_staging_hover",
+    "batch1_channel_bypass_complete",
+    "batch2_gated_entry_verified",
+    "batch2_channel_bypass_complete",
+    "downstream_abreast_rejoin_hold"
+  ],
+  "scene_cues": {
+    "obstacle": "PipeBridgePillars",
+    "bypass_side": "left (-X when heading South -Y)",
+    "ground_z_ned_m": 128.1,
+    "flight_z_ned_m": 116.5,
+    "agl_m": 11.6
+  },
+  "drones": {
+    "count": 4,
+    "names": ["Drone1", "Drone2", "Drone3", "Drone4"]
+  },
+  "corridor": {
+    "heading_deg": -90.0,
+    "origin_ned_m": [14.0, 24.5, 116.5],
+    "forward_unit_xy": [0.0, -1.0],
+    "channel_side_unit_xy": [-1.0, 0.0],
+    "ground_z_ned_m": 128.1,
+    "flight_z_ned_m": 116.5,
+    "obstacle_center_ned_m": [14.0, 24.5, 122.0],
+    "obstacle_label": "PipeBridgePillars",
+    "along_entry_m": -9.5,
+    "along_exit_m": 9.5,
+    "channel_edge_side_coord_m": 4.0,
+    "upstream_s_m": -19.5,
+    "downstream_s_m": 28.5,
+    "staging_side_offsets_m": [18.0, 15.0, 12.0, 9.0],
+    "batch1_transit_side_offsets_m": [18.0, 15.0],
+    "batch2_transit_side_offsets_m": [12.8, 9.8],
+    "rejoin_side_offsets_m": [18.0, 15.0, 12.0, 9.0]
+  },
+  "camera": {
+    "hfov_deg": 86.0,
+    "pitch_deg": -18.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ue_cm": [-2600.0, -1400.0, -9000.0],
+    "look_ue_cm": [700.0, 2600.0, -12100.0],
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "criteria": {
+    "initial_staging_max_s_err_m": 2.0,
+    "initial_staging_hold_s": 0.6,
+    "entry_buffer_m": 2.0,
+    "min_channel_clearance_m": 2.5,
+    "max_intra_batch_spread_m": 6.0,
+    "hover_speed_mps": 0.45,
+    "downstream_min_s_m": 15.0,
+    "rejoin_max_collinearity_error_m": 1.2,
+    "rejoin_min_adj_spacing_m": 2.2,
+    "rejoin_max_adj_spacing_m": 6.0,
+    "rejoin_hold_s": 2.0,
+    "min_separation_m": 2.0,
+    "downwash_xy_m": 1.5,
+    "downwash_dz_m": 0.35,
+    "downwash_vertical_window_m": 4.0,
+    "min_agl_m": 6.0,
+    "max_sample_gap_s": 0.5,
+    "max_transit_speed_mps": 10.0,
+    "max_step_error_m": 0.3
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "parent_task_id": "L1-3b",
+  "variant_id": "s3_citysample",
+  "scene_slot": "S3",
+  "task_id": "L1-3b__s3_citysample",
+  "task_slug": "cofly_l1_3b_formation_orbit__s3_citysample",
+  "task_version": "cofly-s-l1-3b-citysample-triangle-v5",
+  "level": "L1",
+  "primary_dimension": "rigid_formation_orbit_clockwise",
+  "scenario_family_id": "citysample_street_clock_rigid_formation_orbit",
+  "title": "L1-3b 整队绕飞（顺时针）：街角立钟",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "drone_count": 3,
+  "instruction": "Keep three drones in a triangle and at their starting heading. Translate clockwise a quarter turn around the street clock beside the arched doorway and hover for one second.",
+  "prompt_zh": "三机保持三角队形和朝向，绕拱门旁的立钟顺时针飞四分之一圈，再悬停一秒。",
+  "public_rubric_zh": [
+    "队心初始半径8–30米，离地>0.5米，初速≤0.3米/秒。",
+    "保持初始队形与朝向，队心半径、机位和高度误差分别≤1米，航向误差≤12°。",
+    "队心顺时针绕行90°，净转角85–108°，累计反向≤5°。终点共同悬停≥1秒，速度≤0.25米/秒。",
+    "同步采样间隔≤0.15秒，机距≥2米，空中无碰撞。"
+  ],
+  "milestones_zh": [
+    "保持三角队形和起步朝向",
+    "整队绕拱门旁的立钟顺时针飞四分之一圈",
+    "全队悬停一秒"
+  ],
+  "scene_cues": {
+    "landmark_name_zh": "拱门旁的立钟",
+    "landmark_type": "street_clock",
+    "visual_features_zh": "石砌楼角的拱门旁有一座圆面立钟，临街侧开阔",
+    "safe_corridor_side": "street_side"
+  },
+  "frame": {
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "ue_origin_cm": [
+      -72172.265625,
+      -38796.578125,
+      599.999755859375
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "scene": {
+    "scene_id": "citysample",
+    "map": "/Game/Map/Big_City_LVL",
+    "ue_version": "5.8.3"
+  },
+  "target": {
+    "label": "StreetClock",
+    "landmark_name_zh": "拱门旁的立钟",
+    "target_2d_ned_m": [
+      -73.56,
+      -45.89
+    ],
+    "look_at_world_ned_m": [
+      -73.56,
+      -45.89,
+      -0.45
+    ]
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "roles": {
+    "Drone1": "right_wing",
+    "Drone2": "front",
+    "Drone3": "left_wing"
+  },
+  "formation": {
+    "pattern": "triangle",
+    "spacing_m": 3.605551,
+    "fixed_yaw_deg": 55.0,
+    "slot_offsets_ned_m": {
+      "Drone1": [
+        -2.211881,
+        0.328001,
+        0
+      ],
+      "Drone2": [
+        1.147153,
+        1.638304,
+        0
+      ],
+      "Drone3": [
+        1.064728,
+        -1.966305,
+        0
+      ]
+    },
+    "surveyed_slots": {
+      "Drone1": {
+        "offset_ned_m": [
+          -2.457456,
+          1.720729,
+          0.0
+        ],
+        "role": "right_wing"
+      },
+      "Drone2": {
+        "offset_ned_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "role": "center"
+      },
+      "Drone3": {
+        "offset_ned_m": [
+          2.457456,
+          -1.720729,
+          0.0
+        ],
+        "role": "left_wing"
+      }
+    }
+  },
+  "orbit": {
+    "direction": "clockwise",
+    "radius_m": 13.0,
+    "orbit_z_ned_m": -3.0,
+    "start_az_ned_deg": 221.0,
+    "end_az_ned_deg": 311.0,
+    "target_angle_deg": 90.0
+  },
+  "camera_mount": {
+    "pitch_deg": -16.0,
+    "hfov_deg": 78.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -97.0,
+      -75.0,
+      -22.0
+    ],
+    "look_ned_m": [
+      -74.5,
+      -53.0,
+      0.0
+    ],
+    "hfov_deg": 82.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "phase_order": [
+    "initial_formation_ready",
+    "orbit_45deg",
+    "orbit_90deg",
+    "terminal_hover_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "role": "right_wing"
+    },
+    "Drone2": {
+      "role": "front"
+    },
+    "Drone3": {
+      "role": "left_wing"
+    }
+  },
+  "criteria": {
+    "start_pos_error_m": 1.0,
+    "start_speed_mps": 0.3,
+    "min_orbit_radius_m": 8.0,
+    "max_orbit_radius_m": 30.0,
+    "max_radial_error_m": 1.0,
+    "max_slot_error_m": 1.0,
+    "max_altitude_error_m": 1.0,
+    "max_heading_error_deg": 12.0,
+    "min_orbit_angle_deg": 85.0,
+    "max_orbit_angle_deg": 108.0,
+    "max_reverse_backtrack_deg": 5.0,
+    "min_hold_duration_s": 1.0,
+    "max_hold_speed_mps": 0.25,
+    "min_separation_m": 2.0,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.15,
+    "default_ground_z_ned_m": 5.369012332790965
+  }
+}

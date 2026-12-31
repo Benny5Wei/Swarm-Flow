@@ -1,0 +1,228 @@
+{
+  "id": "L3-14",
+  "task_id": "L3-14",
+  "task_slug": "cofly_l3_14_multishift_traceback",
+  "level": "L3",
+  "task_version": "cofly-s-l3-14-multishift-traceback-v2-native-rgb",
+  "scene_id": "snow_village",
+  "map": "PostSoviet_Village",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "snow_village",
+    "map": "PostSoviet_Village",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "首机从木桥沿岸数木屋，第二架在第二座同拍后接着数。两机飞离，第二架听令回查。",
+  "instruction_zh": "首机从木桥沿岸数木屋，第二架在第二座同拍后接着数。两机飞离，第二架听令回查。",
+  "instruction": "From the wooden bridge the lead drone counts the first two cabins. Both film the second cabin at handoff, then the other continues from the next one. Both fly out of sight before the second drone waits for recall.",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "primary_dimension": "native_rgb_relay",
+  "mission": {
+    "overview": [
+      [
+        -1595,
+        -1256,
+        -79
+      ],
+      [
+        -1549,
+        -1194,
+        -49
+      ]
+    ],
+    "start_cue": [
+      -1571.95,
+      -1192.66,
+      -47.08
+    ],
+    "starts": [
+      [
+        -1583,
+        -1206,
+        -59
+      ],
+      [
+        -1588,
+        -1213,
+        -61
+      ]
+    ],
+    "stations": [
+      {
+        "eye": [
+          -1544,
+          -1207,
+          -64
+        ],
+        "look": [
+          -1524,
+          -1207,
+          -53
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1533,
+              -1515
+            ],
+            [
+              -1213,
+              -1201
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1545,
+          -1187,
+          -63
+        ],
+        "look": [
+          -1525,
+          -1188,
+          -52
+        ],
+        "counter": "one_house",
+        "relay_eye": [
+          -1550,
+          -1187,
+          -66
+        ],
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1534,
+              -1516
+            ],
+            [
+              -1194,
+              -1182
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1545,
+          -1165,
+          -63
+        ],
+        "look": [
+          -1526,
+          -1165,
+          -53
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1535,
+              -1517
+            ],
+            [
+              -1171,
+              -1159
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      },
+      {
+        "eye": [
+          -1548,
+          -1143,
+          -66
+        ],
+        "look": [
+          -1531.86,
+          -1142.59,
+          -52
+        ],
+        "counter": "one_house",
+        "actor_region": [
+          "^SM_Loghouse01_(?:Roof|Siding|Shortside|LongSide)",
+          [
+            [
+              -1540.86,
+              -1522.86
+            ],
+            [
+              -1148.59,
+              -1136.59
+            ],
+            [
+              -60,
+              -43
+            ]
+          ]
+        ]
+      }
+    ],
+    "cruise_z": -75,
+    "handoff_after": 1,
+    "away_look": [
+      -1594,
+      -1133,
+      -61
+    ],
+    "separation": 2.5,
+    "mode": "relay",
+    "query": "third",
+    "recall_prompt_zh": "直接回到沿岸数到的第三座木屋，悬停复拍。",
+    "away": [
+      [
+        -1567,
+        -1133,
+        -67
+      ],
+      [
+        -1573,
+        -1137,
+        -69
+      ]
+    ],
+    "recall_via": [
+      [
+        -1573,
+        -1164,
+        -69
+      ]
+    ],
+    "recall_prompt": "Second drone: fly straight back to the third cabin counted. Hover and film.",
+    "start_actor": "SM_Bridge01_2"
+  },
+  "phase_order": [
+    "observed_handoff_overlap",
+    "in_order_without_recounts",
+    "rgb_counts_match_native_census",
+    "answer_unique_and_prior_scene_hidden",
+    "first_revisit_and_verify"
+  ],
+  "milestones_zh_by_key": {
+    "observed_handoff_overlap": "首机与接手的第二架同时拍到交接处。",
+    "in_order_without_recounts": "第二架从下一处开始，按顺序计数，每处只记一次。",
+    "rgb_counts_match_native_census": "记录的数量与各处画面中可见的实物一致。",
+    "answer_unique_and_prior_scene_hidden": "两架离开已查地点的视野后，第二架收到回查指令。",
+    "first_revisit_and_verify": "第二架首站直达指定目标，悬停复拍。"
+  }
+}

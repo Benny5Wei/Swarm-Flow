@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "parent_task_id": "L2-6",
+  "variant_id": "L2-6__s3_industrial_plant",
+  "scene_slot": "S3",
+  "task_id": "L2-6",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "prompt_zh": "两机升高悬停，持续观察正前方的白色球罐和同伴；另两机逆时针绕罐至少半圈，再合成横队悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥1.5米。",
+    "留守组高出≥5.0米，地标入镜≥95%，同伴入镜≥85%，绕飞组逆时针各≥180.0°。",
+    "末1.2秒位移≤0.95米，末速≤0.65米/秒。"
+  ],
+  "milestones_zh": [
+    "四机横队面对球罐就位。",
+    "两机升高持续监看球罐和同伴，另两机逆时针绕球罐至少半圈。",
+    "全队回到出发侧组成横队并悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name": "白色球形罐体",
+    "landmark_actor": "SM_SphericalTank_7",
+    "landmark_center_ned_m": [
+      262.24969,
+      -77.77965,
+      128.32
+    ],
+    "landmark_center_ue_cm": [
+      26224.968999999997,
+      -7777.965,
+      -12832.0
+    ],
+    "ground_z_ned_m": 128.32,
+    "heading_deg": 0.0,
+    "overview_cam_ue_cm": [
+      20524.968999999997,
+      -10777.965,
+      -7600.0
+    ],
+    "overview_target_ue_cm": [
+      26224.968999999997,
+      -7777.965,
+      -10800.0
+    ]
+  },
+  "site": {
+    "map": "Map_ChemicalPlant_1",
+    "ground_z_ned_m": 128.32,
+    "heading_deg": 0.0,
+    "start_center_ned_m": [
+      217.24969,
+      -77.77965,
+      107.0
+    ],
+    "landmark": {
+      "name": "SM_SphericalTank_7",
+      "label_zh": "白色球形罐体",
+      "center_ned_m": [
+        262.24969,
+        -77.77965,
+        128.32
+      ],
+      "target_z_ned_m": 112.0,
+      "radius_m": 13.0,
+      "height_m": 32.0
+    }
+  },
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "initial_state": {
+    "mode": "airborne_formation",
+    "heading_deg": 0.0,
+    "lateral_offsets_m": [
+      -4.5,
+      -1.5,
+      1.5,
+      4.5
+    ],
+    "spawn_positions_ned_m": {
+      "Drone1": [
+        217.24969,
+        -82.27965,
+        107.0
+      ],
+      "Drone2": [
+        217.24969,
+        -79.27965,
+        107.0
+      ],
+      "Drone3": [
+        217.24969,
+        -76.27965,
+        107.0
+      ],
+      "Drone4": [
+        217.24969,
+        -73.27965,
+        107.0
+      ]
+    }
+  },
+  "orbit": {
+    "direction": "counterclockwise",
+    "radius_m": 18.0,
+    "orbit_z_ned_m": 107.0,
+    "overwatch_z_ned_m": 96.0,
+    "overwatch_x_offset_m": -35.0,
+    "overwatch_lateral_offsets_m": [
+      -3.5,
+      3.5
+    ],
+    "overwatch_cam_pitch_deg": -18.0,
+    "target_arc_deg": 210.0,
+    "mobile_start_azimuths_deg": [
+      188.0,
+      172.0
+    ],
+    "deploy_duration_s": 12.0
+  },
+  "parameters": {
+    "record_hz": 20.0,
+    "duration_s": 57.5,
+    "fov_h_deg": 90.0,
+    "fov_v_deg": 60.0
+  },
+  "criteria": {
+    "min_sample_count": 100,
+    "min_initial_lateral_span_m": 6.5,
+    "max_initial_along_spread_m": 1.2,
+    "min_final_lateral_span_m": 6.5,
+    "max_final_along_spread_m": 1.5,
+    "max_final_spacing_cv": 0.3,
+    "min_overwatch_agl_m": 8.0,
+    "min_vertical_separation_m": 5.0,
+    "max_overwatch_hover_disp_m": 1.2,
+    "max_overwatch_hover_speed_mps": 0.7,
+    "min_overwatch_target_in_frame_fraction": 0.95,
+    "min_mobile_in_frame_fraction": 0.85,
+    "min_orbit_arc_deg": 180.0,
+    "max_reverse_angle_deg": 6.0,
+    "max_orbit_radius_error_m": 1.8,
+    "max_orbit_z_error_m": 1.2,
+    "min_pillar_center_dist_m": 14.5,
+    "min_inter_drone_distance_m": 1.5,
+    "max_final_speed_mps": 0.65,
+    "hover_window_s": 1.2,
+    "max_hover_displacement_m": 0.95
+  },
+  "instruction": "Two drones hold high to observe the white spherical tank directly ahead and their teammates. The other pair flies at least half a counterclockwise lap around it. Rejoin abreast and hover.",
+  "task_version": "cofly-s-l2-6-s3-spherical-tank-v2"
+}

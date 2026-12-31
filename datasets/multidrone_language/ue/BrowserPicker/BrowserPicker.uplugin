@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Browser Picker",
+  "Category": "Simulation",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [{"Name": "BrowserPicker", "Type": "Runtime", "LoadingPhase": "PostEngineInit"}]
+}

@@ -1,0 +1,497 @@
+{
+  "id": "L3-1__s2_arctic",
+  "parent_task_id": "L3-1",
+  "variant_id": "s2_arctic",
+  "scene_slot": "S2",
+  "task_id": "L3-1__s2_arctic",
+  "task_slug": "cofly_l3_1_high_low_search__s2_arctic",
+  "task_version": "cofly-s-l3-1-high-low-search-overwatch-rendezvous-v2",
+  "level": "L3",
+  "primary_dimension": "high_low_cooperative_search_breakpoint_resume_and_verify",
+  "protocol_version": "cofly-s-l3-v1",
+  "composition": "L2-6 + L2-11",
+  "title": "L3-1 高低协同搜索与复核",
+  "scene_id": "arctic",
+  "map": "Arctic",
+  "backend": "unrealzoo",
+  "instruction": "Keep two drones on watch. Search the snowy shoreline with the others and check sightings at low altitude. Resume from the last point after a false alarm and rejoin the lookouts after confirming a person.",
+  "prompt_zh": "两机高空值守，其余沿积雪海岸搜人。逐处低飞复核，误报后从原处续搜，确认后返回值守机旁。",
+  "instruction_zh": "两机高空值守，其余沿积雪海岸搜人。逐处低飞复核，误报后从原处续搜，确认后返回值守机旁。",
+  "milestones_zh": [
+    "双机高空全景值守就位，搜寻与复核两机分处高低层完成初始就位。",
+    "若先遇误报点则断点暂停并待扇区净空后低空抵近排除，全队不提前集结；若直接发现真目标则无需绕查误报。",
+    "搜寻机持续中空搜索（排误报后从断点续搜），发现真实被困目标并飞离扇区让出复核空间。",
+    "低飞拍清人员后，搜索机和复核机回到高空值守机旁并稳停。"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "s1_reported_and_false_alarm_ruled_out",
+    "s2_reported_after_breakpoint_resume",
+    "s2_verified_true_target_and_rally_hold"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "双机高空全景值守就位，搜寻与复核两机分处高低层完成初始就位。",
+    "s1_reported_and_false_alarm_ruled_out": "若先遇误报点则断点暂停并待扇区净空后低空抵近排除，全队不提前集结；若直接发现真目标则无需绕查误报。",
+    "s2_reported_after_breakpoint_resume": "搜寻机持续中空搜索（排误报后从断点续搜），发现真实被困目标并飞离扇区让出复核空间。",
+    "s2_verified_true_target_and_rally_hold": "低飞拍清人员后，搜索机和复核机回到高空值守机旁并稳停。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging": "高低分层就位，高空持续值守",
+      "s1_reported_and_false_alarm_ruled_out": "遇误报时断点停搜、净空后近看1秒排除且不提前集结（直达真目标可免排误报）",
+      "s2_reported_after_breakpoint_resume": "持续中空搜索（排误报后断点续搜），确认真目标入镜后让出扇区",
+      "s2_verified_true_target_and_rally_hold": "近拍确认人员至少1秒，与值守机稳停至少1.5秒。"
+    },
+    "safety": "全程无碰撞，机间距离至少2米，满足下洗安全和采样要求。",
+    "criteria_keys": [
+      "start_pos_error_m",
+      "max_start_speed_mps",
+      "heading_error_deg",
+      "overwatch_hold_pos_error_m",
+      "overwatch_alt_error_m",
+      "overwatch_max_speed_mps",
+      "overwatch_min_in_frame_fraction",
+      "search_min_radius_m",
+      "search_max_radius_m",
+      "search_min_agl_m",
+      "search_max_agl_m",
+      "orbit_radius_error_m",
+      "orbit_z_error_m",
+      "min_orbit_arc_deg",
+      "max_reverse_angle_deg",
+      "report_az_tolerance_deg",
+      "report_pos_tolerance_m",
+      "breakpoint_hold_az_tol_deg",
+      "breakpoint_hold_pos_tol_m",
+      "breakpoint_hold_speed_mps",
+      "max_breakpoint_resume_gap_deg",
+      "vacate_dist_3d_m",
+      "vacate_s2_arc_deg",
+      "verifier_standby_tol_m",
+      "verify_station_pos_error_m",
+      "verify_close_range_3d_m",
+      "verify_max_agl_m",
+      "verify_hold_speed_mps",
+      "verify_hold_s",
+      "confirmed_pos_tol_m",
+      "rally_pos_error_m",
+      "rally_spacing_m",
+      "rally_spacing_tol_m",
+      "rally_line_perp_tol_m",
+      "rally_line_z_tol_m",
+      "rally_line_gap_min_m",
+      "rally_line_gap_max_m",
+      "rally_line_gap_spread_m",
+      "rally_heading_align_deg",
+      "rally_heading_perp_tol_deg",
+      "rally_hold_s",
+      "max_hold_speed_mps",
+      "max_sample_gap_s",
+      "min_separation_m",
+      "downwash_z_same_layer_m",
+      "downwash_r_dw_m",
+      "downwash_h_dw_m",
+      "aircraft_occlusion_radius_m"
+    ]
+  },
+  "scene_cues": {
+    "landmark_name_zh": "雪山冰脊与浮冰滩",
+    "landmarks": [
+      "雪山冰脊 (Snowy Ice Ridge)",
+      "东侧冰坪 (East Coastal Ice Flat)",
+      "极地浮冰湾 (Arctic Ice Floe Bay)"
+    ],
+    "decoy_actor": "Decoy_S1",
+    "target_actor": "Survivor_S2"
+  },
+  "roster": {
+    "OverwatchGroup": [
+      "Drone1",
+      "Drone2"
+    ],
+    "Searcher": [
+      "Drone3"
+    ],
+    "Verifier": [
+      "Drone4"
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "role": "high_overwatch"
+    },
+    "Drone2": {
+      "role": "high_overwatch"
+    },
+    "Drone3": {
+      "role": "mid_searcher"
+    },
+    "Drone4": {
+      "role": "low_verifier"
+    }
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m",
+    "azimuth_convention": "CCW degrees in [0, 360) from +X East toward +Y North (+X=0, +Y=90, -X=180, -Y=270)"
+  },
+  "terrain": {
+    "ridge_courtyard_ground_ue_cm": 2261.0,
+    "ridge_courtyard_ground_ned_m": -22.61,
+    "east_ice_flat_ground_ue_cm": 2050.0,
+    "east_ice_flat_ground_ned_m": -20.5
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -24.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "verifier_hfov_deg": 62.0,
+    "minimum_target_height_px": 35,
+    "minimum_target_area_px": 70,
+    "display_gamma": 0.92,
+    "verifier_inspection_pitch_deg": {
+      "s1": -55.0,
+      "s2": -44.0
+    }
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -3200.0,
+      5000.0,
+      6200.0
+    ],
+    "rotation_pyr_deg": [
+      -28.44,
+      -30.65,
+      0.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "minimap": {
+    "label": "ARCTIC ICE BAY XY MAP (+X EAST ->, +Y NORTH ^)",
+    "x_range_m": [
+      -22.0,
+      62.0
+    ],
+    "y_range_m": [
+      -10.0,
+      40.0
+    ],
+    "ridge_box_m": [
+      -10.0,
+      42.0,
+      -6.0,
+      36.0
+    ]
+  },
+  "search_zone": {
+    "center_ue_cm": [
+      2000.0,
+      1500.0,
+      2261.0
+    ],
+    "center_ned_m": [
+      20.0,
+      15.0,
+      -22.61
+    ],
+    "orbit_radius_m": 20.0,
+    "orbit_z_ue_cm": 3450.0,
+    "orbit_z_ned_m": -34.5,
+    "direction": "counter_clockwise",
+    "start_az_deg": 100.0,
+    "target_arc_deg": 360.0
+  },
+  "suspects": {
+    "S1": {
+      "id": "S1",
+      "label": "False Alarm (Abandoned Trail Vehicle)",
+      "is_target": false,
+      "actor_name": "Decoy_S1",
+      "asset_path": "/Game/DD_Vehicles_Advanced/Blueprints/Vehicles/Bikes/Enduro/BP_Enduro_Base.BP_Enduro_Base_C",
+      "pos_ue_cm": [
+        1000.0,
+        2100.0,
+        2360.0
+      ],
+      "pos_ned_m": [
+        10.0,
+        21.0,
+        -23.6
+      ],
+      "ground_z_ue_cm": 2355.0,
+      "azimuth_from_center_deg": 149.0362,
+      "verify_station_ue_cm": [
+        1450.0,
+        2100.0,
+        2720.0
+      ],
+      "verify_station_ned_m": [
+        14.5,
+        21.0,
+        -27.2
+      ],
+      "verify_yaw_deg": 180.0,
+      "ground_z_ned_m": -23.55
+    },
+    "S2": {
+      "id": "S2",
+      "label": "True Target (Stranded Survivor)",
+      "is_target": true,
+      "actor_name": "Survivor_S2",
+      "asset_path": "/Game/SmartLocomotion/Blueprints/BP_Character.BP_Character_C",
+      "pos_ue_cm": [
+        3500.0,
+        2000.0,
+        2310.0
+      ],
+      "pos_ned_m": [
+        35.0,
+        20.0,
+        -23.1
+      ],
+      "ground_z_ue_cm": 2215.0,
+      "azimuth_from_center_deg": 18.4349,
+      "verify_station_ue_cm": [
+        3050.0,
+        2000.0,
+        2620.0
+      ],
+      "verify_station_ned_m": [
+        30.5,
+        20.0,
+        -26.2
+      ],
+      "verify_yaw_deg": 0.0,
+      "ground_z_ned_m": -22.15
+    }
+  },
+  "rally_zone": {
+    "label": "高空值守机附近",
+    "x_ned_m_range": [
+      -17.0,
+      -11.0
+    ],
+    "x_ue_cm_range": [
+      -1700.0,
+      -1100.0
+    ],
+    "y_ned_m_range": [
+      4.5,
+      25.5
+    ],
+    "y_ue_cm_range": [
+      450.0,
+      2550.0
+    ],
+    "z_ned_m_range": [
+      -44.0,
+      -41.0
+    ],
+    "z_ue_cm_range": [
+      4100.0,
+      4400.0
+    ]
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {
+        "ue_cm": [
+          -1400.0,
+          1100.0,
+          4250.0
+        ],
+        "world_ned_m": [
+          -14.0,
+          11.0,
+          -42.5
+        ],
+        "yaw_deg": 6.7098
+      },
+      "Drone2": {
+        "ue_cm": [
+          -1400.0,
+          1900.0,
+          4250.0
+        ],
+        "world_ned_m": [
+          -14.0,
+          19.0,
+          -42.5
+        ],
+        "yaw_deg": -6.7098
+      },
+      "Drone3": {
+        "ue_cm": [
+          1652.7,
+          3469.62,
+          3450.0
+        ],
+        "world_ned_m": [
+          16.527,
+          34.6962,
+          -34.5
+        ],
+        "yaw_deg": -80.0
+      },
+      "Drone4": {
+        "ue_cm": [
+          -1400.0,
+          400.0,
+          3150.0
+        ],
+        "world_ned_m": [
+          -14.0,
+          4.0,
+          -31.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "standby_mid_drone4": {
+      "ue_cm": [
+        1000.0,
+        500.0,
+        3150.0
+      ],
+      "world_ned_m": [
+        10.0,
+        5.0,
+        -31.5
+      ],
+      "yaw_deg": 0.0
+    },
+    "rally": {
+      "Drone1": {
+        "world_ned_m": [
+          -14.0,
+          11.0,
+          -42.5
+        ],
+        "ue_cm": [
+          -1400.0,
+          1100.0,
+          4250.0
+        ],
+        "yaw_deg": 6.7098
+      },
+      "Drone2": {
+        "world_ned_m": [
+          -14.0,
+          19.0,
+          -42.5
+        ],
+        "ue_cm": [
+          -1400.0,
+          1900.0,
+          4250.0
+        ],
+        "yaw_deg": -6.7098
+      },
+      "Drone3": {
+        "world_ned_m": [
+          -14.0,
+          22.5,
+          -42.5
+        ],
+        "ue_cm": [
+          -1400.0,
+          2250.0,
+          4250.0
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone4": {
+        "world_ned_m": [
+          -14.0,
+          7.5,
+          -42.5
+        ],
+        "ue_cm": [
+          -1400.0,
+          750.0,
+          4250.0
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "milestone_order": [
+    "initial_staging",
+    "s1_reported_and_false_alarm_ruled_out",
+    "s2_reported_after_breakpoint_resume",
+    "s2_verified_true_target_and_rally_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.45,
+    "heading_error_deg": 20.0,
+    "overwatch_hold_pos_error_m": 1.5,
+    "overwatch_alt_error_m": 1.0,
+    "overwatch_max_speed_mps": 0.55,
+    "overwatch_min_in_frame_fraction": 0.98,
+    "search_min_radius_m": 10.0,
+    "search_max_radius_m": 32.0,
+    "search_min_agl_m": 4.5,
+    "search_max_agl_m": 20.0,
+    "orbit_radius_error_m": 0.9,
+    "orbit_z_error_m": 0.65,
+    "min_orbit_arc_deg": 150.0,
+    "max_reverse_angle_deg": 10.0,
+    "report_az_tolerance_deg": 20.0,
+    "report_pos_tolerance_m": 2.0,
+    "breakpoint_hold_az_tol_deg": 8.0,
+    "breakpoint_hold_pos_tol_m": 2.5,
+    "breakpoint_hold_speed_mps": 0.5,
+    "max_breakpoint_resume_gap_deg": 8.0,
+    "vacate_dist_3d_m": 6.0,
+    "vacate_s2_arc_deg": 15.0,
+    "verifier_standby_tol_m": 0.75,
+    "verify_station_pos_error_m": 0.65,
+    "verify_close_range_3d_m": 6.5,
+    "verify_max_agl_m": 6.0,
+    "verify_hold_speed_mps": 0.45,
+    "verify_hold_s": 1.0,
+    "confirmed_pos_tol_m": 1.5,
+    "rally_pos_error_m": 0.75,
+    "rally_spacing_m": 3.0,
+    "rally_spacing_tol_m": 0.6,
+    "rally_line_perp_tol_m": 0.85,
+    "rally_line_z_tol_m": 1.2,
+    "rally_line_gap_min_m": 2.0,
+    "rally_line_gap_max_m": 6.5,
+    "rally_line_gap_spread_m": 1.5,
+    "rally_heading_align_deg": 25.0,
+    "rally_heading_perp_tol_deg": 30.0,
+    "rally_hold_s": 1.5,
+    "max_hold_speed_mps": 0.45,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "aircraft_occlusion_radius_m": 0.35
+  },
+  "rendezvous": {
+    "nearest_watcher_max_m": 6.0,
+    "altitude_difference_max_m": 1.2
+  }
+}

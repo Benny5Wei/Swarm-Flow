@@ -28,6 +28,14 @@ class SelectionSessions(unittest.TestCase):
         swarm=MagicMock()
         swarm.busy.return_value=False
         swarm.status.return_value={'busy':False}
+        project = self.root / 'CitySample.uproject'
+        project.write_text('{}')
+        level = self.root / 'Content/Map/Big_City_LVL.umap'
+        level.parent.mkdir(parents=True)
+        level.write_bytes(b'fixture')
+        scene = patch.dict(SCENES, citysample=dict(SCENES['citysample'], project=str(project)))
+        scene.start()
+        self.addCleanup(scene.stop)
         self.app=App(self.root,swarm=swarm)
         self.app.scenes=MagicMock()
         self.app.scenes.status.return_value={'status':'ready','scene_id':'citysample'}

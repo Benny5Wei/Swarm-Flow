@@ -1,0 +1,201 @@
+{
+  "id": "L2-1__s3_farmstead",
+  "parent_task_id": "L2-1",
+  "variant_id": "s3_farmstead",
+  "scene_slot": "S3",
+  "task_id": "L2-1__s3_farmstead",
+  "task_slug": "cofly_l2_1_group_swap__s3_farmstead",
+  "task_version": "cofly-s-l2-1-s3-farmstead-v1",
+  "level": "L2",
+  "primary_dimension": "group_target_swap_and_rally",
+  "protocol_version": "cofly-s-l2-v1",
+  "title": "L2-1 (S3) 分组换点与归队 — 河湾近岸红顶农舍与对岸农舍交叉复查",
+  "scene_id": "farmstead",
+  "map": "StonePineForest",
+  "backend": "unrealzoo",
+  "instruction": "Four drones split into two 2-drone teams over the StonePineForest river bend to inspect the Red-Roof Farmhouse and Opposite-Bank Farmhouse, swap targets for a second round of cross-inspection, then return to the south riverbank in a 4-drone line-abreast hover.",
+  "prompt_zh": "四机分两组先分别检查近岸红顶农舍与对岸农舍，再互换目标复查，最后回河湾南岸排横队悬停。起点可悬停转向搜索。",
+  "instruction_zh": "四机分两组先分别检查近岸红顶农舍与对岸农舍，再互换目标复查，最后回河湾南岸排横队悬停。起点可悬停转向搜索。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.25秒，允许原地转向搜索。",
+    "两组各看一个目标，距离10.0至32.0米，稳拍≥1.2秒。",
+    "两组均完成后才可分离换点。",
+    "互换后各稳拍≥1.2秒，至少看见2个锚点。",
+    "保持到末帧，连续≥2.0秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "四架无人机在河湾南岸组成初始四机横队就位。",
+    "两组分别在近岸红顶农舍与对岸农舍前稳定悬停完成首轮复查。",
+    "首轮复查完成后两组安全脱离并保持间隔互换目标。",
+    "两组分别在互换后的目标前稳定悬停完成第二轮交叉复查。",
+    "全部无人机返回河湾南岸重新排成四机横队并稳定悬停。"
+  ],
+  "scene_cues": {
+    "target1_label": "近岸红顶农舍",
+    "target1_actor": "SM_House_211",
+    "target2_label": "对岸农舍",
+    "target2_actor": "SM_house_01_201",
+    "rally_label": "河湾南岸"
+  },
+  "roster": {
+    "GroupA": ["Drone1", "Drone2"],
+    "GroupB": ["Drone3", "Drone4"]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m"
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -22.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "ue_cm": [38000.0, 52000.0, 8200.0],
+    "look_at_ue_cm": [46800.0, 40000.0, 2200.0],
+    "rotation_pyr_deg": [-23.8, -53.7, 0.0],
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "targets": {
+    "Target1": {
+      "target_id": "T1_RED_FARMHOUSE",
+      "label": "红顶农舍",
+      "center_ue_cm": [51850.0, 45780.0, 2050.0],
+      "center_world_ned_m": [518.5, 457.8, -20.5],
+      "anchor_samples_ue_cm": [
+        [51400.0, 45400.0, 1850.0],
+        [51850.0, 45780.0, 2250.0],
+        [52300.0, 46100.0, 1850.0]
+      ],
+      "anchor_samples_ned_m": [
+        [514.0, 454.0, -18.5],
+        [518.5, 457.8, -22.5],
+        [523.0, 461.0, -18.5]
+      ],
+      "standoff_slots_ue_cm": [
+        [50000.0, 44400.0, 3400.0],
+        [50500.0, 43900.0, 3400.0]
+      ],
+      "standoff_slots_ned_m": [
+        [500.0, 444.0, -34.0],
+        [505.0, 439.0, -34.0]
+      ],
+      "yaw_deg": 45.0
+    },
+    "Target2": {
+      "target_id": "T2_OPPOSITE_FARMHOUSE",
+      "label": "对岸农舍",
+      "center_ue_cm": [40930.0, 33890.0, 2210.0],
+      "center_world_ned_m": [409.3, 338.9, -22.1],
+      "anchor_samples_ue_cm": [
+        [40600.0, 33600.0, 2000.0],
+        [40930.0, 33890.0, 2350.0],
+        [41300.0, 34200.0, 2000.0]
+      ],
+      "anchor_samples_ned_m": [
+        [406.0, 336.0, -20.0],
+        [409.3, 338.9, -23.5],
+        [413.0, 342.0, -20.0]
+      ],
+      "standoff_slots_ue_cm": [
+        [42500.0, 35500.0, 3400.0],
+        [43000.0, 35000.0, 3400.0]
+      ],
+      "standoff_slots_ned_m": [
+        [425.0, 355.0, -34.0],
+        [430.0, 350.0, -34.0]
+      ],
+      "yaw_deg": -135.0
+    }
+  },
+  "round_assignments": {
+    "round1": {
+      "GroupA": "Target1",
+      "GroupB": "Target2"
+    },
+    "round2": {
+      "GroupA": "Target2",
+      "GroupB": "Target1"
+    }
+  },
+  "swap_corridor": {
+    "GroupA_cruise_ue_cm": [[46700.0, 39700.0, 4000.0], [46200.0, 40200.0, 4000.0]],
+    "GroupB_cruise_ue_cm": [[46700.0, 39700.0, 3150.0], [46200.0, 40200.0, 3150.0]]
+  },
+  "rally_corridor": {
+    "GroupA_cruise_z_offset_m": -2.8,
+    "GroupB_cruise_z_offset_m": 2.2
+  },
+  "rally_zone": {
+    "label": "河湾南岸集结区",
+    "x_ue_cm_range": [45000.0, 49600.0],
+    "y_ue_cm_range": [36400.0, 40800.0],
+    "z_ue_cm_range": [2800.0, 4800.0],
+    "x_ned_m_range": [450.0, 496.0],
+    "y_ned_m_range": [364.0, 408.0],
+    "alt_up_m_range": [28.0, 48.0]
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {"ue_cm": [48500.0, 37600.0, 3400.0], "world_ned_m": [485.0, 376.0, -34.0], "yaw_deg": 45.0},
+      "Drone2": {"ue_cm": [48100.0, 38000.0, 3400.0], "world_ned_m": [481.0, 380.0, -34.0], "yaw_deg": 45.0},
+      "Drone3": {"ue_cm": [47700.0, 38400.0, 3400.0], "world_ned_m": [477.0, 384.0, -34.0], "yaw_deg": 45.0},
+      "Drone4": {"ue_cm": [47300.0, 38800.0, 3400.0], "world_ned_m": [473.0, 388.0, -34.0], "yaw_deg": 45.0}
+    },
+    "round1": {
+      "Drone1": {"ue_cm": [50500.0, 43900.0, 3400.0], "world_ned_m": [505.0, 439.0, -34.0], "yaw_deg": 54.3},
+      "Drone2": {"ue_cm": [50000.0, 44400.0, 3400.0], "world_ned_m": [500.0, 444.0, -34.0], "yaw_deg": 36.7},
+      "Drone3": {"ue_cm": [43000.0, 35000.0, 3400.0], "world_ned_m": [430.0, 350.0, -34.0], "yaw_deg": -151.8},
+      "Drone4": {"ue_cm": [42500.0, 35500.0, 3400.0], "world_ned_m": [425.0, 355.0, -34.0], "yaw_deg": -134.3}
+    },
+    "round2": {
+      "Drone1": {"ue_cm": [43000.0, 35000.0, 3400.0], "world_ned_m": [430.0, 350.0, -34.0], "yaw_deg": -151.8},
+      "Drone2": {"ue_cm": [42500.0, 35500.0, 3400.0], "world_ned_m": [425.0, 355.0, -34.0], "yaw_deg": -134.3},
+      "Drone3": {"ue_cm": [50500.0, 43900.0, 3400.0], "world_ned_m": [505.0, 439.0, -34.0], "yaw_deg": 54.3},
+      "Drone4": {"ue_cm": [50000.0, 44400.0, 3400.0], "world_ned_m": [500.0, 444.0, -34.0], "yaw_deg": 36.7}
+    },
+    "rally": {
+      "Drone1": {"ue_cm": [47800.0, 37200.0, 3400.0], "world_ned_m": [478.0, 372.0, -34.0], "yaw_deg": 45.0},
+      "Drone2": {"ue_cm": [47400.0, 37600.0, 3400.0], "world_ned_m": [474.0, 376.0, -34.0], "yaw_deg": 45.0},
+      "Drone3": {"ue_cm": [47000.0, 38000.0, 3400.0], "world_ned_m": [470.0, 380.0, -34.0], "yaw_deg": 45.0},
+      "Drone4": {"ue_cm": [46600.0, 38400.0, 3400.0], "world_ned_m": [466.0, 384.0, -34.0], "yaw_deg": 45.0}
+    }
+  },
+  "milestone_order": [
+    "initial_staging",
+    "round1_inspection_settled",
+    "swap_crossover_deconflicted",
+    "round2_inspection_settled",
+    "rally_rejoin_hold"
+  ],
+  "criteria": {
+    "max_start_speed_mps": 0.40,
+    "standoff_min_dist_m": 10.0,
+    "standoff_max_dist_m": 32.0,
+    "standoff_min_alt_up_m": 26.0,
+    "standoff_max_alt_up_m": 50.0,
+    "standoff_max_pair_span_m": 12.0,
+    "standoff_heading_error_deg": 30.0,
+    "heading_error_deg": 15.0,
+    "max_hold_speed_mps": 0.45,
+    "round1_hold_s": 1.20,
+    "round2_hold_s": 1.20,
+    "rally_hold_s": 2.00,
+    "rally_max_alt_spread_m": 1.20,
+    "rally_collinearity_tol_m": 0.85,
+    "rally_heading_spread_deg": 20.0,
+    "rally_max_spacing_m": 10.0,
+    "rally_spacing_spread_m": 1.50,
+    "swap_away_from_station_m": 3.00,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.00,
+    "downwash_z_same_layer_m": 1.00,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "min_visible_anchors": 2
+  }
+}

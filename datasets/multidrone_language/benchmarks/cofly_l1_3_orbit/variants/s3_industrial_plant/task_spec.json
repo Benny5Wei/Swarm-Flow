@@ -1,0 +1,284 @@
+{
+  "id": "L1-3__s3_industrial_plant",
+  "parent_task_id": "L1-3",
+  "variant_id": "s3_industrial_plant",
+  "scene_slot": "S3",
+  "task_id": "L1-3__s3_industrial_plant",
+  "task_slug": "cofly_l1_3_orbit__s3_industrial_plant",
+  "task_version": "cofly-s-l1-3-orbit-industrial-plant-v4",
+  "level": "L1",
+  "primary_dimension": "circular_ring_orbit",
+  "scenario_family_id": "chemical_plant_striped_chimney_ring_orbit",
+  "title": "L1-3 绕飞（S3）— 红白条纹烟囱",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "instruction": "Fly one counterclockwise orbit around the red-and-white striped chimney, keeping it in view, then hover for 1.5 seconds.",
+  "prompt_zh": "绕正前方的红白条纹烟囱逆时针飞一圈，保持烟囱入镜，再悬停1.5秒。",
+  "public_rubric_zh": [
+    "飞到烟囱周围并对准塔身",
+    "各机逆时针绕满一圈，保持烟囱入镜",
+    "全队悬停1.5秒"
+  ],
+  "milestones_zh": [
+    "飞到烟囱周围并对准塔身",
+    "各机逆时针绕满一圈，保持烟囱入镜",
+    "全队悬停1.5秒"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "ring_deployment",
+    "orbit_90deg",
+    "orbit_180deg",
+    "orbit_270deg",
+    "orbit_360deg_hold"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "ring_deployment",
+    "orbit_90deg",
+    "orbit_180deg",
+    "orbit_270deg",
+    "orbit_360deg_hold"
+  ],
+  "scene_cues": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "landmarks": [
+      "红白条纹烟囱 (SM_Chimney_01_1986, UE [2560, -5120, -8800] cm)"
+    ],
+    "ground_z_ue_cm": -12812.0
+  },
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_axes": [
+      "x",
+      "y",
+      "z_up"
+    ],
+    "ue_unit": "cm",
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "target": {
+    "target_id": "T_STRIPED_CHIMNEY",
+    "label": "StripedChimney",
+    "actor_label": "SM_Chimney_01_1986",
+    "center_2d_ned_m": [
+      25.6,
+      -51.2
+    ],
+    "ground_z_ned_m": 128.12,
+    "orbit_z_ned_m": 88.0,
+    "look_at_world_ned_m": [
+      25.6,
+      -51.2,
+      89.0
+    ],
+    "anchor_samples_ned_m": [
+      [
+        25.6,
+        -51.2,
+        86.5
+      ],
+      [
+        25.6,
+        -51.2,
+        89.0
+      ],
+      [
+        25.6,
+        -51.2,
+        91.5
+      ]
+    ],
+    "radius_m": 10.0,
+    "direction": "counterclockwise"
+  },
+  "staging": {
+    "ground_z_ned_m": 128.12,
+    "polar_slots": [
+      {
+        "radius_m": 18.0,
+        "az_deg": -165.0
+      },
+      {
+        "radius_m": 17.5,
+        "az_deg": 95.0
+      },
+      {
+        "radius_m": 19.0,
+        "az_deg": -45.0
+      }
+    ],
+    "ring_start_az_deg": [
+      180.0,
+      0.0,
+      -90.0
+    ],
+    "framing_anchors_ned_m": [
+      [
+        25.6,
+        -51.2,
+        83.0
+      ],
+      [
+        25.6,
+        -51.2,
+        94.5
+      ]
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start_polar": {
+        "radius_m": 18.0,
+        "az_deg": -165.0
+      },
+      "ring_start_az_deg": 180.0,
+      "start": {
+        "world_ned_m": [
+          8.213335126796775,
+          -55.85874281184538,
+          88.0
+        ],
+        "yaw_deg": 15.000000000000018,
+        "radius_m": 18.0,
+        "az_deg": -165.0
+      }
+    },
+    "Drone2": {
+      "start_polar": {
+        "radius_m": 17.5,
+        "az_deg": 95.0
+      },
+      "ring_start_az_deg": 0.0,
+      "start": {
+        "world_ned_m": [
+          24.074774501915982,
+          -33.76659278339446,
+          88.0
+        ],
+        "yaw_deg": -84.99999999999999,
+        "radius_m": 17.5,
+        "az_deg": 95.0
+      }
+    },
+    "Drone3": {
+      "start_polar": {
+        "radius_m": 19.0,
+        "az_deg": -45.0
+      },
+      "ring_start_az_deg": -90.0,
+      "start": {
+        "world_ned_m": [
+          39.035028842544406,
+          -64.6350288425444,
+          88.0
+        ],
+        "yaw_deg": 135.00000000000003,
+        "radius_m": 19.0,
+        "az_deg": -45.0
+      }
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -7.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -4.0,
+      -82.0,
+      68.0
+    ],
+    "look_ned_m": [
+      25.6,
+      -51.2,
+      88.0
+    ],
+    "hfov_deg": 84.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "criteria": {
+    "start_speed_mps": 0.35,
+    "min_orbit_radius_m": 6.5,
+    "max_orbit_radius_m": 12.5,
+    "entry_radius_error_m": 1.0,
+    "orbit_radius_error_m": 1.0,
+    "altitude_error_m": 1.2,
+    "heading_error_deg": 12.0,
+    "min_orbit_angle_deg": 355.0,
+    "max_orbit_angle_deg": 390.0,
+    "max_reverse_angle_deg": 8.0,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "min_target_in_frame_fraction": 0.85,
+    "min_visible_anchors": 2,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.5,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.35
+  },
+  "surveyed_agents": {
+    "Drone1": {
+      "start_polar": {
+        "radius_m": 18.0,
+        "az_deg": -165.0
+      },
+      "ring_start_az_deg": 180.0
+    },
+    "Drone2": {
+      "start_polar": {
+        "radius_m": 18.5,
+        "az_deg": 145.0
+      },
+      "ring_start_az_deg": 90.0
+    },
+    "Drone3": {
+      "start_polar": {
+        "radius_m": 17.5,
+        "az_deg": 95.0
+      },
+      "ring_start_az_deg": 0.0
+    },
+    "Drone4": {
+      "start_polar": {
+        "radius_m": 19.0,
+        "az_deg": -45.0
+      },
+      "ring_start_az_deg": -90.0
+    }
+  },
+  "drone_count": 3,
+  "formation_mode": "surveyed"
+}

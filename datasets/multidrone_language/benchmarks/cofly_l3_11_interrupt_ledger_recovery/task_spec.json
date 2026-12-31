@@ -1,0 +1,281 @@
+{
+  "id": "L3-11",
+  "task_id": "L3-11",
+  "task_slug": "cofly_l3_11_interrupt_ledger_recovery",
+  "task_version": "cofly-s-l3-11-interrupt-ledger-recovery-v3",
+  "level": "L3",
+  "primary_dimension": "dropout_status_beacon_ledger_recovery",
+  "composition": "L2-14 + L2-7",
+  "title": "L3-11 中断后的进度恢复 — 海岸四地标3D状态信标巡检、成员退出与分检补位",
+  "scene_id": "coast",
+  "map": "/Game/SwarmFlow/Field/Coast",
+  "backend": "airsim",
+  "scene": {
+    "scene_id": "coast",
+    "map": "/Game/SwarmFlow/Field/Coast",
+    "ue_version": "5.8.3",
+    "graphics_adapter": 7,
+    "port": 41611,
+    "saveddirsuffix": "cofly_l3_11"
+  },
+  "instruction": "Three drones operate over four unmistakable front-row coastal landmarks in Coast.umap: CoastLighthouse (T1) and three front-row wind turbines (T2 WindTurbine_1, T3 WindTurbine_2, T4 WindTurbine_3), each fitted with a spawned 3D status beacon. During initial inspection, one inspector passes T1 (lighting its 3D Green status beacon) and fails T2 (lighting its 3D Red fault beacon), leaving T3 and T4 unvisited, then suffers a fault and exits radially to a safe outer park. Observing the 3D status beacons and mission progress, the two surviving drones autonomously split up (max_concurrency <= 1 per tower) to re-inspect the Red-fault tower T2 (switching its beacon from Red to Green) and complete unvisited T3 and T4 (lighting their Green beacons) while strictly NEVER revisiting the already-passed Green tower T1. Once all four towers show Green, the two surviving drones converge in the coastal rally zone and hold a steady 2-drone formation while the exited drone stays parked outside.",
+  "prompt_zh": "三机分检海岸红白灯塔与前排三座风机；若途中有成员退出，余机仅补检未检和红灯故障塔、不复查已过塔，完后双机集结。",
+  "milestones_zh": [
+    "三架无人机在海岸前排空域完成初始悬停就位。",
+    "首发巡检机完成首塔验收亮起绿灯信标，查验次塔发现红灯故障信标并触发退出撤离。",
+    "退出成员沿外侧路径安全撤离至外围停泊区并稳定悬停，其余两机保持安全待命补位。",
+    "留守双机分检补齐红灯故障塔与其余未检风机至四座地标全绿通过，全程未复查已过绿灯塔。",
+    "全部前排地标绿灯通过后，留守双机在海岸集结区组成双机编队稳定悬停，退出机持续外侧停泊。"
+  ],
+  "names": ["Drone1", "Drone2", "Drone3"],
+  "target_order": ["T1", "T2", "T3", "T4"],
+  "initial_status": {
+    "T1": "passed",
+    "T2": "failed",
+    "T3": "unvisited",
+    "T4": "unvisited"
+  },
+  "staging_slots": [
+    {"world_ned_m": [-4.0, -7.0, -14.0], "yaw_deg": 0.0},
+    {"world_ned_m": [-4.0, 14.0, -14.0], "yaw_deg": 0.0},
+    {"world_ned_m": [-4.0, 22.0, -14.0], "yaw_deg": 0.0}
+  ],
+  "agents": {
+    "Drone1": {"start": {"world_ned_m": [-4.0, -7.0, -14.0], "yaw_deg": 0.0}},
+    "Drone2": {"start": {"world_ned_m": [-4.0, 14.0, -14.0], "yaw_deg": 0.0}},
+    "Drone3": {"start": {"world_ned_m": [-4.0, 22.0, -14.0], "yaw_deg": 0.0}}
+  },
+  "dropout": {
+    "park_station": {
+      "world_ned_m": [-18.0, -24.0, -16.0],
+      "yaw_deg": 0.0
+    }
+  },
+  "frame": {
+    "world_axes": ["north", "east", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +north toward +east",
+    "ue_origin_cm": [0.0, 0.0, 100.0]
+  },
+  "site": {
+    "site_id": "COAST_FRONT_ROW_BEACON_RECOVERY_L3_11_V3",
+    "default_ground_z_ned_m": 1.0,
+    "yaw_deg": 0.0
+  },
+  "camera_mount": {
+    "type": "fixed_forward_rgb",
+    "pitch_deg": 6.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "overview_camera": {
+    "eye_ned_m": [-64.0, -54.0, -80.0],
+    "look_ned_m": [42.0, 20.0, -14.0],
+    "hfov_deg": 88.0,
+    "size_px": [1280, 720]
+  },
+  "all_coast_turbine_masts_xy_m": [
+    [47.0, 34.0],
+    [88.0, 14.0],
+    [85.0, 73.0],
+    [139.0, 42.0],
+    [147.0, 104.0],
+    [198.0, 14.0],
+    [210.0, 64.0],
+    [236.0, -24.0],
+    [-42.0, 44.0],
+    [-114.0, 26.0],
+    [-68.0, 103.0],
+    [18.0, 114.0]
+  ],
+  "beacon_materials": {
+    "asset_name": "Cube",
+    "green_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_SignalGreen",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionGreen"
+    ],
+    "red_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_SignalRed",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionRed"
+    ],
+    "frame_materials": [
+      "/Game/SwarmFlow/Field/Materials/M_Chalk",
+      "/Game/SceneDressing/SpawnJunctionPair/M_JunctionWhite"
+    ],
+    "off_rgb": [0.18, 0.21, 0.26],
+    "green_rgb": [0.05, 0.94, 0.18],
+    "red_rgb": [0.95, 0.04, 0.04],
+    "white_rgb": [0.92, 0.92, 0.92]
+  },
+  "targets": {
+    "T1": {
+      "target_id": "T1",
+      "kind": "lighthouse",
+      "label": "CoastLighthouse",
+      "actor_label": "BeaconTower",
+      "center_2d_ned_m": [54.0, -7.0],
+      "ground_z_ned_m": 1.0,
+      "standoff_m": 24.0,
+      "inspect_z_ned_m": -10.5,
+      "solo_standoff_ned_m": [30.0, -7.0, -10.5],
+      "look_at_world_ned_m": [54.0, -7.0, -10.0],
+      "anchor_samples_ned_m": [
+        [54.0, -7.0, -4.5],
+        [54.0, -7.0, -10.0],
+        [54.0, -7.0, -16.0],
+        [54.0, -7.0, -22.0]
+      ],
+      "beacon": {
+        "actor_name": "L3_11_Beacon_T1",
+        "frame_actor_name": "L3_11_Frame_T1",
+        "azimuth_deg": 195.0,
+        "mount_radius_m": 3.8,
+        "z_ned_m": -9.5,
+        "size_m": [2.4, 2.4, 2.4],
+        "frame_size_m": [2.9, 2.9, 0.45],
+        "frame_z_offset_m": 1.45
+      },
+      "max_concurrency": 1
+    },
+    "T2": {
+      "target_id": "T2",
+      "kind": "wind_turbine",
+      "label": "WindTurbine_1",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [47.0, 34.0],
+      "ground_z_ned_m": 1.33867,
+      "hub_ned_m": [43.8, 34.0, -32.66133],
+      "standoff_m": 25.0,
+      "inspect_z_ned_m": -10.5,
+      "solo_standoff_ned_m": [22.0, 34.0, -10.5],
+      "look_at_world_ned_m": [47.0, 34.0, -10.5],
+      "anchor_samples_ned_m": [
+        [47.0, 34.0, -4.5],
+        [47.0, 34.0, -10.5],
+        [47.0, 34.0, -17.5],
+        [47.0, 34.0, -24.5]
+      ],
+      "beacon": {
+        "actor_name": "L3_11_Beacon_T2",
+        "frame_actor_name": "L3_11_Frame_T2",
+        "azimuth_deg": 195.0,
+        "mount_radius_m": 2.0,
+        "z_ned_m": -10.5,
+        "size_m": [2.6, 2.6, 2.4],
+        "frame_size_m": [3.0, 3.0, 0.45],
+        "frame_z_offset_m": 1.45
+      },
+      "max_concurrency": 1
+    },
+    "T3": {
+      "target_id": "T3",
+      "kind": "wind_turbine",
+      "label": "WindTurbine_2",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [88.0, 14.0],
+      "ground_z_ned_m": 2.70008,
+      "hub_ned_m": [84.8, 14.0, -31.29992],
+      "standoff_m": 25.0,
+      "inspect_z_ned_m": -9.5,
+      "solo_standoff_ned_m": [63.0, 14.0, -9.5],
+      "look_at_world_ned_m": [88.0, 14.0, -9.5],
+      "anchor_samples_ned_m": [
+        [88.0, 14.0, -3.5],
+        [88.0, 14.0, -9.5],
+        [88.0, 14.0, -16.5],
+        [88.0, 14.0, -23.5]
+      ],
+      "beacon": {
+        "actor_name": "L3_11_Beacon_T3",
+        "frame_actor_name": "L3_11_Frame_T3",
+        "azimuth_deg": 195.0,
+        "mount_radius_m": 2.0,
+        "z_ned_m": -9.5,
+        "size_m": [2.6, 2.6, 2.4],
+        "frame_size_m": [3.0, 3.0, 0.45],
+        "frame_z_offset_m": 1.45
+      },
+      "max_concurrency": 1
+    },
+    "T4": {
+      "target_id": "T4",
+      "kind": "wind_turbine",
+      "label": "WindTurbine_3",
+      "actor_label": "Mast",
+      "center_2d_ned_m": [85.0, 73.0],
+      "ground_z_ned_m": -3.09945,
+      "hub_ned_m": [81.8, 73.0, -37.09945],
+      "standoff_m": 25.0,
+      "inspect_z_ned_m": -15.0,
+      "solo_standoff_ned_m": [60.0, 73.0, -15.0],
+      "look_at_world_ned_m": [85.0, 73.0, -15.0],
+      "anchor_samples_ned_m": [
+        [85.0, 73.0, -9.0],
+        [85.0, 73.0, -15.0],
+        [85.0, 73.0, -22.0],
+        [85.0, 73.0, -29.0]
+      ],
+      "beacon": {
+        "actor_name": "L3_11_Beacon_T4",
+        "frame_actor_name": "L3_11_Frame_T4",
+        "azimuth_deg": 195.0,
+        "mount_radius_m": 2.0,
+        "z_ned_m": -15.0,
+        "size_m": [2.6, 2.6, 2.4],
+        "frame_size_m": [3.0, 3.0, 0.45],
+        "frame_z_offset_m": 1.45
+      },
+      "max_concurrency": 1
+    }
+  },
+  "rally_zone": {
+    "label": "海岸中央双机集结区",
+    "x_ned_m_range": [20.0, 44.0],
+    "y_ned_m_range": [48.0, 76.0],
+    "z_ned_m_range": [-25.0, -14.0],
+    "slots": [
+      {"world_ned_m": [32.0, 59.0, -20.0], "yaw_deg": 0.0},
+      {"world_ned_m": [32.0, 65.0, -20.0], "yaw_deg": 0.0}
+    ]
+  },
+  "milestone_order": [
+    "initial_staging",
+    "initial_inspection_and_beacons",
+    "dropout_safe_park",
+    "recovery_all_green_no_revisit",
+    "rally_2drone_formation_hold"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.40,
+    "standoff_min_radius_m": 13.0,
+    "standoff_max_radius_m": 32.0,
+    "standoff_min_tower_agl_m": 4.0,
+    "standoff_max_tower_agl_m": 22.0,
+    "standoff_heading_error_deg": 20.0,
+    "heading_error_deg": 15.0,
+    "max_hold_speed_mps": 0.45,
+    "waypoint_hold_s": 1.00,
+    "rally_hold_s": 1.50,
+    "rally_min_spacing_m": 2.50,
+    "rally_max_spacing_m": 10.00,
+    "rally_max_z_spread_m": 1.20,
+    "rally_max_yaw_spread_deg": 20.0,
+    "occupancy_radius_m": 2.50,
+    "mast_occupancy_radius_m": 16.0,
+    "max_concurrency": 1,
+    "dropout_park_max_speed_mps": 0.45,
+    "dropout_settle_grace_s": 18.00,
+    "dropout_min_outside_target_dist_m": 15.00,
+    "dropout_min_radial_exit_delta_m": 8.00,
+    "min_visible_anchors": 2,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.00,
+    "downwash_z_same_layer_m": 1.00,
+    "downwash_r_dw_m": 1.50,
+    "downwash_h_dw_m": 2.50,
+    "min_agl_m": 3.00,
+    "min_mast_clearance_m": 12.00,
+    "ground_contact_margin_m": 0.50
+  }
+}

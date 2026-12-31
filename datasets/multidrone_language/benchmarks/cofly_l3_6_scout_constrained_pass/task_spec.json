@@ -1,0 +1,433 @@
+{
+  "id": "L3-6",
+  "task_id": "L3-6",
+  "parent_task_id": "L3-6",
+  "variant_id": "L3-6",
+  "scene_slot": "S1",
+  "scene_id": "cargo_port",
+  "backend": "unrealzoo",
+  "map": "ContainerYard_Night",
+  "task_version": "cofly-s-l3-6-s1-native-v2",
+  "level": "L3",
+  "title": "L3-6 S1",
+  "primary_dimension": "scout_los_driven_dual_mode_constrained_bypass",
+  "maneuver": "scout",
+  "prompt_zh": "先探箱垛两侧，后队等候。窄处排单列，通过后横队悬停。",
+  "instruction_zh": "先探箱垛两侧，后队等候。窄处排单列，通过后横队悬停。",
+  "milestones_zh": [
+    "先导机前出察看两侧，后队等候。",
+    "确认可通行侧及宽度，后队按宽度调整队形。",
+    "尾机通过后恢复横队悬停。"
+  ],
+  "public_rubric_zh": [
+    "先导机前出察看两侧，后队等候。",
+    "确认可通行侧及宽度，后队按宽度调整队形。",
+    "尾机通过后恢复横队悬停。"
+  ],
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "camera_pitch_deg": -6.0,
+  "criteria": {
+    "start_upstream_margin_m": 0.2,
+    "start_speed_mps": 0.4,
+    "start_min_lateral_span_m": 4.0,
+    "staging_hold_radius_m": 1.0,
+    "staging_hold_max_speed_mps": 0.4,
+    "los_upstream_margin_m": 2.0,
+    "max_los_range_m": 38.0,
+    "vantage_hold_s": 0.3,
+    "min_agl_m": 3.0,
+    "max_agl_m": 12.0,
+    "min_left_channel_clearance_m": 1.5,
+    "min_right_channel_clearance_m": 1.0,
+    "obstacle_clearance_margin_m": 0.45,
+    "pier_zone_pad_m": 0.5,
+    "downstream_clear_margin_m": 2.0,
+    "column_max_lateral_span_m": 1.1,
+    "column_max_longitudinal_span_m": 9.5,
+    "column_min_order_gap_m": 1.8,
+    "abreast_min_lateral_span_m": 4.0,
+    "abreast_max_longitudinal_span_m": 1.5,
+    "max_intra_batch_dist_m": 6.0,
+    "max_same_side_lane_offset_m": 2.0,
+    "rejoin_max_radius_m": 12.0,
+    "rejoin_max_dz_m": 3.0,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.1,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        6.667,
+        -25.0,
+        -6.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "range_s_m": [
+        -19.5,
+        21.3
+      ],
+      "heading_deg": 0.0,
+      "landmark": {
+        "target_ned_m": [
+          0.355,
+          -42.498,
+          -6.25
+        ],
+        "actor_name": "SM_Container12m382",
+        "surface_extent_m": [
+          [
+            -1.25,
+            1.25
+          ],
+          [
+            -6.0,
+            6.0
+          ],
+          [
+            -1.25,
+            1.25
+          ]
+        ],
+        "bottom_from_actor": true
+      },
+      "speed_mps": 1.3,
+      "scout_start_lead_m": 3.8,
+      "scout_settle_s": 2.5,
+      "passages": {
+        "left": {
+          "centerline": [
+            [
+              -19.5,
+              -7.9239999999999995
+            ],
+            [
+              -11.0,
+              -7.9239999999999995
+            ],
+            [
+              -9.2,
+              -7.1
+            ],
+            [
+              -4.2,
+              -7.1
+            ],
+            [
+              -1.2,
+              -7.9239999999999995
+            ],
+            [
+              21.3,
+              -7.9239999999999995
+            ]
+          ],
+          "peek_s_m": -1.2,
+          "peek_r_m": -7.9239999999999995,
+          "witness_ned_m": [
+            9.7,
+            -32.924,
+            -6.0
+          ],
+          "width_stations": [
+            [
+              1.6,
+              -7.9239999999999995,
+              "single"
+            ],
+            [
+              4.1,
+              -7.9239999999999995,
+              "single"
+            ]
+          ],
+          "windows": [
+            [
+              -19.5,
+              3.6
+            ],
+            [
+              -18.4,
+              3.6
+            ],
+            [
+              -12.5,
+              0.0
+            ],
+            [
+              10.5,
+              0.0
+            ],
+            [
+              15.5,
+              3.6
+            ],
+            [
+              21.3,
+              3.6
+            ]
+          ],
+          "exit_s_m": 8.1
+        },
+        "right": {
+          "centerline": [
+            [
+              -19.5,
+              -7.9239999999999995
+            ],
+            [
+              -15.0,
+              -7.9239999999999995
+            ],
+            [
+              -5.0,
+              1.7
+            ],
+            [
+              21.3,
+              1.7
+            ]
+          ],
+          "peek_s_m": -5.0,
+          "peek_r_m": 1.7,
+          "witness_ned_m": [
+            9.7,
+            -23.3,
+            -6.0
+          ],
+          "width_stations": [
+            [
+              1.6,
+              1.7,
+              "single"
+            ],
+            [
+              4.1,
+              1.7,
+              "single"
+            ]
+          ],
+          "windows": [
+            [
+              -19.5,
+              3.6
+            ],
+            [
+              -18.4,
+              3.6
+            ],
+            [
+              -12.5,
+              0.0
+            ],
+            [
+              10.5,
+              0.0
+            ],
+            [
+              15.5,
+              3.6
+            ],
+            [
+              21.3,
+              3.6
+            ]
+          ],
+          "exit_s_m": 8.1
+        }
+      }
+    },
+    {
+      "origin_ned_m": [
+        6.667,
+        -25.0,
+        -6.0
+      ],
+      "ground_z_ned_m": 0.0,
+      "range_s_m": [
+        -19.5,
+        21.3
+      ],
+      "heading_deg": 0.0,
+      "landmark": {
+        "target_ned_m": [
+          0.355,
+          -42.498,
+          -6.25
+        ],
+        "actor_name": "SM_Container12m382",
+        "surface_extent_m": [
+          [
+            -1.25,
+            1.25
+          ],
+          [
+            -6.0,
+            6.0
+          ],
+          [
+            -1.25,
+            1.25
+          ]
+        ],
+        "bottom_from_actor": true
+      },
+      "speed_mps": 1.3,
+      "scout_start_lead_m": 3.8,
+      "scout_settle_s": 2.5,
+      "passages": {
+        "left": {
+          "centerline": [
+            [
+              -19.5,
+              -7.740000000000002
+            ],
+            [
+              -11.0,
+              -7.740000000000002
+            ],
+            [
+              -9.2,
+              -7.1
+            ],
+            [
+              -4.2,
+              -7.1
+            ],
+            [
+              -1.2,
+              -7.740000000000002
+            ],
+            [
+              21.3,
+              -7.740000000000002
+            ]
+          ],
+          "peek_s_m": -1.2,
+          "peek_r_m": -7.740000000000002,
+          "witness_ned_m": [
+            9.7,
+            -32.74,
+            -6.0
+          ],
+          "width_stations": [
+            [
+              1.6,
+              -7.740000000000002,
+              "single"
+            ],
+            [
+              4.1,
+              -7.740000000000002,
+              "single"
+            ]
+          ],
+          "windows": [
+            [
+              -19.5,
+              3.6
+            ],
+            [
+              -18.4,
+              3.6
+            ],
+            [
+              -12.5,
+              0.0
+            ],
+            [
+              10.5,
+              0.0
+            ],
+            [
+              15.5,
+              3.6
+            ],
+            [
+              21.3,
+              3.6
+            ]
+          ],
+          "exit_s_m": 8.1
+        },
+        "right": {
+          "centerline": [
+            [
+              -19.5,
+              -7.740000000000002
+            ],
+            [
+              -15.0,
+              -7.740000000000002
+            ],
+            [
+              -5.0,
+              1.7
+            ],
+            [
+              21.3,
+              1.7
+            ]
+          ],
+          "peek_s_m": -5.0,
+          "peek_r_m": 1.7,
+          "witness_ned_m": [
+            9.7,
+            -23.3,
+            -6.0
+          ],
+          "width_stations": [
+            [
+              1.6,
+              1.7,
+              "single"
+            ],
+            [
+              4.1,
+              1.7,
+              "single"
+            ]
+          ],
+          "windows": [
+            [
+              -19.5,
+              3.6
+            ],
+            [
+              -18.4,
+              3.6
+            ],
+            [
+              -12.5,
+              0.0
+            ],
+            [
+              10.5,
+              0.0
+            ],
+            [
+              15.5,
+              3.6
+            ],
+            [
+              21.3,
+              3.6
+            ]
+          ],
+          "exit_s_m": 8.1
+        }
+      }
+    }
+  ],
+  "center_initial_vertical_bounds": true
+}

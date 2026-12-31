@@ -1,0 +1,425 @@
+{
+  "id": "L2-2__s3_stadium",
+  "parent_task_id": "L2-2",
+  "variant_id": "s3_stadium",
+  "scene_slot": "S3",
+  "task_id": "L2-2__s3_stadium",
+  "task_slug": "cofly_l2_2_shift_relief__s3_stadium",
+  "task_version": "cofly-s-l2-2-pyramid-forward-departure-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "shift_relief_arrive_and_retreat",
+  "scenario_family_id": "pyramid_watch_handover_and_forward_departure",
+  "split": "dev",
+  "title": "L2-2 两座石塔之间的庙门接班后飞离",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "scene_id": "pyramid",
+  "instruction": "The pair watching the temple entrance between the two towers holds still. Once the relief pair approaches and hovers with the target in view for one second, the first pair turns and flies to the clearing by the obelisk.",
+  "prompt_zh": "两机悬停监视两座石塔间的庙门，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到方尖碑旁的空地。",
+  "instruction_zh": "两机悬停监视两座石塔间的庙门，外围两机飞近接班。接班两机持续拍到目标并悬停1秒后，原两机掉头飞到方尖碑旁的空地。",
+  "public_rubric_zh": [
+    "交接时四机共同观察至少1秒，接班后监视不中断。"
+  ],
+  "milestones_zh": [
+    "原组面向两座石塔之间的庙门稳定悬停，接替组在外围待命。",
+    "接替组飞近并稳定观察两座石塔之间的庙门。",
+    "接班两机悬停，四机共同观察同一目标至少1秒。",
+    "原组掉头后向前飞至方尖碑旁的空地。",
+    "原组在目的地悬停，接替组持续观察。"
+  ],
+  "scene_cues": {
+    "landmark_label": "两座石塔之间的庙门",
+    "landmark_actor": "TempleGate"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y"
+  },
+  "site": {
+    "site_id": "PYRAMID_HANDOVER_V2",
+    "ground_z_ned_m": 0.58,
+    "target_base_z_ned_m": 0.58,
+    "group_a_watch_center_ned_m": [
+      69,
+      8,
+      -11
+    ],
+    "group_a_retreat_center_ned_m": [
+      54,
+      -11,
+      -16
+    ],
+    "group_a_retreat_unit_xy": [
+      -0.6196442885790207,
+      -0.7848827655334262
+    ],
+    "group_b_start_center_ned_m": [
+      89.0,
+      -4.0,
+      -17.0
+    ],
+    "group_b_watch_center_ned_m": [
+      84.8,
+      10.5,
+      -13
+    ]
+  },
+  "target": {
+    "label": "两座石塔之间的庙门",
+    "description": "TempleGate",
+    "target_2d_ned_m": [
+      71.7,
+      25
+    ],
+    "look_at_world_ned_m": [
+      71.7,
+      25,
+      -9.5
+    ],
+    "base_radius_m": 6.5,
+    "height_m": 10.35
+  },
+  "groups": {
+    "GroupA": {
+      "members": [
+        "Drone1",
+        "Drone2"
+      ],
+      "role": "outgoing_watch",
+      "spacing_m": 4.0,
+      "slots_body_m": {
+        "Drone1": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "Drone2": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    "GroupB": {
+      "members": [
+        "Drone3",
+        "Drone4"
+      ],
+      "role": "relief_watch",
+      "spacing_m": 3.6,
+      "slots_body_m": {
+        "Drone3": [
+          0.0,
+          -1.8,
+          0.0
+        ],
+        "Drone4": [
+          0.0,
+          1.8,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -8,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "type": "fixed_downward_front_rgb",
+    "pitch_deg": -8,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      3700,
+      -3700,
+      4500
+    ],
+    "look_at_ue_cm": [
+      7100,
+      700,
+      900
+    ],
+    "rotation_pyr_deg": [
+      -32.91962536653779,
+      52.30575953331083,
+      0.0
+    ],
+    "hfov_deg": 84.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "group_a_initial_radial_dist_m": 17.21307642462555,
+    "group_a_target_retreat_increment_m": 24.20743687382041,
+    "group_a_z_ned_m": -11,
+    "group_b_start_radial_dist_m": 34.25332100687464,
+    "group_b_watch_radial_dist_m": 19.54123844591227,
+    "group_b_z_ned_m": -13
+  },
+  "milestone_order": [
+    "initial_watch_and_staging",
+    "relief_arrived",
+    "overlap_handover_hold",
+    "outgoing_forward_departure",
+    "relief_steady_watch_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          70.97524249362877,
+          7.686285015717783,
+          -11
+        ],
+        "ue_cm": [
+          7097.524,
+          768.629,
+          1100
+        ],
+        "yaw_deg": 80.97545937377727
+      },
+      "watch": {
+        "world_ned_m": [
+          70.97524249362877,
+          7.686285015717783,
+          -11
+        ],
+        "ue_cm": [
+          7097.524,
+          768.629,
+          1100
+        ],
+        "yaw_deg": 80.97545937377727
+      },
+      "goal": {
+        "world_ned_m": [
+          55.97524249362877,
+          -11.313714984282218,
+          -16
+        ],
+        "ue_cm": [
+          5597.524,
+          -1131.371,
+          1600
+        ],
+        "yaw_deg": -128.29016319224309
+      }
+    },
+    "Drone2": {
+      "group": "GroupA",
+      "role": "outgoing_watch",
+      "slot_body_m": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          67.02475750637123,
+          8.313714984282218,
+          -11
+        ],
+        "ue_cm": [
+          6702.476,
+          831.371,
+          1100
+        ],
+        "yaw_deg": 80.97545937377727
+      },
+      "watch": {
+        "world_ned_m": [
+          67.02475750637123,
+          8.313714984282218,
+          -11
+        ],
+        "ue_cm": [
+          6702.476,
+          831.371,
+          1100
+        ],
+        "yaw_deg": 80.97545937377727
+      },
+      "goal": {
+        "world_ned_m": [
+          52.02475750637123,
+          -10.686285015717782,
+          -16
+        ],
+        "ue_cm": [
+          5202.476,
+          -1068.629,
+          1600
+        ],
+        "yaw_deg": -128.29016319224309
+      }
+    },
+    "Drone3": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        -1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          90.33563694400647,
+          -2.7933211057596727,
+          -17.0
+        ],
+        "ue_cm": [
+          9033.564,
+          -279.332,
+          1700.0
+        ],
+        "yaw_deg": 132.09618113490373
+      },
+      "watch": {
+        "world_ned_m": [
+          86.13563694400646,
+          11.706678894240328,
+          -13
+        ],
+        "ue_cm": [
+          8613.564,
+          1170.668,
+          1300
+        ],
+        "yaw_deg": 132.09618113490373
+      },
+      "goal": {
+        "world_ned_m": [
+          86.13563694400646,
+          11.706678894240328,
+          -13
+        ],
+        "ue_cm": [
+          8613.564,
+          1170.668,
+          1300
+        ],
+        "yaw_deg": 132.09618113490373
+      }
+    },
+    "Drone4": {
+      "group": "GroupB",
+      "role": "relief_watch",
+      "slot_body_m": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "start": {
+        "world_ned_m": [
+          87.66436305599353,
+          -5.206678894240327,
+          -17.0
+        ],
+        "ue_cm": [
+          8766.436,
+          -520.668,
+          1700.0
+        ],
+        "yaw_deg": 132.09618113490373
+      },
+      "watch": {
+        "world_ned_m": [
+          83.46436305599353,
+          9.293321105759672,
+          -13
+        ],
+        "ue_cm": [
+          8346.436,
+          929.332,
+          1300
+        ],
+        "yaw_deg": 132.09618113490373
+      },
+      "goal": {
+        "world_ned_m": [
+          83.46436305599353,
+          9.293321105759672,
+          -13
+        ],
+        "ue_cm": [
+          8346.436,
+          929.332,
+          1300
+        ],
+        "yaw_deg": 132.09618113490373
+      }
+    }
+  },
+  "criteria": {
+    "initial_watch_speed_mps": 0.3,
+    "initial_b_outside_watch_min_dist_m": 8.0,
+    "initial_b_min_radial_dist_m": 22.0,
+    "watch_min_radial_dist_m": 10.0,
+    "watch_max_radial_dist_m": 20.0,
+    "watch_min_agl_m": 5.0,
+    "watch_max_agl_m": 22.0,
+    "max_relief_pair_span_m": 8.0,
+    "watch_station_tol_m": 0.75,
+    "watch_speed_mps": 0.4,
+    "watch_heading_tol_deg": 14.0,
+    "min_overlap_hold_s": 1.0,
+    "retreat_departure_tol_m": 0.75,
+    "min_retreat_increment_m": 8.0,
+    "max_inward_reversal_m": 0.5,
+    "max_cross_track_error_m": 0.6,
+    "max_alt_error_m": 0.6,
+    "max_axis_deviation_3d_m": 0.75,
+    "max_formation_slot_error_m": 0.65,
+    "max_formation_spacing_error_m": 0.65,
+    "heading_error_deg": 14.0,
+    "min_target_in_frame_fraction": 0.92,
+    "min_final_hold_s": 1.0,
+    "max_hold_speed_mps": 0.35,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.15,
+    "departure_goal_tolerance_m": 1.1
+  },
+  "departure": {
+    "label_zh": "方尖碑旁的空地",
+    "hover_center_ned_m": [
+      54,
+      -11,
+      -16
+    ]
+  }
+}

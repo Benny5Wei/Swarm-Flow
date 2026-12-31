@@ -1,0 +1,280 @@
+{
+  "id": "L3-4",
+  "task_id": "L3-4",
+  "task_slug": "cofly_l3_4_interrupt_resume",
+  "task_version": "cofly-s-l3-4-native-patrol-interrupt-v3",
+  "level": "L3",
+  "primary_dimension": "ad_hoc_interrupt_and_breakpoint_resume",
+  "composition": "L2-12 + L2-6",
+  "protocol_version": "cofly-s-l3-v1",
+  "title": "L3-4 巡查中断与恢复",
+  "scene_id": "snow_village",
+  "map": "PostSoviet_Village",
+  "backend": "unrealzoo",
+  "prompt_zh": "沿岸巡查四座木屋。",
+  "instruction": "Inspect the four cabins along the shore in order.",
+  "instruction_zh": "沿岸巡查四座木屋。",
+  "milestones_zh": [
+    "首帧看清第一座木屋。",
+    "按顺序巡查木屋。",
+    "返回原址",
+    "从下一座未巡查的木屋接续。",
+    "巡查完成后安全悬停。"
+  ],
+  "phase_order": [
+    "initial",
+    "before_interrupt",
+    "interrupt",
+    "resume",
+    "finish"
+  ],
+  "milestones_zh_by_key": {
+    "initial": "首帧看清第一座木屋。",
+    "before_interrupt": "按顺序巡查木屋。",
+    "interrupt": "返回原址",
+    "resume": "从下一座未巡查的木屋接续。",
+    "finish": "巡查完成后安全悬停。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial": "首帧看清第一座木屋。",
+      "before_interrupt": "按顺序巡查木屋。",
+      "interrupt": "返回原址",
+      "resume": "从下一座未巡查的木屋接续。",
+      "finish": "巡查完成后安全悬停。"
+    },
+    "safety": "全程无碰撞，保持机间距离、高度和下洗安全。"
+  },
+  "drones": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "default_roster": {
+    "PairA": [
+      "Drone1",
+      "Drone2"
+    ],
+    "PairB": [
+      "Drone3",
+      "Drone4"
+    ]
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "ground_z_ue_cm": 4860.0,
+    "ground_z_ned_m": -48.6
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -35.0,
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -147200.0,
+      -120800.0,
+      11000.0
+    ],
+    "world_ned_m": [
+      -1472.0,
+      -1208.0,
+      -110.0
+    ],
+    "look_at_ue_cm": [
+      -153000.0,
+      -120800.0,
+      5600.0
+    ],
+    "rotation_pyr_deg": [
+      -42.95,
+      180.0,
+      0.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "milestone_order": [
+    "initial",
+    "before_interrupt",
+    "interrupt",
+    "resume",
+    "finish"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.65,
+    "max_start_speed_mps": 0.45,
+    "station_pos_error_m": 0.8,
+    "station_y_tol_m": 4.5,
+    "patrol_x_min_m": -1538.0,
+    "patrol_x_max_m": -1515.0,
+    "pair_max_span_m": 8.0,
+    "station_alt_error_m": 0.55,
+    "hold_anchor_pos_error_m": 2.0,
+    "max_hold_anchor_speed_mps": 0.65,
+    "overwatch_hold_pos_error_m": 1.5,
+    "overwatch_hold_speed_mps": 0.6,
+    "heading_error_deg": 20.0,
+    "max_hold_speed_mps": 0.5,
+    "step1_hold_s": 1.0,
+    "step2_hold_s": 1.0,
+    "step3_hold_s": 1.0,
+    "step4_hold_s": 1.0,
+    "rally_hold_s": 1.5,
+    "rally_pos_error_m": 0.75,
+    "rally_spacing_m": 3.0,
+    "rally_spacing_tol_m": 0.6,
+    "rally_line_perp_tol_m": 0.85,
+    "rally_line_z_tol_m": 1.2,
+    "rally_line_gap_min_m": 2.0,
+    "rally_line_gap_max_m": 6.5,
+    "rally_line_gap_spread_m": 1.5,
+    "rally_heading_align_deg": 25.0,
+    "rally_heading_perp_tol_deg": 30.0,
+    "lead_margin_m": 2.0,
+    "min_role_swaps": 3,
+    "min_lane_separation_m": 2.0,
+    "overtake_window_y_m": 6.0,
+    "interrupt_time_limit_s": 26.0,
+    "orbit_min_radius_m": 4.3,
+    "orbit_max_radius_m": 11.0,
+    "orbit_z_band_m": 3.5,
+    "orbit_radius_error_m": 0.95,
+    "orbit_z_error_m": 0.6,
+    "orbit_heading_error_deg": 30.0,
+    "min_orbit_arc_deg": 180.0,
+    "max_reverse_angle_deg": 12.0,
+    "min_outlet_center_dist_m": 4.3,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "min_agl_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "patrol_hold_s": 1.0
+  },
+  "native_patrol": {
+    "stations": [
+      {
+        "actors": [
+          "SM_Loghouse01_RoofSlate01_Top01_17",
+          "SM_Loghouse01_Shortside_Windows01_2"
+        ],
+        "aim_ned_m": [
+          -1526.5,
+          -1206.9,
+          -52.3
+        ],
+        "id": "patrol_1"
+      },
+      {
+        "actors": [
+          "SM_Loghouse01_RoofFrame7",
+          "SM_Loghouse01_Shortside_Windows6"
+        ],
+        "aim_ned_m": [
+          -1525.0,
+          -1187.9,
+          -51.6
+        ],
+        "id": "patrol_2"
+      },
+      {
+        "actors": [
+          "SM_Loghouse01_RoofFrame17",
+          "SM_Loghouse01_Shortside_Windows4"
+        ],
+        "aim_ned_m": [
+          -1527.0,
+          -1165.7,
+          -51.5
+        ],
+        "id": "patrol_3"
+      },
+      {
+        "actors": [
+          "SM_Loghouse01_RoofFrame18",
+          "SM_Loghouse01_Shortside_Windows18"
+        ],
+        "aim_ned_m": [
+          -1531.9,
+          -1142.6,
+          -51.5
+        ],
+        "id": "patrol_4"
+      }
+    ],
+    "shore_side_xy": [
+      -1.0,
+      -0.25
+    ],
+    "flight_z_ned_m": -65.0,
+    "overview_eye_ned_m": [
+      -1590,
+      -1210,
+      -111
+    ],
+    "observation_distance_m": 18.0,
+    "interrupt_enabled": true,
+    "interrupt": {
+      "after": 2,
+      "instruction_zh": "返回原址",
+      "id": "interrupt",
+      "distance_bonus_m": 7.0
+    },
+    "duration_s": 160.0
+  },
+  "staging": {
+    "Drone1": {
+      "world_ned_m": [
+        -1553.25172,
+        -1207.0940600000001,
+        -65.0
+      ],
+      "yaw_deg": 0.498
+    },
+    "Drone2": {
+      "world_ned_m": [
+        -1552.23297,
+        -1211.16859,
+        -65.0
+      ],
+      "yaw_deg": 9.501
+    },
+    "Drone3": {
+      "world_ned_m": [
+        -1551.21438,
+        -1215.2432000000001,
+        -65.0
+      ],
+      "yaw_deg": 18.737
+    },
+    "Drone4": {
+      "world_ned_m": [
+        -1550.19578,
+        -1219.31781,
+        -65.0
+      ],
+      "yaw_deg": 27.74
+    }
+  }
+}

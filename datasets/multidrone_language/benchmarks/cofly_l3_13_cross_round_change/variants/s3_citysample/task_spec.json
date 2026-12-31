@@ -1,0 +1,184 @@
+{
+  "id": "L3-13__s3_citysample",
+  "task_id": "L3-13__s3_citysample",
+  "task_slug": "cofly_l3_13_cross_round_change__s3_citysample",
+  "variant_id": "s3_citysample",
+  "scene_slot": "S3",
+  "parent_task_id": "L3-13",
+  "task_version": "cofly-s-l3-13-native-v3",
+  "level": "L3",
+  "backend": "unrealzoo",
+  "scene_id": "fishing_village",
+  "map": "Cabin_Lake",
+  "primary_dimension": "cross_round_swapped_viewpoint_change_detection_and_grounding",
+  "title": "换侧复查与变化定位",
+  "prompt_zh": "两机从栈桥两侧各查三个泊位，换边复查，在有变化的泊位会合悬停。",
+  "instruction_zh": "两机从栈桥两侧各查三个泊位，换边复查，在有变化的泊位会合悬停。",
+  "instruction": "两机从栈桥两侧各查三个泊位，换边复查，在有变化的泊位会合悬停。",
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "stations_native": [
+    {
+      "actor": "SM_boat_6",
+      "origin_ue_cm": [
+        -2295.935,
+        -4844.343,
+        -82.939
+      ],
+      "aim": [
+        -22.95935,
+        -48.44343,
+        0.32938999999999996
+      ]
+    },
+    {
+      "actor": "SM_boat_7",
+      "origin_ue_cm": [
+        -1668.909,
+        -4803.507,
+        -82.939
+      ],
+      "aim": [
+        -16.68909,
+        -48.03507,
+        0.32938999999999996
+      ]
+    },
+    {
+      "actor": "SM_boat_8",
+      "origin_ue_cm": [
+        -486.57300000000004,
+        -4726.507,
+        -81.013
+      ],
+      "aim": [
+        -4.86573,
+        -47.265069999999994,
+        0.31013
+      ]
+    }
+  ],
+  "changed_index": 1,
+  "side_axis": 1,
+  "observer_distance_m": 8.0,
+  "phase_order": [
+    "initial_staging",
+    "opposite_sides_inspection",
+    "side_swap_and_change",
+    "return_inspection",
+    "joint_verification"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "opposite_sides_inspection",
+    "side_swap_and_change",
+    "return_inspection",
+    "joint_verification"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "两机从相对两侧起飞",
+    "opposite_sides_inspection": "分别观察三处，每处至少 0.35 秒",
+    "side_swap_and_change": "场景中一处发生变化，两机交换观察侧",
+    "return_inspection": "从另一侧依次复查三处",
+    "joint_verification": "两机在同一变化处稳拍 1.5 秒"
+  },
+  "public_rubric_zh": [
+    "两机从相对两侧起飞",
+    "分别观察三处，每处至少 0.35 秒",
+    "场景中一处发生变化，两机交换观察侧",
+    "从另一侧依次复查三处",
+    "两机在同一变化处稳拍 1.5 秒"
+  ],
+  "site": {
+    "ground_z_ned_m": 0.9,
+    "flight_z_ned_m": -9.8
+  },
+  "staging": {
+    "Drone1": {
+      "world_ned_m": [
+        -22.95935,
+        -56.44343,
+        -9.8
+      ],
+      "ue_cm": [
+        -2295.935,
+        -5644.343,
+        980.0000000000001
+      ],
+      "yaw_deg": 90
+    },
+    "Drone2": {
+      "world_ned_m": [
+        -22.95935,
+        -40.44343,
+        -9.8
+      ],
+      "ue_cm": [
+        -2295.935,
+        -4044.343,
+        980.0000000000001
+      ],
+      "yaw_deg": 270
+    }
+  },
+  "criteria": {
+    "start_pos_error_m": 0.9,
+    "max_start_speed_mps": 0.45,
+    "heading_error_deg": 25.0,
+    "obs_max_dist_xy_m": 12.0,
+    "obs_heading_error_deg": 30.0,
+    "obs_max_speed_mps": 1.2,
+    "obs_min_hold_s": 0.35,
+    "verdict_max_dist_xy_m": 12.0,
+    "verdict_min_wall_clearance_m": 1.2,
+    "verdict_max_x_offset_m": 5.5,
+    "verdict_heading_error_deg": 25.0,
+    "verdict_min_agl_m": 4.0,
+    "verdict_max_agl_m": 16.0,
+    "max_hold_speed_mps": 0.45,
+    "verdict_hold_s": 1.5,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.0,
+    "verdict_min_alt_up_m": 4.0,
+    "verdict_max_alt_up_m": 16.0
+  },
+  "camera": {
+    "hfov_deg": 86,
+    "mount_pitch_deg": -50,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "hfov_deg": 86,
+    "pitch_deg": -50,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -1668.909,
+      -4803.507,
+      5410.0
+    ],
+    "rotation_pyr_deg": [
+      -89,
+      0,
+      0
+    ],
+    "hfov_deg": 92,
+    "size_px": [
+      1280,
+      720
+    ]
+  }
+}

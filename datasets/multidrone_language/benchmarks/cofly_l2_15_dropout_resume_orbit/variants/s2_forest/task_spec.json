@@ -1,0 +1,236 @@
+{
+  "id": "L2-15__s2_industrial_plant",
+  "parent_task_id": "L2-15",
+  "variant_id": "s2_industrial_plant",
+  "scene_slot": "S2",
+  "task_id": "L2-15__s2_industrial_plant",
+  "task_slug": "cofly_l2_15_dropout_resume_orbit__s2_industrial_plant",
+  "task_version": "cofly-s-l2-15-s2_industrial_plant-power-loss-v2",
+  "level": "L2",
+  "primary_dimension": "mid_flight_dropout_and_breakpoint_resume_orbit",
+  "scenario_family_id": "industrial_plant_sm_chimney_01_1986_orbit",
+  "scene_id": "industrial_plant",
+  "backend": "unrealzoo",
+  "map": "Map_ChemicalPlant_1",
+  "title": "L2-15 S2 红白条纹烟囱全周巡检",
+  "instruction": "Divide the clockwise inspection of the 红白条纹烟囱 directly ahead among the drones. Cover all sides and hover.",
+  "prompt_zh": "两机分段顺时针绕前方红白条纹烟囱巡检一周，完成后悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.0米，采样间隔≤0.12秒。",
+    "两机分段入轨，失效前均须真实覆盖指定弧段。",
+    "仿真注入单机失去动力，故障机向下跌落并中断画面。",
+    "接续巡检总缺口≤4°，累计重复弧段≤35°。",
+    "保持到末帧，连续≥2.0秒，速度≤0.4米/秒。"
+  ],
+  "milestones_zh": [
+    "多架无人机在红白条纹烟囱外围空域完成初始悬停集结。",
+    "各机分占互异方位切入绕红白条纹烟囱圆环并面向红白条纹烟囱同步顺时针巡检。",
+    "仿真触发单机失去动力，故障机跌落且画面中断。",
+    "在役飞机保持顺时针方向从断点区间接续补盲，按容差完成全周巡检。",
+    "覆盖完整后在役成员稳定悬停，与故障机保持安全间隔。"
+  ],
+  "scene_cues": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "primary_landmark": "红白条纹烟囱",
+    "ground_z_ue_cm": -12812.0
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_north",
+      "y_east",
+      "z_up"
+    ],
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +North (+X) toward +East (+Y)",
+    "azimuth_convention": "compass azimuth in [0, 360) deg (+N=0, +E=90, +S=180, +W=270); clockwise increases azimuth"
+  },
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "target": {
+    "label": "红白条纹烟囱",
+    "target_2d_ned_m": [
+      25.6,
+      -51.2
+    ],
+    "look_at_world_ned_m": [
+      25.6,
+      -51.2,
+      89.0
+    ],
+    "anchor_samples_ned_m": [
+      [
+        25.6,
+        -51.2,
+        87.0
+      ],
+      [
+        25.6,
+        -51.2,
+        89.0
+      ],
+      [
+        25.6,
+        -51.2,
+        91.0
+      ]
+    ],
+    "actor_label": "SM_Chimney_01_1986"
+  },
+  "site": {
+    "site_id": "s2_industrial_plant",
+    "ground_z_ned_m": 128.12,
+    "orbit_z_ned_m": 88.0,
+    "orbit_radius_m": 10.0
+  },
+  "camera": {
+    "mount_pitch_deg": -10.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "camera_mount": {
+    "pitch_deg": -10.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [
+      -839.9999999999999,
+      -9620.0,
+      -6500.0
+    ],
+    "eye_ned_m": [
+      -8.399999999999999,
+      -96.2,
+      65.0
+    ],
+    "look_at_world_ned_m": [
+      25.6,
+      -51.2,
+      89.0
+    ],
+    "rotation_pyr_deg": [
+      -23.051171125491305,
+      52.9269266826896,
+      0.0
+    ],
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "drone_count": 2,
+    "orbit_radius_m": 10.0,
+    "orbit_z_ned_m": 88.0,
+    "orbit_direction": "clockwise",
+    "nominal_dropout_drone": "Drone2",
+    "dropout_pre_sweep_deg": 65.0,
+    "seam_overlap_deg": 8.0,
+    "full_coverage_deg": 360.0
+  },
+  "phase_order": [
+    "initial_staging",
+    "joint_orbit_entry",
+    "dropout_triggered",
+    "safe_park_and_handoff",
+    "full_coverage_and_hold"
+  ],
+  "sectors": {
+    "Drone1": {
+      "staging_polar": [
+        16.0,
+        35.0
+      ],
+      "deploy_z_offset_m": 0.0,
+      "deploy_dir": 1.0,
+      "start_az_deg": 35.0,
+      "color_rgb": [
+        87,
+        222,
+        255
+      ]
+    },
+    "Drone2": {
+      "staging_polar": [
+        16.0,
+        215.0
+      ],
+      "deploy_z_offset_m": 0.0,
+      "deploy_dir": 1.0,
+      "start_az_deg": 215.0,
+      "color_rgb": [
+        52,
+        211,
+        153
+      ]
+    }
+  },
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          38.70643270862387,
+          -42.022777018383266,
+          88.0
+        ],
+        "yaw_deg": -145.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          12.493567291376133,
+          -60.37722298161674,
+          88.0
+        ],
+        "yaw_deg": 35.0
+      }
+    }
+  },
+  "criteria": {
+    "start_pos_error_m": 0.5,
+    "start_speed_mps": 0.3,
+    "min_staging_radius_m": 12.5,
+    "entry_radius_error_m": 0.65,
+    "orbit_radius_error_m": 0.85,
+    "altitude_error_m": 0.85,
+    "entry_yaw_error_deg": 14.0,
+    "orbit_yaw_error_deg": 18.0,
+    "min_pre_drop_arc_deg": 35.0,
+    "min_survivor_total_arc_deg": 100.0,
+    "max_uncovered_gap_deg": 4.0,
+    "min_breakpoint_overlap_deg": 2.0,
+    "safe_park_hold_s": 2.0,
+    "joint_hold_s": 2.0,
+    "max_hold_speed_mps": 0.4,
+    "min_target_in_fpv_fraction": 0.85,
+    "min_separation_m": 2.0,
+    "downwash_h_sep_m": 1.6,
+    "downwash_v_sep_m": 2.5,
+    "min_agl_m": 2.5,
+    "max_sample_gap_s": 0.12,
+    "max_repeated_arc_deg": 35.0
+  }
+}

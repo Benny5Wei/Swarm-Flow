@@ -1,0 +1,135 @@
+{
+  "id": "L2-11__s2_citysample",
+  "task_id": "L2-11__s2_citysample",
+  "parent_task_id": "L2-11",
+  "variant_id": "s2_citysample",
+  "scene_slot": "S2",
+  "task_slug": "cofly_l2_11_orbit_locate_verify__s2_citysample",
+  "task_version": "cofly-s-l2-11-s2-citysample-native-sign-v2-r1230",
+  "level": "L2",
+  "primary_dimension": "orbit_search_then_independent_target_verification",
+  "scenario_family_id": "native_facade_sign_locate_verify",
+  "title": "L2-11 S2 绕楼寻找暖光拱窗",
+  "scene_id": "citysample",
+  "map": "/Game/Map/Big_City_LVL",
+  "backend": "airsim",
+  "prompt_zh": "一机绕红伞旁的楼一圈，找到黄线斑马线旁从楼角数第二扇亮拱窗。它确认并飞离后，另一机近看同一扇窗并悬停。",
+  "instruction": "Circle the building by the red umbrellas. Locate the second lit arch from the corner by the yellow crosswalk. After the scout identifies it and flies clear, the verifier approaches the same window and hovers.",
+  "milestones_zh": [
+    "两机面对楼体就位。",
+    "绕楼确认黄线斑马线旁从楼角数第二扇亮拱窗。",
+    "前出飞机退出拱窗近侧，待命飞机抵近同一拱窗。",
+    "楼体巡检完成，两机保持安全间隔并悬停。"
+  ],
+  "phase_order": [
+    "staging",
+    "marker_observed",
+    "sector_cleared",
+    "verify_and_orbit_complete"
+  ],
+  "public_rubric_zh": [
+    "复核机在前机确认并离开前保持待命，抵近同一扇窗后悬停至少1.5秒。"
+  ],
+  "names": [
+    "Drone1",
+    "Drone2"
+  ],
+  "agents": {
+    "Drone1": {
+      "start": {
+        "world_ned_m": [
+          170.0,
+          201.0,
+          1.8
+        ],
+        "yaw_deg": -110.0
+      }
+    },
+    "Drone2": {
+      "start": {
+        "world_ned_m": [
+          170.0,
+          209.0,
+          1.8
+        ],
+        "yaw_deg": -110.0
+      }
+    }
+  },
+  "frame": {
+    "world_unit": "m",
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ]
+  },
+  "site": {
+    "site_id": "CITYSAMPLE_NATIVE_FACADE_SURVEY",
+    "ground_z_ned_m": 5.3
+  },
+  "camera_mount": {
+    "pitch_deg": -5.0,
+    "hfov_deg": 90.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "parameters": {
+    "record_hz": 20
+  },
+  "criteria": {
+    "min_separation_m": 2.5,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5,
+    "max_sample_gap_s": 0.1,
+    "joint_hold_s": 1.5,
+    "max_hold_speed_mps": 0.35,
+    "min_scout_tower_in_frame_fraction": 0.85,
+    "orbit_radius_error_m": 1.8,
+    "orbit_altitude_error_m": 1.0,
+    "standby_drift_m": 0.75,
+    "sector_clearance_m": 7.0,
+    "verify_position_error_m": 1.3
+  },
+  "registered_facades": [
+    {
+      "building": {
+        "name": "surveyed-arched-window-facade",
+        "center": [
+          140.0,
+          148.0,
+          -8.0
+        ],
+        "extent": [
+          17.0,
+          22.0,
+          10.0
+        ]
+      },
+      "sign": {
+        "asset": "citysample.crossroads3.arched_window",
+        "owner": "FastGeoSurrogateActor_0",
+        "component": "FastGeoSurrogateComponent_0",
+        "center": [
+          156.86444568674182,
+          169.97185519264747,
+          0.2295806895124713
+        ],
+        "extent": [
+          1.2,
+          0.2,
+          2.0
+        ],
+        "registered_surface": true
+      },
+      "outward_xy": [
+        0.3511234416,
+        0.9363291776
+      ]
+    }
+  ]
+}

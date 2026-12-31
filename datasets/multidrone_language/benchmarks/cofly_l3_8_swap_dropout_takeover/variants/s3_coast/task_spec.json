@@ -1,0 +1,109 @@
+{
+  "id": "L3-8__s3_coast",
+  "parent_task_id": "L3-8",
+  "variant_id": "s3_coast",
+  "scene_slot": "S3",
+  "task_id": "L3-8__s3_coast",
+  "task_slug": "cofly_l3_8_swap_dropout_takeover",
+  "level": "L3",
+  "task_version": "cofly-s-l3-8-s3-coast-v1-native-rgb",
+  "scene_id": "industrial_plant",
+  "map": "Map_ChemicalPlant_1",
+  "backend": "unrealzoo",
+  "scene": {
+    "scene_id": "industrial_plant",
+    "map": "Map_ChemicalPlant_1",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "prompt_zh": "两组分别稳拍球罐和红白烟囱1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction_zh": "两组分别稳拍球罐和红白烟囱1秒。交换目标，换至少18°再稳拍1秒，最后等距集结悬停1.5秒。",
+  "instruction": "In two groups, hold a one-second shot of the spherical tank and the red-and-white chimney respectively. Swap targets and repeat from at least 18 degrees away from the first view. Regroup at equal spacing and hover for 1.5 seconds.",
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "primary_dimension": "native_rgb_swap",
+  "mission": {
+    "mode": "swap",
+    "targets": [
+      {
+        "center": [
+          -25.68,
+          7.2,
+          118.5
+        ],
+        "eyes": [
+          [
+            -45.5,
+            8.5,
+            108
+          ],
+          [
+            -38,
+            21,
+            107
+          ]
+        ]
+      },
+      {
+        "center": [
+          25.6,
+          -51.2,
+          89
+        ],
+        "eyes": [
+          [
+            5.5,
+            -52.5,
+            80
+          ],
+          [
+            9.0,
+            -65,
+            81
+          ]
+        ]
+      }
+    ],
+    "rally": [
+      -12,
+      -34,
+      61
+    ],
+    "cruise_z": 62,
+    "actor_check": [
+      "SM_SphericalTank_01_739",
+      "SM_Chimney_01_1986"
+    ],
+    "overview": [
+      [
+        -63,
+        -70,
+        50
+      ],
+      [
+        0,
+        -28,
+        104
+      ]
+    ],
+    "failure_eye": [
+      -2,
+      -61,
+      80
+    ]
+  },
+  "phase_order": [
+    "visible_two_rounds_1",
+    "visible_two_rounds_2",
+    "survivor_triangle_1_5s"
+  ],
+  "milestones_zh_by_key": {
+    "visible_two_rounds_1": "球罐两轮各稳拍1秒，视角差至少18°",
+    "visible_two_rounds_2": "红白烟囱两轮各稳拍1秒，视角差至少18°",
+    "survivor_triangle_1_5s": "在役三机成三角并稳定悬停"
+  }
+}

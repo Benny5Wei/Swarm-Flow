@@ -1,0 +1,231 @@
+{
+  "id": "L3-1__s3_citysample",
+  "task_id": "L3-1__s3_citysample",
+  "parent_task_id": "L3-1",
+  "scene_slot": "S3",
+  "variant_id": "s3_citysample",
+  "level": "L3",
+  "task_version": "cofly-s-l3-1-native-sidewalk-search-v3",
+  "scene_id": "citysample",
+  "map": "/Game/Map/Big_City_LVL",
+  "backend": "airsim",
+  "title": "L3-1 人行道高低协同搜索",
+  "primary_dimension": "high_low_cooperative_search_breakpoint_resume_and_verify",
+  "composition": "L2-6 + L2-11",
+  "prompt_zh": "两机高处值守，另两机沿前方人行道搜索。低飞看清行人后，与值守机会合。",
+  "instruction": "Keep two drones on overwatch, search along the sidewalk and verify the person from low altitude, then rejoin the lookouts.",
+  "milestone_order": [
+    "initial_staging",
+    "search_report",
+    "search_sector_clear",
+    "low_altitude_person_verified",
+    "post_confirmation_meeting"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "search_report",
+    "search_sector_clear",
+    "low_altitude_person_verified",
+    "post_confirmation_meeting"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "两机在高处看住人行道，另外两机准备搜索和复核。",
+    "search_report": "搜索机沿人行道发现疑点并先让出位置。",
+    "search_sector_clear": "搜索机离开疑点附近，复核机靠近。",
+    "low_altitude_person_verified": "低飞复核机拍清同一名行人至少一秒。",
+    "post_confirmation_meeting": "搜索机和复核机与高空值守的两机会合稳停。"
+  },
+  "milestones_zh": [
+    "两机在高处看住人行道，另外两机准备搜索和复核。",
+    "搜索机沿人行道发现疑点并先让出位置。",
+    "搜索机离开疑点附近，复核机靠近。",
+    "低飞复核机拍清同一名行人至少一秒。",
+    "搜索机和复核机与高空值守的两机会合稳停。"
+  ],
+  "roster": {
+    "OverwatchGroup": [
+      "Drone1",
+      "Drone2"
+    ],
+    "Searcher": [
+      "Drone3"
+    ],
+    "Verifier": [
+      "Drone4"
+    ]
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "criteria": {
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5
+  },
+  "city_search": {
+    "staging": {
+      "Drone1": [
+        -118,
+        -5,
+        -9
+      ],
+      "Drone2": [
+        -118,
+        4,
+        -9
+      ],
+      "Drone3": [
+        -116.2,
+        11,
+        -2
+      ],
+      "Drone4": [
+        -113,
+        -1,
+        1
+      ]
+    },
+    "search_area_ned_m": [
+      -94.0,
+      10.3,
+      3.1
+    ],
+    "person_spawn_ned_m": [
+      -94.0,
+      10.3,
+      4.26
+    ],
+    "search_goal_ned_m": [
+      -100.0,
+      11.4,
+      -2
+    ],
+    "vacate_goal_ned_m": [
+      -103,
+      19,
+      -3.5
+    ],
+    "inspect_goal_ned_m": [
+      -99.7,
+      10.7,
+      1.25
+    ],
+    "meet_slots": {
+      "Drone3": [
+        -118,
+        8,
+        -9
+      ],
+      "Drone4": [
+        -118,
+        -9,
+        -9
+      ]
+    },
+    "overview": {
+      "eye_ned_m": [
+        -120,
+        39,
+        -19
+      ],
+      "look_at_ned_m": [
+        -100,
+        10,
+        1
+      ],
+      "hfov_deg": 95
+    },
+    "paths": {
+      "Drone3": [
+        [
+          -116.2,
+          11,
+          -2
+        ],
+        [
+          -100.0,
+          11.4,
+          -2
+        ],
+        [
+          -103,
+          19,
+          -3.5
+        ],
+        [
+          -103,
+          19,
+          -9
+        ],
+        [
+          -118,
+          8,
+          -9
+        ]
+      ],
+      "Drone4": [
+        [
+          -113,
+          -1,
+          1
+        ],
+        [
+          -99.7,
+          10.7,
+          1.25
+        ],
+        [
+          -99.7,
+          10.7,
+          -9
+        ],
+        [
+          -118,
+          -9,
+          -9
+        ]
+      ]
+    }
+  },
+  "staging": {
+    "Drone1": {
+      "world_ned_m": [
+        -118,
+        -5,
+        -9
+      ],
+      "yaw_deg": 32.517510615045516
+    },
+    "Drone2": {
+      "world_ned_m": [
+        -118,
+        4,
+        -9
+      ],
+      "yaw_deg": 14.708303899682749
+    },
+    "Drone3": {
+      "world_ned_m": [
+        -116.2,
+        11,
+        -2
+      ],
+      "yaw_deg": -1.8060252976012374
+    },
+    "Drone4": {
+      "world_ned_m": [
+        -113,
+        -1,
+        1
+      ],
+      "yaw_deg": 30.741508695961944
+    }
+  },
+  "instruction_zh": "两机高处值守，另两机沿前方人行道搜索。低飞看清行人后，与值守机会合。"
+}

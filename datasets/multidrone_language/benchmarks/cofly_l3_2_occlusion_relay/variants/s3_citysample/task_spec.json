@@ -1,0 +1,473 @@
+{
+  "id": "L3-2__s3_citysample",
+  "parent_task_id": "L3-2",
+  "variant_id": "s3_citysample",
+  "scene_slot": "S3",
+  "task_id": "L3-2__s3_citysample",
+  "task_slug": "cofly_l3_2_occlusion_relay__s3_citysample",
+  "task_version": "cofly-s-l3-2-native-occlusion-relay-v4",
+  "level": "L3",
+  "primary_dimension": "predictive_occlusion_avoidance_narrow_window_relay",
+  "protocol_version": "cofly-s-l3-v1",
+  "title": "L3-2 遮挡下的接力观察",
+  "scene_id": "citysample",
+  "map": "/Game/Map/Big_City_LVL",
+  "backend": "airsim",
+  "instruction": "Keep a continuous view of the landmark as one drone hands the observation to another. Hold both views for a second before the handoff.",
+  "prompt_zh": "绕街角接力盯住红伞旁的立钟，保持画面连续。",
+  "instruction_zh": "绕街角接力盯住红伞旁的立钟，保持画面连续。",
+  "milestones_zh": [
+    "首帧拍清地标。",
+    "交接两机保持共同拍摄至少一秒。",
+    "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "overlap_hold",
+    "native_occlusion"
+  ],
+  "milestones_zh_by_key": {
+    "initial_staging": "首帧拍清地标。",
+    "overlap_hold": "交接两机保持共同拍摄至少一秒。",
+    "native_occlusion": "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+  },
+  "public_rubric_zh": {
+    "phases": {
+      "initial_staging": "首帧拍清地标。",
+      "overlap_hold": "交接两机保持共同拍摄至少一秒。",
+      "native_occlusion": "原观测机经过遮挡处，接替机继续拍清至少一点五秒。"
+    },
+    "safety": "全程无碰撞并保持飞行安全间距。"
+  },
+  "roster": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x_east",
+      "y_north",
+      "z_up"
+    ],
+    "world_axes": [
+      "x_east",
+      "y_north",
+      "down"
+    ],
+    "world_unit": "m"
+  },
+  "site": {
+    "site_id": "CITYSAMPLE_PLAZA_CLOCK_L3_2_S3",
+    "ground_z_ue_cm": -530.0,
+    "ground_z_up_m": -5.3,
+    "ground_z_ned_m": 5.3
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": 2.0,
+    "hfov_deg": 63.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "ue_cm": [
+      6200.0,
+      19800.0,
+      3000.0
+    ],
+    "world_ned_m": [
+      165,
+      180,
+      -26
+    ],
+    "rotation_pyr_deg": [
+      -23,
+      168,
+      0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "target": {
+    "target_id": "T_PLAZA_CLOCK",
+    "label": "红伞旁的立钟",
+    "center_ue_cm": [
+      10576.654033299572,
+      19242.094748625415,
+      38.58784529684954
+    ],
+    "center_ned_m": [
+      105.76654033299572,
+      192.42094748625416,
+      -0.3858784529684954
+    ],
+    "anchor_samples_ue_cm": [
+      [
+        10576.654033299572,
+        19242.094748625415,
+        38.58784529684954
+      ]
+    ],
+    "anchor_samples_ned_m": [
+      [
+        105.76654033299572,
+        192.42094748625416,
+        -0.3858784529684954
+      ]
+    ]
+  },
+  "slots": {
+    "Slot_Primary": {
+      "label": "东南侧主观测位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        3572.0,
+        17447.0,
+        320.0
+      ],
+      "world_ned_m": [
+        35.72,
+        174.47,
+        -3.2
+      ],
+      "yaw_deg": 139.4
+    },
+    "Slot_Backup": {
+      "label": "北侧窄窗备用位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        2172.0,
+        20347.0,
+        450.0
+      ],
+      "world_ned_m": [
+        21.72,
+        203.47,
+        -4.5
+      ],
+      "yaw_deg": -90.0,
+      "is_occluded": false
+    },
+    "Slot_Occluded": {
+      "label": "楼体遮挡候选位",
+      "capacity": 1,
+      "radius_m": 4.5,
+      "ue_cm": [
+        800.0,
+        15800.0,
+        350.0
+      ],
+      "world_ned_m": [
+        8.0,
+        158.0,
+        -3.5
+      ],
+      "yaw_deg": 57.0,
+      "is_occluded": true
+    }
+  },
+  "phases": {
+    "staging": {
+      "Drone1": {
+        "world_ned_m": [
+          132,
+          196,
+          0.5
+        ],
+        "ue_cm": [
+          13200,
+          19600,
+          -50.0
+        ],
+        "yaw_deg": -172.2310547343722
+      },
+      "Drone2": {
+        "world_ned_m": [
+          127,
+          203,
+          0.5
+        ],
+        "ue_cm": [
+          12700,
+          20300,
+          -50.0
+        ],
+        "yaw_deg": -153.51634048672258
+      },
+      "Drone3": {
+        "world_ned_m": [
+          137,
+          204,
+          0.5
+        ],
+        "ue_cm": [
+          13700,
+          20400,
+          -50.0
+        ],
+        "yaw_deg": -159.65895200624328
+      }
+    }
+  },
+  "milestone_order": [
+    "initial_staging",
+    "overlap_hold",
+    "native_occlusion"
+  ],
+  "criteria": {
+    "start_pos_error_m": 0.75,
+    "max_start_speed_mps": 0.45,
+    "slot_pos_tol_m": 0.85,
+    "slot_alt_tol_m": 0.65,
+    "heading_error_deg": 18.0,
+    "max_hold_speed_mps": 0.45,
+    "slot_radius_m": 4.5,
+    "min_visible_anchors": 2,
+    "max_observation_range_m": 30.0,
+    "min_occluder_travel_m": 3.0,
+    "min_overlap_hold_s": 1.0,
+    "min_final_hold_s": 1.5,
+    "retreat_departure_tol_m": 0.8,
+    "min_retreat_distance_m": 8.0,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.0,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 1.5,
+    "drone_body_radius_m": 0.35
+  },
+  "native_relay": {
+    "start_ned_m": {
+      "Drone1": [
+        132,
+        196,
+        0.5
+      ],
+      "Drone2": [
+        127,
+        203,
+        0.5
+      ],
+      "Drone3": [
+        137,
+        204,
+        0.5
+      ]
+    },
+    "outgoing_path_ned_m": [
+      [
+        132,
+        196,
+        -3.5
+      ],
+      [
+        132,
+        185,
+        -3.5
+      ],
+      [
+        132,
+        185,
+        0.5
+      ]
+    ],
+    "overview_eye_ned_m": [
+      165,
+      180,
+      -26
+    ],
+    "duration_s": 30.0,
+    "retreat_routes_ned_m": [
+      [
+        [
+          132,
+          196,
+          -3.5
+        ],
+        [
+          132,
+          185,
+          -3.5
+        ],
+        [
+          132,
+          185,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -3.5
+        ],
+        [
+          132,
+          185,
+          -3.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -5.0
+        ],
+        [
+          132,
+          185,
+          -5.0
+        ],
+        [
+          132,
+          185,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -3.5
+        ],
+        [
+          126,
+          185,
+          -3.5
+        ],
+        [
+          126,
+          185,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -5.0
+        ],
+        [
+          127,
+          178,
+          -5.0
+        ],
+        [
+          127,
+          178,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -5.0
+        ],
+        [
+          127,
+          178,
+          -5.0
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -5.0
+        ],
+        [
+          120,
+          178,
+          -5.0
+        ],
+        [
+          120,
+          178,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -3.5
+        ],
+        [
+          136,
+          193,
+          -3.5
+        ],
+        [
+          136,
+          185,
+          -3.5
+        ],
+        [
+          132,
+          185,
+          -3.5
+        ],
+        [
+          132,
+          185,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -4.0
+        ],
+        [
+          130,
+          209,
+          -4.0
+        ],
+        [
+          123,
+          208,
+          -4.0
+        ],
+        [
+          123,
+          208,
+          0.5
+        ]
+      ],
+      [
+        [
+          132,
+          196,
+          -5.0
+        ],
+        [
+          130,
+          211,
+          -5.0
+        ],
+        [
+          109,
+          218,
+          -5.0
+        ],
+        [
+          109,
+          218,
+          0.5
+        ]
+      ]
+    ]
+  }
+}

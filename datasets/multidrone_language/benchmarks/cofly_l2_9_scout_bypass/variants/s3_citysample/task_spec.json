@@ -1,0 +1,939 @@
+{
+  "id": "L2-9__s3_citysample",
+  "task_id": "L2-9__s3_citysample",
+  "parent_task_id": "L2-9",
+  "variant_id": "s3_citysample",
+  "scene_slot": "S3",
+  "scene_id": "citysample",
+  "backend": "airsim",
+  "map": "/Game/Map/Big_City_LVL",
+  "task_version": "cofly-s-l2-9-s3-surveyed-city-v6-r1230",
+  "title": "L2-9 S3",
+  "maneuver": "scout",
+  "face_staging_landmark": true,
+  "prompt_zh": "一机先到右侧亮灯的拱窗楼转角探路，另三机等它确认通路再跟进，到楼后会合悬停。",
+  "milestones_zh": [
+    "先导机前出获得路况视野，其余三机在初始位置等候。",
+    "确认路线后，后三机沿可行通路跟进。",
+    "四机在地标后方会合悬停。"
+  ],
+  "public_rubric_zh": [
+    "先导机抵达能看清通路的位置后，三机才可跟进。"
+  ],
+  "primary_dimension": "scout_path_selection_and_causal_follower_bypass",
+  "agents": [
+    "Drone1",
+    "Drone2",
+    "Drone3",
+    "Drone4"
+  ],
+  "camera_pitch_deg": -5.0,
+  "flight_control": {
+    "translation_speed_mps": 1.55,
+    "scout_speed_mps": 1.55,
+    "position_gain": 1.6,
+    "velocity_feedback_gain": 1.0
+  },
+  "criteria": {
+    "min_agl_m": 2.5,
+    "min_separation_m": 2.0,
+    "joint_hold_s": 1.2,
+    "max_hold_speed_mps": 0.35,
+    "max_altitude_error_m": 1.5,
+    "max_sample_gap_s": 0.12,
+    "min_wide_formation_span_m": 6.0,
+    "wall_clearance_m": 2.0
+  },
+  "native_scout_survey": {
+    "kind": "facade",
+    "center_xy_ned_m": [
+      140.0,
+      148.0
+    ],
+    "extent_xy_m": [
+      17.0,
+      22.0
+    ],
+    "flight_z_ned_m": 0.9,
+    "reference_ned_m": [
+      156.8644,
+      169.9719,
+      0.2296
+    ],
+    "headings_deg": [
+      20.0,
+      90.0,
+      110.0,
+      200.0,
+      270.0,
+      290.0
+    ],
+    "flank_margins_m": [
+      4.5,
+      7.5,
+      10.0
+    ],
+    "peek_beyond_end_m": [
+      3.0,
+      7.0
+    ],
+    "observed_layouts": [
+      {
+        "origin_ned_m": [
+          178.189,
+          133.7122,
+          0.9
+        ],
+        "heading_deg": 110.0,
+        "length_m": 52.9752,
+        "blocked_lane_r_m": 61.9984,
+        "witness_inset_m": [
+          9.0,
+          11.5
+        ],
+        "start_stations_m": [
+          -16.0
+        ],
+        "visible_surfaces_ned_m": [
+          [
+            181.3495,
+            122.2403,
+            0.5654
+          ],
+          [
+            181.2195,
+            121.8644,
+            0.9
+          ],
+          [
+            181.2915,
+            121.7872,
+            0.5835
+          ],
+          [
+            181.4565,
+            122.6012,
+            0.5532
+          ]
+        ],
+        "reference_max_error_m": 0.85,
+        "precise_scout_paths": true,
+        "goal_after_exit_m": 5.9,
+        "scout_goal_ahead_m": 3.45,
+        "scout_spread_after_exit_m": [
+          2.1,
+          5.2
+        ],
+        "detours": [
+          [
+            [
+              -18.0,
+              -4.3
+            ],
+            [
+              -11.0,
+              -4.3
+            ],
+            [
+              -9.8,
+              -3.5
+            ],
+            [
+              -8.1,
+              -1.7
+            ],
+            [
+              -7.0,
+              -0.65
+            ],
+            [
+              -5.5,
+              -0.4
+            ],
+            [
+              -3.0,
+              -0.4
+            ],
+            [
+              -0.2,
+              -1.35
+            ],
+            [
+              1.8,
+              -1.35
+            ],
+            [
+              7.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -18.0,
+              -4.3
+            ],
+            [
+              -11.0,
+              -4.3
+            ],
+            [
+              -7.0,
+              0.0
+            ],
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              -0.2,
+              -1.35
+            ],
+            [
+              1.8,
+              -1.35
+            ],
+            [
+              7.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -18.0,
+              -5.0
+            ],
+            [
+              -11.0,
+              -5.0
+            ],
+            [
+              -7.0,
+              0.0
+            ],
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              -0.2,
+              -1.65
+            ],
+            [
+              1.8,
+              -1.65
+            ],
+            [
+              7.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "origin_ned_m": [
+          161.5,
+          170.0,
+          0.9
+        ],
+        "heading_deg": 270.0,
+        "length_m": 44.0,
+        "blocked_lane_r_m": -43.0,
+        "witness_inset_m": [
+          0.0,
+          3.0
+        ],
+        "detours": [
+          [
+            [
+              3.0,
+              0.0
+            ],
+            [
+              6.0,
+              -2.5
+            ],
+            [
+              10.0,
+              -2.5
+            ],
+            [
+              13.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              3.0,
+              0.0
+            ],
+            [
+              6.0,
+              2.5
+            ],
+            [
+              10.0,
+              2.5
+            ],
+            [
+              13.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "origin_ned_m": [
+          167.0,
+          170.0,
+          0.9
+        ],
+        "heading_deg": 270.0,
+        "length_m": 44.0,
+        "blocked_lane_r_m": -54.0,
+        "witness_inset_m": [
+          0.0,
+          3.0
+        ],
+        "detours": [
+          [
+            [
+              13.5,
+              0.0
+            ],
+            [
+              16.0,
+              3.5
+            ],
+            [
+              20.0,
+              3.5
+            ],
+            [
+              22.3,
+              0.85
+            ],
+            [
+              24.5,
+              1.15
+            ],
+            [
+              26.0,
+              1.15
+            ],
+            [
+              28.5,
+              0.0
+            ]
+          ],
+          [
+            [
+              13.5,
+              0.0
+            ],
+            [
+              16.0,
+              3.5
+            ],
+            [
+              20.0,
+              3.5
+            ],
+            [
+              22.3,
+              1.05
+            ],
+            [
+              24.5,
+              1.45
+            ],
+            [
+              26.0,
+              1.45
+            ],
+            [
+              28.5,
+              0.0
+            ]
+          ],
+          [
+            [
+              13.5,
+              0.0
+            ],
+            [
+              16.0,
+              3.5
+            ],
+            [
+              20.0,
+              3.5
+            ],
+            [
+              22.3,
+              1.25
+            ],
+            [
+              24.5,
+              1.85
+            ],
+            [
+              26.0,
+              1.85
+            ],
+            [
+              29.5,
+              0.0
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "candidate_sites": [
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -73,
+        28,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -85,
+        38,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -65,
+        45,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 0,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 90,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 180,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        -8.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": -9.0
+    },
+    {
+      "origin_ned_m": [
+        -80,
+        20,
+        1.0
+      ],
+      "heading_deg": 270,
+      "length_m": 11.0,
+      "reference_anchor_local": [
+        6.5,
+        10.0,
+        -0.8
+      ],
+      "side_trace_extent_m": 12.0,
+      "scout_peek_s_m": -1.0,
+      "blocked_lane_r_m": 9.0
+    }
+  ],
+  "instruction": "One scout checks the corner of the lit arched building on the right. The other three wait for confirmation, then follow and hover behind the building."
+}

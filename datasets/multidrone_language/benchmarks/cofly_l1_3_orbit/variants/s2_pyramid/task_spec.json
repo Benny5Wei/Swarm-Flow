@@ -1,0 +1,285 @@
+{
+  "id": "L1-3__s2_pyramid",
+  "parent_task_id": "L1-3",
+  "variant_id": "s2_pyramid",
+  "scene_slot": "S2",
+  "task_id": "L1-3__s2_pyramid",
+  "task_slug": "cofly_l1_3_orbit__s2_pyramid",
+  "task_version": "cofly-s-l1-3-orbit-pyramid-v4",
+  "level": "L1",
+  "primary_dimension": "circular_ring_orbit",
+  "scenario_family_id": "pyramid_west_obelisk_ring_orbit",
+  "title": "L1-3 绕飞（S2）— 方尖碑",
+  "scene_id": "pyramid",
+  "backend": "unrealzoo",
+  "map": "Pyramid",
+  "instruction": "Fly one counterclockwise orbit around the pointed stone obelisk, keeping it in view, then hover for 1.5 seconds.",
+  "prompt_zh": "绕正前方的尖顶石碑逆时针飞一圈，保持碑身入镜，再悬停1.5秒。",
+  "public_rubric_zh": [
+    "飞到石碑周围并对准碑身",
+    "各机逆时针绕满一圈，保持碑身入镜",
+    "全队悬停1.5秒"
+  ],
+  "milestones_zh": [
+    "飞到石碑周围并对准碑身",
+    "各机逆时针绕满一圈，保持碑身入镜",
+    "全队悬停1.5秒"
+  ],
+  "milestone_order": [
+    "initial_staging",
+    "ring_deployment",
+    "orbit_90deg",
+    "orbit_180deg",
+    "orbit_270deg",
+    "orbit_360deg_hold"
+  ],
+  "phase_order": [
+    "initial_staging",
+    "ring_deployment",
+    "orbit_90deg",
+    "orbit_180deg",
+    "orbit_270deg",
+    "orbit_360deg_hold"
+  ],
+  "scene_cues": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "landmarks": [
+      "沙海方尖碑 (WestObelisk, StaticMeshActor_304, UE mesh AABB center [4194.195, -190, 2184.125] cm)"
+    ],
+    "ground_z_ue_cm": -45.0
+  },
+  "scene": {
+    "scene_id": "pyramid",
+    "map": "Pyramid",
+    "backend": "unrealzoo",
+    "ue_version": "5.7"
+  },
+  "frame": {
+    "ue_axes": [
+      "x_north",
+      "y_east",
+      "z_up"
+    ],
+    "ue_unit": "cm",
+    "world_axes": [
+      "north",
+      "east",
+      "down"
+    ],
+    "ue_origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "names": [
+    "Drone1",
+    "Drone2",
+    "Drone3"
+  ],
+  "target": {
+    "target_id": "T_OBELISK",
+    "label": "WestObelisk",
+    "actor_label": "StaticMeshActor_304",
+    "center_2d_ned_m": [
+      41.94195,
+      -1.9
+    ],
+    "ground_z_ned_m": 0.45,
+    "orbit_z_ned_m": -14.0,
+    "look_at_world_ned_m": [
+      41.94195,
+      -1.9,
+      -13.5
+    ],
+    "anchor_samples_ned_m": [
+      [
+        41.94195,
+        -1.9,
+        -10.5
+      ],
+      [
+        41.94195,
+        -1.9,
+        -13.5
+      ],
+      [
+        41.94195,
+        -1.9,
+        -16.5
+      ]
+    ],
+    "radius_m": 13.0,
+    "direction": "counterclockwise"
+  },
+  "staging": {
+    "ground_z_ned_m": 0.45,
+    "polar_slots": [
+      {
+        "radius_m": 41.0,
+        "az_deg": -165.0
+      },
+      {
+        "radius_m": 40.0,
+        "az_deg": 0.0
+      },
+      {
+        "radius_m": 42.0,
+        "az_deg": -45.0
+      }
+    ],
+    "ring_start_az_deg": [
+      180.0,
+      0.0,
+      -90.0
+    ],
+    "z_ned_m": -21.8,
+    "framing_anchors_ned_m": [
+      [
+        41.94195,
+        -1.9,
+        -43.8
+      ],
+      [
+        41.94195,
+        -1.9,
+        0.45
+      ]
+    ]
+  },
+  "agents": {
+    "Drone1": {
+      "start_polar": {
+        "radius_m": 41.0,
+        "az_deg": -165.0
+      },
+      "ring_start_az_deg": 180.0,
+      "start": {
+        "world_ned_m": [
+          2.338991122148201,
+          -12.511580849203362,
+          -21.8
+        ],
+        "yaw_deg": 15.000000000000014,
+        "radius_m": 41.0,
+        "az_deg": -165.0
+      }
+    },
+    "Drone2": {
+      "start_polar": {
+        "radius_m": 40.0,
+        "az_deg": 0.0
+      },
+      "ring_start_az_deg": 0.0,
+      "start": {
+        "world_ned_m": [
+          81.94194999999999,
+          -1.9,
+          -21.8
+        ],
+        "yaw_deg": 180.0,
+        "radius_m": 40.0,
+        "az_deg": 0.0
+      }
+    },
+    "Drone3": {
+      "start_polar": {
+        "radius_m": 42.0,
+        "az_deg": -45.0
+      },
+      "ring_start_az_deg": -90.0,
+      "start": {
+        "world_ned_m": [
+          71.640434809835,
+          -31.598484809834993,
+          -21.8
+        ],
+        "yaw_deg": 135.0,
+        "radius_m": 42.0,
+        "az_deg": -45.0
+      }
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": 0.0,
+    "hfov_deg": 102.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "eye_ned_m": [
+      -2.0,
+      -63.0,
+      -47.0
+    ],
+    "look_ned_m": [
+      41.94195,
+      -1.9,
+      -17.0
+    ],
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "criteria": {
+    "start_speed_mps": 0.35,
+    "min_orbit_radius_m": 10.5,
+    "max_orbit_radius_m": 16.5,
+    "entry_radius_error_m": 1.0,
+    "orbit_radius_error_m": 1.0,
+    "altitude_error_m": 1.2,
+    "heading_error_deg": 12.0,
+    "min_orbit_angle_deg": 355.0,
+    "max_orbit_angle_deg": 390.0,
+    "max_reverse_angle_deg": 8.0,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "min_target_in_frame_fraction": 0.85,
+    "min_visible_anchors": 2,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.5,
+    "downwash_z_same_layer_m": 1.0,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.35
+  },
+  "surveyed_agents": {
+    "Drone1": {
+      "start_polar": {
+        "radius_m": 41.0,
+        "az_deg": -165.0
+      },
+      "ring_start_az_deg": 180.0
+    },
+    "Drone2": {
+      "start_polar": {
+        "radius_m": 40.0,
+        "az_deg": 145.0
+      },
+      "ring_start_az_deg": 90.0
+    },
+    "Drone3": {
+      "start_polar": {
+        "radius_m": 40.0,
+        "az_deg": 0.0
+      },
+      "ring_start_az_deg": 0.0
+    },
+    "Drone4": {
+      "start_polar": {
+        "radius_m": 42.0,
+        "az_deg": -45.0
+      },
+      "ring_start_az_deg": -90.0
+    }
+  },
+  "drone_count": 3,
+  "formation_mode": "surveyed"
+}

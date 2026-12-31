@@ -1,0 +1,500 @@
+{
+  "parent_task_id": "L1-4",
+  "variant_id": "s3_arctic",
+  "scene_slot": "S3",
+  "task_id": "L1-4__s3_arctic",
+  "task_slug": "cofly_l1_4_bypass__s3_arctic",
+  "task_version": "cofly-s-l1-4-arctic-v2",
+  "level": "L1",
+  "primary_dimension": "landmark_side_bypass",
+  "scenario_family_id": "arctic_largest_native_floe_left_bypass",
+  "title": "L1-4 从正前方带缺口的浮冰左侧绕行",
+  "scene_id": "arctic",
+  "backend": "unrealzoo",
+  "map": "Arctic",
+  "drone_count": 3,
+  "instruction": "Keep the three drones in a V formation at their initial heading. Pass the notched floe straight ahead on its left with 1.5 m clearance, then hover for 1.5 seconds once the last drone is 2.5 m past its far edge.",
+  "prompt_zh": "三机保持V形和航向，从正前方带缺口的浮冰左侧留1.5米绕过，尾机越过后缘2.5米后悬停1.5秒。",
+  "public_rubric_zh": [
+    "从障碍前以V形出发，起始平均航向与通道方向偏差≤25°，初始机位误差≤0.9米，航向误差≤12°，初速≤0.35米/秒。",
+    "按出发航向从左侧通过，侧向净空≥1.5米，离地2.5–16米。航向误差≤15°，机位误差≤0.95米，邻机间距误差≤0.9米。",
+    "全机越过障碍后缘至少2.5米，保持V形共同悬停≥1.5秒，速度≤0.35米/秒。",
+    "同步采样间隔≤0.2秒，机距≥2米，全程无碰撞。高差不足0.8米时水平间距≥2米，高差在0.8米至不足2.5米时水平间距≥1.5米。"
+  ],
+  "milestones_zh": [
+    "三机在正前方带缺口的浮冰前方排成V形。",
+    "保持V形与原航向接近浮冰。",
+    "全队从浮冰左侧留出净空通过。",
+    "尾机越过浮冰后缘。",
+    "全队越过后缘2.5米后悬停。"
+  ],
+  "scene_cues": {
+    "landmark_name_zh": "正前方带缺口的浮冰",
+    "landmark_type": "native_discrete_ice_floe",
+    "visual_features_zh": "正前方横向展开的浮冰，靠近机群的一边有明显缺口。",
+    "bypass_side": "left"
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": [
+      "x",
+      "y",
+      "z_up"
+    ],
+    "world_axes": [
+      "x",
+      "y",
+      "down"
+    ],
+    "world_unit": "m",
+    "yaw": "degrees from +X toward +Y, clockwise from above; body right is +Y at yaw 0"
+  },
+  "site": {
+    "site_id": "ARCTIC_NATIVE_FLOE_iceberg_floaters18_LEFT_BYPASS_V2",
+    "ground_z_ned_m": -18.0,
+    "heading_deg": 0.0,
+    "bypass_side": "left",
+    "start_center_ned_m": [
+      -30.379922266845153,
+      7.886206187630794,
+      -27.061154785156248
+    ],
+    "approach_center_ned_m": [
+      -19.379922266845153,
+      -3.831080184840337,
+      -27.061154785156248
+    ],
+    "abreast_center_ned_m": [
+      -8.550658640173946,
+      -3.831080184840337,
+      -27.061154785156248
+    ],
+    "clear_landmark_center_ned_m": [
+      0.2786049864972586,
+      -3.831080184840337,
+      -27.061154785156248
+    ],
+    "goal_center_ned_m": [
+      5.278604986497259,
+      -3.831080184840337,
+      -27.061154785156248
+    ],
+    "landmark": {
+      "label": "Notched floe straight ahead",
+      "landmark_name_zh": "正前方带缺口的浮冰",
+      "actor_name": "iceberg_floaters18",
+      "center_ned_m": [
+        -8.550658640173946,
+        7.886206187630794
+      ],
+      "bounds_x_ned_m": [
+        -12.379922266845153,
+        -4.721395013502741
+      ],
+      "bounds_y_ned_m": [
+        1.6689198151596634,
+        14.103492560101925
+      ],
+      "bounds_z_ned_m": [
+        -22.788879648437504,
+        -18.0
+      ],
+      "left_edge_y_ned_m": 1.6689198151596634
+    }
+  },
+  "formation": {
+    "template_id": "v_wedge",
+    "slots_body_m": {
+      "Drone1": [
+        2.6,
+        0.0,
+        0.0
+      ],
+      "Drone2": [
+        -1.3,
+        -1.15,
+        0.0
+      ],
+      "Drone3": [
+        -1.3,
+        1.15,
+        0.0
+      ]
+    },
+    "roles": {
+      "Drone1": "lead",
+      "Drone2": "left_wing",
+      "Drone3": "right_wing"
+    },
+    "nominal_edges_m": {
+      "Drone1-Drone2": 4.066017707782395,
+      "Drone1-Drone3": 4.066017707782395,
+      "Drone2-Drone3": 2.3
+    }
+  },
+  "camera_mount": {
+    "pitch_deg": -19.738548307513728,
+    "hfov_deg": 51.0,
+    "size_px": [
+      1280,
+      720
+    ]
+  },
+  "overview_camera": {
+    "hfov_deg": 86.0,
+    "size_px": [
+      1280,
+      720
+    ],
+    "eye_ned_m": [
+      -31.379922266845153,
+      -31.83108018484034,
+      -48.5
+    ],
+    "look_ned_m": [
+      -8.550658640173946,
+      7.886206187630794,
+      -26.061154785156248
+    ]
+  },
+  "parameters": {
+    "bypass_side": "left",
+    "flight_z_ned_m": -27.061154785156248,
+    "nominal_agl_m": 9.061154785156248
+  },
+  "phase_order": [
+    "initial_formation",
+    "approach_landmark",
+    "pass_landmark_left",
+    "clear_landmark_corridor",
+    "cross_finish_line_hold"
+  ],
+  "agents": {
+    "Drone1": {
+      "role": "lead",
+      "start": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          -27.77992226684515,
+          7.886206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          7.878604986497258,
+          -3.831080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone2": {
+      "role": "left_wing",
+      "start": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -31.679922266845153,
+          6.736206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          3.978604986497259,
+          -4.981080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "Drone3": {
+      "role": "right_wing",
+      "start": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -31.679922266845153,
+          9.036206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "goal": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          3.978604986497259,
+          -2.681080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "criteria": {
+    "start_slot_error_m": 0.9,
+    "start_agl_error_m": 1.2,
+    "start_speed_mps": 0.35,
+    "max_slot_error_m": 0.95,
+    "hold_slot_error_m": 0.95,
+    "neighbor_spacing_error_m": 0.9,
+    "heading_error_deg": 15.0,
+    "start_heading_error_deg": 12.0,
+    "min_agl_m": 2.5,
+    "max_agl_m": 16.0,
+    "min_lateral_clearance_m": 1.5,
+    "landmark_zone_pad_m": 1.5,
+    "post_landmark_exit_margin_m": 2.5,
+    "max_hold_speed_mps": 0.35,
+    "joint_hold_s": 1.5,
+    "max_sample_gap_s": 0.2,
+    "min_separation_m": 2.0,
+    "downwash_same_layer_dz_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "ground_contact_margin_m": 0.5
+  },
+  "floe_survey": {
+    "center_ned_m": [
+      53.6,
+      -123.0
+    ],
+    "radius_m": 145.0,
+    "actor_pattern": "(?:ice.?berg|ice.?floe|floe|(?:^|_)ice(?:_?[0-9]|_|$))"
+  },
+  "split": "dev",
+  "milestones": {
+    "initial_formation": {
+      "Drone1": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          -27.77992226684515,
+          7.886206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -31.679922266845153,
+          6.736206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone3": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -31.679922266845153,
+          9.036206187630794,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "approach_landmark": {
+      "Drone1": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          -16.77992226684515,
+          -3.831080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -20.679922266845153,
+          -4.981080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone3": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -20.679922266845153,
+          -2.681080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "pass_landmark_left": {
+      "Drone1": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          -5.9506586401739465,
+          -3.831080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -9.850658640173947,
+          -4.981080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone3": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -9.850658640173947,
+          -2.681080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "clear_landmark_corridor": {
+      "Drone1": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          2.8786049864972587,
+          -3.831080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -1.0213950135027414,
+          -4.981080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone3": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          -1.0213950135027414,
+          -2.681080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    "cross_finish_line_hold": {
+      "Drone1": {
+        "body_m": [
+          2.6,
+          0.0,
+          0.0
+        ],
+        "world_ned_m": [
+          7.878604986497258,
+          -3.831080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone2": {
+        "body_m": [
+          -1.3,
+          -1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          3.978604986497259,
+          -4.981080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      },
+      "Drone3": {
+        "body_m": [
+          -1.3,
+          1.15,
+          0.0
+        ],
+        "world_ned_m": [
+          3.978604986497259,
+          -2.681080184840337,
+          -27.061154785156248
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  }
+}

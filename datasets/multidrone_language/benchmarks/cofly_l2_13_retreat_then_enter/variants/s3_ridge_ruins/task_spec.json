@@ -1,0 +1,129 @@
+{
+  "parent_task_id": "L2-13",
+  "variant_id": "s3_ridge_ruins",
+  "scene_slot": "S3",
+  "id": "L2-13__s3_ridge_ruins",
+  "task_id": "L2-13__s3_ridge_ruins",
+  "task_slug": "cofly_l2_13_retreat_then_enter__s3_ridge_ruins",
+  "task_version": "cofly-s-l2-13-s3-ridge-ruins-v1",
+  "level": "L2",
+  "primary_dimension": "exclusive_retreat_then_enter",
+  "scenario_family_id": "ridge_ruins_stone_arch_retreat_then_enter",
+  "title": "L2-13 (S3 云岭遗迹) 先撤后进 — 山顶石拱门航拍机位轮换",
+  "scene_id": "ridge_ruins",
+  "backend": "unrealzoo",
+  "map": "AncientRuins",
+  "instruction": "Two two-drone aerial filming teams rotate positions in front of the AncientRuins hilltop stone arch: the team initially holding inside the arch filming zone must preserve its formation and retreat radially outward beyond the outer exclusion perimeter before the waiting incoming team enters the filming zone, with zero temporal zone overlap; once inside, the incoming team takes filming stations facing the stone arch and holds steadily while the retreated team remains stably outside.",
+  "prompt_zh": "两支双机小队轮换拍摄山顶石拱门：近处小队先保持队形撤远，彻底撤离后外围小队再进至门前悬停。",
+  "public_rubric_zh": [
+    "起点任意两机相距≥2米，全程无碰撞，飞行机距≥2.5米，采样间隔≤0.25秒。",
+    "原组保持队形后撤至半径17.5米外，外围组等待。",
+    "原组全员撤出后才准入内，撤离组不得重入。",
+    "保持到末帧，连续≥1.5秒，速度≤0.45米/秒。"
+  ],
+  "milestones_zh": [
+    "近处双机小队在山顶石拱门前面向石拱就位，外围双机小队在隔离圈外待命。",
+    "近处小队保持双机队形向外撤至安全隔离圈外，期间外围小队全程等待且无区段重叠。",
+    "确认原执勤小队彻底撤出安全隔离圈后，外围小队进入石拱门前拍摄区。",
+    "接替小队在山顶石拱门前面向门洞稳定悬停拍摄，已撤离小队在圈外保持稳定且全程零碰撞。"
+  ],
+  "milestone_order": [
+    "initial_positions_verified",
+    "outgoing_cleared_exclusion",
+    "incoming_entered_work_zone",
+    "incoming_station_hold"
+  ],
+  "scene_cues": {
+    "landmark_label": "山顶石拱门",
+    "landmark_actor": "arch_middle__polySurface499_25",
+    "target_2d_ned_m": [-50.12, 10.55],
+    "ground_z_ned_m": 219.12
+  },
+  "frame": {
+    "ue_unit": "cm",
+    "ue_axes": ["x_east", "y_north", "z_up"],
+    "world_axes": ["x", "y", "down"],
+    "world_unit": "m",
+    "yaw": "degrees from +x toward +y"
+  },
+  "target": {
+    "label": "HilltopStoneArch",
+    "actor_name": "arch_middle__polySurface499_25",
+    "target_2d_ned_m": [-50.12, 10.55],
+    "look_at_world_ned_m": [-50.12, 10.55, 213.8]
+  },
+  "site": {
+    "site_id": "RIDGE_RUINS_ARCH_RETREAT_THEN_ENTER_S3",
+    "ground_z_ned_m": 219.12,
+    "work_z_ned_m": 212.5,
+    "work_z_min_ned_m": 208.5,
+    "work_z_max_ned_m": 215.8,
+    "station_radius_m": 11.5,
+    "r_station_min_m": 8.0,
+    "r_clear_m": 17.5,
+    "r_work_m": 17.5,
+    "r_excl_m": 17.5
+  },
+  "camera": {
+    "type": "fixed_downward_front_rgb",
+    "mount_pitch_deg": -8.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720]
+  },
+  "camera_mount": {
+    "pitch_deg": -8.0,
+    "hfov_deg": 86.0,
+    "size_px": [1280, 720],
+    "gimbal_pitch_controllable": false
+  },
+  "overview_camera": {
+    "ue_cm": [-9400.0, -1800.0, -19300.0],
+    "look_at_ue_cm": [-6000.0, 600.0, -21300.0],
+    "position_world_ned_m": [-94.0, -18.0, 193.0],
+    "look_at_world_ned_m": [-60.0, 6.0, 213.0],
+    "hfov_deg": 88.0,
+    "size_px": [1280, 720]
+  },
+  "criteria": {
+    "max_start_speed_mps": 0.45,
+    "heading_error_deg": 15.0,
+    "retreat_min_increment_m": 8.0,
+    "retreat_cross_track_tol_m": 2.0,
+    "retreat_alt_tol_m": 1.5,
+    "retreat_spacing_tol_m": 1.5,
+    "retreat_heading_tol_deg": 20.0,
+    "station_alt_tol_m": 3.5,
+    "station_hold_s": 1.5,
+    "max_hold_speed_mps": 0.45,
+    "max_sample_gap_s": 0.25,
+    "min_separation_m": 2.5,
+    "downwash_z_same_layer_m": 0.8,
+    "downwash_r_dw_m": 1.5,
+    "downwash_h_dw_m": 2.5,
+    "min_agl_m": 2.5
+  },
+  "reference_plan": {
+    "outgoing_drones": ["Drone1", "Drone2"],
+    "incoming_drones": ["Drone3", "Drone4"],
+    "phases": {
+      "staging": {
+        "Drone1": {"world_ned_m": [-61.62, 8.55, 212.5], "yaw_deg": 9.866},
+        "Drone2": {"world_ned_m": [-61.62, 12.55, 212.5], "yaw_deg": -9.866},
+        "Drone3": {"world_ned_m": [-71.75, -2.15, 212.0], "yaw_deg": 30.443},
+        "Drone4": {"world_ned_m": [-69.45, -5.43, 212.0], "yaw_deg": 39.589}
+      },
+      "retreated": {
+        "Drone1": {"world_ned_m": [-73.62, 8.55, 212.5], "yaw_deg": 4.865},
+        "Drone2": {"world_ned_m": [-73.62, 12.55, 212.5], "yaw_deg": -4.865},
+        "Drone3": {"world_ned_m": [-71.75, -2.15, 212.0], "yaw_deg": 30.443},
+        "Drone4": {"world_ned_m": [-69.45, -5.43, 212.0], "yaw_deg": 39.589}
+      },
+      "relief_station": {
+        "Drone1": {"world_ned_m": [-73.62, 8.55, 212.5], "yaw_deg": 4.865},
+        "Drone2": {"world_ned_m": [-73.62, 12.55, 212.5], "yaw_deg": -4.865},
+        "Drone3": {"world_ned_m": [-61.10, 5.31, 212.5], "yaw_deg": 25.524},
+        "Drone4": {"world_ned_m": [-58.80, 2.03, 212.5], "yaw_deg": 44.482}
+      }
+    }
+  }
+}
